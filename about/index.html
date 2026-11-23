@@ -8,42 +8,123 @@
 <meta property="og:title" content="About &amp; contact · AppShuk">
 <meta property="og:description" content="What AppShuk is and how to reach us.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#171A3A">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../fonts/rubik.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F}
+*{margin:0;box-sizing:border-box}
+body{background:var(--cream);font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:9}
+.skip:focus{left:8px;top:8px}
+.hero{background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:30px 26px 64px}
+.head{display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
+.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.wordmark span{color:var(--yellow)}
+.head nav{display:flex;align-items:center;gap:26px}
+.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
+.head nav a:hover{color:#fff}
+.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
+.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
+.hero-in{max-width:1060px;margin:0 auto;padding-top:46px}
+.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#062B27;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #159E91}
+h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0;max-width:16em}
+h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
+.sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
+.sub b{color:#fff}
+.main{padding:54px 26px 70px}
+.main-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px}
+.card h2{font:800 24px "Rubik",sans-serif;letter-spacing:-.01em;margin-bottom:12px}
+.card p{margin-bottom:12px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.card p b{color:var(--ink)}
+.sections{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.chip{display:inline-block;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;color:var(--ink)}
+.chip.t{background:#DCF5F2;border-color:var(--teal);color:#0B6B64}
+.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;text-decoration:none;padding:17px 34px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+a.inline{color:#0E9590;font-weight:700}
+.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
+.panel h2{font:800 22px "Rubik",sans-serif;margin-bottom:14px}
+.panel p{color:var(--muted);font-size:16.5px;margin-bottom:10px}
+.panel p:last-child{margin-bottom:0}
+.panel a{color:#0E9590;font-weight:700;text-decoration:none}
+.panel a:hover{text-decoration:underline}
+.mailchip{display:inline-block;background:#DCF5F2;border:2px solid var(--teal);color:#0B6B64;font-weight:700;border-radius:999px;padding:10px 20px;font-size:17px;text-decoration:none;margin-top:6px}
+.demo-note{background:var(--yellow);color:#1B1B1B;font-size:16px;padding:10px 0}
+.demo-note .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+.foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
+.foot .wordmark{font-size:26px}
+.foot nav{margin:12px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.foot a{color:var(--teal);text-decoration:none}
+.foot .copy{margin-top:8px;font-size:15px;color:#7C80A8}
+@media (max-width:860px){
+  .main-in{grid-template-columns:1fr}
+  h1{font-size:42px}
+  .wordmark{font-size:32px}
+  .head nav a{font-size:16px}
+  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
+}
+</style>
 <script>document.documentElement.className+=' js'</script>
 </head>
 <body data-root="../" data-mode="coming-soon">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-row">
-  <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-  <nav aria-label="Main"><a href="../submit/">Share<span class="wide"> your app or website</span></a><a href="../about/" aria-current="page">About</a></nav>
-  
-</div></header>
+<header class="hero">
+  <div class="head">
+    <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
+    <nav aria-label="Main"><a href="../about/" aria-current="page">About</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
+  </div>
+  <div class="hero-in">
+    <span class="kicker">About</span>
+    <h1>Many makers.<br><span class="u">One shuk.</span></h1>
+    <p class="sub"><b>AppShuk is a free directory</b> of apps and websites made by our community, named for the shuk: many makers, one place to look.</p>
+  </div>
+</header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: 62 pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
-<main id="main">
-
-<section class="wrap page-head narrow"><h1>About AppShuk</h1>
-<p class="lead">AppShuk is a free directory of apps and websites made by our community, named for the shuk: many makers, one place to look.</p>
-<p>People across the community are building useful apps: a teacher's brachos game, a parent's chore chart, a developer's zmanim tool, a shul's tzedakah page, an organization's event sign-up. Most of them are hard to find. AppShuk puts them in one place.</p>
-<p>The shuk has nine sections: Learning &amp; Education, Daily Life, Tefillah, Kids &amp; Games, Home &amp; Family, Personal, Shul &amp; Community, Work &amp; Productivity, and News &amp; Media.</p>
-<p>Anyone can list an app or website: teachers, parents, developers, and organizations. Send yours in and we'll take a look.</p>
-<p>AppShuk is a free directory. The Get app button takes you to the maker’s own site or store.</p>
-<p>AppShuk is run by Binyamin Plotzker, a Torah educator who builds apps himself.</p>
-<h2 id="contact">Contact</h2>
-<p>Questions, ideas, or a problem with an app: <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-<p>Want to list an app? Use the <a href="../submit/">submission form</a>.</p>
-</section>
+<main id="main" class="main">
+<div class="main-in">
+<div>
+  <section class="card">
+    <h2>Why AppShuk</h2>
+    <p>People across the community are building useful apps: a teacher's brachos game, a parent's chore chart, a developer's zmanim tool, a shul's tzedakah page, an organization's event sign-up. Most of them are hard to find. AppShuk puts them in one place.</p>
+    <p>The Get app button on each listing takes you to the maker's own site or store.</p>
+  </section>
+  <section class="card">
+    <h2>The nine sections</h2>
+    <div class="sections">
+      <span class="chip t">Learning &amp; Education</span><span class="chip t">Daily Life</span><span class="chip t">Tefillah</span><span class="chip">Kids &amp; Games</span><span class="chip">Home &amp; Family</span><span class="chip">Personal</span><span class="chip">Shul &amp; Community</span><span class="chip">Work &amp; Productivity</span><span class="chip">News &amp; Media</span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Made something?</h2>
+    <p>Anyone can list an app or website: teachers, parents, developers, and organizations. Send yours in and we'll take a look.</p>
+    <p style="margin-top:16px"><a class="btn" href="../submit/">Submit your app or website</a></p>
+  </section>
+</div>
+<aside>
+  <div class="panel" id="contact">
+    <h2>Contact</h2>
+    <p>Questions, ideas, or a problem with an app:</p>
+    <a class="mailchip" href="mailto:info@theappshuk.com">info@theappshuk.com</a>
+    <p style="margin-top:14px">Want to list an app? Use the <a href="../submit/">submission form</a>.</p>
+  </div>
+  <div class="panel">
+    <h2>Who runs it</h2>
+    <p>AppShuk is run by Binyamin Plotzker, a Torah educator who builds apps himself.</p>
+  </div>
+</aside>
+</div>
 </main>
-<footer class="site-foot"><div class="wrap foot-row">
-  <div><a class="wordmark small" href="../">App<span>Shuk</span></a>
-  <p>Apps made by our community, for every part of Jewish life.</p></div>
+<footer class="foot">
+  <a class="wordmark" href="../">App<span>Shuk</span></a>
   <nav aria-label="Footer"><a href="../submit/">Share your app or website</a><a href="../submit/#faq">Author FAQ</a><a href="../about/">About &amp; contact</a></nav>
   <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
   <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</div></footer>
+</footer>
 <script src="../filters.js" defer></script>
 <script src="../script.js" defer></script>
 </body>
