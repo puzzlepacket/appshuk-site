@@ -8,31 +8,90 @@
 <meta property="og:title" content="Page not found · AppShuk">
 <meta property="og:description" content="Page not found">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#171A3A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/fonts/rubik.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#171A3A;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45}
+*{margin:0;box-sizing:border-box}
+body{background:var(--cream);font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:9}
+.skip:focus{left:8px;top:8px}
+.hero{background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:30px 26px 64px}
+.head{display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
+.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.wordmark span{color:var(--yellow)}
+.head nav{display:flex;align-items:center;gap:26px}
+.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
+.head nav a:hover{color:#fff}
+.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
+.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
+.hero-in{max-width:1060px;margin:0 auto;padding-top:46px}
+.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--orange);color:#3D1503;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #D95D28}
+h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0}
+h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
+.sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
+.sub a{color:var(--teal);font-weight:700}
+.main{padding:54px 26px 70px}
+.main-in{max-width:1060px;margin:0 auto}
+.card{background:#fff;border-radius:18px;padding:34px;box-shadow:0 4px 0 #EFE3CE;text-align:center;max-width:640px;margin:0 auto}
+.card h2{font:800 26px "Rubik",sans-serif;margin-bottom:10px}
+.card p{color:var(--muted);margin-bottom:22px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;text-decoration:none;padding:15px 30px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn2{display:inline-block;border:2.5px solid var(--teal);color:#0B6B64;font:800 19px "Rubik",sans-serif;text-decoration:none;padding:13px 28px;border-radius:14px}
+.btn2:hover{background:#DCF5F2}
+.demo-note{background:var(--yellow);color:#1B1B1B;font-size:16px;padding:10px 0}
+.demo-note .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+.foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
+.foot .wordmark{font-size:26px}
+.foot nav{margin:12px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.foot a{color:var(--teal);text-decoration:none}
+.foot .copy{margin-top:8px;font-size:15px;color:#7C80A8}
+@media (max-width:860px){
+  h1{font-size:42px}
+  .wordmark{font-size:32px}
+  .head nav a{font-size:16px}
+  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
+}
+</style>
 <script>document.documentElement.className+=' js'</script>
 </head>
 <body data-root="/" data-mode="coming-soon">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-row">
-  <a class="wordmark" href="/" aria-label="AppShuk home">App<span>Shuk</span></a>
-  <nav aria-label="Main"><a href="/submit/">Share<span class="wide"> your app or website</span></a><a href="/about/">About</a></nav>
-  
-</div></header>
+<header class="hero">
+  <div class="head">
+    <a class="wordmark" href="/" aria-label="AppShuk home">App<span>Shuk</span></a>
+    <nav aria-label="Main"><a href="/about/">About</a><a class="cta-mini" href="/submit/">Submit an app</a></nav>
+  </div>
+  <div class="hero-in">
+    <span class="kicker">404</span>
+    <h1>That page <span class="u">isn't here.</span></h1>
+    <p class="sub">The link may be old or mistyped. Try the home page or submit your app.</p>
+  </div>
+</header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: 62 pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
-<main id="main">
-<section class="wrap page-head narrow"><h1>That page isn't here.</h1><p class="lead"><a href="/">Go to the home page</a> or <a href="/submit/">submit your app or website</a>.</p></section>
+<main id="main" class="main">
+<div class="main-in">
+  <div class="card">
+    <h2>Where to next?</h2>
+    <p>The shuk is opening soon. In the meantime, you can submit an app or read about the project.</p>
+    <div class="btns">
+      <a class="btn" href="/">Home page</a>
+      <a class="btn2" href="/submit/">Submit an app</a>
+    </div>
+  </div>
+</div>
 </main>
-<footer class="site-foot"><div class="wrap foot-row">
-  <div><a class="wordmark small" href="/">App<span>Shuk</span></a>
-  <p>Apps made by our community, for every part of Jewish life.</p></div>
+<footer class="foot">
+  <a class="wordmark" href="/">App<span>Shuk</span></a>
   <nav aria-label="Footer"><a href="/submit/">Share your app or website</a><a href="/submit/#faq">Author FAQ</a><a href="/about/">About &amp; contact</a></nav>
   <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
   <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</div></footer>
+</footer>
 <script src="/filters.js" defer></script>
 <script src="/script.js" defer></script>
 </body>
