@@ -4,44 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coming soon · AppShuk</title>
-<meta name="description" content="AppShuk is coming soon: a free directory of apps and websites for the Jewish community. Makers can submit their apps and websites now and be listed at launch.">
+<meta name="description" content="AppShuk is opening soon: a free directory of apps and websites for Jewish life. Makers can submit their apps and websites now and be listed at launch.">
 <meta property="og:title" content="Coming soon · AppShuk">
-<meta property="og:description" content="AppShuk is coming soon: a free directory of apps and websites for the Jewish community. Makers can submit their apps and websites now and be listed at launch.">
+<meta property="og:description" content="AppShuk is opening soon: a free directory of apps and websites for Jewish life. Makers can submit their apps and websites now and be listed at launch.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#171A3A">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script>document.documentElement.className+=' js'</script>
+<link rel="stylesheet" href="fonts/rubik.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F}
+*{margin:0;box-sizing:border-box}
+body{background:var(--navy);font:400 18px/1.5 "Atkinson Hyperlegible",sans-serif;color:#fff}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);padding:30px 26px 64px}
+.blob{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px)}
+.b1{width:180px;height:180px;background:#3D43A0;top:8%;right:-60px}
+.b2{width:90px;height:90px;background:var(--plum);top:46%;right:16%;opacity:.35}
+.b3{width:64px;height:64px;background:var(--teal);top:30%;left:-24px;opacity:.45}
+.b4{width:44px;height:44px;background:var(--yellow);bottom:14%;left:8%;opacity:.4}
+.head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
+.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.wordmark span{color:var(--yellow)}
+.head nav{display:flex;align-items:center;gap:26px}
+.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
+.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
+.head nav a:hover{color:#fff}
+.head nav a.cta-mini:hover{background:rgba(255,196,46,.12);color:var(--yellow)}
+.hero-in{position:relative;z-index:2;max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:54px}
+.kicker{display:inline-flex;align-items:center;gap:14px;background:var(--teal);color:#062B27;font:800 26px "Rubik",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:16px 30px;border-radius:999px;box-shadow:0 6px 0 #159E91,0 0 46px rgba(46,196,182,.4)}
+.kicker .dot{width:16px;height:16px;border-radius:50%;background:#1B1B1B;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+h1{font:800 64px/1.04 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0}
+h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 12px no-repeat;padding-bottom:6px}
+.sub{margin-top:20px;font-size:22px;color:#C6C9E8;max-width:26em;line-height:1.4}
+.sub b{color:#fff}
+.cta-row{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.btn{background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;text-decoration:none;padding:17px 34px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
+.btn:hover{transform:translateY(2px)}
+.link2{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:2px solid rgba(46,196,182,.5);padding-bottom:2px}
+/* floating cards */
+.stage{position:relative;height:660px}
+.card{position:absolute;width:284px;background:#fff;color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 24px 48px rgba(5,8,30,.45);animation:bob 5s ease-in-out infinite}
+.card .row{display:flex;gap:12px;align-items:center}
+.tile{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.tile svg{width:30px;height:30px}
+.card h3{font:800 19px "Rubik",sans-serif;line-height:1.2}
+.chip{display:inline-block;font:700 12px "Rubik",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-top:3px}
+.card p{font-size:16.5px;color:var(--muted);margin-top:10px;line-height:1.4}
+.c1{top:0;left:2%;transform:rotate(-5deg);animation-delay:.2s}
+.c2{top:150px;right:0;transform:rotate(3.5deg)}
+.c3{top:320px;left:0;transform:rotate(-2.5deg);animation-delay:1.2s}
+.c4{top:470px;right:3%;transform:rotate(4deg);animation-delay:.7s}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:-12px}}
+/* how it works */
+.how{background:var(--cream);color:var(--ink);padding:54px 26px 64px;border-radius:26px 26px 0 0}
+.how-in{max-width:1060px;margin:0 auto}
+.how h2{font:800 38px "Rubik",sans-serif;letter-spacing:-.02em}
+.how .sub2{color:var(--muted);margin-top:6px;max-width:36em;font-size:19px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.step{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 0 #EFE3CE}
+.step .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step .ic svg{width:32px;height:32px}
+.step h3{font:800 21px "Rubik",sans-serif;margin-bottom:6px}
+.step p{font-size:18px;color:var(--muted);line-height:1.45}
+.cta2{text-align:center;margin-top:44px}
+.cta2 p{margin-top:14px;color:var(--muted);font-size:19px}
+.foot{background:var(--navy);padding:30px 26px;text-align:center;color:#9EA2C8;font-size:17px}
+.foot .wordmark{font-size:24px}
+.foot a{color:var(--teal);text-decoration:none}
+@media (max-width:760px){
+  .hero-in{grid-template-columns:1fr;padding-top:40px}
+  h1{font-size:46px}
+  .wordmark{font-size:32px}
+  .head nav a{font-size:16px}
+  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
+  .stage{height:auto;display:flex;flex-direction:column;gap:16px;margin-top:36px}
+  .card{position:static;width:100%;animation:none}
+  .c1{transform:rotate(-2deg)} .c2{transform:rotate(1.5deg)} .c3{transform:rotate(-1deg)} .c4{transform:rotate(2deg)}
+  .steps{grid-template-columns:1fr}
+}
+</style>
 </head>
-<body data-root="" data-mode="coming-soon">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-row">
-  <a class="wordmark" href="" aria-label="AppShuk home">App<span>Shuk</span></a>
-  <nav aria-label="Main"><a href="submit/">Share<span class="wide"> your app or website</span></a><a href="about/">About</a></nav>
-  
-</div></header>
-<div class="demo-note" hidden><div class="wrap">Demo mode: 62 pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
-<main id="main">
-
-<section class="wrap soon">
-  <p class="soon-eyebrow">Coming soon</p>
-  <h1>AppShuk is coming soon</h1>
-  <p class="lead">A free directory of apps and websites for the Jewish community, all in one place.</p>
-  <p class="soon-cta"><a class="btn btn-big" href="submit/">Submit your app or website</a></p>
-  <p class="soon-note">Made an app for learning, kids, home, shul, or business? Submit it now and it can be listed when we launch. Every app is reviewed before it's listed.</p>
+<body>
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="head">
+    <a class="wordmark" href="">App<span>Shuk</span></a>
+    <nav><a href="about/">About</a><a class="cta-mini" href="submit/">Submit an app</a></nav>
+  </div>
+  <div class="hero-in">
+    <div>
+      <span class="kicker"><span class="dot"></span>Opening soon</span>
+      <h1>Jewish apps.<br><span class="u">One shuk.</span></h1>
+      <p class="sub"><b>Made something?</b> There's a stall with its name on it.<br>A free directory of apps and websites for Jewish life: learning, kids, home, shul, work, and productivity.</p>
+      <div class="cta-row">
+        <a class="btn" href="submit/">Submit your app or website</a>
+        <a class="link2" href="#how">How it works</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="card c1">
+        <div class="row">
+          <div class="tile" style="background:#F4B400"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 3a2.5 2.5 0 0 1 2.5 2.5V7h1.5a2.5 2.5 0 1 1 0 5H12v1.5a2.5 2.5 0 1 1-5 0V12H5.5a2.5 2.5 0 1 1 0-5H7V5.5A2.5 2.5 0 0 1 9.5 3z" opacity=".95"/><path d="M14.5 12.5H17a2.5 2.5 0 1 1 0 5h-1.5v1.5a2.5 2.5 0 1 1-5 0v-1.5h1.5a2.5 2.5 0 1 1 0-5h1z" transform="translate(1.5,1.5)"/></svg></div>
+          <div><h3>PuzzlePacket</h3><span class="chip" style="background:#FEF3D0;color:#A9760A">Teacher Tools</span></div>
+        </div>
+        <p>One word list becomes printable puzzles, online games, and class games.</p>
+      </div>
+      <div class="card c2">
+        <div class="row">
+          <div class="tile" style="background:#FF7A45"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8.5" cy="14.5" r="1.2" fill="#fff" stroke="none"/><circle cx="12.5" cy="14.5" r="1.2" fill="#fff" stroke="none"/><circle cx="16.5" cy="14.5" r="1.2" fill="#fff" stroke="none"/></svg></div>
+          <div><h3>Simcha Planner</h3><span class="chip" style="background:#FFE9DF;color:#D9551F">Simchas &amp; Events</span></div>
+        </div>
+        <p>Guests, sleeping arrangements and table seating, sorted.</p>
+      </div>
+      <div class="card c3">
+        <div class="row">
+          <div class="tile" style="background:#2EC4B6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="8.5" r="3"/><path d="M2.5 19c.6-3.4 2.9-5 5.5-5s4.9 1.6 5.5 5M13.5 19c.4-2.7 1.9-4.2 3.9-4.6 1.6-.3 3.4.8 4.1 4.6"/></svg></div>
+          <div><h3>Boca Minyanim</h3><span class="chip" style="background:#E0F7F4;color:#0E9590">Minyan &amp; Shiurim</span></div>
+        </div>
+        <p>Shul schedules and zmanim for Boca Raton, all in one place.</p>
+      </div>
+      <div class="card c4">
+        <div class="row">
+          <div class="tile" style="background:#9B5DE5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+          <div><h3>Mamash</h3><span class="chip" style="background:#F1E8FD;color:#7C3AED">Productivity</span></div>
+        </div>
+        <p>A full Hebrew-English word processor, right in your browser.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="how" id="how">
+  <div class="how-in">
+    <h2>How the shuk works</h2>
+    <p class="sub2">Made an app or website for Jewish life? Here's how it joins the shuk.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="ic" style="background:#FFF1C2"><svg viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a4.95 4.95 0 0 0-7-7l-7 7 7 7z"/><path d="M9 8l7 7M5 16l-2 5 5-2"/></svg></div>
+        <h3>1 · You submit</h3>
+        <p>Two minutes: name, link, what it does, who it's for. Websites count too.</p>
+      </div>
+      <div class="step">
+        <div class="ic" style="background:#DCF5F2"><svg viewBox="0 0 24 24" fill="none" stroke="#0E9590" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18.5" cy="17.5" r="3.2"/><path d="M20.7 19.7 23 22"/></svg></div>
+        <h3>2 · We set it up</h3>
+        <p>Your listing gets its own spot, with its section, tags, and details, and we write back to you.</p>
+      </div>
+      <div class="step">
+        <div class="ic" style="background:#FFE9DF"><svg viewBox="0 0 24 24" fill="none" stroke="#D9551F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 14 4l6 6L10 20H4z"/><path d="M13 7l4 4"/></svg></div>
+        <h3>3 · Opening day</h3>
+        <p>Your app opens in the shuk, in front of the whole community. Free to list.</p>
+      </div>
+    </div>
+    <div class="cta2">
+      <a class="btn" href="submit/">Submit your app or website</a>
+      <p style="margin-top:20px">Learning, kids, home, shul, business, or productivity: this is its place.</p>
+    </div>
+  </div>
 </section>
-
-</main>
-<footer class="site-foot"><div class="wrap foot-row">
-  <div><a class="wordmark small" href="">App<span>Shuk</span></a>
-  <p>Apps made by our community, for every part of Jewish life.</p></div>
-  <nav aria-label="Footer"><a href="submit/">Share your app or website</a><a href="submit/#faq">Author FAQ</a><a href="about/">About &amp; contact</a></nav>
-  <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
-  <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</div></footer>
-<script src="filters.js" defer></script>
-<script src="script.js" defer></script>
+<footer class="foot">
+  <a class="wordmark" href="">App<span>Shuk</span></a>
+  <p>Apps made by our community, for every part of Jewish life.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
+</footer>
 </body>
 </html>
