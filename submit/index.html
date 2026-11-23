@@ -4,61 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Share your app or website · AppShuk</title>
-<meta name="description" content="Share your app or website on AppShuk, a free directory. Send it in and we'll write back to you by email.">
+<meta name="description" content="Share your app or website on AppShuk, a free directory. Send it in and we'll take a look.">
 <meta property="og:title" content="Share your app or website · AppShuk">
-<meta property="og:description" content="Share your app or website on AppShuk, a free directory. Send it in and we'll write back to you by email.">
+<meta property="og:description" content="Share your app or website on AppShuk, a free directory. Send it in and we'll take a look.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F2EA">
+<meta name="theme-color" content="#171A3A">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../fonts/rubik.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F}
+*{margin:0;box-sizing:border-box}
+body{background:var(--cream);font:400 18px/1.5 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:9}
+.skip:focus{left:8px;top:8px}
+/* hero band (matches homepage) */
+.hero{background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:30px 26px 64px}
+.head{display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
+.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.wordmark span{color:var(--yellow)}
+.head nav{display:flex;align-items:center;gap:26px}
+.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
+.head nav a:hover{color:#fff}
+.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
+.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
+.hero-in{max-width:1060px;margin:0 auto;padding-top:46px}
+.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#062B27;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #159E91}
+h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0;max-width:16em}
+h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
+.sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
+.sub b{color:#fff}
+/* light content area */
+.main{padding:54px 26px 70px}
+.main-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:start}
+/* step cards */
+.step{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px}
+.step-h{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.step-n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#062B27;font:800 20px "Rubik",sans-serif;display:flex;align-items:center;justify-content:center}
+.step-h h2{font:800 24px "Rubik",sans-serif;letter-spacing:-.01em}
+.step-h p{color:var(--muted);font-size:16.5px;margin-top:2px}
+.field{margin-bottom:20px;border:0;padding:0}
+.field:last-child{margin-bottom:0}
+.field label,.field legend{display:block;font:700 17px "Rubik",sans-serif;color:var(--ink);margin-bottom:7px}
+.field input:not([type=checkbox]),.field select,.field textarea{width:100%;font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#FFFDF8;border:2px solid #E7DCC6;border-radius:12px;padding:13px 15px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
+.field small{display:block;margin-top:6px;color:var(--muted);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two .field{margin-bottom:0}
+.checks{display:flex;flex-wrap:wrap;gap:9px}
+.check{display:inline-flex;align-items:center;gap:8px;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 15px;font-size:16px;cursor:pointer}
+.check:has(:checked){background:#DCF5F2;border-color:var(--teal);color:#0B6B64;font-weight:700}
+.check input{width:17px;height:17px;accent-color:var(--teal)}
+.check-all{border-style:dashed;color:var(--muted)}
+.check-all:has(:checked){background:#FEF3D0;border-color:var(--yellow);color:#A9760A}
+/* collapsible optional details */
+details.more{background:#fff;border-radius:18px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px;overflow:hidden}
+details.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:20px 28px;font:800 20px "Rubik",sans-serif;color:var(--ink)}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary .step-n{background:var(--yellow);color:#5C4300}
+details.more>summary .arrow{margin-left:auto;font:800 26px "Rubik",sans-serif;color:var(--teal);transition:transform .15s}
+details.more[open]>summary .arrow{transform:rotate(45deg)}
+details.more>summary small{display:block;font:400 15.5px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+details.more .more-in{padding:6px 28px 26px}
+.form-note{color:var(--muted);font-size:15.5px;margin-top:10px}
+/* submit card */
+.send{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;text-align:center}
+.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;border:0;cursor:pointer;padding:17px 40px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.send .form-note{margin-top:14px}
+/* side panel */
+.side{position:sticky;top:24px}
+.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
+.panel h2{font:800 22px "Rubik",sans-serif;margin-bottom:16px}
+.perk{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px}
+.perk:last-child{margin-bottom:0}
+.perk .ic{flex:none;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.perk .ic svg{width:25px;height:25px}
+.perk h3{font:700 17px "Rubik",sans-serif;margin-bottom:2px}
+.perk p{font-size:15.5px;color:var(--muted);line-height:1.4}
+/* faq */
+.faq h2{font:800 22px "Rubik",sans-serif;margin-bottom:14px}
+.faq details{background:#FFFDF8;border:2px solid #EFE3CE;border-radius:14px;padding:15px 18px;margin-bottom:12px}
+.faq summary{font:700 16.5px "Rubik",sans-serif;cursor:pointer;list-style:none;position:relative;padding-right:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:-4px;font:800 24px "Rubik",sans-serif;color:var(--teal)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:9px;color:var(--muted);font-size:15.5px;line-height:1.5}
+.demo-note{background:var(--yellow);color:#1B1B1B;font-size:16px;padding:10px 0}
+.demo-note .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+/* footer (matches homepage) */
+.foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
+.foot .wordmark{font-size:26px}
+.foot nav{margin:12px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.foot a{color:var(--teal);text-decoration:none}
+.foot .copy{margin-top:8px;font-size:15px;color:#7C80A8}
+@media (max-width:860px){
+  .main-in{grid-template-columns:1fr}
+  .side{position:static}
+  h1{font-size:42px}
+  .wordmark{font-size:32px}
+  .head nav a{font-size:16px}
+  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
+  .two{grid-template-columns:1fr}
+  .two .field{margin-bottom:20px}
+}
+</style>
 <script>document.documentElement.className+=' js'</script>
 </head>
 <body data-root="../" data-mode="coming-soon">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-row">
-  <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-  <nav aria-label="Main"><a href="../submit/" aria-current="page">Share<span class="wide"> your app or website</span></a><a href="../about/">About</a></nav>
-  
-</div></header>
+<header class="hero">
+  <div class="head">
+    <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
+    <nav aria-label="Main"><a href="../about/">About</a><a class="cta-mini" href="../submit/" aria-current="page">Submit an app</a></nav>
+  </div>
+  <div class="hero-in">
+    <span class="kicker">Free to submit</span>
+    <h1>Share your app<br><span class="u">with the shuk.</span></h1>
+    <p class="sub"><b>Made something for Jewish life?</b> Send it in below. It takes a couple of minutes, and we'll take a look.</p>
+  </div>
+</header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: 62 pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
-<main id="main">
-
-<section class="wrap page-head"><h1>Share your app or website on AppShuk</h1>
-<p class="lead">Teachers, parents, developers, shuls, and organizations: if you made an app for any part of Jewish life, send it in below and we will write back to you by email.</p></section>
-<div class="wrap submit-grid">
+<main id="main" class="main">
+<div class="main-in">
+<div>
 <form class="form" id="submit-form" action="mailto:info@theappshuk.com" method="post" enctype="text/plain" data-to="info@theappshuk.com">
-  <div class="field"><label for="f-name">Your name, or your organization's</label><input id="f-name" name="Name" autocomplete="name" required></div>
-  <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
-  <div class="field"><label for="f-app">App or website name</label><input id="f-app" name="App name" required></div>
-  <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="lessondj.com or https://…" required><small>A web address where we can open and try it.</small></div>
-  <div class="field"><label for="f-cat">Category</label><select id="f-cat" name="Category" required><option value="">Choose a section and category…</option><optgroup label="Learning &amp; Education"><option value="Learning &amp; Education › Parsha" data-c="parsha">Parsha</option><option value="Learning &amp; Education › Chumash &amp; Navi" data-c="chumash-navi">Chumash &amp; Navi</option><option value="Learning &amp; Education › Hebrew Reading" data-c="hebrew-reading">Hebrew Reading</option><option value="Learning &amp; Education › Brachos &amp; Tefillah" data-c="brachos-tefillah">Brachos &amp; Tefillah</option><option value="Learning &amp; Education › Yom Tov" data-c="yom-tov">Yom Tov</option><option value="Learning &amp; Education › Games &amp; Puzzles" data-c="games-puzzles">Games &amp; Puzzles</option><option value="Learning &amp; Education › Math &amp; General Studies" data-c="math-general">Math &amp; General Studies</option><option value="Learning &amp; Education › Teacher Tools" data-c="teacher-tools">Teacher Tools</option></optgroup><optgroup label="Kids &amp; Games"><option value="Kids &amp; Games › Little Ones" data-c="kids-little">Little Ones</option><option value="Kids &amp; Games › Puzzles &amp; Brain Games" data-c="kids-puzzles">Puzzles &amp; Brain Games</option><option value="Kids &amp; Games › Quizzes &amp; Trivia" data-c="kids-quizzes">Quizzes &amp; Trivia</option><option value="Kids &amp; Games › Stories &amp; Songs" data-c="kids-stories">Stories &amp; Songs</option><option value="Kids &amp; Games › Drawing &amp; Crafts" data-c="kids-create">Drawing &amp; Crafts</option></optgroup><optgroup label="Home &amp; Family"><option value="Home &amp; Family › Zmanim &amp; Calendar" data-c="home-zmanim">Zmanim &amp; Calendar</option><option value="Home &amp; Family › Shabbos &amp; Yom Tov" data-c="home-shabbos-yomtov">Shabbos &amp; Yom Tov</option><option value="Home &amp; Family › Kashrus" data-c="home-kashrus">Kashrus</option><option value="Home &amp; Family › Recipes &amp; Cooking" data-c="home-recipes">Recipes &amp; Cooking</option><option value="Home &amp; Family › Simchas &amp; Events" data-c="home-simchas">Simchas &amp; Events</option></optgroup><optgroup label="Shul &amp; Community"><option value="Shul &amp; Community › Luach &amp; Shul Displays" data-c="shul-luach">Luach &amp; Shul Displays</option><option value="Shul &amp; Community › Minyan &amp; Shiurim" data-c="shul-minyan">Minyan &amp; Shiurim</option><option value="Shul &amp; Community › Tzedakah &amp; Fundraising" data-c="shul-tzedakah">Tzedakah &amp; Fundraising</option><option value="Shul &amp; Community › Shul &amp; Organization Office" data-c="shul-admin">Shul &amp; Organization Office</option></optgroup><optgroup label="Work &amp; Business"><option value="Work &amp; Business › Small Business" data-c="work-business">Small Business</option><option value="Work &amp; Business › Shabbos &amp; Yom Tov Hours" data-c="work-shabbos-hours">Shabbos &amp; Yom Tov Hours</option><option value="Work &amp; Business › School &amp; Mosdos Office" data-c="work-school-office">School &amp; Mosdos Office</option><option value="Work &amp; Business › Productivity" data-c="work-productivity">Productivity</option></optgroup><optgroup label="Productivity &amp; Tools"><option value="Productivity &amp; Tools › AI Apps &amp; Assistants" data-c="tools-ai">AI Apps &amp; Assistants</option><option value="Productivity &amp; Tools › Calculators &amp; Converters" data-c="tools-calculators">Calculators &amp; Converters</option><option value="Productivity &amp; Tools › Hebrew Typing &amp; Text" data-c="tools-hebrew">Hebrew Typing &amp; Text</option><option value="Productivity &amp; Tools › Accessibility" data-c="tools-access">Accessibility</option><option value="Productivity &amp; Tools › Everything Else" data-c="tools-other">Everything Else</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. We can list it in a second place too.</small></div>
-  <div class="field"><label for="f-grade">Who it's for, in your words</label><input id="f-grade" name="Who it's for" placeholder="e.g. Grades K–2, parents, shul gabbaim"></div>
-  <fieldset class="field ages-pick"><legend>Who it’s for (tick all that fit)</legend>
-    <label class="check"><input type="checkbox" name="Ages" value="Preschool"> Preschool</label><label class="check"><input type="checkbox" name="Ages" value="Grades 1–3"> Grades 1–3</label><label class="check"><input type="checkbox" name="Ages" value="Grades 4–6"> Grades 4–6</label><label class="check"><input type="checkbox" name="Ages" value="Grades 7–8"> Grades 7–8</label><label class="check"><input type="checkbox" name="Ages" value="High school"> High school</label><label class="check"><input type="checkbox" name="Ages" value="Adults &amp; parents"> Adults &amp; parents</label><label class="check"><input type="checkbox" name="Ages" value="Teachers"> Teachers</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label>
-  </fieldset>
-  <fieldset class="field ages-pick"><legend>Works on</legend>
-    <label class="check"><input type="checkbox" name="Works on" value="iPhone &amp; iPad"> iPhone &amp; iPad</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label>
-  </fieldset>
-  <fieldset class="field ages-pick"><legend>Language</legend>
-    <label class="check"><input type="checkbox" name="Language" value="English"> English</label><label class="check"><input type="checkbox" name="Language" value="Hebrew"> Hebrew</label><label class="check"><input type="checkbox" name="Language" value="Yiddish"> Yiddish</label><label class="check"><input type="checkbox" name="Language" value="Spanish"> Spanish</label><label class="check"><input type="checkbox" name="Language" value="French"> French</label><label class="check"><input type="checkbox" name="Language" value="Russian"> Russian</label>
-  </fieldset>
-  <fieldset class="field ages-pick"><legend>Nusach / minhag (only if it matters for your app)</legend>
-    <label class="check"><input type="checkbox" name="Nusach" value="Ashkenaz"> Ashkenaz</label><label class="check"><input type="checkbox" name="Nusach" value="Sefard"> Sefard</label><label class="check"><input type="checkbox" name="Nusach" value="Edot HaMizrach"> Edot HaMizrach</label><label class="check"><input type="checkbox" name="Nusach" value="Chabad"> Chabad</label><label class="check"><input type="checkbox" name="Nusach" value="Not specific"> Not specific</label>
-    <small>Leave blank if nusach doesn’t apply, e.g. a business or math app.</small>
-  </fieldset>
-  <fieldset class="field ages-pick"><legend>Features (tick what’s true)</legend>
-    <label class="check"><input type="checkbox" name="Features" value="Works offline"> Works offline</label><label class="check"><input type="checkbox" name="Features" value="Shabbos &amp; Yom Tov mode"> Shabbos &amp; Yom Tov mode</label><label class="check"><input type="checkbox" name="Features" value="No ads"> No ads</label><label class="check"><input type="checkbox" name="Features" value="No sign-up needed"> No sign-up needed</label><label class="check"><input type="checkbox" name="Features" value="Kosher-filtered, safe for kids"> Kosher-filtered, safe for kids</label><label class="check"><input type="checkbox" name="Features" value="Printable materials"> Printable materials</label>
-  </fieldset>
-  <p class="form-note first">These boxes power the Filters on the site, so people looking for, say, a Yiddish app with no ads can find yours.</p>
-  <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for. Each tag gets its own page.</small></div>
-  <div class="field"><label for="f-desc">What the app does, and who it's for</label><textarea id="f-desc" name="Description" rows="5" required></textarea></div>
-  <button class="btn" type="submit">Send submission</button>
-  <p class="form-note">This opens your email app with everything filled in. Press Send there to submit.</p>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-h"><span class="step-n">1</span><div><h2 id="s1">The basics</h2><p>Who you are and where we can find your app.</p></div></div>
+    <div class="two">
+      <div class="field"><label for="f-name">Your name, or your organization's</label><input id="f-name" name="Name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
+    </div>
+    <div class="two" style="margin-top:20px">
+      <div class="field"><label for="f-app">App or website name</label><input id="f-app" name="App name" required></div>
+      <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="puzzlepacket.com or https://…" required><small>A web address where we can open and try it.</small></div>
+    </div>
+    <div class="field" style="margin-top:20px"><label for="f-cat">Category</label><select id="f-cat" name="Category" required><option value="">Choose a section and category…</option><optgroup label="Learning &amp; Education"><option value="Learning &amp; Education › Torah Study &amp; Sefarim" data-c="torah-study">Torah Study &amp; Sefarim</option><option value="Learning &amp; Education › Parsha" data-c="parsha">Parsha</option><option value="Learning &amp; Education › Chumash &amp; Navi" data-c="chumash-navi">Chumash &amp; Navi</option><option value="Learning &amp; Education › Hebrew Reading" data-c="hebrew-reading">Hebrew Reading</option><option value="Learning &amp; Education › Teacher Tools" data-c="teacher-tools">Teacher Tools</option><option value="Learning &amp; Education › Math &amp; General Studies" data-c="math-general">Math &amp; General Studies</option></optgroup><optgroup label="Daily Life"><option value="Daily Life › Zmanim &amp; Calendar" data-c="zmanim-calendar">Zmanim &amp; Calendar</option><option value="Daily Life › Shabbos &amp; Yom Tov" data-c="shabbos-yomtov">Shabbos &amp; Yom Tov</option><option value="Daily Life › Yom Tov" data-c="yom-tov">Yom Tov</option></optgroup><optgroup label="Tefillah"><option value="Tefillah › Siddur" data-c="siddur">Siddur</option><option value="Tefillah › Tehillim &amp; Special Tefillos" data-c="tehillim-special">Tehillim &amp; Special Tefillos</option><option value="Tefillah › Brachos" data-c="brachos">Brachos</option><option value="Tefillah › Tefillin" data-c="tefillin">Tefillin</option></optgroup><optgroup label="Kids &amp; Games"><option value="Kids &amp; Games › Little Ones" data-c="kids-little">Little Ones</option><option value="Kids &amp; Games › Games &amp; Puzzles" data-c="games-puzzles">Games &amp; Puzzles</option><option value="Kids &amp; Games › Quizzes &amp; Trivia" data-c="kids-quizzes">Quizzes &amp; Trivia</option><option value="Kids &amp; Games › Stories &amp; Songs" data-c="kids-stories">Stories &amp; Songs</option><option value="Kids &amp; Games › Drawing &amp; Crafts" data-c="kids-create">Drawing &amp; Crafts</option></optgroup><optgroup label="Home &amp; Family"><option value="Home &amp; Family › Kashrus" data-c="home-kashrus">Kashrus</option><option value="Home &amp; Family › Recipes &amp; Cooking" data-c="home-recipes">Recipes &amp; Cooking</option><option value="Home &amp; Family › Simchas &amp; Events" data-c="home-simchas">Simchas &amp; Events</option><option value="Home &amp; Family › Shopping" data-c="shopping">Shopping</option></optgroup><optgroup label="Personal"><option value="Personal › Mikvah" data-c="mikvah">Mikvah</option><option value="Personal › Dating &amp; Shidduchim" data-c="dating-shidduchim">Dating &amp; Shidduchim</option></optgroup><optgroup label="Shul &amp; Community"><option value="Shul &amp; Community › Minyan &amp; Shiurim" data-c="shul-minyan">Minyan &amp; Shiurim</option><option value="Shul &amp; Community › Tzedakah &amp; Fundraising" data-c="shul-tzedakah">Tzedakah &amp; Fundraising</option><option value="Shul &amp; Community › Shul &amp; Organization Office" data-c="shul-admin">Shul &amp; Organization Office</option><option value="Shul &amp; Community › Luach &amp; Shul Displays" data-c="shul-luach">Luach &amp; Shul Displays</option><option value="Shul &amp; Community › Regional" data-c="regional">Regional</option></optgroup><optgroup label="Work &amp; Productivity"><option value="Work &amp; Productivity › Small Business" data-c="work-business">Small Business</option><option value="Work &amp; Productivity › School &amp; Mosdos Office" data-c="work-school-office">School &amp; Mosdos Office</option><option value="Work &amp; Productivity › Productivity" data-c="work-productivity">Productivity</option><option value="Work &amp; Productivity › AI Apps &amp; Assistants" data-c="tools-ai">AI Apps &amp; Assistants</option><option value="Work &amp; Productivity › Calculators &amp; Converters" data-c="tools-calculators">Calculators &amp; Converters</option><option value="Work &amp; Productivity › Hebrew Typing &amp; Text" data-c="tools-hebrew">Hebrew Typing &amp; Text</option><option value="Work &amp; Productivity › Accessibility" data-c="tools-access">Accessibility</option></optgroup><optgroup label="News &amp; Media"><option value="News &amp; Media › News &amp; Magazines" data-c="news-magazines">News &amp; Magazines</option><option value="News &amp; Media › Music &amp; Podcasts" data-c="music-podcasts">Music &amp; Podcasts</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. We can list it in a second place too.</small></div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-h"><span class="step-n">2</span><div><h2 id="s2">About the app</h2><p>What it does, in your own words.</p></div></div>
+    <div class="field"><label for="f-desc">What the app does, and who it's for</label><textarea id="f-desc" name="Description" rows="5" required></textarea></div>
+    <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for. Each tag gets its own page.</small></div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-h"><span class="step-n">3</span><div><h2 id="s3">Who it's for</h2><p>So the right people find it.</p></div></div>
+    <div class="field"><label for="f-grade">Who it's for, in your words</label><input id="f-grade" name="Who it's for" placeholder="e.g. Grades K–2, parents, shul gabbaim"></div>
+    <fieldset class="field ages-pick"><legend>Who it’s for (tick all that fit)</legend>
+      <div class="checks">
+      <label class="check"><input type="checkbox" name="Ages" value="Early childhood"> Early childhood</label><label class="check"><input type="checkbox" name="Ages" value="Elementary"> Elementary</label><label class="check"><input type="checkbox" name="Ages" value="Middle &amp; high school"> Middle &amp; high school</label><label class="check"><input type="checkbox" name="Ages" value="Educators"> Educators</label><label class="check"><input type="checkbox" name="Ages" value="Parents &amp; families"> Parents &amp; families</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label><label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+      </div>
+    </fieldset>
+    <fieldset class="field ages-pick"><legend>Works on</legend>
+      <div class="checks">
+      <label class="check"><input type="checkbox" name="Works on" value="iPhone &amp; iPad"> iPhone &amp; iPad</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+      </div>
+    </fieldset>
+    <fieldset class="field ages-pick"><legend>Language</legend>
+      <div class="checks">
+      <label class="check"><input type="checkbox" name="Language" value="English"> English</label><label class="check"><input type="checkbox" name="Language" value="Hebrew"> Hebrew</label><label class="check"><input type="checkbox" name="Language" value="Yiddish"> Yiddish</label><label class="check"><input type="checkbox" name="Language" value="Spanish"> Spanish</label><label class="check"><input type="checkbox" name="Language" value="French"> French</label><label class="check"><input type="checkbox" name="Language" value="Russian"> Russian</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+      </div>
+    </fieldset>
+  </section>
+
+  <details class="more">
+    <summary><span class="step-n">+</span><span>More details<small>Optional: nusach and special features. Skip if they don't apply.</small></span><span class="arrow">+</span></summary>
+    <div class="more-in">
+      <fieldset class="field ages-pick"><legend>Nusach / minhag (only if it matters for your app)</legend>
+        <div class="checks">
+        <label class="check"><input type="checkbox" name="Nusach" value="Ashkenaz"> Ashkenaz</label><label class="check"><input type="checkbox" name="Nusach" value="Sefard"> Sefard</label><label class="check"><input type="checkbox" name="Nusach" value="Edot HaMizrach"> Edot HaMizrach</label><label class="check"><input type="checkbox" name="Nusach" value="Chabad"> Chabad</label><label class="check"><input type="checkbox" name="Nusach" value="Not specific"> Not specific</label>
+        </div>
+        <small>Leave blank if nusach doesn’t apply, e.g. a business or math app.</small>
+      </fieldset>
+      <fieldset class="field ages-pick" style="margin-top:20px"><legend>Features (tick what’s true)</legend>
+        <div class="checks">
+        <label class="check"><input type="checkbox" name="Features" value="Works offline"> Works offline</label><label class="check"><input type="checkbox" name="Features" value="Shabbos &amp; Yom Tov mode"> Shabbos &amp; Yom Tov mode</label><label class="check"><input type="checkbox" name="Features" value="No ads"> No ads</label><label class="check"><input type="checkbox" name="Features" value="No sign-up needed"> No sign-up needed</label><label class="check"><input type="checkbox" name="Features" value="Kosher-filtered, safe for kids"> Kosher-filtered, safe for kids</label><label class="check"><input type="checkbox" name="Features" value="Printable materials"> Printable materials</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+        </div>
+      </fieldset>
+      <p class="form-note">These boxes power the Filters on the site, so people looking for, say, a Yiddish app with no ads can find yours.</p>
+    </div>
+  </details>
+
+  <div class="send">
+    <button class="btn" type="submit">Send submission</button>
+    <p class="form-note">This opens your email app with everything filled in. Press Send there to submit.</p>
+  </div>
 </form>
+</div>
+
+<aside class="side">
+  <div class="panel">
+    <h2>Why list with us</h2>
+    <div class="perk">
+      <div class="ic" style="background:#FFF1C2"><svg viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a4.95 4.95 0 0 0-7-7l-7 7 7 7z"/><path d="M9 8l7 7M5 16l-2 5 5-2"/></svg></div>
+      <div><h3>Free to submit</h3><p>Add your app in a couple of minutes.</p></div>
+    </div>
+    <div class="perk">
+      <div class="ic" style="background:#DCF5F2"><svg viewBox="0 0 24 24" fill="none" stroke="#0E9590" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="8.5" r="3"/><path d="M2.5 19c.6-3.4 2.9-5 5.5-5s4.9 1.6 5.5 5M13.5 19c.4-2.7 1.9-4.2 3.9-4.6 1.6-.3 3.4.8 4.1 4.6"/></svg></div>
+      <div><h3>Open to the worldwide Jewish community</h3><p>Teachers, parents, developers, shuls, schools, businesses. No company needed.</p></div>
+    </div>
+    <div class="perk">
+      <div class="ic" style="background:#FFE9DF"><svg viewBox="0 0 24 24" fill="none" stroke="#D9551F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+      <div><h3>Your app stays yours</h3><p>Update or remove your listing anytime by emailing us.</p></div>
+    </div>
+  </div>
+  <section class="panel faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Author FAQ</h2>
+    <details open><summary>Who can share an app on AppShuk?</summary><p>Anyone who makes an app for the Jewish community: teachers, parents, developers, shuls, schools, businesses, and organizations. You don't need to be a company.</p></details>
+    <details><summary>What happens after I send my app in?</summary><p>We open the link and take a look. Questions anytime: <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p></details>
+    <details><summary>What kind of apps can I list?</summary><p>Apps and websites are both welcome. They can open in a web browser, or on a computer, tablet, phone, or smartboard, and cover any part of Jewish life: learning, kids and games, home and family, shul and community, work and business, or productivity and tools (AI apps too).</p></details>
+    <details><summary>Who owns my app?</summary><p>You do. You can update your listing or take it down by emailing us.</p></details>
+  </section>
+</aside>
+</div>
+</main>
+<footer class="foot">
+  <a class="wordmark" href="../">App<span>Shuk</span></a>
+  <nav aria-label="Footer"><a href="../submit/">Share your app or website</a><a href="../submit/#faq">Author FAQ</a><a href="../about/">About &amp; contact</a></nav>
+  <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
+  <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
+</footer>
 <script>
-// Link field: takes "lessondj.com", "www.lessondj.com", or a full http(s) link. Adds https:// when there's no scheme.
+// "Select all" chips: tick every checkbox in the same group. The chip itself has no name, so it is never sent.
+(function () {
+  document.querySelectorAll('[data-select-all]').forEach(function (box) {
+    box.addEventListener('change', function () {
+      var group = box.closest('.checks');
+      if (!group) return;
+      group.querySelectorAll('input[type="checkbox"][name]').forEach(function (c) { c.checked = box.checked; });
+    });
+  });
+})();
+</script>
+<script>
+// Link field: takes "puzzlepacket.com", "www.puzzlepacket.com", or a full http(s) link. Adds https:// when there's no scheme.
 (function () {
   var form = document.getElementById('submit-form'), link = document.getElementById('f-link');
   if (!form || !link) return;
@@ -69,7 +250,7 @@
   }
   function check() {
     var v = link.value.trim();
-    link.setCustomValidity(v && v.indexOf('.') < 0 ? 'Please enter a web address, like lessondj.com' : '');
+    link.setCustomValidity(v && v.indexOf('.') < 0 ? 'Please enter a web address, like puzzlepacket.com' : '');
   }
   link.addEventListener('input', check);
   link.addEventListener('change', check);
@@ -77,21 +258,6 @@
   form.querySelector('[type="submit"]').addEventListener('click', check);
 })();
 </script>
-<section class="faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Author FAQ</h2>
-  <details open><summary>Who can share an app on AppShuk?</summary><p>Anyone who makes an app for the Jewish community: teachers, parents, developers, shuls, schools, businesses, and organizations. You don't need to be a company.</p></details>
-  <details><summary>What happens after I send my app in?</summary><p>We open the link and have a look, then write back to you by email. If we need anything else from you, we'll tell you what.</p></details>
-  <details><summary>What kind of apps can I list?</summary><p>Apps and websites are both welcome. They can open in a web browser, or on a computer, tablet, phone, or smartboard, and cover any part of Jewish life: learning, kids and games, home and family, shul and community, work and business, or productivity and tools (AI apps too).</p></details>
-  <details><summary>Who owns my app?</summary><p>You do. You can update your listing or take it down by emailing us.</p></details>
-</section>
-</div>
-</main>
-<footer class="site-foot"><div class="wrap foot-row">
-  <div><a class="wordmark small" href="../">App<span>Shuk</span></a>
-  <p>Apps made by our community, for every part of Jewish life.</p></div>
-  <nav aria-label="Footer"><a href="../submit/">Share your app or website</a><a href="../submit/#faq">Author FAQ</a><a href="../about/">About &amp; contact</a></nav>
-  <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
-  <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</div></footer>
 <script src="../filters.js" defer></script>
 <script src="../script.js" defer></script>
 </body>
