@@ -111,6 +111,7 @@ details.more .more-in{padding:6px 28px 26px}
 }
 </style>
 <script>document.documentElement.className+=' js'</script>
+<style id="send-help-css">#send-help{text-align:left;margin-top:18px;padding:18px;border:2px solid #cfd6ea;border-radius:14px;background:#f6f8ff}#send-help h3{margin:0 0 6px;font-size:1.15rem}#send-help p{margin:0 0 12px}#send-help .sh-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}#send-help .btn{display:inline-block;text-decoration:none;text-align:center;font-size:16px;padding:12px 22px}#send-help .sh-row .btn{flex:1 1 130px}#send-help>.btn{width:100%;box-sizing:border-box}#send-help .sh-alt{background:#fff;color:inherit;border:2px solid currentColor}#send-help textarea{width:100%;box-sizing:border-box;margin:0 0 10px;font:inherit;font-size:14px;padding:10px;border:1px solid #cfd6ea;border-radius:10px;background:#fff;resize:vertical}</style>
 </head>
 <body data-root="../" data-mode="coming-soon">
 <a class="skip" href="#main">Skip to content</a>
@@ -190,7 +191,7 @@ details.more .more-in{padding:6px 28px 26px}
 
   <div class="send">
     <button class="btn" type="submit">Send submission</button>
-    <p class="form-note">This opens your email app with everything filled in. Press Send there to submit.</p>
+    <p class="form-note">Next you will see your submission and a few ways to email it to us (your email app, Gmail, Outlook or Yahoo). It is sent when you send that email.</p>
   </div>
 </form>
 </div>
@@ -254,7 +255,41 @@ details.more .more-in{padding:6px 28px 26px}
   }
   link.addEventListener('input', check);
   link.addEventListener('change', check);
-  form.addEventListener('submit', function () { check(); if (link.checkValidity()) fix(); });
+  /* Nov 30 2026: the old form only opened the visitor's email app, and on a computer with no email app set up, pressing Send did nothing. Now the submission is shown, with one-tap ways to send it (email app, Gmail, Outlook, Yahoo) and a Copy button. */
+  var TO = form.getAttribute('data-to') || 'info@theappshuk.com';
+  function compose() {
+    var groups = {}, order = [];
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.disabled) return;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+      var v = String(el.value || '').trim(); if (!v) return;
+      if (!groups[el.name]) { groups[el.name] = []; order.push(el.name); }
+      groups[el.name].push(v);
+    });
+    var lines = order.map(function (k) { return k + ': ' + groups[k].join(', '); });
+    var app = (groups['App name'] || [''])[0];
+    return { subject: 'AppShuk submission: ' + (app || 'new app'), body: lines.join('\n') };
+  }
+  function a(href, text, cls, blank) { var e = document.createElement('a'); e.href = href; e.textContent = text; if (cls) e.className = cls; if (blank) { e.target = '_blank'; e.rel = 'noopener'; } return e; }
+  function showHelp() {
+    var m = compose(), q = encodeURIComponent, box = document.getElementById('send-help');
+    if (!box) { box = document.createElement('div'); box.id = 'send-help'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); form.querySelector('.send').appendChild(box); }
+    box.innerHTML = '';
+    var h = document.createElement('h3'); h.textContent = 'Almost done: send it by email'; box.appendChild(h);
+    var p = document.createElement('p'); p.textContent = 'Your submission is ready below. It reaches us when you send the email to ' + TO + '. Pick how you want to send it:'; box.appendChild(p);
+    var row = document.createElement('div'); row.className = 'sh-row';
+    row.appendChild(a('mailto:' + TO + '?subject=' + q(m.subject) + '&body=' + q(m.body), 'Open my email app', 'btn'));
+    row.appendChild(a('https://mail.google.com/mail/?view=cm&fs=1&to=' + q(TO) + '&su=' + q(m.subject) + '&body=' + q(m.body), 'Gmail', 'btn sh-alt', true));
+    row.appendChild(a('https://outlook.live.com/mail/0/deeplink/compose?to=' + q(TO) + '&subject=' + q(m.subject) + '&body=' + q(m.body), 'Outlook', 'btn sh-alt', true));
+    row.appendChild(a('https://compose.mail.yahoo.com/?to=' + q(TO) + '&subject=' + q(m.subject) + '&body=' + q(m.body), 'Yahoo', 'btn sh-alt', true));
+    box.appendChild(row);
+    var ta = document.createElement('textarea'); ta.readOnly = true; ta.rows = 8; ta.value = 'To: ' + TO + '\nSubject: ' + m.subject + '\n\n' + m.body; ta.setAttribute('aria-label', 'Your submission text'); box.appendChild(ta);
+    var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn sh-alt'; cp.textContent = 'Copy this text';
+    cp.addEventListener('click', function () { ta.select(); var done = function () { cp.textContent = 'Copied. Paste it into an email to ' + TO; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) {} }); else { try { document.execCommand('copy'); done(); } catch (e) {} } });
+    box.appendChild(cp);
+    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  }
+  form.addEventListener('submit', function (e) { check(); if (link.checkValidity()) fix(); e.preventDefault(); showHelp(); });
   form.querySelector('[type="submit"]').addEventListener('click', check);
 })();
 </script>
