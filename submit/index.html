@@ -191,7 +191,7 @@ details.more .more-in{padding:6px 28px 26px}
 
   <div class="send">
     <button class="btn" type="submit">Send submission</button>
-    <p class="form-note">Next you will see your submission and a few ways to email it to us (your email app, Gmail, Outlook or Yahoo). It is sent when you send that email.</p>
+    <p class="form-note">We get it right away. If sending from this page ever fails, you will see a few ways to email it to us instead.</p>
   </div>
 </form>
 </div>
@@ -289,7 +289,50 @@ details.more .more-in{padding:6px 28px 26px}
     box.appendChild(cp);
     try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
   }
-  form.addEventListener('submit', function (e) { check(); if (link.checkValidity()) fix(); e.preventDefault(); showHelp(); });
+  /* Nov 30 2026 (Bin): real in-page submit. The form posts to Formspree (free plan, account theappshuk@gmail.com): every submission is stored in its dashboard and emailed to theappshuk@gmail.com. If the post fails, the email buttons above are shown as the fallback. */
+  var ENDPOINT = 'https://formspree.io/f/xoedondd';
+  function payload() {
+    var groups = {}, order = [];
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.disabled) return;
+      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+      var v = String(el.value || '').trim(); if (!v) return;
+      if (!groups[el.name]) { groups[el.name] = []; order.push(el.name); }
+      groups[el.name].push(v);
+    });
+    var o = {};
+    order.forEach(function (k) { o[k] = groups[k].join(', '); });
+    o.email = o.Email || ''; o._subject = 'AppShuk submission: ' + (o['App name'] || 'new app'); o._replyto = o.Email || '';
+    return o;
+  }
+  function showThanks(m) {
+    var box = document.getElementById('send-help');
+    if (!box) { box = document.createElement('div'); box.id = 'send-help'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); form.querySelector('.send').appendChild(box); }
+    box.innerHTML = '';
+    var h = document.createElement('h3'); h.textContent = 'Thank you, we got it'; box.appendChild(h);
+    var p = document.createElement('p'); p.textContent = 'Your submission for ' + (m.app || 'your app') + ' reached us. We will open the link, take a look, and write to you at ' + m.email + ' if we have questions.'; box.appendChild(p);
+    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  }
+  function showFail() {
+    showHelp();
+    var box = document.getElementById('send-help'), h = box.querySelector('h3'), p = box.querySelector('p');
+    if (h) h.textContent = 'We could not send it from this page';
+    if (p) p.textContent = 'Sorry about that. Nothing was lost: your answers are still in the form. Please send the submission by email instead. It reaches us when you send the email to ' + TO + '. Pick how you want to send it:';
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); check(); if (link.checkValidity()) fix();
+    if (!form.checkValidity()) { if (form.reportValidity) form.reportValidity(); return; }
+    var btn = form.querySelector('[type="submit"]'), label = btn.textContent, done = false;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    var data = payload(), old = document.getElementById('send-help'); if (old) old.remove();
+    function end(ok) { if (done) return; done = true; btn.disabled = false; btn.textContent = label; if (ok) showThanks({ app: data['App name'], email: data.Email }); else showFail(); }
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); end(false); }, 20000);
+    try {
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { clearTimeout(timer); end(r.ok); }, function () { clearTimeout(timer); end(false); });
+    } catch (err) { clearTimeout(timer); end(false); }
+  });
   form.querySelector('[type="submit"]').addEventListener('click', check);
 })();
 </script>
