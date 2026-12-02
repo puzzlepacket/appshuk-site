@@ -315,6 +315,42 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .adm td.n,.adm th.n{text-align:right}
 .adm h2{font:800 21px "Rubik",sans-serif;margin:22px 0 8px}
 .adm .src{font-size:14px;color:var(--muted)}
+/* ---- Grand Arcade skin (chosen direction) ---- */
+@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(%(r)sfonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(%(r)sfonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
+body{background:#FFFFFF}
+.hero{background:radial-gradient(1200px 700px at 85%% -10%%,#2A2F6B 0%%,var(--navy) 62%%);padding-bottom:92px;text-align:center}
+.hero.slim{padding-bottom:56px}
+.hero-in{padding-top:60px}
+.hero.slim .hero-in{padding-top:34px}
+.wordmark{font-size:44px}
+.kicker{font-size:16px}
+h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:78px;margin-left:auto;margin-right:auto;max-width:9em}
+h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100%% 12px no-repeat;padding-bottom:8px}
+.hero.slim h1{font-size:46px}
+.sub{margin-left:auto;margin-right:auto}
+.search{margin:28px auto 0;max-width:720px}
+.search input{padding:17px 20px;font-size:19px}
+.search button{width:66px}
+.sect{margin-bottom:72px}
+.sect-h h2{font-size:38px}
+.doors a,.fcard,.fpanel,.row a,.catcard,.card{box-shadow:0 2px 16px rgba(23,26,58,.09)}
+.doors a:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
+.fcard:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
+.row a:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
+@media(min-width:1000px){
+  .feat{grid-template-columns:1fr 1fr}
+  .fcard{padding:26px;gap:16px}
+  .fcard h3{font-size:23px}
+  .fcard p{font-size:17px}
+  .fcard .ico{width:64px;height:64px;border-radius:18px}
+}
+@media(min-width:700px) and (max-width:999px){
+  .feat{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){h1{font-size:50px}.hero.slim h1{font-size:34px}}
+.doors a{border-top-width:8px}
+.doors .door-name{font-size:23px}
 """ % {'r': root}
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
