@@ -57,8 +57,18 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
   .head nav a{font-size:16px}
   .head nav a.cta-mini{font-size:15px;padding:9px 18px}
 }
+.signup{margin:18px auto 6px;max-width:480px}
+.signup-h{font:800 20px "Rubik",sans-serif;color:#fff;margin:0 0 10px}
+.signup-form{display:flex;gap:0;justify-content:center}
+.signup-form input{flex:1;min-width:0;border:2px solid #3A3F6E;border-right:0;border-radius:12px 0 0 12px;padding:11px 14px;font:400 16px "Atkinson Hyperlegible",sans-serif;background:#fff;color:var(--ink)}
+.signup-form button{flex:none;border:0;border-radius:0 12px 12px 0;background:var(--yellow);color:#1B1B1B;font:800 16px "Rubik",sans-serif;padding:11px 20px;cursor:pointer}
+.signup-form button:disabled{opacity:.6}
+.signup-note{font-size:14px;color:#9EA2C8;margin:8px 0 0}
+.signup-msg{font-size:16px;color:#fff;margin:10px 0 0}
+.signup-msg a{color:var(--teal)}
 </style>
 <script>document.documentElement.className+=' js'</script>
+<script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body data-root="/" data-mode="coming-soon">
 <a class="skip" href="#main">Skip to content</a>
@@ -88,6 +98,15 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
 </main>
 <footer class="foot">
   <a class="wordmark" href="/">App<span>Shuk</span></a>
+  <div class="signup" data-signup-wrap>
+    <p class="signup-h">Get new apps in your inbox</p>
+    <form class="signup-form" data-signup>
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit">Sign up</button>
+    </form>
+    <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p>
+    <p class="signup-msg" role="status" hidden></p>
+  </div>
   <nav aria-label="Footer"><a href="/submit/">Share your app or website</a><a href="/submit/#faq">Author FAQ</a><a href="/about/">About &amp; contact</a></nav>
   <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
   <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>

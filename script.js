@@ -338,3 +338,31 @@
   box.addEventListener('change', update);
   update();
 })();
+
+/* AppShuk analytics: visit-click events + updates signup */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[data-visit]');
+  if (a && window.goatcounter && goatcounter.count) goatcounter.count({path: '/visit/' + a.getAttribute('data-visit'), title: 'Visit ' + a.getAttribute('data-visit'), event: true});
+});
+document.addEventListener('submit', function(e){
+  var f = e.target.closest && e.target.closest('form[data-signup]');
+  if (!f) return;
+  e.preventDefault();
+  var wrap = f.closest('[data-signup-wrap]') || document, msg = wrap.querySelector('.signup-msg'), btn = f.querySelector('button');
+  btn.disabled = true;
+  var body = new FormData();
+  body.append('email', f.email.value);
+  body.append('_subject', 'AppShuk updates signup');
+  body.append('page', location.pathname);
+  fetch('https://formspree.io/f/xzernqld', {method: 'POST', body: body, headers: {'Accept': 'application/json'}}).then(function(r){
+    if (!r.ok) throw new Error('bad status');
+    f.hidden = true;
+    msg.textContent = 'You are on the list. Thanks!';
+    msg.hidden = false;
+    if (window.goatcounter && goatcounter.count) goatcounter.count({path: '/event/signup', title: 'Updates signup', event: true});
+  }).catch(function(){
+    btn.disabled = false;
+    msg.innerHTML = 'Something went wrong. Email us at <a href="mailto:info@theappshuk.com">info@theappshuk.com</a> and we will add you.';
+    msg.hidden = false;
+  });
+});

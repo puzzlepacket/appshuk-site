@@ -289,6 +289,32 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
   .row-chips{grid-column:1/-1;flex-direction:row;justify-content:flex-start;margin-top:8px}
   .apphead h1{font-size:32px}
 }
+/* updates signup */
+.signup{margin:18px auto 6px;max-width:480px}
+.signup-h{font:800 20px "Rubik",sans-serif;color:#fff;margin:0 0 10px}
+.signup-form{display:flex;gap:0;justify-content:center}
+.signup-form input{flex:1;min-width:0;border:2px solid #3A3F6E;border-right:0;border-radius:12px 0 0 12px;padding:11px 14px;font:400 16px "Atkinson Hyperlegible",sans-serif;background:#fff;color:var(--ink)}
+.signup-form button{flex:none;border:0;border-radius:0 12px 12px 0;background:var(--yellow);color:#1B1B1B;font:800 16px "Rubik",sans-serif;padding:11px 20px;cursor:pointer}
+.signup-form button:disabled{opacity:.6}
+.signup-note{font-size:14px;color:#9EA2C8;margin:8px 0 0}
+.signup-msg{font-size:16px;color:#fff;margin:10px 0 0}
+.signup-msg a{color:var(--teal)}
+/* admin */
+.adm{max-width:720px;margin:0 auto;text-align:left}
+.adm-gate{background:#fff;border-radius:18px;padding:28px;box-shadow:0 4px 0 #EFE3CE;text-align:center}
+.adm-gate input{border:2px solid var(--ink);border-radius:12px 0 0 12px;border-right:0;padding:12px 14px;font-size:17px;min-width:0;width:60%%}
+.adm-gate button{border:0;border-radius:0 12px 12px 0;background:var(--navy);color:#fff;font:800 16px "Rubik",sans-serif;padding:12px 20px;cursor:pointer}
+.adm-err{color:#C00;font-size:15px;margin-top:10px}
+.adm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.adm-stat{background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 0 #EFE3CE;text-align:center}
+.adm-stat b{display:block;font:800 30px "Rubik",sans-serif;color:var(--navy)}
+.adm-stat span{color:var(--muted);font-size:14px}
+.adm table{width:100%%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #EFE3CE;margin-bottom:22px}
+.adm th,.adm td{padding:9px 14px;text-align:left;font-size:15.5px;border-top:1px solid var(--rule)}
+.adm th{background:#F4F0E6;font:800 13px "Rubik",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-top:0}
+.adm td.n,.adm th.n{text-align:right}
+.adm h2{font:800 21px "Rubik",sans-serif;margin:22px 0 8px}
+.adm .src{font-size:14px;color:var(--muted)}
 """ % {'r': root}
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
@@ -311,7 +337,8 @@ def head(title, desc, root, extra=''):
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}fonts/rubik.css">
 <style>{css(root)}</style>
-{extra}</head>'''
+{extra}<script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>'''
 
 def hero_nav(root, slim=True):
     return f'''<div class="blob b1"></div><div class="blob b3"></div><div class="blob b4"></div>
@@ -323,12 +350,22 @@ def hero_nav(root, slim=True):
 def foot(root):
     return f'''<footer class="foot">
   <a class="wordmark" href="{root}">App<span>Shuk</span></a>
+  <div class="signup" data-signup-wrap>
+    <p class="signup-h">Get new apps in your inbox</p>
+    <form class="signup-form" data-signup>
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit">Sign up</button>
+    </form>
+    <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p>
+    <p class="signup-msg" role="status" hidden></p>
+  </div>
   <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a></nav>
   <p>Apps made by our community, for every part of Jewish life.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
 </footer>'''
 
 def scripts(root):
     return f'<script src="{root}filters.js" defer></script>\n<script src="{root}script.js" defer></script>'
+
 
 def search_form(root, sid, big=True, placeholder='Search apps: try “siddur”, “minyan”, “kriah”…'):
     return f'''<form class="search{' big' if big else ''}" action="{root}search/" role="search">
@@ -630,7 +667,7 @@ def build_app(a):
         <h2>About {esc(a["name"])}</h2>
         <p>{esc(a["long"])}</p>
         {shot}
-        <div class="visit-row"><a class="btn" href="{esc(a["url"])}" rel="noopener">Visit {esc(a["name"])}</a></div>
+        <div class="visit-row"><a class="btn" href="{esc(a["url"])}" rel="noopener" data-visit="{esc(a['slug'])}">Visit {esc(a["name"])}</a></div>
         <p class="url-hint">{esc(host)} · AppShuk lists links only; the app itself is on the maker's site.</p>
       </div>
     </div>
@@ -647,6 +684,85 @@ def build_app(a):
     page(f'apps/{a["slug"]}/index.html', body)
 
 # ---------------- sitemap / robots ----------------
+def build_admin():
+    root = '../'
+    blob = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'admin-blob.json')).read().strip()
+    body = f'''{head('Admin · AppShuk', 'AppShuk stats.', root)}
+<body data-root="{root}">
+<header class="hero slim">
+  {hero_nav(root)}
+  <div class="hero-in"><h1>AppShuk stats</h1><p class="sub">Private: for the AppShuk team.</p></div>
+</header>
+<main id="main" class="main"><div class="main-in adm">
+  <div class="adm-gate" id="gate">
+    <p>Enter the admin password to see the numbers.</p>
+    <form id="gate-form"><input type="password" id="gate-pw" autocomplete="current-password" aria-label="Admin password"><button type="submit">Open</button></form>
+    <p class="adm-err" id="gate-err" hidden>Wrong password, or this browser cannot decrypt. Try again.</p>
+  </div>
+  <div id="panel" hidden>
+    <div class="adm-cards" id="cards"></div>
+    <h2>Per-app clicks <span class="src" id="clicks-range"></span></h2>
+    <table id="clicks"><tr><th>App</th><th class="n">Clicks</th></tr></table>
+    <h2>Top pages</h2>
+    <table id="pages"><tr><th>Page</th><th class="n">Visits</th></tr></table>
+    <p class="src">Full dashboard: <a href="https://theappshuk.goatcounter.com">theappshuk.goatcounter.com</a></p>
+  </div>
+</div></main>
+<script>
+var BLOB = {blob};
+function b64d(s){{return Uint8Array.from(atob(s), function(c){{return c.charCodeAt(0)}})}}
+document.getElementById('gate-form').addEventListener('submit', async function(e){{
+  e.preventDefault();
+  try {{
+    var pw = document.getElementById('gate-pw').value;
+    var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({{name:'PBKDF2', salt:b64d(BLOB.kdf.salt), iterations:BLOB.kdf.iter, hash:'SHA-256'}}, km, {{name:'AES-GCM', length:256}}, false, ['decrypt']);
+    var pt = await crypto.subtle.decrypt({{name:'AES-GCM', iv:b64d(BLOB.iv)}}, key, b64d(BLOB.ct));
+    var token = new TextDecoder().decode(pt);
+    loadStats(token);
+  }} catch (x) {{
+    document.getElementById('gate-err').hidden = false;
+  }}
+}});
+async function gc(token, path){{
+  var r = await fetch('https://theappshuk.goatcounter.com/api/v0' + path, {{headers: {{'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json'}}}});
+  if (!r.ok) throw new Error('api ' + r.status);
+  return r.json();
+}}
+function esc(s){{var d = document.createElement('div'); d.textContent = s; return d.innerHTML}}
+async function loadStats(token){{
+  document.getElementById('gate').hidden = true;
+  var p = document.getElementById('panel'); p.hidden = false;
+  var today = new Date().toISOString().slice(0,10);
+  var d90 = new Date(Date.now() - 90*864e5).toISOString().slice(0,10);
+  var d7 = new Date(Date.now() - 7*864e5).toISOString().slice(0,10);
+  try {{
+    var tAll = await gc(token, '/stats/total?start=2026-01-01&end=' + today);
+    var t7 = await gc(token, '/stats/total?start=' + d7 + '&end=' + today);
+    var tDay = await gc(token, '/stats/total?start=' + today + '&end=' + today);
+    var signups = await gc(token, '/stats/hits?start=2026-01-01&end=' + today + '&daily=false&limit=10&include_paths=' + encodeURIComponent('/event/signup'));
+    var suN = (signups.hits || []).reduce(function(n, h){{return n + (h.count || 0)}}, 0);
+    document.getElementById('cards').innerHTML =
+      '<div class="adm-stat"><b>' + tDay.total + '</b><span>visits today</span></div>' +
+      '<div class="adm-stat"><b>' + t7.total + '</b><span>last 7 days</span></div>' +
+      '<div class="adm-stat"><b>' + tAll.total + '</b><span>all time</span></div>' +
+      '<div class="adm-stat"><b>' + suN + '</b><span>email signups</span></div>';
+    var clicks = await gc(token, '/stats/hits?start=' + d90 + '&end=' + today + '&daily=false&limit=100&include_paths=' + encodeURIComponent('/visit/*'));
+    var cr = (clicks.hits || []).map(function(h){{return '<tr><td>' + esc(h.path.replace(/^\/visit\//, '')) + '</td><td class="n">' + h.count + '</td></tr>'}}).join('');
+    document.getElementById('clicks').innerHTML = '<tr><th>App</th><th class="n">Clicks (90d)</th></tr>' + (cr || '<tr><td colspan="2">No clicks yet</td></tr>');
+    var pages = await gc(token, '/stats/hits?start=' + d7 + '&end=' + today + '&daily=false&limit=15&exclude_paths=' + encodeURIComponent('/visit/*,/event/*'));
+    var pr = (pages.hits || []).map(function(h){{return '<tr><td>' + esc(h.path) + '</td><td class="n">' + h.count + '</td></tr>'}}).join('');
+    document.getElementById('pages').innerHTML = '<tr><th>Page</th><th class="n">Visits (7d)</th></tr>' + (pr || '<tr><td colspan="2">No visits yet</td></tr>');
+  }} catch (x) {{
+    p.insertAdjacentHTML('beforeend', '<p class="adm-err">Could not load stats right now. The full dashboard is at <a href="https://theappshuk.goatcounter.com">theappshuk.goatcounter.com</a>.</p>');
+  }}
+}}
+</script>
+{foot(root)}
+</body>
+</html>'''
+    page('admin/index.html', body)
+
 def build_meta():
     urls = ['/', '/search/', '/category/', '/submit/', '/about/']
     urls += [f'/category/{d["s"]}/' for d in DOORS]
@@ -657,10 +773,11 @@ def build_meta():
     sm += '\n'.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>' for u in urls)
     sm += '\n</urlset>\n'
     page('sitemap.xml', sm)
-    page('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://theappshuk.com/sitemap.xml\n')
+    page('robots.txt', 'User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: https://theappshuk.com/sitemap.xml\n')
 
 build_home()
 build_search()
+build_admin()
 build_category_index()
 for d in DOORS: build_door(d)
 for s in SUBS: build_sub(s)
