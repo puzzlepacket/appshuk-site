@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning &amp; Education · AppShuk</title>
+<meta name="description" content="Apps and websites in Learning &amp; Education on AppShuk.">
+<meta property="og:title" content="Learning &amp; Education · AppShuk">
+<meta property="og:description" content="Apps and websites in Learning &amp; Education on AppShuk.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#171A3A">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts/rubik.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(../../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(../../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:500;font-style:normal;font-display:swap;src:url(../../fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F;--rule:#E7DCC6}
+*{margin:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);font:400 18px/1.5 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+img{display:block;max-width:100%;height:auto}
+a{color:#0B6B64}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:99}
+.skip:focus{left:8px;top:8px}
+.he{font-family:"Frank Ruhl Libre",serif;font-weight:500}
+/* navy band */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:26px 26px 56px}
+.hero.slim{padding-bottom:44px}
+.blob{position:absolute;border-radius:50%;opacity:.5;filter:blur(2px)}
+.b1{width:180px;height:180px;background:#3D43A0;top:8%;right:-60px}
+.b3{width:64px;height:64px;background:var(--teal);top:30%;left:-24px;opacity:.45}
+.b4{width:44px;height:44px;background:var(--yellow);bottom:14%;left:8%;opacity:.4}
+.head{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto;gap:16px;flex-wrap:wrap}
+.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.wordmark span{color:var(--yellow)}
+.head nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
+.head nav a:hover{color:#fff}
+.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px;white-space:nowrap}
+.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
+.hero-in{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding-top:40px}
+.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#062B27;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #159E91}
+.kicker .dot{width:12px;height:12px;border-radius:50%;background:#1B1B1B}
+h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:20px 0 0;max-width:16em}
+h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
+.sub{margin-top:16px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
+.sub b{color:#fff}
+.crumb{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding-top:18px;font-size:16px}
+.crumb a{color:#C6C9E8;text-decoration:none;border-bottom:1px solid rgba(198,201,232,.4)}
+.crumb a:hover{color:#fff}
+/* light content */
+.main{padding:46px 26px 70px}
+.main-in{max-width:1060px;margin:0 auto}
+.sect{margin-bottom:54px}
+.sect-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sect-h h2{font:800 32px "Rubik",sans-serif;letter-spacing:-.02em}
+.sect-h .more-link{font-weight:700;text-decoration:none;border-bottom:2px solid rgba(46,196,182,.5)}
+/* search */
+.search{position:relative;display:flex;align-items:stretch;max-width:640px}
+.search input{flex:1;min-width:0;border:2px solid var(--ink);border-right:0;border-radius:14px 0 0 14px;padding:13px 16px;font:400 18px "Atkinson Hyperlegible",sans-serif;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.search input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search button{flex:none;width:58px;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:0 14px 14px 0;cursor:pointer;display:grid;place-items:center;padding:0}
+.search button:hover{background:#0B6B64;border-color:#0B6B64}
+.search button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.hero .search{margin-top:26px}
+.suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:2px solid var(--rule);border-radius:14px;box-shadow:0 18px 40px rgba(23,26,58,.18);overflow:hidden;color:var(--ink)}
+.suggest a{display:flex;gap:12px;align-items:center;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.suggest a:hover{background:#FFF6E9}
+.sg-app .ico{width:40px;height:40px}
+.sg-app b{display:block;font-size:16.5px}
+.sg-app small{color:var(--muted);font-size:14px}
+.sg-sec{font-weight:700}
+.sg-sec small{display:inline-block;text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:800;color:#0B6B64;margin-right:6px}
+.sg-all{font-weight:700;color:#0B6B64}
+.sg-none{margin:0;padding:12px 14px;font-size:15px;color:var(--muted)}
+.sugg-sections{margin:14px 0 0}
+.sugg-sections .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.sugg-sections .chips a{display:inline-block;background:#fff;border:2px solid var(--rule);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15.5px}
+.sugg-sections .chips small{text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:#0B6B64}
+/* doors grid */
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:14px}
+.doors a{display:block;background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 4px 0 #EFE3CE;text-decoration:none;color:var(--ink);border-top:6px solid var(--c);height:100%}
+.doors a:hover{box-shadow:0 4px 0 var(--c)}
+.doors .door-name{font:800 22px "Rubik",sans-serif;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.doors .door-n{font:700 13px "Rubik",sans-serif;color:#fff;background:var(--c);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.doors .door-n.zero{background:#C9C4B4}
+.doors p{color:var(--muted);font-size:16.5px;margin-top:6px;line-height:1.4}
+@media(min-width:700px){.doors{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.doors{grid-template-columns:repeat(3,1fr)}}
+/* category list (category index) */
+.catlist{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:800px){.catlist{grid-template-columns:1fr 1fr}}
+.catcard{background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 4px 0 #EFE3CE;border-top:6px solid var(--c)}
+.catcard h3{font:800 22px "Rubik",sans-serif}
+.catcard h3 a{color:var(--ink);text-decoration:none}
+.catcard h3 a:hover{color:var(--c)}
+.catcard ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.catcard ul a{display:inline-flex;gap:7px;align-items:center;background:#FFF8EA;border:2px solid var(--rule);border-radius:999px;padding:6px 13px;font-size:15.5px;font-weight:700;text-decoration:none;color:var(--ink)}
+.catcard ul a:hover{border-color:var(--c)}
+.catcard ul .n{font:700 12.5px "Rubik",sans-serif;color:#fff;background:var(--c);border-radius:999px;padding:1px 8px}
+.catcard ul .n.zero{background:#C9C4B4}
+/* featured cards */
+.feat{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.feat{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.feat{grid-template-columns:repeat(4,1fr)}}
+.fcard{background:#fff;border-radius:18px;padding:18px;box-shadow:0 4px 0 #EFE3CE;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:12px}
+.fcard:hover{box-shadow:0 4px 0 var(--teal)}
+.fcard .row-top{display:flex;gap:12px;align-items:center}
+.fcard h3{font:800 19px "Rubik",sans-serif;line-height:1.25}
+.fcard p{font-size:16px;color:var(--muted);line-height:1.45}
+.ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--navy);overflow:hidden}
+.ico img{width:100%;height:100%;object-fit:cover}
+.ico-letters{color:#fff;font:800 20px "Rubik",sans-serif;letter-spacing:.02em}
+.chip{display:inline-block;font:700 12px "Rubik",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#FFF3D6;color:#A9760A}
+/* browse */
+.demo-note{background:#FFF3D6;color:#7A5A00;padding:10px 26px;font-size:15px}
+.browse{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+.btools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fbtn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 20px;font:700 16.5px "Rubik",sans-serif;color:var(--ink);cursor:pointer}
+.fbtn:hover{border-color:#0B6B64;color:#0B6B64}
+.fbtn.on{border-color:var(--teal);background:#DCF5F2;color:#0B6B64}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.fbadge{background:var(--teal);color:#062B27;border-radius:999px;font:800 13px "Rubik",sans-serif;padding:1px 9px}
+.bcount{color:var(--muted);font-size:16px;margin:0 auto 0 0}
+.btools .spacer{flex:1}
+select[data-f=sort]{font:700 15.5px "Rubik",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--rule);border-radius:999px;padding:9px 12px;cursor:pointer;min-width:118px}
+select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
+.vto{display:inline-flex;border:2px solid var(--rule);border-radius:999px;overflow:hidden}
+.vto button{background:#fff;border:0;padding:9px 13px;cursor:pointer;color:var(--muted)}
+.vto button[aria-pressed=true]{background:var(--navy);color:#fff}
+.vto svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.achips{margin:2px 0 0}
+.achips-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.achips-list button{display:inline-flex;align-items:center;gap:7px;background:#DCF5F2;border:2px solid var(--teal);color:#0B6B64;border-radius:999px;padding:6px 13px;font:700 14.5px "Rubik",sans-serif;cursor:pointer}
+.achips-list svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+/* filter panel */
+.fpanel{background:#fff;border-radius:18px;box-shadow:0 4px 0 #EFE3CE;padding:20px 22px}
+.fp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fp-head strong{font:800 19px "Rubik",sans-serif}
+.fp-x{display:none;background:none;border:0;font-size:30px;line-height:1;color:var(--muted);cursor:pointer;padding:2px 8px}
+.fp-clear{background:none;border:0;color:#0B6B64;font:700 15px "Rubik",sans-serif;cursor:pointer;text-decoration:underline;padding:0 0 12px}
+.fg{border-top:1px solid var(--rule);padding:4px 0}
+.fg summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:800 17px "Rubik",sans-serif;padding:9px 0}
+.fg summary::-webkit-details-marker{display:none}
+.fg summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.fg[open] summary::after{transform:rotate(-135deg)}
+.fg-n{background:var(--teal);color:#062B27;border-radius:999px;font:800 12.5px "Rubik",sans-serif;padding:1px 9px}
+.fo{display:flex;align-items:center;gap:10px;padding:6px 0 6px 2px;font-size:16.5px;cursor:pointer}
+.fo input{width:18px;height:18px;accent-color:#0B6B64;flex:none}
+.fo .fo-l{flex:1}
+.fo .fo-n{font:700 13px "Rubik",sans-serif;color:var(--muted)}
+.fo.zero{color:#B4AF9E}
+.fo.zero .fo-n{color:#C9C4B4}
+.fo-subs{margin:2px 0 8px 30px;border-left:2px solid var(--rule);padding-left:12px}
+.fp-foot{display:none}
+/* rows */
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:0 14px;align-items:center;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 3px 0 #EFE3CE;color:var(--ink);text-decoration:none;border-left:6px solid var(--c,#C9C4B4)}
+.row a:hover{box-shadow:0 3px 0 var(--c,#C9C4B4)}
+.row .ico{width:56px;height:56px}
+.row-main{display:flex;flex-direction:column;min-width:0}
+.row-title{font:800 18.5px "Rubik",sans-serif;line-height:1.25}
+.row-by{color:var(--muted);font-size:14.5px;margin-top:1px}
+.row-by .tag{background:#FFF3D6;color:#A9760A;border-radius:6px;padding:0 6px;font-size:12px;font-weight:800}
+.row-short{color:var(--muted);font-size:15.5px;margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-chips{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.chip-age{background:#EEF0FB;color:#454B7A}
+.as-grid .rows{grid-template-columns:1fr 1fr}
+.as-grid .row a{grid-template-columns:56px minmax(0,1fr);height:100%}
+.as-grid .row-chips{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;margin-top:8px}
+.more-wrap{text-align:center;margin-top:18px}
+.more-btn{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:12px 30px;font:800 16.5px "Rubik",sans-serif;color:var(--ink);cursor:pointer}
+.more-btn:hover{border-color:#0B6B64;color:#0B6B64}
+.none-msg{margin-top:8px}
+.empty{background:#fff;border:2px dashed var(--rule);border-radius:18px;padding:34px 28px;text-align:center}
+.empty p{margin:0 0 8px;font-size:18px}
+.empty .btn{margin-top:10px}
+.linkbtn{background:none;border:0;color:#0B6B64;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.browse.is-empty .btools,.browse.is-empty .achips,.browse.is-empty .fpanel{display:none}
+.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 18px "Rubik",sans-serif;text-decoration:none;padding:15px 30px;border-radius:14px;box-shadow:0 5px 0 #C99A12;border:0;cursor:pointer}
+.btn:hover{transform:translateY(2px)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #D8CBB2}
+/* app page */
+.apphead{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
+.apphead .ico{width:84px;height:84px;border-radius:20px}
+.apphead .ico-letters{font-size:32px}
+.apphead h1{margin:0;font-size:44px}
+.app-by{color:#C6C9E8;font-size:18px;margin-top:4px}
+.appgrid{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+@media(min-width:900px){.appgrid{grid-template-columns:1.6fr 1fr}}
+.card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
+.card h2{font:800 23px "Rubik",sans-serif;letter-spacing:-.01em;margin-bottom:10px}
+.card p{line-height:1.55}
+.shot{border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:16px}
+.kv{list-style:none;margin:0;padding:0}
+.kv li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:16.5px}
+.kv li:first-child{border-top:0}
+.kv b{flex:none;width:110px;font:800 14px "Rubik",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.cats-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cats-row a{display:inline-block;background:#EEF0FB;color:#454B7A;border-radius:999px;padding:6px 14px;font:700 14.5px "Rubik",sans-serif;text-decoration:none}
+.cats-row a:hover{background:#DCF5F2;color:#0B6B64}
+.visit-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.url-hint{color:var(--muted);font-size:15px;margin-top:10px;word-break:break-all}
+.related{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.related{grid-template-columns:1fr 1fr}}
+/* footer */
+.foot{background:var(--navy);padding:32px 26px;text-align:center;color:#9EA2C8;font-size:17px}
+.foot .wordmark{font-size:26px}
+.foot nav{display:flex;gap:22px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.foot a{color:var(--teal);text-decoration:none}
+/* layout: panel left on wide screens */
+@media(min-width:960px){
+  .browse{grid-template-columns:290px minmax(0,1fr)}
+  .btools{grid-column:1/-1}
+  .achips{grid-column:1/-1}
+  .fpanel{position:sticky;top:16px}
+}
+@media(max-width:959px){
+  .fpanel{position:fixed;inset:0;z-index:60;border-radius:0;overflow-y:auto;transform:translateX(100%);transition:transform .2s ease;box-shadow:none;padding:22px 24px 90px}
+  .fpanel.is-open{transform:none}
+  .fp-x{display:block}
+  .fp-foot{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--rule);padding:12px 24px;align-items:center;gap:14px;justify-content:space-between}
+  .fp-done{background:var(--yellow);border:0;border-radius:12px;padding:12px 28px;font:800 16.5px "Rubik",sans-serif;cursor:pointer}
+  html.sheet-open,html.sheet-open body{overflow:hidden}
+}
+@media(max-width:760px){
+  h1{font-size:40px}
+  .wordmark{font-size:30px}
+  .head nav{gap:18px}
+  .head nav a{font-size:16px}
+  .head nav a.cta-mini{font-size:15px;padding:9px 16px}
+  .hero{padding:22px 18px 44px}
+  .main{padding:36px 18px 56px}
+  .as-grid .rows{grid-template-columns:1fr}
+  .row a{grid-template-columns:48px minmax(0,1fr)}
+  .row .ico{width:48px;height:48px}
+  .row-chips{grid-column:1/-1;flex-direction:row;justify-content:flex-start;margin-top:8px}
+  .apphead h1{font-size:32px}
+}
+</style>
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero slim">
+  <div class="blob b1"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <div class="head">
+    <a class="wordmark" href="../../" aria-label="AppShuk home">App<span>Shuk</span></a>
+    <nav aria-label="Main"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../about/">About</a><a class="cta-mini" href="../../submit/">Submit an app</a></nav>
+  </div>
+  <div class="crumb"><a href="../../">Home</a> · <a href="../../category/">Categories</a></div>
+  <div class="hero-in"><h1 style="font-size:44px">Learning &amp; Education</h1>
+  <p class="sub">Torah study, kriah, parsha, and classroom tools.</p></div>
+</header>
+<div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
+<main id="main" class="main"><div class="main-in">
+  <section class="sect" style="margin-bottom:30px"><div class="catcard" style="--c:#0E9590;padding:16px 20px"><ul style="margin:0"><li><a href="torah-study/">Torah Study &amp; Sefarim <span class="n">3</span></a></li><li><a href="parsha/">Parsha <span class="n zero">0</span></a></li><li><a href="chumash-navi/">Chumash &amp; Navi <span class="n">1</span></a></li><li><a href="hebrew-reading/">Hebrew Reading <span class="n">3</span></a></li><li><a href="teacher-tools/">Teacher Tools <span class="n">5</span></a></li><li><a href="math-general/">Math &amp; General Studies <span class="n zero">0</span></a></li></ul></div></section>
+  <div class="browse" data-scope="door:learning">
+  <div class="btools">
+    <button type="button" class="fbtn" aria-expanded="false" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters <span class="fbadge" hidden></span></button>
+    <p class="bcount" data-n aria-live="polite"></p>
+    <span class="spacer"></span>
+    <select data-f="sort" aria-label="Sort">
+      <option value="new">Newest</option>
+      <option value="az">A–Z</option>
+    </select>
+    <span class="vto" role="group" aria-label="View">
+      <button type="button" data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" data-view="grid" aria-pressed="false" aria-label="Grid view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+    </span>
+  </div>
+  <div class="achips" hidden><ul class="achips-list"></ul></div>
+  <aside class="fpanel" tabindex="-1" aria-label="Filters">
+<div class="fp-head"><strong data-fp-n>0 apps</strong><button type="button" class="fp-x" aria-label="Close filters">&times;</button></div>
+<button type="button" class="fp-clear">Clear all filters</button>
+<details class="fg" data-f="sec" open><summary>Category <span class="fg-n" hidden></span></summary>
+<label class="fo"><input type="checkbox" name="cat" value="torah-study"><span class="fo-l">Torah Study &amp; Sefarim</span> <span class="fo-n" data-fn="cat:torah-study"></span></label>
+<label class="fo"><input type="checkbox" name="cat" value="parsha"><span class="fo-l">Parsha</span> <span class="fo-n" data-fn="cat:parsha"></span></label>
+<label class="fo"><input type="checkbox" name="cat" value="chumash-navi"><span class="fo-l">Chumash &amp; Navi</span> <span class="fo-n" data-fn="cat:chumash-navi"></span></label>
+<label class="fo"><input type="checkbox" name="cat" value="hebrew-reading"><span class="fo-l">Hebrew Reading</span> <span class="fo-n" data-fn="cat:hebrew-reading"></span></label>
+<label class="fo"><input type="checkbox" name="cat" value="teacher-tools"><span class="fo-l">Teacher Tools</span> <span class="fo-n" data-fn="cat:teacher-tools"></span></label>
+<label class="fo"><input type="checkbox" name="cat" value="math-general"><span class="fo-l">Math &amp; General Studies</span> <span class="fo-n" data-fn="cat:math-general"></span></label>
+</details>
+<details class="fg" data-f="age"><summary>Age <span class="fg-n" hidden></span></summary>
+<label class="fo"><input type="checkbox" name="age" value="preschool"><span class="fo-l">Preschool</span> <span class="fo-n" data-fn="age:preschool"></span></label>
+<label class="fo"><input type="checkbox" name="age" value="g1-3"><span class="fo-l">Grades 1-3</span> <span class="fo-n" data-fn="age:g1-3"></span></label>
+<label class="fo"><input type="checkbox" name="age" value="g4-6"><span class="fo-l">Grades 4-6</span> <span class="fo-n" data-fn="age:g4-6"></span></label>
+<label class="fo"><input type="checkbox" name="age" value="g7-8"><span class="fo-l">Grades 7-8</span> <span class="fo-n" data-fn="age:g7-8"></span></label>
+<label class="fo"><input type="checkbox" name="age" value="hs"><span class="fo-l">High school</span> <span class="fo-n" data-fn="age:hs"></span></label>
+<label class="fo"><input type="checkbox" name="age" value="adults"><span class="fo-l">Adults</span> <span class="fo-n" data-fn="age:adults"></span></label>
+</details>
+<details class="fg" data-f="on"><summary>Works on <span class="fg-n" hidden></span></summary>
+<label class="fo"><input type="checkbox" name="on" value="ios"><span class="fo-l">iPhone &amp; iPad</span> <span class="fo-n" data-fn="on:ios"></span></label>
+<label class="fo"><input type="checkbox" name="on" value="android"><span class="fo-l">Android</span> <span class="fo-n" data-fn="on:android"></span></label>
+<label class="fo"><input type="checkbox" name="on" value="web"><span class="fo-l">Web browser</span> <span class="fo-n" data-fn="on:web"></span></label>
+<label class="fo"><input type="checkbox" name="on" value="windows"><span class="fo-l">Windows</span> <span class="fo-n" data-fn="on:windows"></span></label>
+<label class="fo"><input type="checkbox" name="on" value="mac"><span class="fo-l">Mac</span> <span class="fo-n" data-fn="on:mac"></span></label>
+</details>
+<details class="fg" data-f="lang"><summary>Language <span class="fg-n" hidden></span></summary>
+<label class="fo"><input type="checkbox" name="lang" value="en"><span class="fo-l">English</span> <span class="fo-n" data-fn="lang:en"></span></label>
+<label class="fo"><input type="checkbox" name="lang" value="he"><span class="fo-l">Hebrew</span> <span class="fo-n" data-fn="lang:he"></span></label>
+<label class="fo"><input type="checkbox" name="lang" value="yi"><span class="fo-l">Yiddish</span> <span class="fo-n" data-fn="lang:yi"></span></label>
+<label class="fo"><input type="checkbox" name="lang" value="es"><span class="fo-l">Spanish</span> <span class="fo-n" data-fn="lang:es"></span></label>
+<label class="fo"><input type="checkbox" name="lang" value="fr"><span class="fo-l">French</span> <span class="fo-n" data-fn="lang:fr"></span></label>
+<label class="fo"><input type="checkbox" name="lang" value="ru"><span class="fo-l">Russian</span> <span class="fo-n" data-fn="lang:ru"></span></label>
+</details>
+<details class="fg" data-f="nusach"><summary>Nusach <span class="fg-n" hidden></span></summary>
+<label class="fo"><input type="checkbox" name="nusach" value="ashkenaz"><span class="fo-l">Ashkenaz</span> <span class="fo-n" data-fn="nusach:ashkenaz"></span></label>
+<label class="fo"><input type="checkbox" name="nusach" value="sefard"><span class="fo-l">Sefard</span> <span class="fo-n" data-fn="nusach:sefard"></span></label>
+<label class="fo"><input type="checkbox" name="nusach" value="edot"><span class="fo-l">Edot HaMizrach</span> <span class="fo-n" data-fn="nusach:edot"></span></label>
+<label class="fo"><input type="checkbox" name="nusach" value="chabad"><span class="fo-l">Chabad</span> <span class="fo-n" data-fn="nusach:chabad"></span></label>
+</details>
+<details class="fg" data-f="feat"><summary>Features <span class="fg-n" hidden></span></summary>
+<label class="fo"><input type="checkbox" name="feat" value="offline"><span class="fo-l">Works offline</span> <span class="fo-n" data-fn="feat:offline"></span></label>
+<label class="fo"><input type="checkbox" name="feat" value="no-ads"><span class="fo-l">No ads</span> <span class="fo-n" data-fn="feat:no-ads"></span></label>
+<label class="fo"><input type="checkbox" name="feat" value="no-signup"><span class="fo-l">No sign-up needed</span> <span class="fo-n" data-fn="feat:no-signup"></span></label>
+<label class="fo"><input type="checkbox" name="feat" value="kids-safe"><span class="fo-l">Safe for kids</span> <span class="fo-n" data-fn="feat:kids-safe"></span></label>
+<label class="fo"><input type="checkbox" name="feat" value="printable"><span class="fo-l">Printable materials</span> <span class="fo-n" data-fn="feat:printable"></span></label>
+</details>
+<div class="fp-foot"><span data-fp-n2>results</span><button type="button" class="fp-done">Done</button></div>
+</aside>
+  <div class="bmain">
+    <ul class="rows"></ul>
+    <div class="none-msg" hidden><div class="empty"><p><strong>Nothing in Learning &amp; Education yet. Know an app that belongs here?</strong></p><p><a class="btn" href="../../submit/">Submit an app</a></p></div></div>
+    <div class="more-wrap" hidden><button type="button" class="more-btn">Show more</button></div>
+  </div>
+</div>
+</div></main>
+<footer class="foot">
+  <a class="wordmark" href="../../">App<span>Shuk</span></a>
+  <nav aria-label="Footer"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../submit/">Submit an app</a><a href="../../about/">About &amp; contact</a></nav>
+  <p>Apps made by our community, for every part of Jewish life.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
+</footer>
+<script src="../../filters.js" defer></script>
+<script src="../../script.js" defer></script>
+</body>
+</html>
