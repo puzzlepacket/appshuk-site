@@ -1,239 +1,1660 @@
 {
-  "doors": [
-    {"s":"learning","n":"Learning & Education","blurb":"Torah study, kriah, parsha, and classroom tools.","c":"#0E9590","t":"#DCF5F2"},
-    {"s":"daily","n":"Daily Life","blurb":"Zmanim, calendars, Shabbos and Yom Tov.","c":"#B8860B","t":"#FEF3D0"},
-    {"s":"tefillah","n":"Tefillah","blurb":"Siddurim, Tehillim, brachos and tefillin.","c":"#7C3AED","t":"#F1E8FD"},
-    {"s":"kids","n":"Kids & Games","blurb":"Games, stories and quizzes for children.","c":"#D6336C","t":"#FDE3EA"},
-    {"s":"home","n":"Home & Family","blurb":"Kashrus, recipes, simchas and shopping.","c":"#D9551F","t":"#FFE9DF"},
-    {"s":"personal","n":"Personal","blurb":"Mikvah, dating and shidduchim.","c":"#C2185B","t":"#FCE4EC"},
-    {"s":"shul","n":"Shul & Community","blurb":"Minyanim, tzedakah, shul tools and local communities.","c":"#3D6FE0","t":"#E3EBFC"},
-    {"s":"work","n":"Work & Productivity","blurb":"Business, office, productivity and AI tools.","c":"#1F6FEB","t":"#E0EFFC"},
-    {"s":"news","n":"News & Media","blurb":"News, magazines, music and podcasts.","c":"#5F7161","t":"#E6EDE7"}
-  ],
-  "subs": [
-    {"s":"torah-study","n":"Torah Study & Sefarim","d":"learning","he":"תורה וספרים"},
-    {"s":"parsha","n":"Parsha","d":"learning","he":"פרשה"},
-    {"s":"chumash-navi","n":"Chumash & Navi","d":"learning","he":"חומש ונביא"},
-    {"s":"hebrew-reading","n":"Hebrew Reading","d":"learning","he":"קריאה"},
-    {"s":"teacher-tools","n":"Teacher Tools","d":"learning"},
-    {"s":"math-general","n":"Math & General Studies","d":"learning"},
-    {"s":"zmanim-calendar","n":"Zmanim & Calendar","d":"daily","he":"זמנים"},
-    {"s":"shabbos-yomtov","n":"Shabbos & Yom Tov","d":"daily","he":"שבת ויום טוב"},
-    {"s":"yom-tov","n":"Yom Tov","d":"daily","he":"יום טוב"},
-    {"s":"siddur","n":"Siddur","d":"tefillah","he":"סידור"},
-    {"s":"tehillim-special","n":"Tehillim & Special Tefillos","d":"tefillah","he":"תהילים"},
-    {"s":"brachos","n":"Brachos","d":"tefillah","he":"ברכות"},
-    {"s":"tefillin","n":"Tefillin","d":"tefillah","he":"תפילין"},
-    {"s":"kids-little","n":"Little Ones","d":"kids"},
-    {"s":"games-puzzles","n":"Games & Puzzles","d":"kids"},
-    {"s":"kids-quizzes","n":"Quizzes & Trivia","d":"kids"},
-    {"s":"kids-stories","n":"Stories & Songs","d":"kids"},
-    {"s":"kids-create","n":"Drawing & Crafts","d":"kids"},
-    {"s":"home-kashrus","n":"Kashrus","d":"home","he":"כשרות"},
-    {"s":"home-recipes","n":"Recipes & Cooking","d":"home"},
-    {"s":"home-simchas","n":"Simchas & Events","d":"home","he":"שמחות"},
-    {"s":"shopping","n":"Shopping","d":"home"},
-    {"s":"mikvah","n":"Mikvah","d":"personal","he":"מקוה"},
-    {"s":"dating-shidduchim","n":"Dating & Shidduchim","d":"personal","he":"שידוכים"},
-    {"s":"shul-minyan","n":"Minyan & Shiurim","d":"shul","he":"מנין"},
-    {"s":"shul-tzedakah","n":"Tzedakah & Fundraising","d":"shul","he":"צדקה"},
-    {"s":"shul-admin","n":"Shul & Organization Office","d":"shul"},
-    {"s":"shul-luach","n":"Luach & Shul Displays","d":"shul","he":"לוח"},
-    {"s":"regional","n":"Regional","d":"shul"},
-    {"s":"work-business","n":"Small Business","d":"work"},
-    {"s":"work-school-office","n":"School & Mosdos Office","d":"work"},
-    {"s":"work-productivity","n":"Productivity","d":"work"},
-    {"s":"tools-ai","n":"AI Apps & Assistants","d":"work"},
-    {"s":"tools-calculators","n":"Calculators & Converters","d":"work"},
-    {"s":"tools-hebrew","n":"Hebrew Typing & Text","d":"work"},
-    {"s":"tools-access","n":"Accessibility","d":"work"},
-    {"s":"news-magazines","n":"News & Magazines","d":"news"},
-    {"s":"music-podcasts","n":"Music & Podcasts","d":"news"}
-  ],
-  "listings": [
-    {"slug":"jigzi","name":"Jigzi","by":"Jewish Interactive","url":"https://jigzi.org/",
-     "short":"Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.",
-     "long":"Jigzi hosts over 17,000 interactive games and lessons covering hundreds of Jewish topics including Hebrew, Tefilla, holidays, Israel and Shabbat. Use it together with your kids or students, or let them learn independently on any device. Includes tools for sharing and assigning content, tracking student progress, and creating your own interactive lessons.",
-     "cats":["teacher-tools","games-puzzles"],"ages":["preschool","g1-3","g4-6"],"age_label":"K-5","platforms":["ios","android","web","windows","mac"],"langs":["en","he"],"nusach":[],"features":[],"tags":["Hebrew","holidays","Israel","Shabbat","Tefilla","games","lessons"],"added":"2026-12-01","featured":true},
-
-    {"slug":"anydo","name":"Any.do","by":"Any.do","url":"https://www.any.do",
-     "short":"To-do list, calendar and planner in one app, with shared boards for teams.",
-     "long":"Any.do is a to-do list, calendar and planner in one app, on iPhone, Android, web and desktop. Keep personal tasks, reminders and lists in one place and see your day next to your calendar. Any.do Teams gives small businesses and teams shared boards with sections, task cards, assignees, due dates, tags, comments and @mentions.",
-     "cats":["work-productivity","work-business"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web","windows","mac"],"langs":["en","he","es","fr","ru"],"nusach":[],"features":[],"tags":["to-do list","planner","calendar","team tasks","productivity"],"added":"2026-11-26","featured":true},
-
-    {"slug":"puzzlepacket","name":"PuzzlePacket","by":"PuzzlePacket","url":"https://puzzlepacket.com",
-     "short":"One word list becomes printable puzzles, online games, and class games.",
-     "long":"PuzzlePacket turns one word list into a full packet: printable puzzles with answer keys, online games students can play, and big-screen class games. Built for teachers, with AI clue help, class rosters and Word export.",
-     "cats":["teacher-tools"],"ages":["all"],"age_label":"All ages","platforms":["web"],"langs":["en","he"],"nusach":[],"features":["printable"],"tags":["puzzles","teacher","worksheets","class games","vocabulary"],"added":"2026-11-23","featured":true,"img":"img/apps/puzzlepacket.jpg"},
-
-    {"slug":"click613","name":"Click613","by":"Click613","url":"https://click613.com/",
-     "short":"A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.",
-     "long":"Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app.",
-     "cats":["zmanim-calendar","shul-minyan"],"ages":["all"],"age_label":"All ages","platforms":["web","ios"],"langs":["en"],"nusach":[],"features":[],"tags":["luach","zmanim","minyan","shul finder","kosher directory"],"added":"2026-11-24","featured":true},
-
-    {"slug":"siddur-one","name":"Siddur One","by":"BeezyWorks Studios","url":"https://siddur.one",
-     "short":"A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.",
-     "long":"Siddur One is a full weekday siddur for Ashkenaz, Sfard, Ari and Edot HaMizrach, covering every tefilla for every yom chol: kinnos on Tisha B'Av, selichos for Elul, megila on Purim, al cheits for erev Yom Kippur and more. It is also a fully featured zmanim app with notifications, date and place lookups, printable sheets and custom Hebrew calendar events, plus a built-in shnayim mikra.",
-     "cats":["siddur"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web"],"langs":["en","he","es","fr","ru"],"nusach":["ashkenaz","sefard","edot","chabad"],"features":["printable"],"tags":["siddur","zmanim","shnayim mikra","luach","calendar"],"added":"2026-11-25"},
-
-    {"slug":"shavua-tov","name":"Shavua Tov: Siddur & Calendar","by":"Valorem Apps","url":"https://valorem.ing/apps/shavuatov",
-     "short":"Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.",
-     "long":"Shavua Tov brings Jewish prayer, learning and calendar tools together. On iPhone and iPad, open the Hebrew siddur in Ashkenaz, Sefard or Edot HaMizrach, check local candle-lighting and Havdalah times, and use the Hebrew calendar to find the day's prayers and readings. On Android, read the weekly Torah portion, Haftarah and Tehillim, and check local Shabbos times.",
-     "cats":["siddur","zmanim-calendar"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","mac"],"langs":["he"],"nusach":["ashkenaz","sefard","edot"],"features":[],"tags":["siddur","zmanim","shabbat","tehillim","parsha"],"added":"2026-12-02"},
-
-    {"slug":"abba-toda","name":"Abba Toda (אבא תודה)","by":"Abba Toda","url":"https://abbatoda.co.il",
-     "short":"Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls.",
-     "long":"Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display.",
-     "cats":["zmanim-calendar","shul-luach"],"ages":["adults"],"age_label":"Adults","platforms":["ios","android","web","windows","mac"],"langs":["he"],"nusach":["any"],"features":[],"tags":["zmanim","hebrew calendar","yahrzeit","minyan","mikvah","shul display"],"added":"2026-11-15","img":"img/apps/abba-toda-icon.png","shot":"img/apps/abba-toda.jpg"},
-
-    {"slug":"amud","name":"Amud","by":"Computer Rabbis","url":"https://amud.page",
-     "short":"A dynamic siddur with zmanim and Torah for everyone.",
-     "long":"Amud is a dynamic siddur with zmanim and Torah for everyone, in English, Hebrew and Yiddish.",
-     "cats":["zmanim-calendar","siddur"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web","windows","mac"],"langs":["en","he","yi"],"nusach":["any"],"features":[],"tags":["siddur","zmanim","torah"],"added":"2026-11-10"},
-
-    {"slug":"zman-countdown","name":"Zman Countdown","by":"Chaim Silverstone","url":"https://40daysuccess.com/zman-countdown",
-     "short":"A live countdown to the next zman, with today's zmanim for your location.",
-     "long":"Zman Countdown is a free English-language web app: enable your location, see today's zmanim and a live countdown to the next zman, so you always know how much time you have left for Mincha and more. No signup needed, and you can add it to your phone's home screen. Times are for informational use; for practical halachic guidance, consult your rav.",
-     "cats":["zmanim-calendar"],"ages":["all"],"age_label":"All ages","platforms":["web"],"langs":["en"],"nusach":[],"features":["no-signup"],"tags":["zmanim","countdown","mincha","shkia","luach"],"added":"2026-11-03","img":"img/apps/zman-countdown.jpg"},
-
-    {"slug":"halachic-times","name":"Halachic Times","by":"Moshe Waisberg","url":"https://play.google.com/store/apps/details?id=net.sf.times",
-     "short":"Halachic prayer times for Android, calculated from your location.",
-     "long":"Halachic Times calculates zmanim based on your location: dawn, earliest tallis and tefillin (misheyakir), sunrise, latest Shema, latest shacharis, midday (chatzos), mincha gedola, afternoon prayers, sunset, nightfall and more, with a compass for davening direction.",
-     "cats":["zmanim-calendar"],"ages":["adults"],"age_label":"Adults","platforms":["android"],"langs":["en","he","yi","es","fr","ru"],"nusach":[],"features":[],"tags":["zman","zmanim","time","compass"],"added":"2026-11-30"},
-
-    {"slug":"hebrew-date-reminders","name":"Hebrew Date Reminders","by":"Chaim Silverstone","url":"https://40daysuccess.com/yahrzeit-reminders/",
-     "short":"Yahrzeit, Hebrew birthday and anniversary reminders by email.",
-     "long":"A free Jewish calendar that keeps your yahrzeits, Hebrew birthdays, wedding anniversaries and bar mitzvahs, with automatic email reminders, Jewish holidays, weekly parsha and printable monthly calendars.",
-     "cats":["zmanim-calendar"],"ages":["adults"],"age_label":"Adults","platforms":["web"],"langs":["en"],"nusach":[],"features":["printable"],"tags":["yahrzeit","hebrew date","jewish calendar","reminders","bar mitzvah"],"added":"2026-11-23"},
-
-    {"slug":"mikvah-calendar","name":"Mikvah Calendar","by":"MikvahCalendar.com","url":"https://www.mikvahcalendar.com",
-     "short":"Rabbinically approved mikvah date calculations with discreet reminders.",
-     "long":"Mikvah Calendar is Rabbinically approved to correctly calculate all important dates and times for Ashkenaz, Sefard, Chabad and Chassidishe customs, with discreet email, phone and SMS reminders and pattern calculation. Recommended by Rabbonim, kallah and chosson teachers worldwide.",
-     "cats":["mikvah"],"ages":["adults"],"age_label":"Married couples","platforms":["ios","android","web","windows","mac"],"langs":["en","he","yi","es","fr","ru"],"nusach":[],"features":[],"tags":["mikvah","family","women","calendar"],"added":"2026-11-26"},
-
-    {"slug":"tzenters","name":"Tzenters","by":"Tzenters","url":"https://tzenters.com",
-     "short":"Find, join and create minyanim anywhere in the world.",
-     "long":"Tzenters helps Yidden find, join and create minyanim anywhere in the world. Discover nearby Shacharis, Mincha and Maariv minyanim, view zmanim, RSVP, track attendance and create pop-up minyanim when needed, with automated reminders, Kaddish notifications and easy WhatsApp sharing. A live location-sharing feature helps users find each other.",
-     "cats":["shul-minyan"],"ages":["g7-8","hs","adults"],"age_label":"Teens & adults","platforms":["ios","android","web","windows"],"langs":["en"],"nusach":[],"features":[],"tags":["minyan","daven","shul"],"added":"2026-11-12"},
-
-    {"slug":"boca-minyanim","name":"Boca Minyanim","by":"Baldinger Apps","url":"https://boca-minyanim.baldingerapps.com/",
-     "short":"Shul schedules and zmanim for Boca Raton, all in one place.",
-     "long":"A free website that shows shul schedules and zmanim for Boca Raton in one place. Browse minyan times and locations, and filter by Shacharis, Mincha or Maariv. It runs in a web browser and can be saved to the home screen as a web app, with no sign-up. Times come from the shuls and public sources, so please check with your shul before going.",
-     "cats":["shul-minyan","regional"],"ages":["adults"],"age_label":"All ages","platforms":["web"],"langs":["en"],"nusach":[],"features":["no-signup"],"tags":["minyan times","zmanim","Boca Raton","shul schedule","davening"],"added":"2026-11-08"},
-
-    {"slug":"nmb-minyanim","name":"NMB Minyanim","by":"Baldinger Apps","url":"https://nmbminyanim.baldingerapps.com/",
-     "short":"Minyan schedules and zmanim for North Miami Beach in one simple place.",
-     "long":"NMB Minyanim is a free community app with the minyan schedules and zmanim of North Miami Beach in one simple place.",
-     "cats":["shul-minyan","regional"],"ages":["adults"],"age_label":"All ages","platforms":["web"],"langs":["en"],"nusach":[],"features":["no-signup"],"tags":["minyan","zmanim","North Miami Beach","shul schedule"],"added":"2026-11-23"},
-
-    {"slug":"next-minyan-queens","name":"Next Minyan – Queens","by":"Eli Katz","url":"https://queens.localminyan.com/",
-     "short":"The next minyan at 130 shuls across Queens, with today's zmanim and directions.",
-     "long":"Next minyan in Queens, NY: Shacharis, Mincha and Maariv at 130 shuls in Kew Gardens Hills, Forest Hills, Rego Park, Flushing and more, with today's zmanim, shkiya-based times and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android.",
-     "cats":["shul-minyan","regional"],"ages":["adults"],"age_label":"All ages","platforms":["ios","android","web"],"langs":["en"],"nusach":[],"features":["no-signup"],"tags":["minyan","zmanim","shacharis","mincha","maariv","Queens"],"added":"2026-11-05"},
-
-    {"slug":"next-minyan-far-rockaway","name":"Next Minyan – Far Rockaway","by":"Eli Katz","url":"https://farrockaway.localminyan.com/",
-     "short":"The next minyan at 31 shuls in Far Rockaway, with today's zmanim and directions.",
-     "long":"Next minyan in Far Rockaway, NY: Shacharis, Mincha and Maariv times at 31 shuls, with today's zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android.",
-     "cats":["shul-minyan","regional"],"ages":["adults"],"age_label":"All ages","platforms":["ios","android","web"],"langs":["en"],"nusach":[],"features":["no-signup"],"tags":["minyan","zmanim","shacharis","mincha","maariv","Far Rockaway"],"added":"2026-11-05"},
-
-    {"slug":"next-minyan-inwood","name":"Next Minyan – Inwood","by":"Eli Katz","url":"https://localminyan.com/",
-     "short":"The next minyan at every Inwood shul, with today's zmanim and directions.",
-     "long":"Next minyan in Inwood, NY: Shacharis, Mincha and Maariv times at every Inwood shul (14 shuls), with today's zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android.",
-     "cats":["shul-minyan","regional"],"ages":["adults"],"age_label":"All ages","platforms":["ios","android","web"],"langs":["en"],"nusach":[],"features":["no-signup"],"tags":["minyan","zmanim","shacharis","mincha","maariv","Inwood"],"added":"2026-11-05"},
-
-    {"slug":"simcha-planner","name":"Simcha Planner","by":"Eliezer S. Katz","url":"https://simcha-planner.pages.dev",
-     "short":"Guests, sleeping arrangements and table seating, sorted.",
-     "long":"Feed in your guest list and the list of neighborhood homes available, and Simcha Planner helps organize and place everyone appropriately. It arranges table seating for Friday night and Shabbos day, including walking guests, and can be used for the wedding itself: upload the entire guest list and work from there.",
-     "cats":["home-simchas"],"ages":["adults"],"age_label":"Adults","platforms":["web"],"langs":["en"],"nusach":[],"features":[],"tags":["guests","sleeping arrangements","simcha","shabbos","seating"],"added":"2026-11-22"},
-
-    {"slug":"monsey-market","name":"Monsey Market","by":"Computer Rabbis","url":"https://monsey.market",
-     "short":"Grocery and gas prices for shoppers in the Monsey area.",
-     "long":"Monsey Market provides grocery and gas prices for everyone shopping in the Monsey area.",
-     "cats":["shopping","regional"],"ages":["adults"],"age_label":"Adults","platforms":["android","web"],"langs":["en"],"nusach":[],"features":[],"tags":["shopping","prices","Monsey","groceries","gas"],"added":"2026-11-10"},
-
-    {"slug":"lessondj","name":"LessonDJ","by":"Yehoshua Sherrf","url":"https://www.lessondj.com",
-     "short":"School management software with automations and AI-assisted tools for teachers and admins.",
-     "long":"LessonDJ is a complete school management software for K-12, with many automations and AI-assisted tools inside for admins and teachers: lesson planning, attendance and more.",
-     "cats":["teacher-tools","work-school-office"],"ages":["all"],"age_label":"Teachers, K-12","platforms":["ios","android","web","windows","mac"],"langs":["en","he"],"nusach":[],"features":[],"tags":["lesson","planning","attendance","teaching","school"],"added":"2026-11-08"},
-
-    {"slug":"avocadoclass","name":"AvocadoClass","by":"Yehuda Segal","url":"https://avocadoclass.com",
-     "short":"An all-in-one classroom app made by two yeshiva middle school teachers.",
-     "long":"AvocadoClass is an all-in-one classroom app for teachers in grades 4 to 12, especially Judaic studies. In one place you can take attendance from a seating chart, track behavior, call on students and record who knew it, give tests, quizzes and quick check-ins, and keep all your grades. Especially helpful for teachers with ADHD and anyone juggling many things at once.",
-     "cats":["teacher-tools"],"ages":["g4-6","g7-8","hs"],"age_label":"Grades 4-12","platforms":["ios","android","web","windows","mac"],"langs":["en"],"nusach":[],"features":[],"tags":["attendance","grading","classroom management","hall pass","teacher tools"],"added":"2026-11-06"},
-
-    {"slug":"kriah-spot","name":"The Kriah Spot","by":"The Kriah Spot","url":"https://thekriahspot.com/",
-     "short":"Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading.",
-     "long":"The Kriah Spot helps children and adults build accurate, fluent and confident Hebrew reading. Created for schools, rabbeim, moros, tutors and families, it brings together animated kriah lessons, a 30-minute rules refresher, practical workbooks and Fluency Films for focused reading practice. Free tools include a kriah rules sheet and a reading timer.",
-     "cats":["hebrew-reading"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web","windows","mac"],"langs":["en"],"nusach":[],"features":[],"tags":["kriah review","accuracy","fluency","aleph beis"],"added":"2026-11-06"},
-
-    {"slug":"milon-notebook","name":"Milon Notebook","by":"Malka Berlin","url":"https://milonnotebook.shop/",
-     "short":"Printable Hebrew learning booklets and a workbook builder for teachers.",
-     "long":"Milon Notebook makes printable Hebrew learning booklets: kriah and fluency homework, shape blending, Chumash and Gemara vocabulary, dikduk, and a Workbook Builder that makes a full packet in minutes: matching, fill-ins, puzzles, pictures and an answer key, all in clear Hebrew. Made by a teacher, for morahs, rebbeim, tutors, resource room teachers and parents, from kids just starting aleph-beis up to 8th grade.",
-     "cats":["hebrew-reading","teacher-tools"],"ages":["preschool","g1-3","g4-6","g7-8"],"age_label":"Aleph-beis to 8th grade","platforms":["web"],"langs":["en","he"],"nusach":[],"features":["printable","kids-safe","offline"],"tags":["kriyah","milim","dikduk","packets","ivrit"],"added":"2026-11-04"},
-
-    {"slug":"crazy-kriah","name":"Crazy Kriah","by":"Phoenix Hebrew Academy","url":"https://www.crazykriah.com",
-     "short":"A school kriah challenge program that builds independent Hebrew reading.",
-     "long":"Classes that join Crazy Kriah strengthen their Hebrew reading through challenges, goals and group support that empower independent kriah. For grades 2-8.",
-     "cats":["hebrew-reading"],"ages":["g1-3","g4-6","g7-8"],"age_label":"Grades 2-8","platforms":["ios","android","web","windows","mac"],"langs":["en","he"],"nusach":[],"features":[],"tags":["kriah","kriyah","hebrew","reading"],"added":"2026-10-20"},
-
-    {"slug":"mamash","name":"Mamash","by":"Yisroel Pollock","url":"https://mamash.elyonah.com",
-     "short":"A full Hebrew-English word processor in your browser that opens DavkaWriter files.",
-     "long":"Mamash is a full Hebrew-English word processor that runs right in your browser, made for teachers. It opens your DavkaWriter files and lets you keep working on them: easy Hebrew typing with nekudos, the Hebrew fonts you're used to, and saving as Word, PDF or Google Docs files, to your computer or Google Drive. You can also build new worksheets from scratch, including word searches, crosswords and lined pages.",
-     "cats":["tools-hebrew"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web","windows","mac"],"langs":["en","he"],"nusach":[],"features":[],"tags":["DavkaWriter","word processor","Hebrew/English","worksheets"],"added":"2026-11-07"},
-
-    {"slug":"shalev","name":"Shalev","by":"Chaim Silverstone","url":"https://40daysuccess.com/shalev",
-     "short":"Talk things through with Torah-grounded AI guidance, by text or voice.",
-     "long":"Shalev is an AI web app for talking things through, with Torah-grounded guidance and practical thinking to help find a manageable next step. Text and voice, with sources from Sefaria. Free to try, with an optional paid Plus plan. It's not therapy and doesn't replace professional help.",
-     "cats":["tools-ai"],"ages":["adults"],"age_label":"Adults","platforms":["web"],"langs":["en"],"nusach":[],"features":[],"tags":["ai","torah","guidance","support","chat"],"added":"2026-11-04","img":"img/apps/shalev.jpg"},
-
-    {"slug":"shav-el-hashem","name":"Shav El Hashem (שב אל ה׳)","by":"Tsila Rubin","url":"https://shiv-el-ha-maasef.lovable.app",
-     "short":"A free Hebrew teshuva companion, guided by the Rambam's four steps.",
-     "long":"A free Hebrew teshuva companion for Jews beginning or strengthening their return to Hashem. It guides users through the Rambam's four steps of teshuva: structured self-reflection, vidui, regret and commitment for the future, with practical articles and prayers on the companion website. Works on mobile and desktop, with no ads and no sign-up.",
-     "cats":["torah-study"],"ages":["adults"],"age_label":"Adults","platforms":["ios","android","web","windows","mac"],"langs":["he"],"nusach":[],"features":["no-ads","no-signup"],"tags":["teshuva","Rambam","vidui","cheshbon hanefesh"],"added":"2026-11-09","img":"img/apps/shav-el-hashem-icon.png","shot":"img/apps/shav-el-hashem.jpg"},
-
-    {"slug":"arye-land","name":"Arye Land","by":"Niki-Touch Group","url":"https://aryeland.com",
-     "short":"A kosher games and stories app for Jewish children ages 3 to 11.",
-     "long":"Arye Land has over 50 educational games (alef-beis, brochos, Yomim Tovim, logic, memory, puzzles and more) with more than 20,000 levels, plus illustrated stories read aloud by a storyteller: the weekly parsha with a quiz and a message, the Yomim Tovim, and stories of our Sages. Available in English, Hebrew and French. No ads and no sign-up; a parent gate protects purchases and settings. Free to download with free games and a free story; a subscription unlocks everything.",
-     "cats":["games-puzzles"],"ages":["preschool","g1-3","g4-6"],"age_label":"Ages 3-11","platforms":["ios","android"],"langs":["en","he","fr"],"nusach":[],"features":["offline","no-ads","no-signup","kids-safe","printable"],"tags":["kids games","alef-beis","parsha","Jewish stories","educational"],"added":"2026-11-24"},
-
-    {"slug":"bereshit-play","name":"Bereshit Play","by":"Bereshit Press","url":"https://bereshitpress.com/play/",
-     "short":"Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play.",
-     "long":"Bereshit Play is a free collection of Jewish learning games for kids and families: Mishnah, parsha and holiday games that teach while they play, from Bereshit Press, the Living Torah Library. No ads; kosher-filtered and safe for kids.",
-     "cats":["games-puzzles"],"ages":["g1-3","g4-6","g7-8","hs"],"age_label":"Elementary & up","platforms":["web"],"langs":["en","he"],"nusach":[],"features":["no-ads","kids-safe"],"tags":["Jewish games","kids learning","Mishnah","parsha","Jewish education"],"added":"2026-11-25"},
-
-    {"slug":"living-torah-library","name":"The Living Torah Library","by":"Bereshit Press","url":"https://bereshitpress.com/",
-     "short":"Torah texts explained in Hebrew and English, with a picture for every teaching.",
-     "long":"The Living Torah Library is an illustrated elucidation app: Torah texts explained in Hebrew and English, with a checked picture for every teaching. Over 3,100 illustrations are live across the Mishnah library; illustrated Chumash and Halacha (Mishnah Berurah) are in preparation. Built for rebbes, teachers and learners; opens as an app in any web browser, no download needed.",
-     "cats":["torah-study"],"ages":["all"],"age_label":"All ages","platforms":["web"],"langs":["en","he"],"nusach":[],"features":["printable"],"tags":["Mishnah","Torah learning","elucidation","Jewish education","illustrated"],"added":"2026-11-25"},
-
-    {"slug":"bible-contest","name":"Bible Contest – Tanakh Quiz","by":"Elad Finish","url":"https://biblecontest.web.app/",
-     "short":"Learn and test your Tanakh knowledge for the Chidon HaTanach.",
-     "long":"Bible Contest – Tanakh Quiz is a free app for the Jewish Bible Contest (Chidon HaTanach). Identify the book, chapter or weekly portion of random verses; complete verses and whole chapters from memory; answer multiple-choice and open questions; play Bible matching and crossword games; and browse the Torah, Prophets and Writings with vowels. For teens and adults preparing for the Bible Contest, families, educators and shuls.",
-     "cats":["chumash-navi","kids-quizzes"],"ages":["g7-8","hs","adults"],"age_label":"Teens & adults","platforms":["ios","android","web","windows"],"langs":["en","he","es","fr","ru"],"nusach":[],"features":[],"tags":["tanakh","bible contest","chidon hatanach","bible quiz","parsha"],"added":"2026-11-30"},
-
-    {"slug":"real-clear-daf","name":"Real Clear Daf","by":"Real Clear Daf","url":"https://realcleardaf.com",
-     "short":"Clear, step-by-step English audio shiurim for Daf Yomi, Yerushalmi and Mishnah.",
-     "long":"Real Clear Daf makes Torah learning clear, engaging and accessible to everyone, with step-by-step audio shiurim by Rabbi Shmuel Wise. Explore Daf Yomi (Talmud Bavli), Yerushalmi Yomi and daily Mishnah learning through a growing collection of shiurim, whether at home, during your commute, or on the go.",
-     "cats":["torah-study"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web","mac"],"langs":["en"],"nusach":[],"features":[],"tags":["Daf Yomi","Gemara","Yerushalmi","Mishnayos","Torah learning","shiurim"],"added":"2026-11-30"},
-
-    {"slug":"ez-maaser","name":"EZ-Maaser","by":"Talicom","url":"https://ez-maaser.com/",
-     "short":"A free app that tracks income, donations and expenses so your maaser is exact.",
-     "long":"EZ-Maaser is a free mobile app for Android and iPhone that makes it easy to track your income, donations and relevant expenses, so you can make sure you are consistently giving exactly 10% (or 20%) of your income to tzedakah. In English, Hebrew and Russian.",
-     "cats":["shul-tzedakah"],"ages":["adults"],"age_label":"Adults","platforms":["ios","android"],"langs":["en","he","ru"],"nusach":[],"features":[],"tags":["maaser","meiser","tzedakah","charity"],"added":"2026-12-01"},
-
-    {"slug":"sefirat-haomer","name":"ספירת העומר השלם (Sefiras HaOmer)","by":"Shai Alkoby","url":"https://play.google.com/store/apps/details?id=com.alkobyshai.sefirathaomer",
-     "short":"A complete Hebrew Sefiras HaOmer app.",
-     "long":"A complete Hebrew Sefiras HaOmer app for iPhone, Android and the web.",
-     "cats":["brachos"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web"],"langs":["he"],"nusach":[],"features":[],"tags":["sefirat haomer","omer"],"added":"2026-12-01"},
-
-    {"slug":"hatashatz-sheli","name":"התשחץ שלי (My Crossword)","by":"Shai Alkoby","url":"https://play.google.com/store/apps/details?id=com.alkobyshai.crosswordsheb",
-     "short":"Hebrew word games: crosswords, daily quizzes, logic quizzes and more.",
-     "long":"A Hebrew word games app including crosswords, daily quizzes, logical quizzes and more.",
-     "cats":["games-puzzles"],"ages":["all"],"age_label":"All ages","platforms":["ios","android","web"],"langs":["he"],"nusach":[],"features":[],"tags":["puzzle","game","crossword","Hebrew"],"added":"2026-12-01"},
-
-    {"slug":"tefilat-haderech","name":"Automatic Tefilat Haderech","by":"Danielle Honigstein","url":"https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech",
-     "short":"Recites the traveler's prayer for you at the time you set.",
-     "long":"The app recites Tefilat HaDerech (the traveler's prayer) at the time you specify, in a man's voice or a woman's voice, returning today or not returning today. You can also upload your own recording. Default nusach is Ashkenaz, and you can record whatever nusach you want. Made for people driving alone who want to recite the prayer after leaving town limits without stopping.",
-     "cats":["tehillim-special"],"ages":["adults"],"age_label":"Drivers","platforms":["android"],"langs":["en","he"],"nusach":["ashkenaz"],"features":[],"tags":["tefilat haderech","travelers prayer","travel","automatic","prayer"],"added":"2026-12-02"}
-  ]
+ "doors": [
+  {
+   "s": "learning",
+   "n": "Learning & Education",
+   "blurb": "Torah study, kriah, parsha, and classroom tools.",
+   "c": "#0E9590",
+   "t": "#DCF5F2"
+  },
+  {
+   "s": "daily",
+   "n": "Daily Life",
+   "blurb": "Zmanim, calendars, Shabbos and Yom Tov.",
+   "c": "#B8860B",
+   "t": "#FEF3D0"
+  },
+  {
+   "s": "tefillah",
+   "n": "Tefillah",
+   "blurb": "Siddurim, Tehillim, brachos and tefillin.",
+   "c": "#7C3AED",
+   "t": "#F1E8FD"
+  },
+  {
+   "s": "kids",
+   "n": "Kids & Games",
+   "blurb": "Games, stories and quizzes for children.",
+   "c": "#D6336C",
+   "t": "#FDE3EA"
+  },
+  {
+   "s": "home",
+   "n": "Home & Family",
+   "blurb": "Kashrus, recipes, simchas and shopping.",
+   "c": "#D9551F",
+   "t": "#FFE9DF"
+  },
+  {
+   "s": "personal",
+   "n": "Personal",
+   "blurb": "Mikvah, dating and shidduchim.",
+   "c": "#C2185B",
+   "t": "#FCE4EC"
+  },
+  {
+   "s": "shul",
+   "n": "Shul & Community",
+   "blurb": "Minyanim, tzedakah, shul tools and local communities.",
+   "c": "#3D6FE0",
+   "t": "#E3EBFC"
+  },
+  {
+   "s": "work",
+   "n": "Work & Productivity",
+   "blurb": "Business, office, productivity and AI tools.",
+   "c": "#1F6FEB",
+   "t": "#E0EFFC"
+  },
+  {
+   "s": "news",
+   "n": "News & Media",
+   "blurb": "News, magazines, music and podcasts.",
+   "c": "#5F7161",
+   "t": "#E6EDE7"
+  }
+ ],
+ "subs": [
+  {
+   "s": "torah-study",
+   "n": "Torah Study & Sefarim",
+   "d": "learning",
+   "he": "תורה וספרים"
+  },
+  {
+   "s": "parsha",
+   "n": "Parsha",
+   "d": "learning",
+   "he": "פרשה"
+  },
+  {
+   "s": "chumash-navi",
+   "n": "Chumash & Navi",
+   "d": "learning",
+   "he": "חומש ונביא"
+  },
+  {
+   "s": "hebrew-reading",
+   "n": "Hebrew Reading",
+   "d": "learning",
+   "he": "קריאה"
+  },
+  {
+   "s": "teacher-tools",
+   "n": "Teacher Tools",
+   "d": "learning"
+  },
+  {
+   "s": "math-general",
+   "n": "Math & General Studies",
+   "d": "learning"
+  },
+  {
+   "s": "zmanim-calendar",
+   "n": "Zmanim & Calendar",
+   "d": "daily",
+   "he": "זמנים"
+  },
+  {
+   "s": "shabbos-yomtov",
+   "n": "Shabbos & Yom Tov",
+   "d": "daily",
+   "he": "שבת ויום טוב"
+  },
+  {
+   "s": "yom-tov",
+   "n": "Yom Tov",
+   "d": "daily",
+   "he": "יום טוב"
+  },
+  {
+   "s": "siddur",
+   "n": "Siddur",
+   "d": "tefillah",
+   "he": "סידור"
+  },
+  {
+   "s": "tehillim-special",
+   "n": "Tehillim & Special Tefillos",
+   "d": "tefillah",
+   "he": "תהילים"
+  },
+  {
+   "s": "brachos",
+   "n": "Brachos",
+   "d": "tefillah",
+   "he": "ברכות"
+  },
+  {
+   "s": "tefillin",
+   "n": "Tefillin",
+   "d": "tefillah",
+   "he": "תפילין"
+  },
+  {
+   "s": "kids-little",
+   "n": "Little Ones",
+   "d": "kids"
+  },
+  {
+   "s": "games-puzzles",
+   "n": "Games & Puzzles",
+   "d": "kids"
+  },
+  {
+   "s": "kids-quizzes",
+   "n": "Quizzes & Trivia",
+   "d": "kids"
+  },
+  {
+   "s": "kids-stories",
+   "n": "Stories & Songs",
+   "d": "kids"
+  },
+  {
+   "s": "kids-create",
+   "n": "Drawing & Crafts",
+   "d": "kids"
+  },
+  {
+   "s": "home-kashrus",
+   "n": "Kashrus",
+   "d": "home",
+   "he": "כשרות"
+  },
+  {
+   "s": "home-recipes",
+   "n": "Recipes & Cooking",
+   "d": "home"
+  },
+  {
+   "s": "home-simchas",
+   "n": "Simchas & Events",
+   "d": "home",
+   "he": "שמחות"
+  },
+  {
+   "s": "shopping",
+   "n": "Shopping",
+   "d": "home"
+  },
+  {
+   "s": "mikvah",
+   "n": "Mikvah",
+   "d": "personal",
+   "he": "מקוה"
+  },
+  {
+   "s": "dating-shidduchim",
+   "n": "Dating & Shidduchim",
+   "d": "personal",
+   "he": "שידוכים"
+  },
+  {
+   "s": "shul-minyan",
+   "n": "Minyan & Shiurim",
+   "d": "shul",
+   "he": "מנין"
+  },
+  {
+   "s": "shul-tzedakah",
+   "n": "Tzedakah & Fundraising",
+   "d": "shul",
+   "he": "צדקה"
+  },
+  {
+   "s": "shul-admin",
+   "n": "Shul & Organization Office",
+   "d": "shul"
+  },
+  {
+   "s": "shul-luach",
+   "n": "Luach & Shul Displays",
+   "d": "shul",
+   "he": "לוח"
+  },
+  {
+   "s": "regional",
+   "n": "Regional",
+   "d": "shul"
+  },
+  {
+   "s": "work-business",
+   "n": "Small Business",
+   "d": "work"
+  },
+  {
+   "s": "work-school-office",
+   "n": "School & Mosdos Office",
+   "d": "work"
+  },
+  {
+   "s": "work-productivity",
+   "n": "Productivity",
+   "d": "work"
+  },
+  {
+   "s": "tools-ai",
+   "n": "AI Apps & Assistants",
+   "d": "work"
+  },
+  {
+   "s": "tools-calculators",
+   "n": "Calculators & Converters",
+   "d": "work"
+  },
+  {
+   "s": "tools-hebrew",
+   "n": "Hebrew Typing & Text",
+   "d": "work"
+  },
+  {
+   "s": "tools-access",
+   "n": "Accessibility",
+   "d": "work"
+  },
+  {
+   "s": "news-magazines",
+   "n": "News & Magazines",
+   "d": "news"
+  },
+  {
+   "s": "music-podcasts",
+   "n": "Music & Podcasts",
+   "d": "news"
+  }
+ ],
+ "listings": [
+  {
+   "slug": "jigzi",
+   "name": "Jigzi",
+   "by": "Jewish Interactive",
+   "url": "https://jigzi.org/",
+   "short": "Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.",
+   "long": "Jigzi hosts over 17,000 interactive games and lessons covering hundreds of Jewish topics including Hebrew, Tefilla, holidays, Israel and Shabbat. Use it together with your kids or students, or let them learn independently on any device. Includes tools for sharing and assigning content, tracking student progress, and creating your own interactive lessons.",
+   "cats": [
+    "teacher-tools",
+    "games-puzzles"
+   ],
+   "ages": [
+    "preschool",
+    "g1-3",
+    "g4-6"
+   ],
+   "age_label": "K-5",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "Hebrew",
+    "holidays",
+    "Israel",
+    "Shabbat",
+    "Tefilla",
+    "games",
+    "lessons"
+   ],
+   "added": "2026-12-01",
+   "featured": true
+  },
+  {
+   "slug": "anydo",
+   "name": "Any.do",
+   "by": "Any.do",
+   "url": "https://www.any.do",
+   "short": "To-do list, calendar and planner in one app, with shared boards for teams.",
+   "long": "Any.do is a to-do list, calendar and planner in one app, on iPhone, Android, web and desktop. Keep personal tasks, reminders and lists in one place and see your day next to your calendar. Any.do Teams gives small businesses and teams shared boards with sections, task cards, assignees, due dates, tags, comments and @mentions.",
+   "cats": [
+    "work-productivity",
+    "work-business"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "es",
+    "fr",
+    "ru"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "to-do list",
+    "planner",
+    "calendar",
+    "team tasks",
+    "productivity"
+   ],
+   "added": "2026-11-26",
+   "featured": true
+  },
+  {
+   "slug": "puzzlepacket",
+   "name": "PuzzlePacket",
+   "by": "PuzzlePacket",
+   "url": "https://puzzlepacket.com",
+   "short": "One word list becomes printable puzzles, online games, and class games.",
+   "long": "PuzzlePacket turns one word list into a full packet: printable puzzles with answer keys, online games students can play, and big-screen class games. Built for teachers, with AI clue help, class rosters and Word export.",
+   "cats": [
+    "teacher-tools"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [
+    "printable"
+   ],
+   "tags": [
+    "puzzles",
+    "teacher",
+    "worksheets",
+    "class games",
+    "vocabulary"
+   ],
+   "added": "2026-11-23",
+   "featured": true,
+   "img": "img/apps/puzzlepacket.jpg"
+  },
+  {
+   "slug": "click613",
+   "name": "Click613",
+   "by": "Click613",
+   "url": "https://click613.com/",
+   "short": "A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.",
+   "long": "Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app.",
+   "cats": [
+    "zmanim-calendar",
+    "shul-minyan"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "web",
+    "ios"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "luach",
+    "zmanim",
+    "minyan",
+    "shul finder",
+    "kosher directory"
+   ],
+   "added": "2026-11-24",
+   "featured": true
+  },
+  {
+   "slug": "siddur-one",
+   "name": "Siddur One",
+   "by": "BeezyWorks Studios",
+   "url": "https://siddur.one",
+   "short": "A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.",
+   "long": "Siddur One is a full weekday siddur for Ashkenaz, Sfard, Ari and Edot HaMizrach, covering every tefilla for every yom chol: kinnos on Tisha B'Av, selichos for Elul, megila on Purim, al cheits for erev Yom Kippur and more. It is also a fully featured zmanim app with notifications, date and place lookups, printable sheets and custom Hebrew calendar events, plus a built-in shnayim mikra.",
+   "cats": [
+    "siddur"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "es",
+    "fr",
+    "ru"
+   ],
+   "nusach": [
+    "ashkenaz",
+    "sefard",
+    "edot",
+    "chabad"
+   ],
+   "features": [
+    "printable"
+   ],
+   "tags": [
+    "siddur",
+    "zmanim",
+    "shnayim mikra",
+    "luach",
+    "calendar"
+   ],
+   "added": "2026-11-25"
+  },
+  {
+   "slug": "shavua-tov",
+   "name": "Shavua Tov: Siddur & Calendar",
+   "by": "Valorem Apps",
+   "url": "https://valorem.ing/apps/shavuatov",
+   "short": "Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.",
+   "long": "Shavua Tov brings Jewish prayer, learning and calendar tools together. On iPhone and iPad, open the Hebrew siddur in Ashkenaz, Sefard or Edot HaMizrach, check local candle-lighting and Havdalah times, and use the Hebrew calendar to find the day's prayers and readings. On Android, read the weekly Torah portion, Haftarah and Tehillim, and check local Shabbos times.",
+   "cats": [
+    "siddur",
+    "zmanim-calendar"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "mac"
+   ],
+   "langs": [
+    "he"
+   ],
+   "nusach": [
+    "ashkenaz",
+    "sefard",
+    "edot"
+   ],
+   "features": [],
+   "tags": [
+    "siddur",
+    "zmanim",
+    "shabbat",
+    "tehillim",
+    "parsha"
+   ],
+   "added": "2026-12-02"
+  },
+  {
+   "slug": "abba-toda",
+   "name": "Abba Toda (אבא תודה)",
+   "by": "Abba Toda",
+   "url": "https://abbatoda.co.il",
+   "short": "Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls.",
+   "long": "Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display.",
+   "cats": [
+    "zmanim-calendar",
+    "shul-luach"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "he"
+   ],
+   "nusach": [
+    "any"
+   ],
+   "features": [],
+   "tags": [
+    "zmanim",
+    "hebrew calendar",
+    "yahrzeit",
+    "minyan",
+    "mikvah",
+    "shul display"
+   ],
+   "added": "2026-11-15",
+   "img": "img/apps/abba-toda-icon.png",
+   "shot": "img/apps/abba-toda.jpg"
+  },
+  {
+   "slug": "amud",
+   "name": "Amud",
+   "by": "Computer Rabbis",
+   "url": "https://amud.page",
+   "short": "A dynamic siddur with zmanim and Torah for everyone.",
+   "long": "Amud is a dynamic siddur with zmanim and Torah for everyone, in English, Hebrew and Yiddish.",
+   "cats": [
+    "zmanim-calendar",
+    "siddur"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "yi"
+   ],
+   "nusach": [
+    "any"
+   ],
+   "features": [],
+   "tags": [
+    "siddur",
+    "zmanim",
+    "torah"
+   ],
+   "added": "2026-11-10"
+  },
+  {
+   "slug": "zman-countdown",
+   "name": "Zman Countdown",
+   "by": "Chaim Silverstone",
+   "url": "https://40daysuccess.com/zman-countdown",
+   "short": "A live countdown to the next zman, with today's zmanim for your location.",
+   "long": "Zman Countdown is a free English-language web app: enable your location, see today's zmanim and a live countdown to the next zman, so you always know how much time you have left for Mincha and more. No signup needed, and you can add it to your phone's home screen. Times are for informational use; for practical halachic guidance, consult your rav.",
+   "cats": [
+    "zmanim-calendar"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "zmanim",
+    "countdown",
+    "mincha",
+    "shkia",
+    "luach"
+   ],
+   "added": "2026-11-03",
+   "img": "img/apps/zman-countdown.jpg"
+  },
+  {
+   "slug": "halachic-times",
+   "name": "Halachic Times",
+   "by": "Moshe Waisberg",
+   "url": "https://play.google.com/store/apps/details?id=net.sf.times",
+   "short": "Halachic prayer times for Android, calculated from your location.",
+   "long": "Halachic Times calculates zmanim based on your location: dawn, earliest tallis and tefillin (misheyakir), sunrise, latest Shema, latest shacharis, midday (chatzos), mincha gedola, afternoon prayers, sunset, nightfall and more, with a compass for davening direction.",
+   "cats": [
+    "zmanim-calendar"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "android"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "yi",
+    "es",
+    "fr",
+    "ru"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "zman",
+    "zmanim",
+    "time",
+    "compass"
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "slug": "hebrew-date-reminders",
+   "name": "Hebrew Date Reminders",
+   "by": "Chaim Silverstone",
+   "url": "https://40daysuccess.com/yahrzeit-reminders/",
+   "short": "Yahrzeit, Hebrew birthday and anniversary reminders by email.",
+   "long": "A free Jewish calendar that keeps your yahrzeits, Hebrew birthdays, wedding anniversaries and bar mitzvahs, with automatic email reminders, Jewish holidays, weekly parsha and printable monthly calendars.",
+   "cats": [
+    "zmanim-calendar"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "printable"
+   ],
+   "tags": [
+    "yahrzeit",
+    "hebrew date",
+    "jewish calendar",
+    "reminders",
+    "bar mitzvah"
+   ],
+   "added": "2026-11-23"
+  },
+  {
+   "slug": "mikvah-calendar",
+   "name": "Mikvah Calendar",
+   "by": "MikvahCalendar.com",
+   "url": "https://www.mikvahcalendar.com",
+   "short": "Rabbinically approved mikvah date calculations with discreet reminders.",
+   "long": "Mikvah Calendar is Rabbinically approved to correctly calculate all important dates and times for Ashkenaz, Sefard, Chabad and Chassidishe customs, with discreet email, phone and SMS reminders and pattern calculation. Recommended by Rabbonim, kallah and chosson teachers worldwide.",
+   "cats": [
+    "mikvah"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Married couples",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "yi",
+    "es",
+    "fr",
+    "ru"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "mikvah",
+    "family",
+    "women",
+    "calendar"
+   ],
+   "added": "2026-11-26"
+  },
+  {
+   "slug": "tzenters",
+   "name": "Tzenters",
+   "by": "Tzenters",
+   "url": "https://tzenters.com",
+   "short": "Find, join and create minyanim anywhere in the world.",
+   "long": "Tzenters helps Yidden find, join and create minyanim anywhere in the world. Discover nearby Shacharis, Mincha and Maariv minyanim, view zmanim, RSVP, track attendance and create pop-up minyanim when needed, with automated reminders, Kaddish notifications and easy WhatsApp sharing. A live location-sharing feature helps users find each other.",
+   "cats": [
+    "shul-minyan"
+   ],
+   "ages": [
+    "g7-8",
+    "hs",
+    "adults"
+   ],
+   "age_label": "Teens & adults",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "minyan",
+    "daven",
+    "shul"
+   ],
+   "added": "2026-11-12"
+  },
+  {
+   "slug": "boca-minyanim",
+   "name": "Boca Minyanim",
+   "by": "Baldinger Apps",
+   "url": "https://boca-minyanim.baldingerapps.com/",
+   "short": "Shul schedules and zmanim for Boca Raton, all in one place.",
+   "long": "A free website that shows shul schedules and zmanim for Boca Raton in one place. Browse minyan times and locations, and filter by Shacharis, Mincha or Maariv. It runs in a web browser and can be saved to the home screen as a web app, with no sign-up. Times come from the shuls and public sources, so please check with your shul before going.",
+   "cats": [
+    "shul-minyan",
+    "regional"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "minyan times",
+    "zmanim",
+    "Boca Raton",
+    "shul schedule",
+    "davening"
+   ],
+   "added": "2026-11-08"
+  },
+  {
+   "slug": "nmb-minyanim",
+   "name": "NMB Minyanim",
+   "by": "Baldinger Apps",
+   "url": "https://nmbminyanim.baldingerapps.com/",
+   "short": "Minyan schedules and zmanim for North Miami Beach in one simple place.",
+   "long": "NMB Minyanim is a free community app with the minyan schedules and zmanim of North Miami Beach in one simple place.",
+   "cats": [
+    "shul-minyan",
+    "regional"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "minyan",
+    "zmanim",
+    "North Miami Beach",
+    "shul schedule"
+   ],
+   "added": "2026-11-23"
+  },
+  {
+   "slug": "next-minyan-queens",
+   "name": "Next Minyan – Queens",
+   "by": "Eli Katz",
+   "url": "https://queens.localminyan.com/",
+   "short": "The next minyan at 130 shuls across Queens, with today's zmanim and directions.",
+   "long": "Next minyan in Queens, NY: Shacharis, Mincha and Maariv at 130 shuls in Kew Gardens Hills, Forest Hills, Rego Park, Flushing and more, with today's zmanim, shkiya-based times and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android.",
+   "cats": [
+    "shul-minyan",
+    "regional"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "minyan",
+    "zmanim",
+    "shacharis",
+    "mincha",
+    "maariv",
+    "Queens"
+   ],
+   "added": "2026-11-05"
+  },
+  {
+   "slug": "next-minyan-far-rockaway",
+   "name": "Next Minyan – Far Rockaway",
+   "by": "Eli Katz",
+   "url": "https://farrockaway.localminyan.com/",
+   "short": "The next minyan at 31 shuls in Far Rockaway, with today's zmanim and directions.",
+   "long": "Next minyan in Far Rockaway, NY: Shacharis, Mincha and Maariv times at 31 shuls, with today's zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android.",
+   "cats": [
+    "shul-minyan",
+    "regional"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "minyan",
+    "zmanim",
+    "shacharis",
+    "mincha",
+    "maariv",
+    "Far Rockaway"
+   ],
+   "added": "2026-11-05"
+  },
+  {
+   "slug": "next-minyan-inwood",
+   "name": "Next Minyan – Inwood",
+   "by": "Eli Katz",
+   "url": "https://localminyan.com/",
+   "short": "The next minyan at every Inwood shul, with today's zmanim and directions.",
+   "long": "Next minyan in Inwood, NY: Shacharis, Mincha and Maariv times at every Inwood shul (14 shuls), with today's zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android.",
+   "cats": [
+    "shul-minyan",
+    "regional"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "minyan",
+    "zmanim",
+    "shacharis",
+    "mincha",
+    "maariv",
+    "Inwood"
+   ],
+   "added": "2026-11-05"
+  },
+  {
+   "slug": "simcha-planner",
+   "name": "Simcha Planner",
+   "by": "Eliezer S. Katz",
+   "url": "https://simcha-planner.pages.dev",
+   "short": "Guests, sleeping arrangements and table seating, sorted.",
+   "long": "Feed in your guest list and the list of neighborhood homes available, and Simcha Planner helps organize and place everyone appropriately. It arranges table seating for Friday night and Shabbos day, including walking guests, and can be used for the wedding itself: upload the entire guest list and work from there.",
+   "cats": [
+    "home-simchas"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "guests",
+    "sleeping arrangements",
+    "simcha",
+    "shabbos",
+    "seating"
+   ],
+   "added": "2026-11-22"
+  },
+  {
+   "slug": "monsey-market",
+   "name": "Monsey Market",
+   "by": "Computer Rabbis",
+   "url": "https://monsey.market",
+   "short": "Grocery and gas prices for shoppers in the Monsey area.",
+   "long": "Monsey Market provides grocery and gas prices for everyone shopping in the Monsey area.",
+   "cats": [
+    "shopping",
+    "regional"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "android",
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "shopping",
+    "prices",
+    "Monsey",
+    "groceries",
+    "gas"
+   ],
+   "added": "2026-11-10"
+  },
+  {
+   "slug": "lessondj",
+   "name": "LessonDJ",
+   "by": "Yehoshua Sherrf",
+   "url": "https://www.lessondj.com",
+   "short": "School management software with automations and AI-assisted tools for teachers and admins.",
+   "long": "LessonDJ is a complete school management software for K-12, with many automations and AI-assisted tools inside for admins and teachers: lesson planning, attendance and more.",
+   "cats": [
+    "teacher-tools",
+    "work-school-office"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "Teachers, K-12",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "lesson",
+    "planning",
+    "attendance",
+    "teaching",
+    "school"
+   ],
+   "added": "2026-11-08"
+  },
+  {
+   "slug": "avocadoclass",
+   "name": "AvocadoClass",
+   "by": "Yehuda Segal",
+   "url": "https://avocadoclass.com",
+   "short": "An all-in-one classroom app made by two yeshiva middle school teachers.",
+   "long": "AvocadoClass is an all-in-one classroom app for teachers in grades 4 to 12, especially Judaic studies. In one place you can take attendance from a seating chart, track behavior, call on students and record who knew it, give tests, quizzes and quick check-ins, and keep all your grades. Especially helpful for teachers with ADHD and anyone juggling many things at once.",
+   "cats": [
+    "teacher-tools"
+   ],
+   "ages": [
+    "g4-6",
+    "g7-8",
+    "hs"
+   ],
+   "age_label": "Grades 4-12",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "attendance",
+    "grading",
+    "classroom management",
+    "hall pass",
+    "teacher tools"
+   ],
+   "added": "2026-11-06"
+  },
+  {
+   "slug": "kriah-spot",
+   "name": "The Kriah Spot",
+   "by": "The Kriah Spot",
+   "url": "https://thekriahspot.com/",
+   "short": "Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading.",
+   "long": "The Kriah Spot helps children and adults build accurate, fluent and confident Hebrew reading. Created for schools, rabbeim, moros, tutors and families, it brings together animated kriah lessons, a 30-minute rules refresher, practical workbooks and Fluency Films for focused reading practice. Free tools include a kriah rules sheet and a reading timer.",
+   "cats": [
+    "hebrew-reading"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "kriah review",
+    "accuracy",
+    "fluency",
+    "aleph beis"
+   ],
+   "added": "2026-11-06"
+  },
+  {
+   "slug": "milon-notebook",
+   "name": "Milon Notebook",
+   "by": "Malka Berlin",
+   "url": "https://milonnotebook.shop/",
+   "short": "Printable Hebrew learning booklets and a workbook builder for teachers.",
+   "long": "Milon Notebook makes printable Hebrew learning booklets: kriah and fluency homework, shape blending, Chumash and Gemara vocabulary, dikduk, and a Workbook Builder that makes a full packet in minutes: matching, fill-ins, puzzles, pictures and an answer key, all in clear Hebrew. Made by a teacher, for morahs, rebbeim, tutors, resource room teachers and parents, from kids just starting aleph-beis up to 8th grade.",
+   "cats": [
+    "hebrew-reading",
+    "teacher-tools"
+   ],
+   "ages": [
+    "preschool",
+    "g1-3",
+    "g4-6",
+    "g7-8"
+   ],
+   "age_label": "Aleph-beis to 8th grade",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [
+    "printable",
+    "kids-safe",
+    "offline"
+   ],
+   "tags": [
+    "kriyah",
+    "milim",
+    "dikduk",
+    "packets",
+    "ivrit"
+   ],
+   "added": "2026-11-04"
+  },
+  {
+   "slug": "crazy-kriah",
+   "name": "Crazy Kriah",
+   "by": "Phoenix Hebrew Academy",
+   "url": "https://www.crazykriah.com",
+   "short": "A school kriah challenge program that builds independent Hebrew reading.",
+   "long": "Classes that join Crazy Kriah strengthen their Hebrew reading through challenges, goals and group support that empower independent kriah. For grades 2-8.",
+   "cats": [
+    "hebrew-reading"
+   ],
+   "ages": [
+    "g1-3",
+    "g4-6",
+    "g7-8"
+   ],
+   "age_label": "Grades 2-8",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "kriah",
+    "kriyah",
+    "hebrew",
+    "reading"
+   ],
+   "added": "2026-10-20"
+  },
+  {
+   "slug": "mamash",
+   "name": "Mamash",
+   "by": "Yisroel Pollock",
+   "url": "https://mamash.elyonah.com",
+   "short": "A full Hebrew-English word processor in your browser that opens DavkaWriter files.",
+   "long": "Mamash is a full Hebrew-English word processor that runs right in your browser, made for teachers. It opens your DavkaWriter files and lets you keep working on them: easy Hebrew typing with nekudos, the Hebrew fonts you're used to, and saving as Word, PDF or Google Docs files, to your computer or Google Drive. You can also build new worksheets from scratch, including word searches, crosswords and lined pages.",
+   "cats": [
+    "tools-hebrew"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "DavkaWriter",
+    "word processor",
+    "Hebrew/English",
+    "worksheets"
+   ],
+   "added": "2026-11-07"
+  },
+  {
+   "slug": "shalev",
+   "name": "Shalev",
+   "by": "Chaim Silverstone",
+   "url": "https://40daysuccess.com/shalev",
+   "short": "Talk things through with Torah-grounded AI guidance, by text or voice.",
+   "long": "Shalev is an AI web app for talking things through, with Torah-grounded guidance and practical thinking to help find a manageable next step. Text and voice, with sources from Sefaria. Free to try, with an optional paid Plus plan. It's not therapy and doesn't replace professional help.",
+   "cats": [
+    "tools-ai"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "ai",
+    "torah",
+    "guidance",
+    "support",
+    "chat"
+   ],
+   "added": "2026-11-04",
+   "img": "img/apps/shalev.jpg"
+  },
+  {
+   "slug": "shav-el-hashem",
+   "name": "Shav El Hashem (שב אל ה׳)",
+   "by": "Tsila Rubin",
+   "url": "https://shiv-el-ha-maasef.lovable.app",
+   "short": "A free Hebrew teshuva companion, guided by the Rambam's four steps.",
+   "long": "A free Hebrew teshuva companion for Jews beginning or strengthening their return to Hashem. It guides users through the Rambam's four steps of teshuva: structured self-reflection, vidui, regret and commitment for the future, with practical articles and prayers on the companion website. Works on mobile and desktop, with no ads and no sign-up.",
+   "cats": [
+    "torah-study"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows",
+    "mac"
+   ],
+   "langs": [
+    "he"
+   ],
+   "nusach": [],
+   "features": [
+    "no-ads",
+    "no-signup"
+   ],
+   "tags": [
+    "teshuva",
+    "Rambam",
+    "vidui",
+    "cheshbon hanefesh"
+   ],
+   "added": "2026-11-09",
+   "img": "img/apps/shav-el-hashem-icon.png",
+   "shot": "img/apps/shav-el-hashem.jpg"
+  },
+  {
+   "slug": "arye-land",
+   "name": "Arye Land",
+   "by": "Niki-Touch Group",
+   "url": "https://aryeland.com",
+   "short": "A kosher games and stories app for Jewish children ages 3 to 11.",
+   "long": "Arye Land has over 50 educational games (alef-beis, brochos, Yomim Tovim, logic, memory, puzzles and more) with more than 20,000 levels, plus illustrated stories read aloud by a storyteller: the weekly parsha with a quiz and a message, the Yomim Tovim, and stories of our Sages. Available in English, Hebrew and French. No ads and no sign-up; a parent gate protects purchases and settings. Free to download with free games and a free story; a subscription unlocks everything.",
+   "cats": [
+    "games-puzzles"
+   ],
+   "ages": [
+    "preschool",
+    "g1-3",
+    "g4-6"
+   ],
+   "age_label": "Ages 3-11",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "fr"
+   ],
+   "nusach": [],
+   "features": [
+    "offline",
+    "no-ads",
+    "no-signup",
+    "kids-safe",
+    "printable"
+   ],
+   "tags": [
+    "kids games",
+    "alef-beis",
+    "parsha",
+    "Jewish stories",
+    "educational"
+   ],
+   "added": "2026-11-24"
+  },
+  {
+   "slug": "bereshit-play",
+   "name": "Bereshit Play",
+   "by": "Bereshit Press",
+   "url": "https://bereshitpress.com/play/",
+   "short": "Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play.",
+   "long": "Bereshit Play is a free collection of Jewish learning games for kids and families: Mishnah, parsha and holiday games that teach while they play, from Bereshit Press, the Living Torah Library. No ads; kosher-filtered and safe for kids.",
+   "cats": [
+    "games-puzzles"
+   ],
+   "ages": [
+    "g1-3",
+    "g4-6",
+    "g7-8",
+    "hs"
+   ],
+   "age_label": "Elementary & up",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [
+    "no-ads",
+    "kids-safe"
+   ],
+   "tags": [
+    "Jewish games",
+    "kids learning",
+    "Mishnah",
+    "parsha",
+    "Jewish education"
+   ],
+   "added": "2026-11-25"
+  },
+  {
+   "slug": "living-torah-library",
+   "name": "The Living Torah Library",
+   "by": "Bereshit Press",
+   "url": "https://bereshitpress.com/",
+   "short": "Torah texts explained in Hebrew and English, with a picture for every teaching.",
+   "long": "The Living Torah Library is an illustrated elucidation app: Torah texts explained in Hebrew and English, with a checked picture for every teaching. Over 3,100 illustrations are live across the Mishnah library; illustrated Chumash and Halacha (Mishnah Berurah) are in preparation. Built for rebbes, teachers and learners; opens as an app in any web browser, no download needed.",
+   "cats": [
+    "torah-study"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "web"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [
+    "printable"
+   ],
+   "tags": [
+    "Mishnah",
+    "Torah learning",
+    "elucidation",
+    "Jewish education",
+    "illustrated"
+   ],
+   "added": "2026-11-25"
+  },
+  {
+   "slug": "bible-contest",
+   "name": "Bible Contest – Tanakh Quiz",
+   "by": "Elad Finish",
+   "url": "https://biblecontest.web.app/",
+   "short": "Learn and test your Tanakh knowledge for the Chidon HaTanach.",
+   "long": "Bible Contest – Tanakh Quiz is a free app for the Jewish Bible Contest (Chidon HaTanach). Identify the book, chapter or weekly portion of random verses; complete verses and whole chapters from memory; answer multiple-choice and open questions; play Bible matching and crossword games; and browse the Torah, Prophets and Writings with vowels. For teens and adults preparing for the Bible Contest, families, educators and shuls.",
+   "cats": [
+    "chumash-navi",
+    "kids-quizzes"
+   ],
+   "ages": [
+    "g7-8",
+    "hs",
+    "adults"
+   ],
+   "age_label": "Teens & adults",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "windows"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "es",
+    "fr",
+    "ru"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "tanakh",
+    "bible contest",
+    "chidon hatanach",
+    "bible quiz",
+    "parsha"
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "slug": "real-clear-daf",
+   "name": "Real Clear Daf",
+   "by": "Real Clear Daf",
+   "url": "https://realcleardaf.com",
+   "short": "Clear, step-by-step English audio shiurim for Daf Yomi, Yerushalmi and Mishnah.",
+   "long": "Real Clear Daf makes Torah learning clear, engaging and accessible to everyone, with step-by-step audio shiurim by Rabbi Shmuel Wise. Explore Daf Yomi (Talmud Bavli), Yerushalmi Yomi and daily Mishnah learning through a growing collection of shiurim, whether at home, during your commute, or on the go.",
+   "cats": [
+    "torah-study"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web",
+    "mac"
+   ],
+   "langs": [
+    "en"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "Daf Yomi",
+    "Gemara",
+    "Yerushalmi",
+    "Mishnayos",
+    "Torah learning",
+    "shiurim"
+   ],
+   "added": "2026-11-30"
+  },
+  {
+   "slug": "ez-maaser",
+   "name": "EZ-Maaser",
+   "by": "Talicom",
+   "url": "https://ez-maaser.com/",
+   "short": "A free app that tracks income, donations and expenses so your maaser is exact.",
+   "long": "EZ-Maaser is a free mobile app for Android and iPhone that makes it easy to track your income, donations and relevant expenses, so you can make sure you are consistently giving exactly 10% (or 20%) of your income to tzedakah. In English, Hebrew and Russian.",
+   "cats": [
+    "shul-tzedakah"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Adults",
+   "platforms": [
+    "ios",
+    "android"
+   ],
+   "langs": [
+    "en",
+    "he",
+    "ru"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "maaser",
+    "meiser",
+    "tzedakah",
+    "charity"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "slug": "sefirat-haomer",
+   "name": "ספירת העומר השלם (Sefiras HaOmer)",
+   "by": "Shai Alkoby",
+   "url": "https://play.google.com/store/apps/details?id=com.alkobyshai.sefirathaomer",
+   "short": "A complete Hebrew Sefiras HaOmer app.",
+   "long": "A complete Hebrew Sefiras HaOmer app for iPhone, Android and the web.",
+   "cats": [
+    "brachos"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "he"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "sefirat haomer",
+    "omer"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "slug": "hatashatz-sheli",
+   "name": "התשחץ שלי (My Crossword)",
+   "by": "Shai Alkoby",
+   "url": "https://play.google.com/store/apps/details?id=com.alkobyshai.crosswordsheb",
+   "short": "Hebrew word games: crosswords, daily quizzes, logic quizzes and more.",
+   "long": "A Hebrew word games app including crosswords, daily quizzes, logical quizzes and more.",
+   "cats": [
+    "games-puzzles"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "he"
+   ],
+   "nusach": [],
+   "features": [],
+   "tags": [
+    "puzzle",
+    "game",
+    "crossword",
+    "Hebrew"
+   ],
+   "added": "2026-12-01"
+  },
+  {
+   "slug": "tefilat-haderech",
+   "name": "Automatic Tefilat Haderech",
+   "by": "Danielle Honigstein",
+   "url": "https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech",
+   "short": "Recites the traveler's prayer for you at the time you set.",
+   "long": "The app recites Tefilat HaDerech (the traveler's prayer) at the time you specify, in a man's voice or a woman's voice, returning today or not returning today. You can also upload your own recording. Default nusach is Ashkenaz, and you can record whatever nusach you want. Made for people driving alone who want to recite the prayer after leaving town limits without stopping.",
+   "cats": [
+    "tehillim-special"
+   ],
+   "ages": [
+    "adults"
+   ],
+   "age_label": "Drivers",
+   "platforms": [
+    "android"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [
+    "ashkenaz"
+   ],
+   "features": [],
+   "tags": [
+    "tefilat haderech",
+    "travelers prayer",
+    "travel",
+    "automatic",
+    "prayer"
+   ],
+   "added": "2026-12-02"
+  },
+  {
+   "slug": "zerizut",
+   "name": "Zerizut",
+   "by": "Hankified LLC",
+   "url": "https://zerizut.com/",
+   "short": "Build a daily Jewish practice: pick mitzvot and habits, check in at your pace, with zmanim and Shabbat-aware reminders.",
+   "long": "Zerizut helps you build a steady daily Jewish practice with enthusiasm, not guilt. Choose from a library of hundreds of mitzvot and habits, tefillah, Torah learning, gratitude, chesed, tzedakah, or add your own, then check in at your pace and grow streaks with gentle motivation you control. Local zmanim keep reminders Shabbat-aware. Free, no account, and your practice data stays on your device. On iPhone, iPad, Android, and the web, in English (Hebrew on iOS).",
+   "cats": [
+    "zmanim-calendar",
+    "work-productivity"
+   ],
+   "ages": [
+    "all"
+   ],
+   "age_label": "All ages",
+   "platforms": [
+    "ios",
+    "android",
+    "web"
+   ],
+   "langs": [
+    "en",
+    "he"
+   ],
+   "nusach": [],
+   "features": [
+    "no-signup"
+   ],
+   "tags": [
+    "habits",
+    "mitzvot",
+    "streaks",
+    "zmanim",
+    "reminders",
+    "tefillah",
+    "chesed",
+    "tzedakah"
+   ],
+   "added": "2026-12-02"
+  }
+ ]
 }
