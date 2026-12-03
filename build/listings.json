@@ -315,7 +315,8 @@
     "lessons"
    ],
    "added": "2026-12-01",
-   "featured": true
+   "featured": true,
+   "img": "img/apps/jigzi.png"
   },
   {
    "slug": "anydo",
@@ -392,7 +393,7 @@
    ],
    "added": "2026-11-23",
    "featured": true,
-   "img": "img/apps/puzzlepacket.jpg"
+   "img": "img/apps/puzzlepacket.png"
   },
   {
    "slug": "click613",
@@ -426,7 +427,8 @@
     "kosher directory"
    ],
    "added": "2026-11-24",
-   "featured": true
+   "featured": true,
+   "img": "img/apps/click613.png"
   },
   {
    "slug": "siddur-one",
@@ -508,7 +510,8 @@
     "tehillim",
     "parsha"
    ],
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "img": "img/apps/shavua-tov.png"
   },
   {
    "slug": "abba-toda",
@@ -548,7 +551,7 @@
     "shul display"
    ],
    "added": "2026-11-15",
-   "img": "img/apps/abba-toda-icon.png",
+   "img": "img/apps/abba-toda.png",
    "shot": "img/apps/abba-toda.jpg"
   },
   {
@@ -587,7 +590,8 @@
     "zmanim",
     "torah"
    ],
-   "added": "2026-11-10"
+   "added": "2026-11-10",
+   "img": "img/apps/amud.png"
   },
   {
    "slug": "zman-countdown",
@@ -656,7 +660,8 @@
     "time",
     "compass"
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "img": "img/apps/halachic-times.png"
   },
   {
    "slug": "hebrew-date-reminders",
@@ -762,7 +767,8 @@
     "daven",
     "shul"
    ],
-   "added": "2026-11-12"
+   "added": "2026-11-12",
+   "img": "img/apps/tzenters.png"
   },
   {
    "slug": "boca-minyanim",
@@ -796,7 +802,8 @@
     "shul schedule",
     "davening"
    ],
-   "added": "2026-11-08"
+   "added": "2026-11-08",
+   "img": "img/apps/boca-minyanim.png"
   },
   {
    "slug": "nmb-minyanim",
@@ -829,7 +836,8 @@
     "North Miami Beach",
     "shul schedule"
    ],
-   "added": "2026-11-23"
+   "added": "2026-11-23",
+   "img": "img/apps/nmb-minyanim.png"
   },
   {
    "slug": "next-minyan-queens",
@@ -866,7 +874,8 @@
     "maariv",
     "Queens"
    ],
-   "added": "2026-11-05"
+   "added": "2026-11-05",
+   "img": "img/apps/next-minyan-queens.png"
   },
   {
    "slug": "next-minyan-far-rockaway",
@@ -903,7 +912,8 @@
     "maariv",
     "Far Rockaway"
    ],
-   "added": "2026-11-05"
+   "added": "2026-11-05",
+   "img": "img/apps/next-minyan-far-rockaway.png"
   },
   {
    "slug": "next-minyan-inwood",
@@ -940,7 +950,8 @@
     "maariv",
     "Inwood"
    ],
-   "added": "2026-11-05"
+   "added": "2026-11-05",
+   "img": "img/apps/next-minyan-inwood.png"
   },
   {
    "slug": "simcha-planner",
@@ -1004,7 +1015,8 @@
     "groceries",
     "gas"
    ],
-   "added": "2026-11-10"
+   "added": "2026-11-10",
+   "img": "img/apps/monsey-market.png"
   },
   {
    "slug": "lessondj",
@@ -1041,7 +1053,8 @@
     "teaching",
     "school"
    ],
-   "added": "2026-11-08"
+   "added": "2026-11-08",
+   "img": "img/apps/lessondj.png"
   },
   {
    "slug": "avocadoclass",
@@ -1112,7 +1125,8 @@
     "fluency",
     "aleph beis"
    ],
-   "added": "2026-11-06"
+   "added": "2026-11-06",
+   "img": "img/apps/kriah-spot.png"
   },
   {
    "slug": "milon-notebook",
@@ -1152,7 +1166,8 @@
     "packets",
     "ivrit"
    ],
-   "added": "2026-11-04"
+   "added": "2026-11-04",
+   "img": "img/apps/milon-notebook.png"
   },
   {
    "slug": "crazy-kriah",
@@ -1189,7 +1204,8 @@
     "hebrew",
     "reading"
    ],
-   "added": "2026-10-20"
+   "added": "2026-10-20",
+   "img": "img/apps/crazy-kriah.png"
   },
   {
    "slug": "mamash",
@@ -1224,7 +1240,8 @@
     "Hebrew/English",
     "worksheets"
    ],
-   "added": "2026-11-07"
+   "added": "2026-11-07",
+   "img": "img/apps/mamash.png"
   },
   {
    "slug": "shalev",
@@ -1294,7 +1311,7 @@
     "cheshbon hanefesh"
    ],
    "added": "2026-11-09",
-   "img": "img/apps/shav-el-hashem-icon.png",
+   "img": "img/apps/shav-el-hashem.png",
    "shot": "img/apps/shav-el-hashem.jpg"
   },
   {
@@ -1375,7 +1392,8 @@
     "parsha",
     "Jewish education"
    ],
-   "added": "2026-11-25"
+   "added": "2026-11-25",
+   "img": "img/apps/bereshit-play.png"
   },
   {
    "slug": "living-torah-library",
@@ -1409,7 +1427,8 @@
     "Jewish education",
     "illustrated"
    ],
-   "added": "2026-11-25"
+   "added": "2026-11-25",
+   "img": "img/apps/living-torah-library.png"
   },
   {
    "slug": "bible-contest",
@@ -1450,7 +1469,8 @@
     "bible quiz",
     "parsha"
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "img": "img/apps/bible-contest.png"
   },
   {
    "slug": "real-clear-daf",
@@ -1485,7 +1505,8 @@
     "Torah learning",
     "shiurim"
    ],
-   "added": "2026-11-30"
+   "added": "2026-11-30",
+   "img": "img/apps/real-clear-daf.png"
   },
   {
    "slug": "ez-maaser",
@@ -1548,7 +1569,8 @@
     "sefirat haomer",
     "omer"
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "img": "img/apps/sefirat-haomer.png"
   },
   {
    "slug": "hatashatz-sheli",
@@ -1580,7 +1602,8 @@
     "crossword",
     "Hebrew"
    ],
-   "added": "2026-12-01"
+   "added": "2026-12-01",
+   "img": "img/apps/hatashatz-sheli.png"
   },
   {
    "slug": "tefilat-haderech",
@@ -1614,7 +1637,8 @@
     "automatic",
     "prayer"
    ],
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "img": "img/apps/tefilat-haderech.png"
   },
   {
    "slug": "zerizut",
@@ -1654,7 +1678,8 @@
     "chesed",
     "tzedakah"
    ],
-   "added": "2026-12-02"
+   "added": "2026-12-02",
+   "img": "img/apps/zerizut.png"
   }
  ]
 }

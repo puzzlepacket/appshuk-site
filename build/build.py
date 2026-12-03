@@ -351,6 +351,34 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
 @media(max-width:700px){h1{font-size:50px}.hero.slim h1{font-size:34px}}
 .doors a{border-top-width:8px}
 .doors .door-name{font-size:23px}
+/* ---- scale mix: wider layout + bolder type (desktop only, phone untouched) ---- */
+@media(min-width:1000px){
+.head,.hero-in,.main-in{max-width:1280px}
+body{font-size:19px}
+h1{font-size:96px;max-width:8em}
+.sub{font-size:21px;max-width:44em}
+.search{max-width:800px}
+.search input{padding:20px 22px;font-size:21px}
+.sect{margin-bottom:88px}
+.sect-h h2{font-size:46px}
+.doors{gap:20px}
+.doors a{padding:28px 30px;border-radius:22px}
+.doors .door-name{font-size:28px}
+.doors .door-n{font-size:14.5px;padding:4px 13px}
+.doors p{font-size:18.5px;margin-top:8px}
+.feat{gap:20px}
+.fcard{padding:32px;gap:18px;border-radius:22px}
+.fcard h3{font-size:27px}
+.fcard p{font-size:19px}
+.fcard .ico{width:76px;height:76px;border-radius:20px}
+.rows{gap:12px}
+.row a{padding:18px 22px;grid-template-columns:72px minmax(0,1fr) auto;border-radius:20px;gap:0 18px}
+.as-grid .row a{grid-template-columns:72px minmax(0,1fr)}
+.row .ico{width:72px;height:72px;border-radius:18px}
+.row-title{font-size:21px}
+.row-by{font-size:16px}
+.row-short{font-size:17px}
+}
 """ % {'r': root}
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
@@ -392,7 +420,7 @@ def foot(root):
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
       <button type="submit">Sign up</button>
     </form>
-    <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p>
+    <p class="signup-note">A short weekly email with what's new in the shuk. No spam, unsubscribe anytime.</p>
     <p class="signup-msg" role="status" hidden></p>
   </div>
   <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a></nav>
@@ -521,6 +549,18 @@ def build_home():
             f'<span class="row-top">{ico_html(a, root)}<span><h3>{esc(a["name"])}</h3>'
             f'<span class="chip">{esc(first_sub["n"])}</span></span></span>'
             f'<p>{esc(a["short"])}</p></a>')
+    new = sorted(APPS, key=lambda a: a.get('added', ''), reverse=True)[:6]
+    new_html = []
+    for a in new:
+        first_sub = SUB[a['cats'][0]]
+        door = next(d for d in DOORS if d['s'] == first_sub['d'])
+        new_html.append(
+            f'<li class="row" style="--c:{door["c"]};--t:{door["t"]}"><a href="apps/{a["slug"]}/">'
+            f'{ico_html(a, root)}'
+            f'<span class="row-main"><span class="row-title">{esc(a["name"])}</span>'
+            f'<span class="row-by">by {esc(a["by"])}</span>'
+            f'<span class="row-short">{esc(a["short"])}</span></span>'
+            f'<span class="row-chips"><span class="chip chip-age">{esc(a["age_label"])}</span></span></a></li>')
     none = empty_state('No apps here yet.').replace('{root}', root)
     body = f'''{head('AppShuk · Jewish apps. One shuk.', 'AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.', root)}
 <body data-root="{root}">
@@ -543,6 +583,10 @@ def build_home():
   <section class="sect" aria-labelledby="h-feat">
     <div class="sect-h"><h2 id="h-feat">Featured</h2></div>
     <div class="feat">{''.join(feat_html)}</div>
+  </section>
+  <section class="sect" aria-labelledby="h-new">
+    <div class="sect-h"><h2 id="h-new">Just added</h2></div>
+    <div class="as-grid"><ul class="rows">{''.join(new_html)}</ul></div>
   </section>
   <section class="sect" aria-labelledby="h-all">
     <div class="sect-h"><h2 id="h-all">All apps</h2></div>

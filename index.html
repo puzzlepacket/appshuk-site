@@ -301,6 +301,34 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
 @media(max-width:700px){h1{font-size:50px}.hero.slim h1{font-size:34px}}
 .doors a{border-top-width:8px}
 .doors .door-name{font-size:23px}
+/* ---- scale mix: wider layout + bolder type (desktop only, phone untouched) ---- */
+@media(min-width:1000px){
+.head,.hero-in,.main-in{max-width:1280px}
+body{font-size:19px}
+h1{font-size:96px;max-width:8em}
+.sub{font-size:21px;max-width:44em}
+.search{max-width:800px}
+.search input{padding:20px 22px;font-size:21px}
+.sect{margin-bottom:88px}
+.sect-h h2{font-size:46px}
+.doors{gap:20px}
+.doors a{padding:28px 30px;border-radius:22px}
+.doors .door-name{font-size:28px}
+.doors .door-n{font-size:14.5px;padding:4px 13px}
+.doors p{font-size:18.5px;margin-top:8px}
+.feat{gap:20px}
+.fcard{padding:32px;gap:18px;border-radius:22px}
+.fcard h3{font-size:27px}
+.fcard p{font-size:19px}
+.fcard .ico{width:76px;height:76px;border-radius:20px}
+.rows{gap:12px}
+.row a{padding:18px 22px;grid-template-columns:72px minmax(0,1fr) auto;border-radius:20px;gap:0 18px}
+.as-grid .row a{grid-template-columns:72px minmax(0,1fr)}
+.row .ico{width:72px;height:72px;border-radius:18px}
+.row-title{font-size:21px}
+.row-by{font-size:16px}
+.row-short{font-size:17px}
+}
 </style>
 <script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -331,7 +359,11 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
   </section>
   <section class="sect" aria-labelledby="h-feat">
     <div class="sect-h"><h2 id="h-feat">Featured</h2></div>
-    <div class="feat"><a class="fcard" href="apps/jigzi/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">J</span></span><span><h3>Jigzi</h3><span class="chip">Teacher Tools</span></span></span><p>Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</p></a><a class="fcard" href="apps/anydo/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">A</span></span><span><h3>Any.do</h3><span class="chip">Productivity</span></span></span><p>To-do list, calendar and planner in one app, with shared boards for teams.</p></a><a class="fcard" href="apps/puzzlepacket/"><span class="row-top"><span class="ico"><img src="img/apps/puzzlepacket.jpg" alt="" width="56" height="56" loading="lazy"></span><span><h3>PuzzlePacket</h3><span class="chip">Teacher Tools</span></span></span><p>One word list becomes printable puzzles, online games, and class games.</p></a><a class="fcard" href="apps/click613/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">C</span></span><span><h3>Click613</h3><span class="chip">Zmanim &amp; Calendar</span></span></span><p>A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</p></a></div>
+    <div class="feat"><a class="fcard" href="apps/jigzi/"><span class="row-top"><span class="ico"><img src="img/apps/jigzi.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Jigzi</h3><span class="chip">Teacher Tools</span></span></span><p>Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</p></a><a class="fcard" href="apps/anydo/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">A</span></span><span><h3>Any.do</h3><span class="chip">Productivity</span></span></span><p>To-do list, calendar and planner in one app, with shared boards for teams.</p></a><a class="fcard" href="apps/puzzlepacket/"><span class="row-top"><span class="ico"><img src="img/apps/puzzlepacket.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>PuzzlePacket</h3><span class="chip">Teacher Tools</span></span></span><p>One word list becomes printable puzzles, online games, and class games.</p></a><a class="fcard" href="apps/click613/"><span class="row-top"><span class="ico"><img src="img/apps/click613.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Click613</h3><span class="chip">Zmanim &amp; Calendar</span></span></span><p>A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</p></a></div>
+  </section>
+  <section class="sect" aria-labelledby="h-new">
+    <div class="sect-h"><h2 id="h-new">Just added</h2></div>
+    <div class="as-grid"><ul class="rows"><li class="row" style="--c:#7C3AED;--t:#F1E8FD"><a href="apps/shavua-tov/"><span class="ico"><img src="img/apps/shavua-tov.png" alt="" width="56" height="56" loading="lazy"></span><span class="row-main"><span class="row-title">Shavua Tov: Siddur &amp; Calendar</span><span class="row-by">by Valorem Apps</span><span class="row-short">Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</span></span><span class="row-chips"><span class="chip chip-age">All ages</span></span></a></li><li class="row" style="--c:#7C3AED;--t:#F1E8FD"><a href="apps/tefilat-haderech/"><span class="ico"><img src="img/apps/tefilat-haderech.png" alt="" width="56" height="56" loading="lazy"></span><span class="row-main"><span class="row-title">Automatic Tefilat Haderech</span><span class="row-by">by Danielle Honigstein</span><span class="row-short">Recites the traveler&#x27;s prayer for you at the time you set.</span></span><span class="row-chips"><span class="chip chip-age">Drivers</span></span></a></li><li class="row" style="--c:#B8860B;--t:#FEF3D0"><a href="apps/zerizut/"><span class="ico"><img src="img/apps/zerizut.png" alt="" width="56" height="56" loading="lazy"></span><span class="row-main"><span class="row-title">Zerizut</span><span class="row-by">by Hankified LLC</span><span class="row-short">Build a daily Jewish practice: pick mitzvot and habits, check in at your pace, with zmanim and Shabbat-aware reminders.</span></span><span class="row-chips"><span class="chip chip-age">All ages</span></span></a></li><li class="row" style="--c:#0E9590;--t:#DCF5F2"><a href="apps/jigzi/"><span class="ico"><img src="img/apps/jigzi.png" alt="" width="56" height="56" loading="lazy"></span><span class="row-main"><span class="row-title">Jigzi</span><span class="row-by">by Jewish Interactive</span><span class="row-short">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</span></span><span class="row-chips"><span class="chip chip-age">K-5</span></span></a></li><li class="row" style="--c:#3D6FE0;--t:#E3EBFC"><a href="apps/ez-maaser/"><span class="ico" aria-hidden="true"><span class="ico-letters">E</span></span><span class="row-main"><span class="row-title">EZ-Maaser</span><span class="row-by">by Talicom</span><span class="row-short">A free app that tracks income, donations and expenses so your maaser is exact.</span></span><span class="row-chips"><span class="chip chip-age">Adults</span></span></a></li><li class="row" style="--c:#7C3AED;--t:#F1E8FD"><a href="apps/sefirat-haomer/"><span class="ico"><img src="img/apps/sefirat-haomer.png" alt="" width="56" height="56" loading="lazy"></span><span class="row-main"><span class="row-title">ספירת העומר השלם (Sefiras HaOmer)</span><span class="row-by">by Shai Alkoby</span><span class="row-short">A complete Hebrew Sefiras HaOmer app.</span></span><span class="row-chips"><span class="chip chip-age">All ages</span></span></a></li></ul></div>
   </section>
   <section class="sect" aria-labelledby="h-all">
     <div class="sect-h"><h2 id="h-all">All apps</h2></div>
@@ -474,7 +506,7 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
       <button type="submit">Sign up</button>
     </form>
-    <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p>
+    <p class="signup-note">A short weekly email with what's new in the shuk. No spam, unsubscribe anytime.</p>
     <p class="signup-msg" role="status" hidden></p>
   </div>
   <nav aria-label="Footer"><a href="category/">Categories</a><a href="search/">Search</a><a href="submit/">Submit an app</a><a href="about/">About &amp; contact</a></nav>

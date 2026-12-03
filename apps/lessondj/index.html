@@ -301,6 +301,34 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
 @media(max-width:700px){h1{font-size:50px}.hero.slim h1{font-size:34px}}
 .doors a{border-top-width:8px}
 .doors .door-name{font-size:23px}
+/* ---- scale mix: wider layout + bolder type (desktop only, phone untouched) ---- */
+@media(min-width:1000px){
+.head,.hero-in,.main-in{max-width:1280px}
+body{font-size:19px}
+h1{font-size:96px;max-width:8em}
+.sub{font-size:21px;max-width:44em}
+.search{max-width:800px}
+.search input{padding:20px 22px;font-size:21px}
+.sect{margin-bottom:88px}
+.sect-h h2{font-size:46px}
+.doors{gap:20px}
+.doors a{padding:28px 30px;border-radius:22px}
+.doors .door-name{font-size:28px}
+.doors .door-n{font-size:14.5px;padding:4px 13px}
+.doors p{font-size:18.5px;margin-top:8px}
+.feat{gap:20px}
+.fcard{padding:32px;gap:18px;border-radius:22px}
+.fcard h3{font-size:27px}
+.fcard p{font-size:19px}
+.fcard .ico{width:76px;height:76px;border-radius:20px}
+.rows{gap:12px}
+.row a{padding:18px 22px;grid-template-columns:72px minmax(0,1fr) auto;border-radius:20px;gap:0 18px}
+.as-grid .row a{grid-template-columns:72px minmax(0,1fr)}
+.row .ico{width:72px;height:72px;border-radius:18px}
+.row-title{font-size:21px}
+.row-by{font-size:16px}
+.row-short{font-size:17px}
+}
 </style>
 <script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -314,7 +342,7 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
   </div>
   <div class="crumb"><a href="../../">Home</a> · <a href="../../category/learning/">Learning &amp; Education</a> · <a href="../../category/learning/teacher-tools/">Teacher Tools</a></div>
   <div class="hero-in apphead">
-    <span class="ico" aria-hidden="true"><span class="ico-letters">L</span></span>
+    <span class="ico"><img src="../../img/apps/lessondj.png" alt="" width="56" height="56" loading="lazy"></span>
     <div>
       <h1>LessonDJ</h1>
       <p class="app-by">by Yehoshua Sherrf</p>
@@ -338,7 +366,7 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
       <div class="card"><h2>Something wrong?</h2><p>Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a> and we'll fix it.</p></div>
     </div>
   </div>
-  <section class="sect" aria-labelledby="h-rel"><div class="sect-h"><h2 id="h-rel">More in Teacher Tools</h2><a class="more-link" href="../../category/learning/teacher-tools/">All Teacher Tools</a></div><div class="related"><a class="fcard" href="../../apps/jigzi/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">J</span></span><span><h3>Jigzi</h3><span class="chip">Teacher Tools</span></span></span><p>Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</p></a><a class="fcard" href="../../apps/puzzlepacket/"><span class="row-top"><span class="ico"><img src="../../img/apps/puzzlepacket.jpg" alt="" width="56" height="56" loading="lazy"></span><span><h3>PuzzlePacket</h3><span class="chip">Teacher Tools</span></span></span><p>One word list becomes printable puzzles, online games, and class games.</p></a><a class="fcard" href="../../apps/avocadoclass/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">A</span></span><span><h3>AvocadoClass</h3><span class="chip">Teacher Tools</span></span></span><p>An all-in-one classroom app made by two yeshiva middle school teachers.</p></a><a class="fcard" href="../../apps/milon-notebook/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">MN</span></span><span><h3>Milon Notebook</h3><span class="chip">Hebrew Reading</span></span></span><p>Printable Hebrew learning booklets and a workbook builder for teachers.</p></a></div></section>
+  <section class="sect" aria-labelledby="h-rel"><div class="sect-h"><h2 id="h-rel">More in Teacher Tools</h2><a class="more-link" href="../../category/learning/teacher-tools/">All Teacher Tools</a></div><div class="related"><a class="fcard" href="../../apps/jigzi/"><span class="row-top"><span class="ico"><img src="../../img/apps/jigzi.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Jigzi</h3><span class="chip">Teacher Tools</span></span></span><p>Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</p></a><a class="fcard" href="../../apps/puzzlepacket/"><span class="row-top"><span class="ico"><img src="../../img/apps/puzzlepacket.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>PuzzlePacket</h3><span class="chip">Teacher Tools</span></span></span><p>One word list becomes printable puzzles, online games, and class games.</p></a><a class="fcard" href="../../apps/avocadoclass/"><span class="row-top"><span class="ico" aria-hidden="true"><span class="ico-letters">A</span></span><span><h3>AvocadoClass</h3><span class="chip">Teacher Tools</span></span></span><p>An all-in-one classroom app made by two yeshiva middle school teachers.</p></a><a class="fcard" href="../../apps/milon-notebook/"><span class="row-top"><span class="ico"><img src="../../img/apps/milon-notebook.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Milon Notebook</h3><span class="chip">Hebrew Reading</span></span></span><p>Printable Hebrew learning booklets and a workbook builder for teachers.</p></a></div></section>
 </div></main>
 <footer class="foot">
   <a class="wordmark" href="../../">App<span>Shuk</span></a>
@@ -348,7 +376,7 @@ h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) 
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
       <button type="submit">Sign up</button>
     </form>
-    <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p>
+    <p class="signup-note">A short weekly email with what's new in the shuk. No spam, unsubscribe anytime.</p>
     <p class="signup-msg" role="status" hidden></p>
   </div>
   <nav aria-label="Footer"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../submit/">Submit an app</a><a href="../../about/">About &amp; contact</a></nav>
