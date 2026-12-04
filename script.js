@@ -1,22 +1,3 @@
-// Submit form: builds an email with the author's details and opens their email app.
-(function () {
-  var form = document.getElementById('submit-form');
-  if (!form) return;
-  form.addEventListener('submit', function (e) {
-    if (!form.checkValidity()) return;
-    e.preventDefault();
-    var fd = new FormData(form);
-    var lines = [];
-    var seen = {};
-    fd.forEach(function (v, k) { if (!String(v).trim()) return; if (seen[k] != null) { lines[seen[k]] += ', ' + v; return; } seen[k] = lines.length; lines.push(k + ': ' + v); });
-    var subject = 'App submission: ' + (fd.get('App name') || '');
-    var cc = form.getAttribute('data-cc'); // Bin's own inbox gets a copy of every submission
-    var href = 'mailto:' + form.getAttribute('data-to') + '?' + (cc ? 'cc=' + encodeURIComponent(cc) + '&' : '') + 'subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Sent from the AppShuk submission form)');
-    window.location.href = href;
-  });
-})();
-
 // Submit form: a "Submit it" link from an empty category arrives as ?c=<category> and preselects it.
 (function () {
   var sel = document.getElementById('f-cat');
