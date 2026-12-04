@@ -325,7 +325,7 @@ details.more .more-in{padding:6px 28px 26px}
     var btn = form.querySelector('[type="submit"]'), label = btn.textContent, done = false;
     btn.disabled = true; btn.textContent = 'Sending…';
     var data = payload(), old = document.getElementById('send-help'); if (old) old.remove();
-    function end(ok) { if (done) return; done = true; btn.disabled = false; btn.textContent = label; if (ok) showThanks({ app: data['App name'], email: data.Email }); else showFail(); }
+    function end(ok) { if (done) return; done = true; btn.disabled = false; btn.textContent = label; if (ok) { try { fetch('https://appshuk-autoreply.puzzlepacket.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: data.Email, app: data['App name'] }), keepalive: true }).catch(function () {}); } catch (e) {} showThanks({ app: data['App name'], email: data.Email }); } else showFail(); }
     var ctl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); end(false); }, 20000);
     try {
