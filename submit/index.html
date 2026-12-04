@@ -130,7 +130,7 @@ details.more .more-in{padding:6px 28px 26px}
 <main id="main" class="main">
 <div class="main-in">
 <div>
-<form class="form" id="submit-form" action="mailto:info@theappshuk.com" method="post" enctype="text/plain" data-to="info@theappshuk.com">
+<form class="form" id="submit-form" action="https://formspree.io/f/xoedondd" method="post" data-to="info@theappshuk.com">
 
   <section class="step" aria-labelledby="s1">
     <div class="step-h"><span class="step-n">1</span><div><h2 id="s1">The basics</h2><p>Who you are and where we can find your app.</p></div></div>
@@ -321,7 +321,7 @@ details.more .more-in{padding:6px 28px 26px}
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); check(); if (link.checkValidity()) fix();
-    if (!form.checkValidity()) { if (form.reportValidity) form.reportValidity(); return; }
+    if (!form.checkValidity()) { var bad = form.querySelector(':invalid'); if (bad) { var dt = bad.closest('details'); if (dt) dt.open = true; try { bad.scrollIntoView({ block: 'center' }); } catch (e) {} try { bad.focus({ preventScroll: true }); } catch (e) {} } if (form.reportValidity) form.reportValidity(); return; }
     var btn = form.querySelector('[type="submit"]'), label = btn.textContent, done = false;
     btn.disabled = true; btn.textContent = 'Sending…';
     var data = payload(), old = document.getElementById('send-help'); if (old) old.remove();
