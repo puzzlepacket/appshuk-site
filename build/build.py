@@ -423,7 +423,7 @@ def foot(root):
     <p class="signup-note">A short weekly email with what's new in the shuk. No spam, unsubscribe anytime.</p>
     <p class="signup-msg" role="status" hidden></p>
   </div>
-  <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a></nav>
+  <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a><a href="{root}privacy/">Privacy</a></nav>
   <p>Apps made by our community, for every part of Jewish life.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
 </footer>'''
 
@@ -844,7 +844,7 @@ async function loadStats(token){{
     page('admin/index.html', body)
 
 def build_meta():
-    urls = ['/', '/search/', '/category/', '/submit/', '/about/']
+    urls = ['/', '/search/', '/category/', '/submit/', '/about/', '/privacy/']
     urls += [f'/category/{d["s"]}/' for d in DOORS]
     urls += [f'/category/{s["d"]}/{s["s"]}/' for s in SUBS]
     urls += [f'/apps/{a["slug"]}/' for a in APPS]
