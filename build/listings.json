@@ -1924,7 +1924,8 @@
         "chumash",
         "daily learning"
       ],
-      "added": "2026-12-09"
+      "added": "2026-12-09",
+      "img": "img/apps/my-daily-study.png"
     },
     {
       "slug": "artscroll",
@@ -2136,7 +2137,8 @@
         "tanya",
         "audio"
       ],
-      "added": "2026-12-09"
+      "added": "2026-12-09",
+      "img": "img/apps/zalman-baras-shiurim.png"
     },
     {
       "slug": "a10-education",
