@@ -357,7 +357,8 @@
         "productivity"
       ],
       "added": "2026-11-26",
-      "featured": true
+      "featured": true,
+      "img": "img/apps/anydo.png"
     },
     {
       "slug": "puzzlepacket",
@@ -472,7 +473,8 @@
         "luach",
         "calendar"
       ],
-      "added": "2026-11-25"
+      "added": "2026-11-25",
+      "img": "img/apps/siddur-one.png"
     },
     {
       "slug": "shavua-tov",
@@ -694,7 +696,8 @@
         "reminders",
         "bar mitzvah"
       ],
-      "added": "2026-11-23"
+      "added": "2026-11-23",
+      "img": "img/apps/hebrew-date-reminders.png"
     },
     {
       "slug": "mikvah-calendar",
@@ -733,13 +736,14 @@
         "women",
         "calendar"
       ],
-      "added": "2026-11-26"
+      "added": "2026-11-26",
+      "img": "img/apps/mikvah-calendar.png"
     },
     {
       "slug": "tzenters",
       "name": "Tzenters",
       "by": "Tzenters",
-      "url": "https://tzenters.com",
+      "url": "https://main.tzenters.com/",
       "short": "Find, join and create minyanim anywhere in the world.",
       "long": "Tzenters helps Yidden find, join and create minyanim anywhere in the world. Discover nearby Shacharis, Mincha and Maariv minyanim, view zmanim, RSVP, track attendance and create pop-up minyanim when needed, with automated reminders, Kaddish notifications and easy WhatsApp sharing. A live location-sharing feature helps users find each other.",
       "cats": [
@@ -1279,7 +1283,7 @@
       "slug": "shav-el-hashem",
       "name": "Shav El Hashem (שב אל ה׳)",
       "by": "Tsila Rubin",
-      "url": "https://shiv-el-ha-maasef.lovable.app",
+      "url": "https://chazara-bateshuva.com/",
       "short": "A free Hebrew teshuva companion, guided by the Rambam's four steps.",
       "long": "A free Hebrew teshuva companion for Jews beginning or strengthening their return to Hashem. It guides users through the Rambam's four steps of teshuva: structured self-reflection, vidui, regret and commitment for the future, with practical articles and prayers on the companion website. Works on mobile and desktop, with no ads and no sign-up.",
       "cats": [
@@ -1354,7 +1358,8 @@
         "Jewish stories",
         "educational"
       ],
-      "added": "2026-11-24"
+      "added": "2026-11-24",
+      "img": "img/apps/arye-land.png"
     },
     {
       "slug": "bereshit-play",
@@ -1539,7 +1544,8 @@
         "tzedakah",
         "charity"
       ],
-      "added": "2026-12-01"
+      "added": "2026-12-01",
+      "img": "img/apps/ez-maaser.png"
     },
     {
       "slug": "sefirat-haomer",
@@ -1988,7 +1994,8 @@
         "directory",
         "Jewish travel"
       ],
-      "added": "2026-12-09"
+      "added": "2026-12-09",
+      "img": "img/apps/oheli.png"
     },
     {
       "slug": "hebrew-calendar-reminders",

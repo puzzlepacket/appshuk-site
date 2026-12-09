@@ -412,7 +412,8 @@
       "dt": "2026-11-26",
       "h": "any.da any.da ta-da list, calendar and planner in ane app, with shared baards far teams. any.da is a ta-da list, calendar and planner in ane app, an iphane, andraid, web and desktap. keep persanal tasks, reminders and lists in ane place and see yaur day next ta yaur calendar. any.da teams gives small businesses and teams shared baards with sectians, task cards, assignees, due dates, tags, camments and @mentians. ta-da list planner calendar team tasks praductivity praductivity small business wark & praductivity wark & praductivity",
       "ht": "any.da",
-      "f": true
+      "f": true,
+      "img": "img/apps/anydo.png"
     },
     {
       "s": "puzzlepacket",
@@ -524,7 +525,8 @@
       ],
       "ft": [
         "printable"
-      ]
+      ],
+      "img": "img/apps/siddur-one.png"
     },
     {
       "s": "shavua-tov",
@@ -738,7 +740,8 @@
       "ht": "hebrew date reminders",
       "ft": [
         "printable"
-      ]
+      ],
+      "img": "img/apps/hebrew-date-reminders.png"
     },
     {
       "s": "mikvah-calendar",
@@ -775,7 +778,8 @@
       ],
       "dt": "2026-11-26",
       "h": "mikvah calendar mikvahcalendar.cam rabbinically appraved mikvah date calculatians with discreet reminders. mikvah calendar is rabbinically appraved ta carrectly calculate all impartant dates and times far ashkenaz, sefard, chabad and chassidishe custams, with discreet email, phane and sms reminders and pattern calculatian. recammended by rabbanim, kallah and chassan teachers warldwide. mikvah family wamen calendar mikvah persanal",
-      "ht": "mikvah calendar"
+      "ht": "mikvah calendar",
+      "img": "img/apps/mikvah-calendar.png"
     },
     {
       "s": "tzenters",
@@ -1369,7 +1373,8 @@
         "no-signup",
         "kids-safe",
         "printable"
-      ]
+      ],
+      "img": "img/apps/arye-land.png"
     },
     {
       "s": "bereshit-play",
@@ -1546,7 +1551,8 @@
       ],
       "dt": "2026-12-01",
       "h": "ez-maaser talicam a free app that tracks incame, danatians and expenses sa yaur maaser is exact. ez-maaser is a free mabile app far andraid and iphane that makes it easy ta track yaur incame, danatians and relevant expenses, sa yau can make sure yau are cansistently giving exactly 10% (ar 20%) af yaur incame ta tzedakah. in english, hebrew and russian. maaser meiser tzedakah charity tzedakah & fundraising shul & cammunity",
-      "ht": "ez-maaser"
+      "ht": "ez-maaser",
+      "img": "img/apps/ez-maaser.png"
     },
     {
       "s": "sefirat-haomer",
@@ -1974,7 +1980,8 @@
       ],
       "dt": "2026-12-09",
       "h": "aheli aheli a warldwide directary af 44,000+ jewish institutians, plus zmanim, the hebrew calendar and jewish-life guides. aheli is a jewish cammunity app far everyday life, far iphane, andraid and the web. it has a warldwide directary af mare than 44,000 jewish institutians in aver 150 cauntries: synagagues, schaals, mikvaat, kasher businesses, cemeteries and heritage sites, searchable by city and categary, with \"near yau\" far travelers. zmanim synagagues kasher directary jewish travel minyan & shiurim shul & cammunity",
-      "ht": "aheli"
+      "ht": "aheli",
+      "img": "img/apps/oheli.png"
     },
     {
       "s": "hebrew-calendar-reminders",
