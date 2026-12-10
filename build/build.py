@@ -573,7 +573,8 @@ def build_home():
         <div class="row-top">{ico_html(lead, root)}<div><h2>{esc(lead['name'])}</h2><p>{esc(SUB[lead['cats'][0]]['n'])}</p></div></div>
         <p class="featured-summary">{esc(lead['short'])}</p>
         <a class="btn" href="apps/{esc(lead['slug'])}/">Explore {esc(lead['name'])} <span aria-hidden="true">&rarr;</span></a>
-        {'<ul aria-label="More featured apps">' + others + '</ul>' if others else ''}</aside>'''
+        {'<ul aria-label="More featured apps">' + others + '</ul>' if others else ''}
+        <a class="search-all" href="{root}search/?all=1">Search all apps <span aria-hidden="true">&rarr;</span></a></aside>'''
     else:
         spotlight = ''
     collection_specs = [
@@ -592,7 +593,11 @@ def build_home():
                            f'<b>{app_count(len(group))} <span aria-hidden="true">&rarr;</span></b></a>')
     new = sorted(enumerate(APPS), key=lambda t: (t[1].get('added', ''), t[0]), reverse=True)
     none = empty_state('No apps here yet.').replace('{root}', root)
-    body = f'''{head('AppShuk · Jewish apps. One shuk.', 'AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.', root)}
+    home_css = """<style>
+.market-lead{max-width:none}.market-lead span{display:block;text-wrap:balance}
+.spotlight ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0}.spotlight ul a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:36px;border:1px solid #D6D9E8;background:#F4F5FA;color:var(--navy);border-radius:999px;font-weight:700;text-decoration:none}.spotlight ul a:hover{background:#E9EBF5;text-decoration:underline}.spotlight .search-all{display:inline-block;margin-top:14px;padding:4px 0;color:var(--navy);font-weight:700;text-underline-offset:3px}.spotlight a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+</style>\n"""
+    body = f'''{head('AppShuk · Jewish apps. One shuk.', 'AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.', root, extra=home_css)}
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
@@ -600,8 +605,8 @@ def build_home():
   <div class="market-inner home-lead{' has-spotlight' if spotlight else ''}"><div>
     <p class="market-kick">The Jewish app directory</p>
     <h1>Jewish apps.<br><em>One shuk.</em></h1>
-    <p class="market-lead">Zmanim, siddurim, classroom games and shul tools. {len(APPS)} apps and websites from Jewish makers, all in one place.</p>
-    {search_form(root, 'sg-home', placeholder='Try “zmanim” or “siddur”', market=True)}
+    <p class="market-lead"><span>Business, productivity, education, and community.</span><span>{len(APPS)} apps and websites from Jewish creators.</span><span>All in one place.</span></p>
+    {search_form(root, 'sg-home', placeholder='Try “planner” or “reading”', market=True)}
   </div>{spotlight}</div>
 </header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>

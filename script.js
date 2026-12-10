@@ -206,6 +206,7 @@
     var ul = el.querySelector('.rows');
     if (el.classList.contains('plain')) { if (DEMO && scope === 'featured') load().then(function (j) { ul.innerHTML = j.all.filter(function (a) { return a.f || a.demo; }).sort(byNew).slice(0, 8).map(row).join(''); var e = el.parentNode.querySelector('.empty'); if (e && ul.children.length) e.hidden = true; }); return; }
     var st = F.parse(location.search);
+    var showAll = scope === 'search' && new URLSearchParams(location.search).get('all') === '1';
     var shown = 20, view = getView();
     var nEl = el.querySelector('[data-n]'), more = el.querySelector('.more-wrap'), none = el.querySelector('.none-msg');
     var panel = el.querySelector('.fpanel'), fbtn = el.querySelector('.fbtn'), badge = el.querySelector('.fbadge');
@@ -282,8 +283,8 @@
       var q = qInput ? qInput.value.trim() : '';
       st.q = scope === 'search' ? q : '';
       var nf = F.activeCount(st);
-      var waiting = scope === 'search' && !q && !nf;
-      var base = scope === 'search' ? (q ? search(q, IDX.all) : (nf ? IDX.all : [])) : IDX.all.filter(inScope);
+      var waiting = scope === 'search' && !q && !nf && !showAll;
+      var base = scope === 'search' ? (q ? search(q, IDX.all) : (nf || showAll ? IDX.all : [])) : IDX.all.filter(inScope);
       var list = F.apply(base, st, CTX);
       if (!(scope === 'search' && q && st.sort === 'new')) list = F.sort(list, st.sort); // a search keeps best-match order unless a sort is picked
       ul.innerHTML = list.slice(0, shown).map(row).join('');

@@ -315,6 +315,10 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 @media(max-width:760px){.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:nowrap}.wordmark{font-size:26px}.head nav{gap:8px}.head nav a:not(.cta-mini){display:none}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:42px}.hero.slim{padding-bottom:34px}.hero-in{padding-top:22px}.home-lead{padding-top:17px;gap:33px}.home-lead h1{font-size:clamp(39px,12vw,60px);letter-spacing:-.03em}.market-kick{font-size:12px;gap:9px;margin-bottom:16px}.market-kick:before{width:24px}.market-lead{font-size:19px;margin:20px 0}.market-search.search input{font-size:16px;padding-inline:10px}.market-search.search button{font-size:16px;padding-inline:13px}.spotlight{padding:21px}.spotlight .ico{width:54px;height:54px}.spotlight h2{font-size:26px}.spotlight p{font-size:15px}.market-section{padding-top:40px}.market-sh{margin-bottom:18px}.market-sh h2{width:auto}.market-sh p{display:none}.market-grid,.market-collections{grid-template-columns:1fr;gap:10px}.market-tile{min-height:76px;flex-direction:row-reverse;align-items:center;gap:11px;padding:13px 14px;border-top:1px solid var(--rule);border-left:5px solid var(--accent)}.market-tile>div:last-child{flex:1;min-width:0}.market-tile h3{font-size:clamp(15px,4.15vw,21px);overflow-wrap:anywhere}.market-tile small{font-size:14px}.market-icons{gap:5px}.market-icons .ico,.market-icons .tile-more{width:clamp(30px,10vw,44px);height:clamp(30px,10vw,44px)}.market-icons .tile-more.tablet,.market-icons .ico:nth-of-type(n+3){display:none}.market-icons .tile-more.phone{display:grid}.market-empty{font-size:14px}.market-collection{min-height:0;padding:19px}.market-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-card{padding:14px}.market-card h3{font-size:19px}.market-new .market-card p{display:none}.main{padding-top:36px}.sect-h h2{font-size:29px}.market-detail{padding-bottom:46px!important}.detail-head{flex-direction:column;align-items:stretch;gap:15px}.detail-head h1{font-size:clamp(35px,11vw,51px)}.detail-head .ico{width:102px;height:102px}.detail-visit{margin-left:0}.detail-visit .btn{display:block;overflow-wrap:anywhere}.detail-strip{margin-top:-28px;margin-right:-20px;padding-right:20px}.detail-grid,.market-related{grid-template-columns:1fr}.detail-grid h2,.detail-related h2{font-size:29px}.detail-grid p{font-size:18px}.detail-related{margin-top:38px}.foot{margin-top:55px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}.subhero-static .main-in{width:100%}}
 @media(max-width:360px){.market-icons .ico,.market-icons .tile-more{width:30px;height:30px}.market-tile{padding-inline:10px}.detail-facts{padding:17px}.detail-facts dl{font-size:16px;gap:8px 12px}}
 </style>
+<style>
+.market-lead{max-width:none}.market-lead span{display:block;text-wrap:balance}
+.spotlight ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0}.spotlight ul a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:36px;border:1px solid #D6D9E8;background:#F4F5FA;color:var(--navy);border-radius:999px;font-weight:700;text-decoration:none}.spotlight ul a:hover{background:#E9EBF5;text-decoration:underline}.spotlight .search-all{display:inline-block;margin-top:14px;padding:4px 0;color:var(--navy);font-weight:700;text-underline-offset:3px}.spotlight a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+</style>
 <script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AppShuk", "url": "https://theappshuk.com/"}</script>
 </head>
@@ -328,9 +332,9 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
   <div class="market-inner home-lead has-spotlight"><div>
     <p class="market-kick">The Jewish app directory</p>
     <h1>Jewish apps.<br><em>One shuk.</em></h1>
-    <p class="market-lead">Zmanim, siddurim, classroom games and shul tools. 55 apps and websites from Jewish makers, all in one place.</p>
+    <p class="market-lead"><span>Business, productivity, education, and community.</span><span>55 apps and websites from Jewish creators.</span><span>All in one place.</span></p>
     <form class="search big market-search" action="search/" role="search">
-  <input class="js-search" type="search" name="q" autocomplete="off" aria-controls="sg-home" aria-expanded="false" placeholder="Try “zmanim” or “siddur”" aria-label="Search apps">
+  <input class="js-search" type="search" name="q" autocomplete="off" aria-controls="sg-home" aria-expanded="false" placeholder="Try “planner” or “reading”" aria-label="Search apps">
   <button type="submit" aria-label="Search">Search</button>
   <div class="suggest" id="sg-home" role="listbox" hidden></div>
 </form>
@@ -339,7 +343,8 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
         <div class="row-top"><span class="ico"><img src="img/apps/jigzi.png" alt="" width="56" height="56" loading="lazy"></span><div><h2>Jigzi</h2><p>Teacher Tools</p></div></div>
         <p class="featured-summary">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</p>
         <a class="btn" href="apps/jigzi/">Explore Jigzi <span aria-hidden="true">&rarr;</span></a>
-        <ul aria-label="More featured apps"><li><a href="apps/anydo/">Any.do <span aria-hidden="true">&rarr;</span></a></li><li><a href="apps/puzzlepacket/">PuzzlePacket <span aria-hidden="true">&rarr;</span></a></li><li><a href="apps/click613/">Click613 <span aria-hidden="true">&rarr;</span></a></li></ul></aside></div>
+        <ul aria-label="More featured apps"><li><a href="apps/anydo/">Any.do <span aria-hidden="true">&rarr;</span></a></li><li><a href="apps/puzzlepacket/">PuzzlePacket <span aria-hidden="true">&rarr;</span></a></li><li><a href="apps/click613/">Click613 <span aria-hidden="true">&rarr;</span></a></li></ul>
+        <a class="search-all" href="search/?all=1">Search all apps <span aria-hidden="true">&rarr;</span></a></aside></div>
 </header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
 <main id="main" class="market-inner">
