@@ -1729,8 +1729,8 @@
       "name": "Learning with Morah Raizel",
       "by": "Morah Raizel",
       "url": "https://morahraizel.com/",
-      "short": "Illustrated Jewish preschool books, songs, read-along videos and hands-on activities for early childhood learning.",
-      "long": "Learning with Morah Raizel is an interactive educational platform designed to make early childhood learning fun, engaging, and accessible through beautifully illustrated books, songs, read-along videos, audio recordings, and hands-on activities. The platform supports language development, early literacy, counting, vocabulary, social-emotional learning, and everyday life skills through repetition, music, visual learning, and movement.",
+      "short": "Beautifully illustrated Jewish books, printable activities, sing-alongs and video read-alongs for young children, parents, teachers and therapists.",
+      "long": "Learning with Morah Raizel makes learning fun, meaningful, and interactive. The site offers beautifully illustrated educational books, Jewish learning materials, printable activities, sing-alongs, and video read-alongs designed for parents, teachers, therapists, and young children. New books and resources are added regularly, along with free book giveaways, educational resources, and special deals on discounted book bundles.",
       "cats": [
         "kids-little",
         "teacher-tools"
@@ -1749,12 +1749,16 @@
       "features": [],
       "tags": [
         "preschool",
-        "special education",
         "Jewish education",
         "interactive learning",
+        "read-along books",
+        "sing-alongs",
+        "printable activities",
+        "special education",
         "speech and language"
       ],
-      "added": "2026-12-09"
+      "added": "2026-12-09",
+      "img": "img/apps/morahraizel.png"
     },
     {
       "slug": "chayenu",
