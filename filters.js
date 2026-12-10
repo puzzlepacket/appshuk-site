@@ -3,16 +3,16 @@
 (function (root) {
   var GROUPS = ['sec', 'cat', 'price', 'age', 'on', 'lang', 'nusach', 'feat'];
   var AGE_ONLY = ['preschool', 'g1-3', 'g4-6', 'g7-8', 'hs', 'adults']; // an app marked 'all' shows under these
-  var SORTS = ['new', 'popular', 'price', 'az'];
+  var SORTS = ['new', 'popular', 'price', 'az', 'best'];
   var trim = function (s) { return String(s).trim(); };
   var has = function (list, v) { return (list || []).indexOf(v) >= 0; };
-  function empty() { var s = { max: 0, sort: 'new', q: '' }; GROUPS.forEach(function (k) { s[k] = []; }); return s; }
+  function empty() { var s = { max: 0, sort: '', q: '' }; GROUPS.forEach(function (k) { s[k] = []; }); return s; }
   function parse(search) {
     var u = new URLSearchParams(search || ''), s = empty();
     GROUPS.forEach(function (k) { s[k] = (u.get(k) || '').split(',').map(trim).filter(Boolean); });
     s.price = s.price.map(function (v) { return v === 'paid' ? 'one-time' : v; }); // old links: ?price=paid
     s.max = [5, 20].indexOf(+u.get('max')) >= 0 ? +u.get('max') : 0;
-    s.sort = SORTS.indexOf(u.get('sort')) >= 0 ? u.get('sort') : 'new';
+    s.sort = SORTS.indexOf(u.get('sort')) >= 0 ? u.get('sort') : '';
     s.q = u.get('q') || '';
     return s;
   }
@@ -21,7 +21,7 @@
     var u = new URLSearchParams(search || '');
     GROUPS.forEach(function (k) { if (s[k] && s[k].length) u.set(k, s[k].join(',')); else u.delete(k); });
     if (s.max) u.set('max', String(s.max)); else u.delete('max');
-    if (s.sort && s.sort !== 'new') u.set('sort', s.sort); else u.delete('sort');
+    if (s.sort) u.set('sort', s.sort); else u.delete('sort');
     if (s.q) u.set('q', s.q); else u.delete('q');
     u.delete('demo'); u.delete('filters');
     return u.toString().replace(/%2C/g, ',');

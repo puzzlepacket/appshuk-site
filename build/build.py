@@ -468,10 +468,10 @@ def browse(scope, place=None, none_html=''):
     <button type="button" class="fbtn" aria-expanded="false" aria-label="Filters">{FILTER_SVG} Filters <span class="fbadge" hidden></span></button>
     <p class="bcount" data-n aria-live="polite"></p>
     <span class="spacer"></span>
-    <select data-f="sort" aria-label="Sort">
-      <option value="new">Newest</option>
+    <select data-f="sort" aria-label="Sort by">
       <option value="az">A–Z</option>
-    </select>
+      <option value="new">Recently added</option>
+{'      <option value="best" hidden disabled>Best match</option>' + chr(10) if scope == 'search' else ''}    </select>
     <span class="vto" role="group" aria-label="View">
       <button type="button" data-view="list" aria-pressed="false" aria-label="List view">{LIST_SVG}</button>
       <button type="button" data-view="grid" aria-pressed="false" aria-label="Grid view">{GRID_SVG}</button>
@@ -614,6 +614,11 @@ def build_home():
     </details>'''
     home_css = """<style>
 .market-lead{max-width:none}.market-lead span{display:block;text-wrap:balance}
+.hero:has(.home-lead){padding-bottom:44px}#aisles{padding-top:40px}#aisles .market-sh{margin-bottom:18px}#aisles .market-grid{gap:12px}#aisles .market-tile{min-height:128px;gap:11px;padding:16px 18px;justify-content:space-between}
+@media(max-width:1100px){#aisles .market-tile{min-height:114px;padding:14px 16px}}
+@media(max-width:760px){.hero:has(.home-lead){padding-bottom:28px}#aisles{padding-top:28px}#aisles .market-sh{margin-bottom:14px}#aisles .market-grid{gap:8px}#aisles .market-tile{min-height:66px;padding:10px 12px;gap:9px}}
+@media(max-width:360px){#aisles .market-tile{padding-inline:10px}}
+
 .updates-preview{margin-top:12px;max-width:560px}.updates-preview summary{width:fit-content;color:#F3F5FA;cursor:pointer;text-underline-offset:3px}.updates-preview summary:hover{text-decoration:underline}.updates-panel{background:#fff;color:var(--ink);margin-top:10px;padding:16px 18px;border-radius:12px;display:grid;gap:8px}.updates-note{font-size:14px;color:var(--muted);margin:0}.updates-email{font-weight:700}.updates-panel input[type=email]{width:100%;min-width:0;background:#F4F5FA;border:1px solid #D6D9E8;border-radius:8px;padding:8px;color:var(--ink);font:inherit}.updates-panel fieldset{border:0;padding:4px 0;margin:0;min-width:0}.updates-panel legend{font-weight:700}.updates-panel label:not(.updates-email){display:flex;align-items:baseline;gap:.4em;cursor:pointer;margin:4px 0}.updates-panel input[type=radio],.updates-panel input[type=checkbox]{accent-color:var(--navy);flex:none}.updates-alerts{display:none;margin:6px 0 0 22px;padding-left:10px;border-left:2px solid #D6D9E8}.updates-panel fieldset:has(#updates-weekly:checked) .updates-alerts{display:block}.updates-categories{display:none;margin-left:16px}.updates-alerts:has(#updates-selected:checked) .updates-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));column-gap:8px}.updates-submit{justify-self:start;background:#E8EAF1;border:1px solid #D6D9E8;color:#54596F;padding:6px 14px;border-radius:8px;font:700 16px 'Atkinson Hyperlegible',sans-serif}.updates-panel :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 .spotlight ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0}.spotlight ul a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:36px;border:1px solid #D6D9E8;background:#F4F5FA;color:var(--navy);border-radius:999px;font-weight:700;text-decoration:none}.spotlight ul a:hover{background:#E9EBF5;text-decoration:underline}.spotlight .search-all{display:inline-block;margin-top:14px;padding:4px 0;color:var(--navy);font-weight:700;text-underline-offset:3px}.spotlight a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}

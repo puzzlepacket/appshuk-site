@@ -214,8 +214,8 @@
     var qInput = scope === 'search' ? document.querySelector('.search.big .js-search') : null;
     if (qInput) qInput.value = st.q;
     var sortSel = el.querySelector('select[data-f="sort"]');
-    sortSel.value = st.sort; fitSel(sortSel); sortSel.classList.toggle('on', st.sort !== 'new');
-    sortSel.addEventListener('change', function () { st.sort = sortSel.value; fitSel(sortSel); sortSel.classList.toggle('on', st.sort !== 'new'); shown = 20; render(true); });
+    var bestOption = sortSel.querySelector('option[value="best"]');
+    sortSel.addEventListener('change', function () { st.sort = sortSel.value; shown = 20; render(true); });
     // Panel inputs <-> state
     var inputs = panel.querySelectorAll('input');
     function toInputs() {
@@ -286,7 +286,13 @@
       var waiting = scope === 'search' && !q && !nf && !showAll;
       var base = scope === 'search' ? (q ? search(q, IDX.all) : (nf || showAll ? IDX.all : [])) : IDX.all.filter(inScope);
       var list = F.apply(base, st, CTX);
-      if (!(scope === 'search' && q && st.sort === 'new')) list = F.sort(list, st.sort); // a search keeps best-match order unless a sort is picked
+      var defaultSort = q ? 'best' : 'az';
+      var effectiveSort = (q || st.sort !== 'best') && st.sort || defaultSort;
+      // A hidden legacy option may be present in a bookmarked URL; order and label must still agree.
+      if (!Array.from(sortSel.options).some(function (o) { return o.value === effectiveSort; })) effectiveSort = defaultSort;
+      if (bestOption) { bestOption.hidden = !q; bestOption.disabled = !q; }
+      sortSel.value = effectiveSort; sortSel.classList.toggle('on', effectiveSort !== defaultSort);
+      if (effectiveSort !== 'best') list = F.sort(list, effectiveSort);
       ul.innerHTML = list.slice(0, shown).map(row).join('');
       var nTxt = list.length + ' app' + (list.length === 1 ? '' : 's');
       nEl.textContent = waiting ? 'Type to search, or open Filters' : (nf ? 'Showing ' : '') + nTxt + (q ? ' for “' + q + '”' : '');
@@ -336,14 +342,6 @@
       qInput.form.addEventListener('submit', function (e) { e.preventDefault(); qInput.blur(); if (IDX) render(true); });
     }
   });
-  // Each filter is as wide as the choice it shows, so the bar stays on one line
-  var meas;
-  function fitSel(s) {
-    if (!meas) { meas = document.createElement('span'); meas.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0'; document.body.appendChild(meas); }
-    var cs = getComputedStyle(s); meas.style.font = cs.font; meas.style.letterSpacing = cs.letterSpacing;
-    meas.textContent = s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : '';
-    s.style.width = Math.ceil(meas.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4) + 'px';
-  }
   function byNew(x, y) { return (y.dt || '').localeCompare(x.dt || '') || x.t.localeCompare(y.t); }
   function slug(t) { return String(t).trim().toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9\u0590-\u05ff]+/g, '-').replace(/^-|-$/g, ''); }
 
