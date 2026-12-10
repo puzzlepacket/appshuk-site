@@ -166,7 +166,7 @@
     var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
     var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
     IDX.doors.forEach(function (d) { if (hit(d.h)) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
-    IDX.subs.forEach(function (s) { if (hit(s.h)) out.push({ n: s.n + (s.he ? ' · ' + s.he : ''), u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
+    IDX.subs.forEach(function (s) { if (hit(s.h)) out.push({ n: s.n, u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
     IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'tag/' + t.s + '/', k: 'Tag' }); });
     return out.slice(0, 4);
   }

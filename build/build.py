@@ -319,70 +319,51 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .adm td.n,.adm th.n{text-align:right}
 .adm h2{font:800 21px "Rubik",sans-serif;margin:22px 0 8px}
 .adm .src{font-size:14px;color:var(--muted)}
-/* ---- Grand Arcade skin (chosen direction) ---- */
-@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(%(r)sfonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(%(r)sfonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
-body{background:#FFFFFF}
-.hero{background:radial-gradient(1200px 700px at 85%% -10%%,#2A2F6B 0%%,var(--navy) 62%%);padding-bottom:92px;text-align:center}
-.hero.slim{padding-bottom:56px}
-.hero-in{padding-top:60px}
-.hero.slim .hero-in{padding-top:34px}
-.wordmark{font-size:44px}
-.kicker{font-size:16px}
-h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:78px;margin-left:auto;margin-right:auto;max-width:9em}
-h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100%% 12px no-repeat;padding-bottom:8px}
-.hero.slim h1{font-size:46px}
-.sub{margin-left:auto;margin-right:auto}
-.search{margin:28px auto 0;max-width:720px}
-.search input{padding:17px 20px;font-size:19px}
-.search button{width:66px}
-.sect{margin-bottom:72px}
-.sect-h h2{font-size:38px}
-.doors a,.fcard,.fpanel,.row a,.catcard,.card{box-shadow:0 2px 16px rgba(23,26,58,.09)}
-.doors a:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
-.fcard:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
-.row a:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
-@media(min-width:1000px){
-  .feat{grid-template-columns:1fr 1fr}
-  .fcard{padding:26px;gap:16px}
-  .fcard h3{font-size:23px}
-  .fcard p{font-size:17px}
-  .fcard .ico{width:64px;height:64px;border-radius:18px}
-}
-@media(min-width:700px) and (max-width:999px){
-  .feat{grid-template-columns:1fr 1fr}
-}
-@media(max-width:700px){h1{font-size:50px}.hero.slim h1{font-size:34px}}
-.doors a{border-top-width:8px}
-.doors .door-name{font-size:23px}
-/* ---- scale mix: wider layout + bolder type (desktop only, phone untouched) ---- */
-@media(min-width:1000px){
-.head,.hero-in,.main-in{max-width:1280px}
-body{font-size:19px}
-h1{font-size:96px;max-width:8em}
-.sub{font-size:21px;max-width:44em}
-.search{max-width:800px}
-.search input{padding:20px 22px;font-size:21px}
-.sect{margin-bottom:88px}
-.sect-h h2{font-size:46px}
-.doors{gap:20px}
-.doors a{padding:28px 30px;border-radius:22px}
-.doors .door-name{font-size:28px}
-.doors .door-n{font-size:14.5px;padding:4px 13px}
-.doors p{font-size:18.5px;margin-top:8px}
-.feat{gap:20px}
-.fcard{padding:32px;gap:18px;border-radius:22px}
-.fcard h3{font-size:27px}
-.fcard p{font-size:19px}
-.fcard .ico{width:76px;height:76px;border-radius:20px}
-.rows{gap:12px}
-.row a{padding:18px 22px;grid-template-columns:72px minmax(0,1fr) auto;border-radius:20px;gap:0 18px}
-.as-grid .row a{grid-template-columns:72px minmax(0,1fr)}
-.row .ico{width:72px;height:72px;border-radius:18px}
-.row-title{font-size:21px}
-.row-by{font-size:16px}
-.row-short{font-size:17px}
-}
+/* Market redesign: shared shell, home and listing detail */
+:root{--cream:#F3F5FA;--rule:#DDE1EE;--ink:#171A3A}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #18877E;outline-offset:3px}
+.hero :focus-visible,.foot :focus-visible{outline-color:#FFC42E}
+.hero{overflow:visible;background:var(--navy);padding:0 0 64px}
+.hero.slim{padding-bottom:45px}
+.awning{display:flex;height:60px;pointer-events:none}
+.awning i{flex:1;background:#1B7F79;border-radius:0 0 34px 34px/0 0 26px 26px}
+.awning i:nth-child(even){background:#ECEFF7}
+.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:min(calc(100%% - 96px),1264px);max-width:none;margin-inline:auto}
+.head{padding:22px 0;gap:24px}.wordmark{font-size:30px;white-space:nowrap}
+.head nav{gap:30px}.head nav a{font-size:16px}.head nav a.cta-mini{font:700 16px/1.35 "Atkinson Hyperlegible",sans-serif;border:1.5px solid var(--yellow);border-radius:10px;padding:11px 23px}
+.hero-in{padding-top:30px}.hero-in h1{overflow-wrap:anywhere}.hero .sub{color:#D5D8EA}.main{padding:58px 0 0}.sect{margin-bottom:56px}.sect-h h2{font-size:36px}
+.home-lead{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,4vw,56px);align-items:center;padding:34px 0 20px}
+.market-kick{color:var(--yellow);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:14px;margin-bottom:20px;display:flex;gap:14px;align-items:center}
+.market-kick:before{content:"";width:44px;height:2px;background:var(--yellow)}
+.home-lead:not(.has-spotlight){grid-template-columns:minmax(0,1fr)}.home-lead h1{font:800 clamp(60px,6.15vw,84px)/.98 Rubik,sans-serif;letter-spacing:-.035em;margin:0;max-width:none}.home-lead h1 em{color:var(--yellow);font-style:normal}
+.market-lead{color:#D5D8EA;font-size:22px;max-width:540px;margin:24px 0 28px}
+.market-search.search{margin:0;max-width:560px;background:#fff;padding:6px;border-radius:12px}
+.market-search.search input{border:0;border-radius:8px;padding:12px 14px;font-size:17px}
+.market-search.search button{width:auto;border:0;border-radius:8px;padding:12px 22px;font:700 17px "Atkinson Hyperlegible",sans-serif}
+.spotlight{background:#fff;color:var(--ink);border-radius:6px 6px 18px 18px;border-top:5px solid var(--yellow);padding:32px;box-shadow:0 20px 50px rgba(8,10,30,.4)}
+.spotlight-tag{color:#9F3D17;letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-size:14px;margin-bottom:16px}
+.spotlight h2{font:800 clamp(24px,2.8vw,42px)/1.05 Rubik,sans-serif;overflow-wrap:anywhere}.spotlight p{color:var(--muted);font-size:17px}.spotlight .ico{width:68px;height:68px;border-radius:15px;flex:none}
+.spotlight .row-top{display:flex;align-items:center;gap:17px}.spotlight .spotlight-tag{font-size:14px;color:#9F3D17}.spotlight .featured-summary{margin:16px 0}.spotlight .btn{padding:11px 18px;border-radius:9px;background:var(--navy);color:#fff;box-shadow:none;font:700 16px "Atkinson Hyperlegible",sans-serif}.spotlight ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0}.spotlight ul a{font-weight:700;text-decoration:none}.spotlight ul a:hover{text-decoration:underline}
+.market-section{padding:60px 0 6px}.market-sh{display:flex;align-items:baseline;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:25px}.market-sh h2{font:800 clamp(28px,3.35vw,42px)/1.12 Rubik,sans-serif;letter-spacing:-.025em}.market-sh a{font-weight:700}.market-sh p{color:var(--muted);font-size:16px}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.market-tile,.market-collection{--accent:#1B7F79;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:192px;padding:24px;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--accent);border-radius:18px;text-decoration:none;color:var(--ink)}
+.market-tile:nth-child(4n+2),.market-collection:nth-child(2){--accent:var(--orange)}.market-tile:nth-child(4n+3),.market-collection:nth-child(3){--accent:var(--yellow)}.market-tile:nth-child(4n){--accent:var(--navy)}
+.market-tile:hover,.market-collection:hover,.market-card:hover{box-shadow:0 8px 24px rgba(23,26,58,.12)}
+.market-tile h3,.market-collection h3{font:700 25px/1.15 Rubik,sans-serif}.market-tile small,.market-collection p{color:var(--muted);font-size:16px}
+.market-icons{display:flex;align-items:center;gap:8px;min-width:0}.market-icons .ico,.market-icons .tile-more{width:clamp(30px,3.7vw,52px);height:clamp(30px,3.7vw,52px);border-radius:11px;border:1px solid var(--rule);flex:none}.market-icons .tile-more{display:grid;place-items:center;background:var(--cream);border:1px dashed #B9BFD6;font-size:14px;color:var(--muted);font-weight:700}.market-icons .tile-more.tablet,.market-icons .tile-more.phone{display:none}.market-empty{color:var(--muted);font-size:16px}
+.market-collections{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}.market-collection{gap:12px}.market-collection b{color:#9F3D17;font-size:16px}
+.market-new,.market-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.market-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:16px;text-decoration:none;overflow-wrap:anywhere}.market-card h3{font:700 22px/1.15 Rubik,sans-serif}.market-card small{color:#126D66;font-weight:700}.market-card p{color:var(--muted);font-size:16px}
+.market-all{margin-bottom:0;padding-bottom:12px}.market-all .browse{margin-top:20px}
+.market-detail{padding-bottom:58px!important}.market-detail .crumb{padding-top:7px;color:#A9AEC9}.market-detail .crumb a{border:0}
+.detail-head{display:flex;gap:26px;align-items:center}.detail-head>div:nth-child(2){min-width:0}.detail-head .ico{width:126px;height:126px;border-radius:25px;flex:none}.detail-head .ico-letters{font-size:38px}.detail-head h1{font:800 clamp(40px,5.15vw,70px)/1.03 Rubik,sans-serif;letter-spacing:-.035em;margin:0;max-width:none}.detail-head .app-by{margin-top:8px;color:#D5D8EA;font-size:19px}.detail-head .cats-row a,.detail-platform{border:1px solid #696D88;background:none;border-radius:999px;color:#F3F5FA;padding:4px 13px;font:700 15px/1.4 "Atkinson Hyperlegible",sans-serif}.detail-head .cats-row a:hover{background:#33375D;color:#fff}.detail-visit{margin-left:auto;flex:none;text-align:center}.detail-visit .btn{border-radius:10px;box-shadow:none;padding:16px 28px;max-width:100%%}.detail-visit .btn:hover{background:#FFD764}
+.detail-strip{display:flex;gap:18px;position:relative;margin-top:-32px;padding-bottom:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:1px}.detail-strip figure{flex:none;margin:0;scroll-snap-align:start}.detail-strip img{height:clamp(235px,28vw,385px);width:auto;max-width:none;border:1px solid var(--rule);border-radius:18px}.detail-main.with-shots{padding-top:30px}
+.detail-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}.detail-grid h2,.detail-related h2{font:800 33px/1.15 Rubik,sans-serif;margin-bottom:14px}.detail-grid p{max-width:640px;font-size:19px}.detail-grid p+p{margin-top:16px}.detail-facts{background:white;border:1px solid var(--rule);border-radius:18px;padding:24px}.detail-facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;font-size:17px}.detail-facts dt{color:#126D66;font-weight:700}.detail-facts dd{overflow-wrap:anywhere}.detail-related{margin-top:58px}.market-related{grid-template-columns:repeat(3,minmax(0,1fr))}
+.foot{margin-top:80px;padding:0;text-align:left;background:var(--navy);color:#B9BDD5}.foot-inner{display:grid;grid-template-columns:1.2fr 1fr;align-items:start;gap:26px 54px;padding:48px 0}.foot .wordmark{font-size:32px;color:#fff}.foot .foot-copy{max-width:450px;margin-top:9px}.foot nav{justify-content:flex-start;margin:15px 0 0;gap:8px 20px}.foot a:not(.wordmark){color:#D9DCED}.foot a:not(.wordmark):hover{text-decoration:underline}.foot .signup{margin:0;max-width:460px}.foot .signup-h{font-size:18px}.foot .signup-note{color:#B9BDD5}
+.subhero-static .hero{padding-top:0}.subhero-static .main{min-height:32vh}.subhero-static .hero .head{padding-top:20px}
+@media(max-width:1100px){.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:calc(100%% - 64px)}.home-lead{grid-template-columns:minmax(0,1fr);padding:26px 0 0;gap:35px}.home-lead h1{font-size:72px}.spotlight{max-width:none}.market-tile{min-height:168px;padding:17px}.market-tile h3,.market-collection h3{font-size:21px}.market-icons .tile-more.desktop,.market-icons .ico:nth-of-type(n+4){display:none}.market-icons .tile-more.tablet{display:grid}.market-collections{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-head{gap:18px}.detail-head .ico{width:104px;height:104px}.detail-grid{gap:27px}}
+@media(max-width:760px){.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:calc(100%% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:nowrap}.wordmark{font-size:26px}.head nav{gap:8px}.head nav a:not(.cta-mini){display:none}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:42px}.hero.slim{padding-bottom:34px}.hero-in{padding-top:22px}.home-lead{padding-top:17px;gap:33px}.home-lead h1{font-size:clamp(39px,12vw,60px);letter-spacing:-.03em}.market-kick{font-size:12px;gap:9px;margin-bottom:16px}.market-kick:before{width:24px}.market-lead{font-size:19px;margin:20px 0}.market-search.search input{font-size:16px;padding-inline:10px}.market-search.search button{font-size:16px;padding-inline:13px}.spotlight{padding:21px}.spotlight .ico{width:54px;height:54px}.spotlight h2{font-size:26px}.spotlight p{font-size:15px}.market-section{padding-top:40px}.market-sh{margin-bottom:18px}.market-sh h2{width:auto}.market-sh p{display:none}.market-grid,.market-collections{grid-template-columns:1fr;gap:10px}.market-tile{min-height:76px;flex-direction:row-reverse;align-items:center;gap:11px;padding:13px 14px;border-top:1px solid var(--rule);border-left:5px solid var(--accent)}.market-tile>div:last-child{flex:1;min-width:0}.market-tile h3{font-size:clamp(15px,4.15vw,21px);overflow-wrap:anywhere}.market-tile small{font-size:14px}.market-icons{gap:5px}.market-icons .ico,.market-icons .tile-more{width:clamp(30px,10vw,44px);height:clamp(30px,10vw,44px)}.market-icons .tile-more.tablet,.market-icons .ico:nth-of-type(n+3){display:none}.market-icons .tile-more.phone{display:grid}.market-empty{font-size:14px}.market-collection{min-height:0;padding:19px}.market-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-card{padding:14px}.market-card h3{font-size:19px}.market-new .market-card p{display:none}.main{padding-top:36px}.sect-h h2{font-size:29px}.market-detail{padding-bottom:46px!important}.detail-head{flex-direction:column;align-items:stretch;gap:15px}.detail-head h1{font-size:clamp(35px,11vw,51px)}.detail-head .ico{width:102px;height:102px}.detail-visit{margin-left:0}.detail-visit .btn{display:block;overflow-wrap:anywhere}.detail-strip{margin-top:-28px;margin-right:-20px;padding-right:20px}.detail-grid,.market-related{grid-template-columns:1fr}.detail-grid h2,.detail-related h2{font-size:29px}.detail-grid p{font-size:18px}.detail-related{margin-top:38px}.foot{margin-top:55px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}.subhero-static .main-in{width:100%%}}
+@media(max-width:360px){.market-icons .ico,.market-icons .tile-more{width:30px;height:30px}.market-tile{padding-inline:10px}.detail-facts{padding:17px}.detail-facts dl{font-size:16px;gap:8px 12px}}
 """ % {'r': root}
 
 SEARCH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'
@@ -409,36 +390,33 @@ def head(title, desc, root, extra=''):
 </head>'''
 
 def hero_nav(root, slim=True):
-    return f'''<div class="blob b1"></div><div class="blob b3"></div><div class="blob b4"></div>
-  <div class="head">
-    <a class="wordmark" href="{root}" aria-label="AppShuk home">App<span>Shuk</span></a>
-    <nav aria-label="Main"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}about/">About</a><a class="cta-mini" href="{root}submit/">Submit an app</a></nav>
-  </div>'''
+    awning = '<div class="awning" aria-hidden="true">' + '<i></i>' * 16 + '</div>'
+    return f'''{awning}<div class="head">
+      <a class="wordmark" href="{root or './'}" aria-label="AppShuk home">App<span>Shuk</span></a>
+      <nav aria-label="Main"><a href="{root}category/">Browse</a><a href="{root or './'}#collections">Collections</a><a href="{root}about/">About</a><a class="cta-mini" href="{root}submit/">Submit an app</a></nav>
+    </div>'''
 
 def foot(root):
-    return f'''<footer class="foot">
-  <a class="wordmark" href="{root}">App<span>Shuk</span></a>
-  <div class="signup" data-signup-wrap>
-    <p class="signup-h">Get new apps in your inbox</p>
-    <form class="signup-form" data-signup>
-      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-      <button type="submit">Sign up</button>
-    </form>
-    <p class="signup-note">A short weekly email with what's new in the shuk. No spam, unsubscribe anytime.</p>
-    <p class="signup-msg" role="status" hidden></p>
-  </div>
-  <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a><a href="{root}privacy/">Privacy</a></nav>
-  <p>Apps made by our community, for every part of Jewish life.<br>Every app listed here was submitted by its owner, with permission.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</footer>'''
+    return f'''<footer class="foot"><div class="foot-inner">
+      <div><a class="wordmark" href="{root or './'}">App<span>Shuk</span></a>
+      <p class="foot-copy">A free directory of apps and websites made by Jewish creators. We list links; every app lives on its maker's own site.</p>
+      <p class="foot-copy">Every app listed here was submitted by its owner, with permission.</p>
+      <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root or './'}#collections">Collections</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a><a href="{root}privacy/">Privacy</a></nav><p class="foot-copy"><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div>
+      <div class="signup" data-signup-wrap>
+        <p class="signup-h">Get new apps in your inbox</p>
+        <form class="signup-form" data-signup><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></form>
+        <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p><p class="signup-msg" role="status" hidden></p>
+      </div>
+    </div></footer>'''
 
 def scripts(root):
     return f'<script src="{root}filters.js" defer></script>\n<script src="{root}script.js" defer></script>'
 
 
-def search_form(root, sid, big=True, placeholder='Search apps: try “siddur”, “minyan”, “kriah”…'):
-    return f'''<form class="search{' big' if big else ''}" action="{root}search/" role="search">
+def search_form(root, sid, big=True, placeholder='Search apps: try “siddur”, “minyan”, “kriah”…', market=False):
+    return f'''<form class="search{' big' if big else ''}{' market-search' if market else ''}" action="{root}search/" role="search">
   <input class="js-search" type="search" name="q" autocomplete="off" aria-controls="{sid}" aria-expanded="false" placeholder="{esc(placeholder)}" aria-label="Search apps">
-  <button type="submit" aria-label="Search">{SEARCH_SVG}</button>
+  <button type="submit" aria-label="Search">{"Search" if market else SEARCH_SVG}</button>
   <div class="suggest" id="{sid}" role="listbox" hidden></div>
 </form>'''
 
@@ -542,69 +520,98 @@ def cat_chips(a, root):
     return ''.join(out)
 
 # ---------------- home ----------------
+def app_count(n):
+    return f'{n} app' + ('s' if n != 1 else '')
+
+
+def market_icons(apps, root='', max_count=4, overflow=True):
+    if not apps:
+        return '<span class="market-empty">Apps coming soon</span>'
+    available = [a for a in apps if a.get('img')]
+    out = ''.join(ico_html(a, root) for a in available[:max_count])
+    if overflow:
+        for viewport, cap in [('desktop', 4), ('tablet', 3), ('phone', 2)]:
+            remain = len(apps) - min(cap, len(available))
+            if remain:
+                out += f'<span class="tile-more {viewport}">+{remain}</span>'
+    return f'<div class="market-icons" aria-hidden="true">{out}</div>'
+
+
+def market_card(a, root=''):
+    first = SUB[a['cats'][0]]
+    return (f'<a class="market-card" href="{root}apps/{esc(a["slug"])}/">{ico_html(a, root)}'
+            f'<div><h3>{esc(a["name"])}</h3><small>{esc(first["n"])}</small></div>'
+            f'<p>{esc(a["short"])}</p></a>')
+
+
 def build_home():
     root = ''
     doors_html = []
     for d in DOORS:
-        n = sum(1 for a in APPS if any(SUB[c]['d'] == d['s'] for c in a['cats']))
-        doors_html.append(
-            f'<li><a href="category/{d["s"]}/" style="--c:{d["c"]}">'
-            f'<span class="door-name">{esc(d["n"])} <span class="door-n{" zero" if not n else ""}">{n} app{"s" if n != 1 else ""}</span></span>'
-            f'<p>{esc(d["blurb"])}</p></a></li>')
+        group = [a for a in APPS if any(SUB[c]['d'] == d['s'] for c in a['cats'])]
+        doors_html.append(f'<a class="market-tile" href="category/{d["s"]}/">'
+                          f'{market_icons(group)}<div><h3>{esc(d["n"])}</h3>'
+                          f'<small>{app_count(len(group))}</small></div></a>')
     feat = [a for a in APPS if a.get('featured')][:4]
-    feat_html = []
-    for a in feat:
-        first_sub = SUB[a['cats'][0]]
-        feat_html.append(
-            f'<a class="fcard" href="apps/{a["slug"]}/">'
-            f'<span class="row-top">{ico_html(a, root)}<span><h3>{esc(a["name"])}</h3>'
-            f'<span class="chip">{esc(first_sub["n"])}</span></span></span>'
-            f'<p>{esc(a["short"])}</p></a>')
+    if feat:
+        # Keep the existing Featured selections and their order. Do not add a new endorsement.
+        lead = feat[0]
+        others = ''.join(f'<li><a href="apps/{esc(a["slug"])}/">{esc(a["name"])} <span aria-hidden="true">&rarr;</span></a></li>' for a in feat[1:])
+        spotlight = f'''<aside class="spotlight" aria-labelledby="featured-label">
+        <p class="spotlight-tag" id="featured-label">Featured</p>
+        <div class="row-top">{ico_html(lead, root)}<div><h2>{esc(lead['name'])}</h2><p>{esc(SUB[lead['cats'][0]]['n'])}</p></div></div>
+        <p class="featured-summary">{esc(lead['short'])}</p>
+        <a class="btn" href="apps/{esc(lead['slug'])}/">Explore {esc(lead['name'])} <span aria-hidden="true">&rarr;</span></a>
+        {'<ul aria-label="More featured apps">' + others + '</ul>' if others else ''}</aside>'''
+    else:
+        spotlight = ''
+    collection_specs = [
+        ('For Shabbos', 'Zmanim and tools for Shabbos and Yom Tov.', 'daily', ('zmanim-calendar', 'shabbos-yomtov')),
+        ('For the classroom', 'Teaching tools, activities and games for the classroom.', 'learning/teacher-tools', ('teacher-tools',)),
+        ('For your shul', 'Find minyanim, shul tools and community apps.', 'shul', tuple(s['s'] for s in SUBS_OF['shul'])),
+    ]
+    collections = []
+    for title, desc, dest, categories in collection_specs:
+        group = [a for a in APPS if any(cat in categories for cat in a['cats'])]
+        if not group:
+            continue
+        q = '?cat=' + ','.join(categories) if '/' not in dest and dest != 'shul' else ''
+        collections.append(f'<a class="market-collection" href="category/{dest}/{q}"><h3>{esc(title)}</h3>'
+                           f'<p>{esc(desc)}</p>{market_icons(group, max_count=3, overflow=False)}'
+                           f'<b>{app_count(len(group))} <span aria-hidden="true">&rarr;</span></b></a>')
     new = sorted(enumerate(APPS), key=lambda t: (t[1].get('added', ''), t[0]), reverse=True)
-    new = [t[1] for t in new][:6]
-    new_html = []
-    for a in new:
-        first_sub = SUB[a['cats'][0]]
-        door = next(d for d in DOORS if d['s'] == first_sub['d'])
-        new_html.append(
-            f'<li class="row" style="--c:{door["c"]};--t:{door["t"]}"><a href="apps/{a["slug"]}/">'
-            f'{ico_html(a, root)}'
-            f'<span class="row-main"><span class="row-title">{esc(a["name"])}</span>'
-            f'<span class="row-by">by {esc(a["by"])}</span>'
-            f'<span class="row-short">{esc(a["short"])}</span></span>'
-            f'<span class="row-chips"><span class="chip chip-age">{esc(a["age_label"])}</span></span></a></li>')
     none = empty_state('No apps here yet.').replace('{root}', root)
     body = f'''{head('AppShuk · Jewish apps. One shuk.', 'AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.', root)}
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
   {hero_nav(root)}
-  <div class="hero-in">
-    <span class="kicker"><span class="dot"></span>Now open</span>
-    <h1>Jewish apps.<br><span class="u">One shuk.</span></h1>
-    <p class="sub"><b>{len(APPS)} apps and websites</b> made by Jewish creators, for every part of Jewish life: learning, kids, home, shul, work, and productivity.</p>
-    {search_form(root, 'sg-home')}
-  </div>
+  <div class="market-inner home-lead{' has-spotlight' if spotlight else ''}"><div>
+    <p class="market-kick">The Jewish app directory</p>
+    <h1>Jewish apps.<br><em>One shuk.</em></h1>
+    <p class="market-lead">Zmanim, siddurim, classroom games and shul tools. {len(APPS)} apps and websites from Jewish makers, all in one place.</p>
+    {search_form(root, 'sg-home', placeholder='Try “zmanim” or “siddur”', market=True)}
+  </div>{spotlight}</div>
 </header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
-<main id="main" class="main"><div class="main-in">
-  <section class="sect" aria-labelledby="h-sect">
-    <div class="sect-h"><h2 id="h-sect">Browse by section</h2><a class="more-link" href="category/">All categories</a></div>
-    <ul class="doors">{''.join(doors_html)}</ul>
+<main id="main" class="market-inner">
+  <section class="market-section" aria-labelledby="h-sect" id="aisles">
+    <div class="market-sh"><h2 id="h-sect">Walk the aisles</h2><a href="category/">All categories</a></div>
+    <div class="market-grid">{''.join(doors_html)}</div>
   </section>
-  <section class="sect" aria-labelledby="h-feat">
-    <div class="sect-h"><h2 id="h-feat">Featured</h2></div>
-    <div class="feat">{''.join(feat_html)}</div>
+  <section class="market-section" aria-labelledby="h-collections" id="collections">
+    <div class="market-sh"><h2 id="h-collections">Shop by what you need</h2></div>
+    <div class="market-collections">{''.join(collections)}</div>
   </section>
-  <section class="sect" aria-labelledby="h-new">
-    <div class="sect-h"><h2 id="h-new">Just added</h2></div>
-    <div class="as-grid"><ul class="rows">{''.join(new_html)}</ul></div>
+  <section class="market-section" aria-labelledby="h-new">
+    <div class="market-sh"><h2 id="h-new">Just added</h2></div>
+    <div class="market-new">{''.join(market_card(a) for _, a in new[:4])}</div>
   </section>
-  <section class="sect" aria-labelledby="h-all">
-    <div class="sect-h"><h2 id="h-all">All apps</h2></div>
+  <section class="market-section market-all" aria-labelledby="h-all">
+    <div class="market-sh"><h2 id="h-all">All apps</h2></div>
     {browse('all', 'all', none)}
   </section>
-</div></main>
+</main>
 {foot(root)}
 {scripts(root)}
 </body>
@@ -658,6 +665,7 @@ def build_category_index():
   <div class="catlist">{''.join(cards)}</div>
 </div></main>
 {foot(root)}
+{scripts(root)}
 </body>
 </html>'''
     page('category/index.html', body)
@@ -694,14 +702,13 @@ def build_sub(s):
     root = '../../../'
     d = DOOR[s['d']]
     none = empty_state(f'Nothing in {s["n"]} yet. Made one?', s).replace('{root}', root)
-    he = f' <span class="he" lang="he">{esc(s["he"])}</span>' if s.get('he') else ''
     body = f'''{head(f'{s["n"]} · {d["n"]} · AppShuk', f'Apps and websites in {s["n"]} on AppShuk.', root)}
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero slim">
   {hero_nav(root)}
   <div class="crumb"><a href="{root}">Home</a> · <a href="{root}category/">Categories</a> · <a href="{root}category/{d["s"]}/">{esc(d["n"])}</a></div>
-  <div class="hero-in"><h1 style="font-size:44px">{esc(s["n"])}{he}</h1></div>
+  <div class="hero-in"><h1 style="font-size:44px">{esc(s["n"])}</h1></div>
 </header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
 <main id="main" class="main"><div class="main-in">
@@ -716,61 +723,48 @@ def build_sub(s):
 # ---------------- app pages ----------------
 def build_app(a):
     root = '../../'
-    subs = [SUB[c] for c in a['cats']]
-    first = subs[0]
+    first = SUB[a['cats'][0]]
     d0 = DOOR[first['d']]
-    kv = []
-    kv.append(f'<li><b>Made by</b><span>{esc(a["by"])}</span></li>')
-    kv.append(f'<li><b>For</b><span>{esc(a["age_label"])}</span></li>')
-    kv.append(f'<li><b>Works on</b><span>{esc(", ".join(ON_L[p] for p in a["platforms"]))}</span></li>')
-    kv.append(f'<li><b>Languages</b><span>{esc(", ".join(LANG_L[l] for l in a["langs"]))}</span></li>')
+    facts = [('Made by', a['by']), ('Ages', a['age_label']),
+             ('Platforms', ', '.join(ON_L[p] for p in a['platforms'])),
+             ('Languages', ', '.join(LANG_L[l] for l in a['langs']))]
     if a.get('nusach'):
-        kv.append(f'<li><b>Nusach</b><span>{esc(", ".join(NS_L[n] for n in a["nusach"]))}</span></li>')
+        facts.append(('Nusach', ', '.join(NS_L[n] for n in a['nusach'])))
     if a.get('features'):
-        kv.append(f'<li><b>Features</b><span>{esc(", ".join(FEAT_L[x] for x in a["features"]))}</span></li>')
+        facts.append(('Features', ', '.join(FEAT_L[x] for x in a['features'])))
     if a.get('tags'):
-        kv.append(f'<li><b>Tags</b><span>{esc(", ".join(a["tags"]))}</span></li>')
-    shot = f'<div class="shot"><img src="{root}{esc(a["shot"])}" alt="Screenshot of {esc(a["name"])}" width="800" height="500" loading="lazy"></div>' if a.get('shot') else ''
-    related = [x for x in APPS if x['slug'] != a['slug'] and a['cats'][0] in x['cats']][:4]
-    rel_html = ''.join(
-        f'<a class="fcard" href="{root}apps/{x["slug"]}/"><span class="row-top">{ico_html(x, root)}<span><h3>{esc(x["name"])}</h3>'
-        f'<span class="chip">{esc(SUB[x["cats"][0]]["n"])}</span></span></span><p>{esc(x["short"])}</p></a>' for x in related)
-    rel_sect = f'<section class="sect" aria-labelledby="h-rel"><div class="sect-h"><h2 id="h-rel">More in {esc(first["n"])}</h2><a class="more-link" href="{root}category/{d0["s"]}/{first["s"]}/">All {esc(first["n"])}</a></div><div class="related">{rel_html}</div></section>' if related else ''
+        facts.append(('Tags', ', '.join(a['tags'])))
+    kv = ''.join(f'<dt>{esc(k)}</dt><dd>{esc(v)}</dd>' for k, v in facts)
+    platforms = ''.join(f'<span class="detail-platform">{esc(ON_L[p])}</span>' for p in a['platforms'])
+    art = a.get('shots') or ([a['shot']] if a.get('shot') else [])
+    shots = ''.join(f'<figure><img src="{root}{esc(path)}" alt="{esc(a["name"])} screenshot {i + 1}"></figure>' for i, path in enumerate(art))
+    strip = f'<div class="detail-strip" role="region" aria-label="Screenshots" tabindex="0">{shots}</div>' if shots else ''
+    related = [x for x in APPS if x['slug'] != a['slug'] and first['s'] in x['cats']][:3]
+    rel = ('<section class="detail-related" aria-labelledby="h-rel"><h2 id="h-rel">More from this aisle</h2>'
+           f'<div class="market-related">{"".join(market_card(x, root) for x in related)}</div></section>') if related else ''
     host = re.sub(r'^https?://(www\.)?', '', a['url']).split('/')[0].split('?')[0]
     body = f'''{head(f'{a["name"]} · AppShuk', a["short"], root)}
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hero slim">
+<header class="hero slim market-detail">
   {hero_nav(root)}
-  <div class="crumb"><a href="{root}">Home</a> · <a href="{root}category/{d0["s"]}/">{esc(d0["n"])}</a> · <a href="{root}category/{d0["s"]}/{first["s"]}/">{esc(first["n"])}</a></div>
-  <div class="hero-in apphead">
-    {ico_html(a, root)}
-    <div>
-      <h1>{esc(a["name"])}</h1>
-      <p class="app-by">by {esc(a["by"])}</p>
-      <div class="cats-row">{cat_chips(a, root)}</div>
-    </div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="{root}">Home</a> › <a href="{root}category/{d0["s"]}/">{esc(d0["n"])}</a> › <a href="{root}category/{d0["s"]}/{first["s"]}/">{esc(first["n"])}</a></nav>
+  <div class="hero-in detail-head">
+    {ico_html(a, root)}<div><h1>{esc(a['name'])}</h1>
+    <p class="app-by">Made by {esc(a['by'])}</p><div class="cats-row">{cat_chips(a, root)}{platforms}</div></div>
+    <div class="detail-visit"><a class="btn" href="{esc(a['url'])}" target="_blank" rel="noopener" data-visit="{esc(a['slug'])}">Visit {esc(a['name'])} <span aria-hidden="true">&#8599;</span></a></div>
   </div>
 </header>
-<main id="main" class="main"><div class="main-in">
-  <div class="appgrid">
-    <div>
-      <div class="card">
-        <h2>About {esc(a["name"])}</h2>
-        <p>{etx(a["long"])}</p>
-        {shot}
-        <div class="visit-row"><a class="btn" href="{esc(a["url"])}" target="_blank" rel="noopener" data-visit="{esc(a['slug'])}">Visit {esc(a["name"])}</a></div>
-        <p class="url-hint">{esc(host)} · AppShuk lists links only; the app itself is on the maker's site.</p>
-      </div>
-    </div>
-    <div>
-      <div class="card"><h2>Details</h2><ul class="kv">{''.join(kv)}</ul></div>
-      <div class="card"><h2>Something wrong?</h2><p>Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a> and we'll fix it.</p></div>
-    </div>
-  </div>
-  {rel_sect}
+{f'<div class="market-inner">{strip}</div>' if strip else ''}
+<main id="main" class="main detail-main{' with-shots' if strip else ''}"><div class="main-in">
+  <div class="detail-grid"><section aria-labelledby="h-about"><h2 id="h-about">What it does</h2>
+      <p>{etx(a['long'])}</p><p class="url-hint">{esc(host)} · AppShuk lists links only; the app itself is on the maker's site.</p>
+      <p class="url-hint">Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a>.</p></section>
+    <aside class="detail-facts" aria-label="Listing details"><dl>{kv}</dl></aside></div>
+  {rel}
 </div></main>
 {foot(root)}
+{scripts(root)}
 </body>
 </html>'''
     page(f'apps/{a["slug"]}/index.html', body, {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': a['name'], 'description': a['short'], 'url': f'{BASE}/apps/{a["slug"]}/', 'sameAs': a['url'], 'isAccessibleForFree': True})
@@ -851,6 +845,7 @@ async function loadStats(token){{
 }}
 </script>
 {foot(root)}
+{scripts(root)}
 </body>
 </html>'''
     page('admin/index.html', body)

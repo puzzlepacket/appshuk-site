@@ -269,123 +269,89 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .adm td.n,.adm th.n{text-align:right}
 .adm h2{font:800 21px "Rubik",sans-serif;margin:22px 0 8px}
 .adm .src{font-size:14px;color:var(--muted)}
-/* ---- Grand Arcade skin (chosen direction) ---- */
-@font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(../../fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Source Serif 4";font-weight:400;font-style:italic;font-display:swap;src:url(../../fonts/source-serif-4-latin-400-italic.woff2) format("woff2")}
-body{background:#FFFFFF}
-.hero{background:radial-gradient(1200px 700px at 85% -10%,#2A2F6B 0%,var(--navy) 62%);padding-bottom:92px;text-align:center}
-.hero.slim{padding-bottom:56px}
-.hero-in{padding-top:60px}
-.hero.slim .hero-in{padding-top:34px}
-.wordmark{font-size:44px}
-.kicker{font-size:16px}
-h1{font-family:"Source Serif 4",serif;font-weight:600;font-size:78px;margin-left:auto;margin-right:auto;max-width:9em}
-h1 .u{background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 12px no-repeat;padding-bottom:8px}
-.hero.slim h1{font-size:46px}
-.sub{margin-left:auto;margin-right:auto}
-.search{margin:28px auto 0;max-width:720px}
-.search input{padding:17px 20px;font-size:19px}
-.search button{width:66px}
-.sect{margin-bottom:72px}
-.sect-h h2{font-size:38px}
-.doors a,.fcard,.fpanel,.row a,.catcard,.card{box-shadow:0 2px 16px rgba(23,26,58,.09)}
-.doors a:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
-.fcard:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
-.row a:hover{box-shadow:0 6px 22px rgba(23,26,58,.14)}
-@media(min-width:1000px){
-  .feat{grid-template-columns:1fr 1fr}
-  .fcard{padding:26px;gap:16px}
-  .fcard h3{font-size:23px}
-  .fcard p{font-size:17px}
-  .fcard .ico{width:64px;height:64px;border-radius:18px}
-}
-@media(min-width:700px) and (max-width:999px){
-  .feat{grid-template-columns:1fr 1fr}
-}
-@media(max-width:700px){h1{font-size:50px}.hero.slim h1{font-size:34px}}
-.doors a{border-top-width:8px}
-.doors .door-name{font-size:23px}
-/* ---- scale mix: wider layout + bolder type (desktop only, phone untouched) ---- */
-@media(min-width:1000px){
-.head,.hero-in,.main-in{max-width:1280px}
-body{font-size:19px}
-h1{font-size:96px;max-width:8em}
-.sub{font-size:21px;max-width:44em}
-.search{max-width:800px}
-.search input{padding:20px 22px;font-size:21px}
-.sect{margin-bottom:88px}
-.sect-h h2{font-size:46px}
-.doors{gap:20px}
-.doors a{padding:28px 30px;border-radius:22px}
-.doors .door-name{font-size:28px}
-.doors .door-n{font-size:14.5px;padding:4px 13px}
-.doors p{font-size:18.5px;margin-top:8px}
-.feat{gap:20px}
-.fcard{padding:32px;gap:18px;border-radius:22px}
-.fcard h3{font-size:27px}
-.fcard p{font-size:19px}
-.fcard .ico{width:76px;height:76px;border-radius:20px}
-.rows{gap:12px}
-.row a{padding:18px 22px;grid-template-columns:72px minmax(0,1fr) auto;border-radius:20px;gap:0 18px}
-.as-grid .row a{grid-template-columns:72px minmax(0,1fr)}
-.row .ico{width:72px;height:72px;border-radius:18px}
-.row-title{font-size:21px}
-.row-by{font-size:16px}
-.row-short{font-size:17px}
-}
+/* Market redesign: shared shell, home and listing detail */
+:root{--cream:#F3F5FA;--rule:#DDE1EE;--ink:#171A3A}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #18877E;outline-offset:3px}
+.hero :focus-visible,.foot :focus-visible{outline-color:#FFC42E}
+.hero{overflow:visible;background:var(--navy);padding:0 0 64px}
+.hero.slim{padding-bottom:45px}
+.awning{display:flex;height:60px;pointer-events:none}
+.awning i{flex:1;background:#1B7F79;border-radius:0 0 34px 34px/0 0 26px 26px}
+.awning i:nth-child(even){background:#ECEFF7}
+.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:min(calc(100% - 96px),1264px);max-width:none;margin-inline:auto}
+.head{padding:22px 0;gap:24px}.wordmark{font-size:30px;white-space:nowrap}
+.head nav{gap:30px}.head nav a{font-size:16px}.head nav a.cta-mini{font:700 16px/1.35 "Atkinson Hyperlegible",sans-serif;border:1.5px solid var(--yellow);border-radius:10px;padding:11px 23px}
+.hero-in{padding-top:30px}.hero-in h1{overflow-wrap:anywhere}.hero .sub{color:#D5D8EA}.main{padding:58px 0 0}.sect{margin-bottom:56px}.sect-h h2{font-size:36px}
+.home-lead{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,4vw,56px);align-items:center;padding:34px 0 20px}
+.market-kick{color:var(--yellow);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:14px;margin-bottom:20px;display:flex;gap:14px;align-items:center}
+.market-kick:before{content:"";width:44px;height:2px;background:var(--yellow)}
+.home-lead:not(.has-spotlight){grid-template-columns:minmax(0,1fr)}.home-lead h1{font:800 clamp(60px,6.15vw,84px)/.98 Rubik,sans-serif;letter-spacing:-.035em;margin:0;max-width:none}.home-lead h1 em{color:var(--yellow);font-style:normal}
+.market-lead{color:#D5D8EA;font-size:22px;max-width:540px;margin:24px 0 28px}
+.market-search.search{margin:0;max-width:560px;background:#fff;padding:6px;border-radius:12px}
+.market-search.search input{border:0;border-radius:8px;padding:12px 14px;font-size:17px}
+.market-search.search button{width:auto;border:0;border-radius:8px;padding:12px 22px;font:700 17px "Atkinson Hyperlegible",sans-serif}
+.spotlight{background:#fff;color:var(--ink);border-radius:6px 6px 18px 18px;border-top:5px solid var(--yellow);padding:32px;box-shadow:0 20px 50px rgba(8,10,30,.4)}
+.spotlight-tag{color:#9F3D17;letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-size:14px;margin-bottom:16px}
+.spotlight h2{font:800 clamp(24px,2.8vw,42px)/1.05 Rubik,sans-serif;overflow-wrap:anywhere}.spotlight p{color:var(--muted);font-size:17px}.spotlight .ico{width:68px;height:68px;border-radius:15px;flex:none}
+.spotlight .row-top{display:flex;align-items:center;gap:17px}.spotlight .spotlight-tag{font-size:14px;color:#9F3D17}.spotlight .featured-summary{margin:16px 0}.spotlight .btn{padding:11px 18px;border-radius:9px;background:var(--navy);color:#fff;box-shadow:none;font:700 16px "Atkinson Hyperlegible",sans-serif}.spotlight ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0}.spotlight ul a{font-weight:700;text-decoration:none}.spotlight ul a:hover{text-decoration:underline}
+.market-section{padding:60px 0 6px}.market-sh{display:flex;align-items:baseline;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-bottom:25px}.market-sh h2{font:800 clamp(28px,3.35vw,42px)/1.12 Rubik,sans-serif;letter-spacing:-.025em}.market-sh a{font-weight:700}.market-sh p{color:var(--muted);font-size:16px}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.market-tile,.market-collection{--accent:#1B7F79;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:192px;padding:24px;background:#fff;border:1px solid var(--rule);border-top:4px solid var(--accent);border-radius:18px;text-decoration:none;color:var(--ink)}
+.market-tile:nth-child(4n+2),.market-collection:nth-child(2){--accent:var(--orange)}.market-tile:nth-child(4n+3),.market-collection:nth-child(3){--accent:var(--yellow)}.market-tile:nth-child(4n){--accent:var(--navy)}
+.market-tile:hover,.market-collection:hover,.market-card:hover{box-shadow:0 8px 24px rgba(23,26,58,.12)}
+.market-tile h3,.market-collection h3{font:700 25px/1.15 Rubik,sans-serif}.market-tile small,.market-collection p{color:var(--muted);font-size:16px}
+.market-icons{display:flex;align-items:center;gap:8px;min-width:0}.market-icons .ico,.market-icons .tile-more{width:clamp(30px,3.7vw,52px);height:clamp(30px,3.7vw,52px);border-radius:11px;border:1px solid var(--rule);flex:none}.market-icons .tile-more{display:grid;place-items:center;background:var(--cream);border:1px dashed #B9BFD6;font-size:14px;color:var(--muted);font-weight:700}.market-icons .tile-more.tablet,.market-icons .tile-more.phone{display:none}.market-empty{color:var(--muted);font-size:16px}
+.market-collections{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}.market-collection{gap:12px}.market-collection b{color:#9F3D17;font-size:16px}
+.market-new,.market-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.market-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:16px;text-decoration:none;overflow-wrap:anywhere}.market-card h3{font:700 22px/1.15 Rubik,sans-serif}.market-card small{color:#126D66;font-weight:700}.market-card p{color:var(--muted);font-size:16px}
+.market-all{margin-bottom:0;padding-bottom:12px}.market-all .browse{margin-top:20px}
+.market-detail{padding-bottom:58px!important}.market-detail .crumb{padding-top:7px;color:#A9AEC9}.market-detail .crumb a{border:0}
+.detail-head{display:flex;gap:26px;align-items:center}.detail-head>div:nth-child(2){min-width:0}.detail-head .ico{width:126px;height:126px;border-radius:25px;flex:none}.detail-head .ico-letters{font-size:38px}.detail-head h1{font:800 clamp(40px,5.15vw,70px)/1.03 Rubik,sans-serif;letter-spacing:-.035em;margin:0;max-width:none}.detail-head .app-by{margin-top:8px;color:#D5D8EA;font-size:19px}.detail-head .cats-row a,.detail-platform{border:1px solid #696D88;background:none;border-radius:999px;color:#F3F5FA;padding:4px 13px;font:700 15px/1.4 "Atkinson Hyperlegible",sans-serif}.detail-head .cats-row a:hover{background:#33375D;color:#fff}.detail-visit{margin-left:auto;flex:none;text-align:center}.detail-visit .btn{border-radius:10px;box-shadow:none;padding:16px 28px;max-width:100%}.detail-visit .btn:hover{background:#FFD764}
+.detail-strip{display:flex;gap:18px;position:relative;margin-top:-32px;padding-bottom:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:1px}.detail-strip figure{flex:none;margin:0;scroll-snap-align:start}.detail-strip img{height:clamp(235px,28vw,385px);width:auto;max-width:none;border:1px solid var(--rule);border-radius:18px}.detail-main.with-shots{padding-top:30px}
+.detail-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}.detail-grid h2,.detail-related h2{font:800 33px/1.15 Rubik,sans-serif;margin-bottom:14px}.detail-grid p{max-width:640px;font-size:19px}.detail-grid p+p{margin-top:16px}.detail-facts{background:white;border:1px solid var(--rule);border-radius:18px;padding:24px}.detail-facts dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;font-size:17px}.detail-facts dt{color:#126D66;font-weight:700}.detail-facts dd{overflow-wrap:anywhere}.detail-related{margin-top:58px}.market-related{grid-template-columns:repeat(3,minmax(0,1fr))}
+.foot{margin-top:80px;padding:0;text-align:left;background:var(--navy);color:#B9BDD5}.foot-inner{display:grid;grid-template-columns:1.2fr 1fr;align-items:start;gap:26px 54px;padding:48px 0}.foot .wordmark{font-size:32px;color:#fff}.foot .foot-copy{max-width:450px;margin-top:9px}.foot nav{justify-content:flex-start;margin:15px 0 0;gap:8px 20px}.foot a:not(.wordmark){color:#D9DCED}.foot a:not(.wordmark):hover{text-decoration:underline}.foot .signup{margin:0;max-width:460px}.foot .signup-h{font-size:18px}.foot .signup-note{color:#B9BDD5}
+.subhero-static .hero{padding-top:0}.subhero-static .main{min-height:32vh}.subhero-static .hero .head{padding-top:20px}
+@media(max-width:1100px){.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:calc(100% - 64px)}.home-lead{grid-template-columns:minmax(0,1fr);padding:26px 0 0;gap:35px}.home-lead h1{font-size:72px}.spotlight{max-width:none}.market-tile{min-height:168px;padding:17px}.market-tile h3,.market-collection h3{font-size:21px}.market-icons .tile-more.desktop,.market-icons .ico:nth-of-type(n+4){display:none}.market-icons .tile-more.tablet{display:grid}.market-collections{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-head{gap:18px}.detail-head .ico{width:104px;height:104px}.detail-grid{gap:27px}}
+@media(max-width:760px){.head,.hero-in,.crumb,.main-in,.market-inner,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:nowrap}.wordmark{font-size:26px}.head nav{gap:8px}.head nav a:not(.cta-mini){display:none}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:42px}.hero.slim{padding-bottom:34px}.hero-in{padding-top:22px}.home-lead{padding-top:17px;gap:33px}.home-lead h1{font-size:clamp(39px,12vw,60px);letter-spacing:-.03em}.market-kick{font-size:12px;gap:9px;margin-bottom:16px}.market-kick:before{width:24px}.market-lead{font-size:19px;margin:20px 0}.market-search.search input{font-size:16px;padding-inline:10px}.market-search.search button{font-size:16px;padding-inline:13px}.spotlight{padding:21px}.spotlight .ico{width:54px;height:54px}.spotlight h2{font-size:26px}.spotlight p{font-size:15px}.market-section{padding-top:40px}.market-sh{margin-bottom:18px}.market-sh h2{width:auto}.market-sh p{display:none}.market-grid,.market-collections{grid-template-columns:1fr;gap:10px}.market-tile{min-height:76px;flex-direction:row-reverse;align-items:center;gap:11px;padding:13px 14px;border-top:1px solid var(--rule);border-left:5px solid var(--accent)}.market-tile>div:last-child{flex:1;min-width:0}.market-tile h3{font-size:clamp(15px,4.15vw,21px);overflow-wrap:anywhere}.market-tile small{font-size:14px}.market-icons{gap:5px}.market-icons .ico,.market-icons .tile-more{width:clamp(30px,10vw,44px);height:clamp(30px,10vw,44px)}.market-icons .tile-more.tablet,.market-icons .ico:nth-of-type(n+3){display:none}.market-icons .tile-more.phone{display:grid}.market-empty{font-size:14px}.market-collection{min-height:0;padding:19px}.market-new{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-card{padding:14px}.market-card h3{font-size:19px}.market-new .market-card p{display:none}.main{padding-top:36px}.sect-h h2{font-size:29px}.market-detail{padding-bottom:46px!important}.detail-head{flex-direction:column;align-items:stretch;gap:15px}.detail-head h1{font-size:clamp(35px,11vw,51px)}.detail-head .ico{width:102px;height:102px}.detail-visit{margin-left:0}.detail-visit .btn{display:block;overflow-wrap:anywhere}.detail-strip{margin-top:-28px;margin-right:-20px;padding-right:20px}.detail-grid,.market-related{grid-template-columns:1fr}.detail-grid h2,.detail-related h2{font-size:29px}.detail-grid p{font-size:18px}.detail-related{margin-top:38px}.foot{margin-top:55px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}.subhero-static .main-in{width:100%}}
+@media(max-width:360px){.market-icons .ico,.market-icons .tile-more{width:30px;height:30px}.market-tile{padding-inline:10px}.detail-facts{padding:17px}.detail-facts dl{font-size:16px;gap:8px 12px}}
 </style>
 <script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Abba Toda (אבא תודה)", "description": "Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls.", "url": "https://theappshuk.com/apps/abba-toda/", "sameAs": "https://abbatoda.co.il", "isAccessibleForFree": true}</script>
 </head>
 <body data-root="../../">
 <a class="skip" href="#main">Skip to content</a>
-<header class="hero slim">
-  <div class="blob b1"></div><div class="blob b3"></div><div class="blob b4"></div>
-  <div class="head">
-    <a class="wordmark" href="../../" aria-label="AppShuk home">App<span>Shuk</span></a>
-    <nav aria-label="Main"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../about/">About</a><a class="cta-mini" href="../../submit/">Submit an app</a></nav>
-  </div>
-  <div class="crumb"><a href="../../">Home</a> · <a href="../../category/daily/">Daily Life</a> · <a href="../../category/daily/zmanim-calendar/">Zmanim &amp; Calendar</a></div>
-  <div class="hero-in apphead">
-    <span class="ico"><img src="../../img/apps/abba-toda.png" alt="" width="56" height="56" loading="lazy"></span>
-    <div>
-      <h1>Abba Toda (אבא תודה)</h1>
-      <p class="app-by">by Abba Toda</p>
-      <div class="cats-row"><a href="../../category/daily/zmanim-calendar/">Zmanim &amp; Calendar</a><a href="../../category/shul/shul-luach/">Luach &amp; Shul Displays</a></div>
+<header class="hero slim market-detail">
+  <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="head">
+      <a class="wordmark" href="../../" aria-label="AppShuk home">App<span>Shuk</span></a>
+      <nav aria-label="Main"><a href="../../category/">Browse</a><a href="../../#collections">Collections</a><a href="../../about/">About</a><a class="cta-mini" href="../../submit/">Submit an app</a></nav>
     </div>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../../category/daily/">Daily Life</a> › <a href="../../category/daily/zmanim-calendar/">Zmanim &amp; Calendar</a></nav>
+  <div class="hero-in detail-head">
+    <span class="ico"><img src="../../img/apps/abba-toda.png" alt="" width="56" height="56" loading="lazy"></span><div><h1>Abba Toda (אבא תודה)</h1>
+    <p class="app-by">Made by Abba Toda</p><div class="cats-row"><a href="../../category/daily/zmanim-calendar/">Zmanim &amp; Calendar</a><a href="../../category/shul/shul-luach/">Luach &amp; Shul Displays</a><span class="detail-platform">iPhone &amp; iPad</span><span class="detail-platform">Android</span><span class="detail-platform">Web browser</span><span class="detail-platform">Windows</span><span class="detail-platform">Mac</span></div></div>
+    <div class="detail-visit"><a class="btn" href="https://abbatoda.co.il" target="_blank" rel="noopener" data-visit="abba-toda">Visit Abba Toda (אבא תודה) <span aria-hidden="true">&#8599;</span></a></div>
   </div>
 </header>
-<main id="main" class="main"><div class="main-in">
-  <div class="appgrid">
-    <div>
-      <div class="card">
-        <h2>About Abba Toda (אבא תודה)</h2>
-        <p>Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display.</p>
-        <div class="shot"><img src="../../img/apps/abba-toda.jpg" alt="Screenshot of Abba Toda (אבא תודה)" width="800" height="500" loading="lazy"></div>
-        <div class="visit-row"><a class="btn" href="https://abbatoda.co.il" target="_blank" rel="noopener" data-visit="abba-toda">Visit Abba Toda (אבא תודה)</a></div>
-        <p class="url-hint">abbatoda.co.il · AppShuk lists links only; the app itself is on the maker's site.</p>
-      </div>
-    </div>
-    <div>
-      <div class="card"><h2>Details</h2><ul class="kv"><li><b>Made by</b><span>Abba Toda</span></li><li><b>For</b><span>Adults</span></li><li><b>Works on</b><span>iPhone &amp; iPad, Android, Web browser, Windows, Mac</span></li><li><b>Languages</b><span>Hebrew</span></li><li><b>Nusach</b><span>Any</span></li><li><b>Tags</b><span>zmanim, hebrew calendar, yahrzeit, minyan, mikvah, shul display</span></li></ul></div>
-      <div class="card"><h2>Something wrong?</h2><p>Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a> and we'll fix it.</p></div>
-    </div>
-  </div>
-  <section class="sect" aria-labelledby="h-rel"><div class="sect-h"><h2 id="h-rel">More in Zmanim &amp; Calendar</h2><a class="more-link" href="../../category/daily/zmanim-calendar/">All Zmanim &amp; Calendar</a></div><div class="related"><a class="fcard" href="../../apps/click613/"><span class="row-top"><span class="ico"><img src="../../img/apps/click613.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Click613</h3><span class="chip">Zmanim &amp; Calendar</span></span></span><p>A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</p></a><a class="fcard" href="../../apps/shavua-tov/"><span class="row-top"><span class="ico"><img src="../../img/apps/shavua-tov.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Shavua Tov: Siddur &amp; Calendar</h3><span class="chip">Siddur</span></span></span><p>Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</p></a><a class="fcard" href="../../apps/amud/"><span class="row-top"><span class="ico"><img src="../../img/apps/amud.png" alt="" width="56" height="56" loading="lazy"></span><span><h3>Amud</h3><span class="chip">Zmanim &amp; Calendar</span></span></span><p>A dynamic siddur with zmanim and Torah for everyone.</p></a><a class="fcard" href="../../apps/zman-countdown/"><span class="row-top"><span class="ico"><img src="../../img/apps/zman-countdown.jpg" alt="" width="56" height="56" loading="lazy"></span><span><h3>Zman Countdown</h3><span class="chip">Zmanim &amp; Calendar</span></span></span><p>A live countdown to the next zman, with today&#x27;s zmanim for your location.</p></a></div></section>
+<div class="market-inner"><div class="detail-strip" role="region" aria-label="Screenshots" tabindex="0"><figure><img src="../../img/apps/abba-toda.jpg" alt="Abba Toda (אבא תודה) screenshot 1"></figure></div></div>
+<main id="main" class="main detail-main with-shots"><div class="main-in">
+  <div class="detail-grid"><section aria-labelledby="h-about"><h2 id="h-about">What it does</h2>
+      <p>Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display.</p><p class="url-hint">abbatoda.co.il · AppShuk lists links only; the app itself is on the maker's site.</p>
+      <p class="url-hint">Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a>.</p></section>
+    <aside class="detail-facts" aria-label="Listing details"><dl><dt>Made by</dt><dd>Abba Toda</dd><dt>Ages</dt><dd>Adults</dd><dt>Platforms</dt><dd>iPhone &amp; iPad, Android, Web browser, Windows, Mac</dd><dt>Languages</dt><dd>Hebrew</dd><dt>Nusach</dt><dd>Any</dd><dt>Tags</dt><dd>zmanim, hebrew calendar, yahrzeit, minyan, mikvah, shul display</dd></dl></aside></div>
+  <section class="detail-related" aria-labelledby="h-rel"><h2 id="h-rel">More from this aisle</h2><div class="market-related"><a class="market-card" href="../../apps/click613/"><span class="ico"><img src="../../img/apps/click613.png" alt="" width="56" height="56" loading="lazy"></span><div><h3>Click613</h3><small>Zmanim &amp; Calendar</small></div><p>A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</p></a><a class="market-card" href="../../apps/shavua-tov/"><span class="ico"><img src="../../img/apps/shavua-tov.png" alt="" width="56" height="56" loading="lazy"></span><div><h3>Shavua Tov: Siddur &amp; Calendar</h3><small>Siddur</small></div><p>Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</p></a><a class="market-card" href="../../apps/amud/"><span class="ico"><img src="../../img/apps/amud.png" alt="" width="56" height="56" loading="lazy"></span><div><h3>Amud</h3><small>Zmanim &amp; Calendar</small></div><p>A dynamic siddur with zmanim and Torah for everyone.</p></a></div></section>
 </div></main>
-<footer class="foot">
-  <a class="wordmark" href="../../">App<span>Shuk</span></a>
-  <div class="signup" data-signup-wrap>
-    <p class="signup-h">Get new apps in your inbox</p>
-    <form class="signup-form" data-signup>
-      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-      <button type="submit">Sign up</button>
-    </form>
-    <p class="signup-note">A short weekly email with what's new in the shuk. No spam, unsubscribe anytime.</p>
-    <p class="signup-msg" role="status" hidden></p>
-  </div>
-  <nav aria-label="Footer"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../submit/">Submit an app</a><a href="../../about/">About &amp; contact</a><a href="../../privacy/">Privacy</a></nav>
-  <p>Apps made by our community, for every part of Jewish life.<br>Every app listed here was submitted by its owner, with permission.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</footer>
+<footer class="foot"><div class="foot-inner">
+      <div><a class="wordmark" href="../../">App<span>Shuk</span></a>
+      <p class="foot-copy">A free directory of apps and websites made by Jewish creators. We list links; every app lives on its maker's own site.</p>
+      <p class="foot-copy">Every app listed here was submitted by its owner, with permission.</p>
+      <nav aria-label="Footer"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../#collections">Collections</a><a href="../../submit/">Submit an app</a><a href="../../about/">About &amp; contact</a><a href="../../privacy/">Privacy</a></nav><p class="foot-copy"><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div>
+      <div class="signup" data-signup-wrap>
+        <p class="signup-h">Get new apps in your inbox</p>
+        <form class="signup-form" data-signup><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></form>
+        <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p><p class="signup-msg" role="status" hidden></p>
+      </div>
+    </div></footer>
+<script src="../../filters.js" defer></script>
+<script src="../../script.js" defer></script>
 </body>
 </html>

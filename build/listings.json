@@ -394,7 +394,11 @@
       ],
       "added": "2026-11-23",
       "featured": true,
-      "img": "img/apps/puzzlepacket.png"
+      "img": "img/apps/puzzlepacket.png",
+      "shots": [
+        "img/apps/puzzlepacket-preview-1.png",
+        "img/apps/puzzlepacket-preview-2.png"
+      ]
     },
     {
       "slug": "click613",

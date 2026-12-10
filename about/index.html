@@ -81,17 +81,25 @@ a.inline{color:#0E9590;font-weight:700}
 .signup-note{font-size:14px;color:#9EA2C8;margin:8px 0 0}
 .signup-msg{font-size:16px;color:#fff;margin:10px 0 0}
 .signup-msg a{color:var(--teal)}
+
+:root{--cream:#F3F5FA;--ink:#171A3A;--muted:#5A5E75}
+:focus-visible{outline:3px solid #18877E;outline-offset:3px}
+.hero :focus-visible,.foot :focus-visible{outline-color:#FFC42E}
+.hero{background:#171A3A;padding:0 0 50px}.awning{display:flex;height:60px;pointer-events:none}.awning i{flex:1;background:#1B7F79;border-radius:0 0 34px 34px/0 0 26px 26px}.awning i:nth-child(even){background:#ECEFF7}
+.head,.hero-in,.foot-inner{width:min(calc(100% - 96px),1264px);margin-inline:auto}.head{padding:22px 0;gap:18px}.head .wordmark{font-size:30px;white-space:nowrap}.head nav{gap:30px}.head nav a{font-size:16px}.head nav a.cta-mini{font:700 16px/1.35 "Atkinson Hyperlegible",sans-serif;border:1.5px solid #FFC42E;border-radius:10px;padding:11px 23px;white-space:nowrap}.hero-in{padding-top:27px}.kicker{padding:0;border-radius:0;background:none;color:#FFC42E;box-shadow:none;letter-spacing:.15em;font-size:14px}.hero h1 .u{background:none;color:#FFC42E;padding:0}.main,.card,.panel{overflow-wrap:anywhere}.card,.panel{box-shadow:none;border:1px solid #DDE1EE}.foot{padding:0;text-align:left;color:#B9BDD5}.foot-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:26px 54px;padding:48px 0}.foot .wordmark{font-size:32px;color:#fff}.foot .foot-copy{max-width:450px;margin-top:9px}.foot nav{justify-content:flex-start;margin:15px 0 0;gap:8px 20px}.foot a:not(.wordmark){color:#D9DCED}.foot a:not(.wordmark):hover{text-decoration:underline}.foot .signup{margin:0;max-width:460px}.foot .signup-note{color:#B9BDD5}
+@media(max-width:1100px){.head,.hero-in,.foot-inner{width:calc(100% - 64px)}}
+@media(max-width:760px){.head,.hero-in,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:nowrap}.head .wordmark{font-size:26px}.head nav{gap:8px}.head nav a:not(.cta-mini){display:none}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:34px}.hero-in{padding-top:22px}.main{padding:36px 20px 50px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}}
 </style>
 <script>document.documentElement.className+=' js'</script>
 <script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body data-root="../" data-mode="coming-soon">
+<body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
-  <div class="head">
-    <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-    <nav aria-label="Main"><a href="../category/">Categories</a><a href="../search/">Search</a><a href="../about/" aria-current="page">About</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
-  </div>
+  <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="head">
+      <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
+      <nav aria-label="Main"><a href="../category/">Browse</a><a href="../#collections">Collections</a><a href="../about/" aria-current="page">About</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
+    </div>
   <div class="hero-in">
     <span class="kicker">About</span>
     <h1>Many makers.<br><span class="u">One shuk.</span></h1>
@@ -134,21 +142,17 @@ a.inline{color:#0E9590;font-weight:700}
 </aside>
 </div>
 </main>
-<footer class="foot">
-  <a class="wordmark" href="../">App<span>Shuk</span></a>
-  <div class="signup" data-signup-wrap>
-    <p class="signup-h">Get new apps in your inbox</p>
-    <form class="signup-form" data-signup>
-      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-      <button type="submit">Sign up</button>
-    </form>
-    <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p>
-    <p class="signup-msg" role="status" hidden></p>
-  </div>
-  <nav aria-label="Footer"><a href="../submit/">Share your app or website</a><a href="../submit/#faq">Author FAQ</a><a href="../about/">About &amp; contact</a><a href="../privacy/">Privacy</a></nav>
-  <p class="copy">Every app listed here was submitted by its owner, with permission. AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
-  <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</footer>
+<footer class="foot"><div class="foot-inner">
+      <div><a class="wordmark" href="../">App<span>Shuk</span></a>
+      <p class="foot-copy">A free directory of apps and websites made by Jewish creators. We list links; every app lives on its maker's own site.</p>
+      <p class="foot-copy">Every app listed here was submitted by its owner, with permission.</p>
+      <nav aria-label="Footer"><a href="../category/">Categories</a><a href="../search/">Search</a><a href="../#collections">Collections</a><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="../privacy/">Privacy</a><a href="../submit/#faq">Author FAQ</a></nav><p class="foot-copy">For help with an app, please contact its developer. <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div>
+      <div class="signup" data-signup-wrap>
+        <p class="signup-h">Get new apps in your inbox</p>
+        <form class="signup-form" data-signup><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></form>
+        <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p><p class="signup-msg" role="status" hidden></p>
+      </div>
+    </div></footer>
 <script src="../filters.js" defer></script>
 <script src="../script.js" defer></script>
 </body>
