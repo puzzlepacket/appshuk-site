@@ -986,7 +986,8 @@
         "shabbos",
         "seating"
       ],
-      "added": "2026-11-22"
+      "added": "2026-11-22",
+      "img": "img/apps/simcha-planner.png"
     },
     {
       "slug": "monsey-market",
@@ -1095,7 +1096,8 @@
         "hall pass",
         "teacher tools"
       ],
-      "added": "2026-11-06"
+      "added": "2026-11-06",
+      "img": "img/apps/avocadoclass.png"
     },
     {
       "slug": "kriah-spot",
@@ -2219,6 +2221,40 @@
       ],
       "added": "2026-12-09",
       "img": "img/apps/hebrew-calendar.png"
+    },
+    {
+      "slug": "kehillahone",
+      "name": "KehillahOne",
+      "by": "KehillahOne",
+      "url": "https://kehillahone.com",
+      "short": "Membership and office software for synagogues: households and directory, dues, donations, events, yahrzeit records and a member portal.",
+      "long": "KehillahOne is membership and office software for synagogues. It keeps the congregation's households and directory, dues and pledges, donations, events and RSVPs, yahrzeit records and reminder letters, memorial plaques, cemetery plots, religious school classes, and committee work in one place. Members get their own portal to pay dues, give, RSVP, update their household, and see their yahrzeits. It takes online payments by card or bank transfer and connects to QuickBooks.",
+      "cats": [
+        "shul-admin"
+      ],
+      "ages": [
+        "adults"
+      ],
+      "age_label": "Shuls & organizations",
+      "platforms": [
+        "ios",
+        "android",
+        "web"
+      ],
+      "langs": [
+        "en"
+      ],
+      "nusach": null,
+      "features": [],
+      "tags": [
+        "synagogue management",
+        "membership",
+        "dues",
+        "yahrzeit",
+        "events"
+      ],
+      "added": "2026-12-10",
+      "img": "img/apps/kehillahone.png"
     }
   ]
 }
