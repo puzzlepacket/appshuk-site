@@ -524,10 +524,10 @@ def app_count(n):
     return f'{n} app' + ('s' if n != 1 else '')
 
 
-def market_icons(apps, root='', max_count=4, overflow=True):
+def market_icons(apps, root='', max_count=4, overflow=True, picks=None):
     if not apps:
         return '<span class="market-empty">Apps coming soon</span>'
-    available = [a for a in apps if a.get('img')]
+    available = [a for a in apps if a.get('img')] if picks is None else picks
     out = ''.join(ico_html(a, root) for a in available[:max_count])
     if overflow:
         for viewport, cap in [('desktop', 4), ('tablet', 3), ('phone', 2)]:
@@ -547,10 +547,21 @@ def market_card(a, root=''):
 def build_home():
     root = ''
     doors_html = []
+    seen_icons = set()
     for d in DOORS:
         group = [a for a in APPS if any(SUB[c]['d'] == d['s'] for c in a['cats'])]
+        # Show each icon in at most one aisle tile. Prefer apps whose first category
+        # is in this aisle, without changing where the app can be found.
+        ordered = sorted(group, key=lambda a: SUB[a['cats'][0]]['d'] != d['s'])
+        picks = []
+        for a in ordered:
+            if a.get('img') and a['img'] not in seen_icons:
+                seen_icons.add(a['img'])
+                picks.append(a)
+                if len(picks) == 4:
+                    break
         doors_html.append(f'<a class="market-tile" href="category/{d["s"]}/">'
-                          f'{market_icons(group)}<div><h3>{esc(d["n"])}</h3>'
+                          f'{market_icons(group, picks=picks)}<div><h3>{esc(d["n"])}</h3>'
                           f'<small>{app_count(len(group))}</small></div></a>')
     feat = [a for a in APPS if a.get('featured')][:4]
     if feat:
