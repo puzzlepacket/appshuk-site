@@ -2263,6 +2263,44 @@
       ],
       "added": "2026-12-10",
       "img": "img/apps/kehillahone.png"
+    },
+    {
+      "slug": "calj",
+      "name": "CalJ",
+      "by": "Gabriel Zerbib",
+      "url": "https://calj.app",
+      "short": "Jewish calendar and zmanim for any date and place: holidays, tefilot, Tehilim, yahrzeit reminders and a compass for the Amida - works offline.",
+      "long": "CalJ is a Swiss-Army tool for Jewish day-to-day times: a perpetual calendar to check holiday dates ahead when planning trips, business or events; daily zmanim for any date and any place in the world; tefilot, bircat hamazon and Sefer Tehilim; reminders plus yahrzeit dates and a birthday calculator; and a compass to Har HaBayit for the Amida. It works offline, including on a plane.",
+      "cats": [
+        "zmanim-calendar"
+      ],
+      "ages": [
+        "all"
+      ],
+      "age_label": "Everyone",
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "langs": [
+        "en",
+        "he",
+        "es",
+        "fr",
+        "ru"
+      ],
+      "nusach": null,
+      "features": [
+        "offline"
+      ],
+      "tags": [
+        "zmanim",
+        "tefilot",
+        "yahrzeit reminders",
+        "compass"
+      ],
+      "added": "2026-12-10",
+      "img": "img/apps/calj.png"
     }
   ]
 }
