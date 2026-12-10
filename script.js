@@ -50,26 +50,123 @@
       '</span><span class="row-by">' + (a.sm ? '<b class="tag">Sample</b> ' : '') + 'by ' + esc(a.a) + '</span><span class="row-short">' + esc(a.d) +
       '</span></span><span class="row-chips"><span class="chip chip-age">' + esc(a.g) + '</span></span></a></li>';
   }
-  // Search: every word must match somewhere; title matches rank first
+  // Synonyms: groups of words people use for the same thing (spelling variants, English and Hebrew terms).
+  // Any word in a group finds apps that use any other word in it. Edit freely: one array per group.
+  var SYN_GROUPS = [
+    ['shul', 'synagogue', 'beis knesses', 'beit knesset', 'beis haknesses', 'temple'],
+    ['siddur', 'prayer book', 'prayerbook', 'tefillah', 'tefila', 'tefilla', 'prayers', 'davening'],
+    ['daven', 'davening', 'pray', 'prayer', 'tefillah'],
+    ['tehillim', 'psalms', 'tehilim', 'tillim'],
+    ['chumash', 'bible', 'torah', 'pentateuch', 'tanach', 'tanakh', 'navi'],
+    ['gemara', 'talmud', 'gemarah', 'daf yomi', 'daf'],
+    ['mishnah', 'mishna', 'mishnayos', 'mishnayot'],
+    ['parsha', 'parshah', 'parashah', 'parasha', 'torah portion', 'weekly portion', 'sedra'],
+    ['halacha', 'halachah', 'halakha', 'halakhah', 'jewish law', 'psak'],
+    ['shabbos', 'shabbat', 'shabbas', 'sabbath', 'shabbes'],
+    ['yom tov', 'yomtov', 'holiday', 'holidays', 'chag', 'yontif', 'yom tuv'],
+    ['hanukkah', 'chanukah', 'chanuka', 'hanuka', 'channukah', 'hannukah'],
+    ['passover', 'pesach', 'pesah', 'pesakh'],
+    ['sukkos', 'sukkot', 'succos', 'succot', 'sukkah'],
+    ['shavuos', 'shavuot', 'shevuos'],
+    ['rosh hashanah', 'rosh hashana', 'rosh hashanna', 'new year'],
+    ['yom kippur', 'yom kipur'],
+    ['purim', 'megillah', 'megila', 'megilla'],
+    ['tisha bav', 'tisha b\'av', 'tishah bav', 'tisha b av'],
+    ['kosher', 'kashrus', 'kashrut', 'kashruth', 'kasher', 'hechsher', 'hechsher'],
+    ['mikvah', 'mikveh', 'mikva', 'mikvaot', 'mikvaos', 'ritual bath', 'taharas hamishpacha', 'family purity', 'niddah'],
+    ['minyan', 'minyanim', 'quorum', 'prayer times', 'prayer service'],
+    ['zmanim', 'zman', 'zmaniyot', 'halachic times', 'prayer times', 'candle lighting', 'sunset', 'sunrise', 'shkiah', 'shkia'],
+    ['luach', 'calendar', 'luach hashana', 'hebrew calendar', 'jewish calendar', 'hebrew date'],
+    ['yahrzeit', 'yahrtzeit', 'yartzeit', 'yortzeit', 'jahrzeit', 'memorial', 'kaddish'],
+    ['tzedakah', 'tzedaka', 'charity', 'donate', 'donation', 'giving', 'maaser', 'maasar', 'tithe', 'fundraising'],
+    ['kriah', 'kria', 'reading', 'learn to read', 'hebrew reading', 'aleph bais', 'alef bet', 'alef beis', 'aleph beis', 'alephbet'],
+    ['nekudos', 'nikud', 'nekudot', 'vowels'],
+    ['chavrusa', 'chevruta', 'chavruta', 'havruta', 'study partner', 'learning partner'],
+    ['shidduch', 'shidduchim', 'shiduch', 'dating', 'matchmaking'],
+    ['simcha', 'simchas', 'simchah', 'simchos', 'wedding', 'bar mitzvah', 'bas mitzvah', 'bat mitzvah'],
+    ['recipe', 'recipes', 'cooking', 'cook', 'baking'],
+    ['kids', 'children', 'child', 'kid', 'yeladim', 'little ones', 'toddler', 'preschool', 'ganenet'],
+    ['game', 'games', 'puzzle', 'puzzles', 'trivia', 'quiz', 'quizzes'],
+    ['teacher', 'teachers', 'rebbi', 'morah', 'educator', 'classroom'],
+    ['school', 'yeshiva', 'yeshivah', 'mosad', 'mosdos', 'cheder', 'seminary', 'day school'],
+    ['rav', 'rabbi', 'rebbe', 'rabbanim'],
+    ['shiur', 'shiurim', 'lecture', 'lectures', 'class', 'classes', 'audio', 'podcast', 'podcasts'],
+    ['tefillin', 'tfillin', 'phylacteries', 'tefilin'],
+    ['brachos', 'brachot', 'berachos', 'berachot', 'blessings', 'bracha', 'beracha', 'brocha'],
+    ['bentching', 'birkas hamazon', 'birkat hamazon', 'benching', 'grace after meals', 'bircas hamazon', 'bentsch'],
+    ['hebrew', 'ivrit', 'lashon kodesh', 'loshon kodesh'],
+    ['yiddish', 'mamaloshen', 'mame loshn'],
+    ['sefiras haomer', 'sefirat haomer', 'omer', 'sefira', 'sefirah', 'counting the omer', 'sfirat haomer'],
+    ['teshuva', 'teshuvah', 'repentance', 'tshuva'],
+    ['israel', 'eretz yisrael', 'eretz yisroel', 'aliyah', 'aliya'],
+    ['chabad', 'lubavitch', 'chitas', 'rebbe', 'tanya'],
+    ['ashkenaz', 'ashkenazi', 'ashkenaz'],
+    ['sefard', 'sephardi', 'sfard', 'sefardi', 'sephard', 'edot hamizrach', 'mizrach'],
+    ['business', 'productivity', 'accounting', 'invoice', 'crm'],
+    ['ai', 'artificial intelligence', 'chatbot', 'assistant', 'gpt'],
+    ['shopping', 'store', 'stores', 'buy', 'deals', 'clothing', 'clothes', 'fashion'],
+    ['community', 'neighborhood', 'regional'],
+    ['music', 'songs', 'song', 'niggun', 'nigunim', 'singing'],
+    ['stories', 'story', 'books', 'book', 'read aloud', 'sipurim'],
+    ['sefarim', 'seforim', 'sefer', 'books', 'jewish books', 'library'],
+    ['parenting', 'family', 'chinuch', 'raising kids'],
+    ['tznius', 'tznius', 'tzniut', 'modesty', 'modest'],
+    ['app', 'apps', 'application', 'software', 'program']
+  ];
+  var SYN_IDX = null;
+  function synIndex() {
+    if (SYN_IDX) return SYN_IDX;
+    SYN_IDX = {};
+    SYN_GROUPS.forEach(function (g, i) {
+      g.forEach(function (t) { var k = fold(t); (SYN_IDX[k] = SYN_IDX[k] || []).push(i); });
+    });
+    return SYN_IDX;
+  }
+  // Turns the query into "terms"; each term is a list of folded alternatives, any one of which may match.
+  // Multi-word phrases ("prayer book") are matched first, then single words.
+  function queryTerms(q) {
+    var words = fold(q).split(/\s+/).filter(Boolean), idx = synIndex(), out = [], i = 0;
+    while (i < words.length) {
+      var took = 0;
+      for (var n = Math.min(3, words.length - i); n >= 1 && !took; n--) {
+        var phrase = words.slice(i, i + n).join(' ');
+        if (n > 1 && !idx[phrase]) continue;
+        var alts = [phrase], groups = idx[phrase] || [];
+        groups.forEach(function (gi) { SYN_GROUPS[gi].forEach(function (t) { var f = fold(t); if (alts.indexOf(f) < 0) alts.push(f); }); });
+        out.push({ w: phrase, alts: alts, syn: groups.length > 0 }); took = n;
+      }
+      i += took || 1;
+    }
+    return out;
+  }
+  // Search: every word must match somewhere (or one of its synonyms); exact title matches rank first
   function search(q, list) {
-    var words = fold(q).split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
+    var terms = queryTerms(q);
+    if (!terms.length) return [];
     return list.map(function (a) {
       var score = 0;
-      for (var i = 0; i < words.length; i++) {
-        var w = words[i];
-        if (a.h.indexOf(w) < 0) return null;
-        if (a.ht.indexOf(w) === 0) score += 6; else if (a.ht.indexOf(' ' + w) >= 0) score += 4; else if (a.ht.indexOf(w) >= 0) score += 3;
-        else if (a.tags.some(function (t) { return fold(t).indexOf(w) === 0; })) score += 2; else score += 1;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], best = 0;
+        for (var j = 0; j < t.alts.length; j++) {
+          var w = t.alts[j], sc = 0;
+          if (a.h.indexOf(w) < 0) continue;
+          if (a.ht.indexOf(w) === 0) sc = 6; else if (a.ht.indexOf(' ' + w) >= 0) sc = 4; else if (a.ht.indexOf(w) >= 0) sc = 3;
+          else if (a.tags.some(function (tg) { return fold(tg).indexOf(w) === 0; })) sc = 2; else sc = 1;
+          if (j > 0) sc = Math.max(1, sc - 1); // a synonym ranks just below the word typed
+          if (sc > best) best = sc;
+        }
+        if (!best) return null;
+        score += best;
       }
       return { a: a, score: score };
     }).filter(Boolean).sort(function (x, y) { return y.score - x.score || x.a.t.localeCompare(y.a.t); }).map(function (x) { return x.a; });
   }
   function sectionHits(q) {
     var w = fold(q).trim(); if (w.length < 2) return [];
-    var out = [];
-    IDX.doors.forEach(function (d) { if (d.h.indexOf(w) >= 0) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
-    IDX.subs.forEach(function (s) { if (s.h.indexOf(w) >= 0) out.push({ n: s.n + (s.he ? ' · ' + s.he : ''), u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
+    var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
+    var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
+    IDX.doors.forEach(function (d) { if (hit(d.h)) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
+    IDX.subs.forEach(function (s) { if (hit(s.h)) out.push({ n: s.n + (s.he ? ' · ' + s.he : ''), u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
     IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'tag/' + t.s + '/', k: 'Tag' }); });
     return out.slice(0, 4);
   }

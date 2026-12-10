@@ -188,7 +188,7 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #D8CBB2}
 /* app page */
 .apphead{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
-.apphead .ico{width:84px;height:84px;border-radius:20px}
+.apphead .ico{width:84px;height:84px;border-radius:20px;box-shadow:0 3px 12px rgba(23,26,58,.25)}
 .apphead .ico-letters{font-size:32px}
 .apphead h1{margin:0;font-size:44px}
 .app-by{color:#C6C9E8;font-size:18px;margin-top:4px}
@@ -350,7 +350,7 @@ h1{font-size:96px;max-width:8em}
 </header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
 <main id="main" class="main"><div class="main-in">
-  <section class="sect" style="margin-bottom:30px"><div class="catcard" style="--c:#3D6FE0;padding:16px 20px"><ul style="margin:0"><li><a href="shul-minyan/">Minyan &amp; Shiurim <span class="n">9</span></a></li><li><a href="shul-tzedakah/">Tzedakah &amp; Fundraising <span class="n">1</span></a></li><li><a href="shul-admin/">Shul &amp; Organization Office <span class="n zero">0</span></a></li><li><a href="shul-luach/">Luach &amp; Shul Displays <span class="n">1</span></a></li><li><a href="regional/">Regional <span class="n">7</span></a></li></ul></div></section>
+  <section class="sect" style="margin-bottom:30px"><div class="catcard" style="--c:#3D6FE0;padding:16px 20px"><ul style="margin:0"><li><a href="shul-minyan/">Minyan &amp; Shiurim <span class="n">9</span></a></li><li><a href="shul-tzedakah/">Tzedakah &amp; Fundraising <span class="n">1</span></a></li><li><a href="shul-luach/">Luach &amp; Shul Displays <span class="n">1</span></a></li><li><a href="regional/">Regional <span class="n">7</span></a></li></ul></div></section>
   <div class="browse" data-scope="door:shul">
   <div class="btools">
     <button type="button" class="fbtn" aria-expanded="false" aria-label="Filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters <span class="fbadge" hidden></span></button>
@@ -372,7 +372,6 @@ h1{font-size:96px;max-width:8em}
 <details class="fg" data-f="sec" open><summary>Category <span class="fg-n" hidden></span></summary>
 <label class="fo"><input type="checkbox" name="cat" value="shul-minyan"><span class="fo-l">Minyan &amp; Shiurim</span> <span class="fo-n" data-fn="cat:shul-minyan"></span></label>
 <label class="fo"><input type="checkbox" name="cat" value="shul-tzedakah"><span class="fo-l">Tzedakah &amp; Fundraising</span> <span class="fo-n" data-fn="cat:shul-tzedakah"></span></label>
-<label class="fo"><input type="checkbox" name="cat" value="shul-admin"><span class="fo-l">Shul &amp; Organization Office</span> <span class="fo-n" data-fn="cat:shul-admin"></span></label>
 <label class="fo"><input type="checkbox" name="cat" value="shul-luach"><span class="fo-l">Luach &amp; Shul Displays</span> <span class="fo-n" data-fn="cat:shul-luach"></span></label>
 <label class="fo"><input type="checkbox" name="cat" value="regional"><span class="fo-l">Regional</span> <span class="fo-n" data-fn="cat:regional"></span></label>
 </details>
@@ -433,7 +432,7 @@ h1{font-size:96px;max-width:8em}
     <p class="signup-msg" role="status" hidden></p>
   </div>
   <nav aria-label="Footer"><a href="../../category/">Categories</a><a href="../../search/">Search</a><a href="../../submit/">Submit an app</a><a href="../../about/">About &amp; contact</a><a href="../../privacy/">Privacy</a></nav>
-  <p>Apps made by our community, for every part of Jewish life.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
+  <p>Apps made by our community, for every part of Jewish life.<br>Every app listed here was submitted by its owner, with permission.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
 </footer>
 <script src="../../filters.js" defer></script>
 <script src="../../script.js" defer></script>

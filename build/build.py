@@ -18,10 +18,14 @@ DATA = json.load(open(os.path.join(ROOT, 'build', 'listings.json'), encoding='ut
 DOORS = DATA['doors']; SUBS = DATA['subs']; APPS = DATA['listings']
 DOOR = {d['s']: d for d in DOORS}
 SUB = {s['s']: s for s in SUBS}
-SUBS_OF = {d['s']: [s for s in SUBS if s['d'] == d['s']] for d in DOORS}
+# Empty subcategories are hidden everywhere (lists, filters, search, sitemap) and get no page.
+USED = {c for a in APPS for c in a['cats']}
+VSUBS = [s for s in SUBS if s['s'] in USED]
+SUBS_OF = {d['s']: [s for s in VSUBS if s['d'] == d['s']] for d in DOORS}
 BASE = 'https://theappshuk.com'
 
 def esc(s): return html.escape(str(s), quote=True)
+def etx(s): return html.escape(str(s), quote=False)
 
 def fold(s):
     s = unicodedata.normalize('NFD', str(s or ''))
@@ -33,7 +37,7 @@ def fold(s):
 AGE_L = {'preschool':'Preschool','g1-3':'Grades 1-3','g4-6':'Grades 4-6','g7-8':'Grades 7-8','hs':'High school','adults':'Adults'}
 ON_L = {'ios':'iPhone & iPad','android':'Android','web':'Web browser','windows':'Windows','mac':'Mac'}
 LANG_L = {'en':'English','he':'Hebrew','yi':'Yiddish','es':'Spanish','fr':'French','ru':'Russian'}
-NS_L = {'ashkenaz':'Ashkenaz','sefard':'Sefard','edot':'Edot HaMizrach','chabad':'Chabad','any':'All nusachs'}
+NS_L = {'ashkenaz':'Ashkenaz','sefard':'Sefard','edot':'Edot HaMizrach','chabad':'Chabad','any':'Any'}
 FEAT_L = {'offline':'Works offline','no-ads':'No ads','no-signup':'No sign-up needed','kids-safe':'Safe for kids','printable':'Printable materials'}
 
 # ---------------- search-index.json ----------------
@@ -52,7 +56,7 @@ def app_record(a):
 
 index = {
   'doors': [{'s': d['s'], 'n': d['n'], 'c': d['c'], 't': d['t'], 'h': fold(d['n'])} for d in DOORS],
-  'subs': [{'s': s['s'], 'n': s['n'], 'd': s['d'], 'he': s.get('he', ''), 'h': fold(s['n'])} for s in SUBS],
+  'subs': [{'s': s['s'], 'n': s['n'], 'd': s['d'], 'he': s.get('he', ''), 'h': fold(s['n'])} for s in VSUBS],
   'tags': [],
   'apps': [app_record(a) for a in APPS],
 }
@@ -234,7 +238,7 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 #D8CBB2}
 /* app page */
 .apphead{display:flex;gap:18px;align-items:center;margin-top:26px;flex-wrap:wrap}
-.apphead .ico{width:84px;height:84px;border-radius:20px}
+.apphead .ico{width:84px;height:84px;border-radius:20px;box-shadow:0 3px 12px rgba(23,26,58,.25)}
 .apphead .ico-letters{font-size:32px}
 .apphead h1{margin:0;font-size:44px}
 .app-by{color:#C6C9E8;font-size:18px;margin-top:4px}
@@ -424,7 +428,7 @@ def foot(root):
     <p class="signup-msg" role="status" hidden></p>
   </div>
   <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a><a href="{root}privacy/">Privacy</a></nav>
-  <p>Apps made by our community, for every part of Jewish life.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
+  <p>Apps made by our community, for every part of Jewish life.<br>Every app listed here was submitted by its owner, with permission.<br><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
 </footer>'''
 
 def scripts(root):
@@ -512,7 +516,14 @@ def empty_state(msg, sub=None):
         submit = '<p><a class="btn" href="{root}submit/">Submit an app</a></p>'
     return f'<div class="empty"><p><strong>{esc(msg)}</strong></p>' + submit + '</div>'
 
-def page(path, body):
+def page(path, body, ld=None):
+    if path != 'admin/index.html' and path.endswith('.html'):
+        url = BASE + '/' + (path[:-len('index.html')] if path.endswith('index.html') else path)
+        seo = (f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{BASE}/img/og-share.png">\n'
+               f'<meta name="twitter:card" content="summary_large_image">\n<link rel="canonical" href="{url}">\n')
+        body = body.replace('<meta name="theme-color"', seo + '<meta name="theme-color"', 1)
+        if ld:
+            body = body.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf-8') as f: f.write(body)
@@ -520,7 +531,7 @@ def page(path, body):
 def ico_html(a, root, letters_class='ico-letters'):
     if a.get('img'):
         return f'<span class="ico"><img src="{root}{esc(a["img"])}" alt="" width="56" height="56" loading="lazy"></span>'
-    letters = ''.join(w[0] for w in a['name'].split()[:2])
+    letters = ''.join(w[0] for w in a['name'].split()[:2]).upper()
     return f'<span class="ico" aria-hidden="true"><span class="{letters_class}">{esc(letters)}</span></span>'
 
 def cat_chips(a, root):
@@ -549,7 +560,8 @@ def build_home():
             f'<span class="row-top">{ico_html(a, root)}<span><h3>{esc(a["name"])}</h3>'
             f'<span class="chip">{esc(first_sub["n"])}</span></span></span>'
             f'<p>{esc(a["short"])}</p></a>')
-    new = sorted(APPS, key=lambda a: a.get('added', ''), reverse=True)[:6]
+    new = sorted(enumerate(APPS), key=lambda t: (t[1].get('added', ''), t[0]), reverse=True)
+    new = [t[1] for t in new][:6]
     new_html = []
     for a in new:
         first_sub = SUB[a['cats'][0]]
@@ -597,7 +609,7 @@ def build_home():
 {scripts(root)}
 </body>
 </html>'''
-    page('index.html', body)
+    page('index.html', body, {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'AppShuk', 'url': BASE + '/'})
 
 # ---------------- search page ----------------
 def build_search():
@@ -640,7 +652,7 @@ def build_category_index():
 <header class="hero slim">
   {hero_nav(root)}
   <div class="hero-in"><h1 style="font-size:44px">Every corner of the shuk</h1>
-  <p class="sub">Nine sections, {len(SUBS)} categories. New apps are added as makers submit them.</p></div>
+  <p class="sub">Nine sections, {len(VSUBS)} categories. New apps are added as makers submit them.</p></div>
 </header>
 <main id="main" class="main"><div class="main-in">
   <div class="catlist">{''.join(cards)}</div>
@@ -724,7 +736,7 @@ def build_app(a):
         f'<a class="fcard" href="{root}apps/{x["slug"]}/"><span class="row-top">{ico_html(x, root)}<span><h3>{esc(x["name"])}</h3>'
         f'<span class="chip">{esc(SUB[x["cats"][0]]["n"])}</span></span></span><p>{esc(x["short"])}</p></a>' for x in related)
     rel_sect = f'<section class="sect" aria-labelledby="h-rel"><div class="sect-h"><h2 id="h-rel">More in {esc(first["n"])}</h2><a class="more-link" href="{root}category/{d0["s"]}/{first["s"]}/">All {esc(first["n"])}</a></div><div class="related">{rel_html}</div></section>' if related else ''
-    host = re.sub(r'^https?://(www\.)?', '', a['url']).rstrip('/')
+    host = re.sub(r'^https?://(www\.)?', '', a['url']).split('/')[0].split('?')[0]
     body = f'''{head(f'{a["name"]} · AppShuk', a["short"], root)}
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
@@ -745,9 +757,9 @@ def build_app(a):
     <div>
       <div class="card">
         <h2>About {esc(a["name"])}</h2>
-        <p>{esc(a["long"])}</p>
+        <p>{etx(a["long"])}</p>
         {shot}
-        <div class="visit-row"><a class="btn" href="{esc(a["url"])}" rel="noopener" data-visit="{esc(a['slug'])}">Visit {esc(a["name"])}</a></div>
+        <div class="visit-row"><a class="btn" href="{esc(a["url"])}" target="_blank" rel="noopener" data-visit="{esc(a['slug'])}">Visit {esc(a["name"])}</a></div>
         <p class="url-hint">{esc(host)} · AppShuk lists links only; the app itself is on the maker's site.</p>
       </div>
     </div>
@@ -761,7 +773,7 @@ def build_app(a):
 {foot(root)}
 </body>
 </html>'''
-    page(f'apps/{a["slug"]}/index.html', body)
+    page(f'apps/{a["slug"]}/index.html', body, {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': a['name'], 'description': a['short'], 'url': f'{BASE}/apps/{a["slug"]}/', 'sameAs': a['url'], 'isAccessibleForFree': True})
 
 # ---------------- sitemap / robots ----------------
 def build_admin():
@@ -844,10 +856,11 @@ async function loadStats(token){{
     page('admin/index.html', body)
 
 def build_meta():
-    urls = ['/', '/search/', '/category/', '/submit/', '/about/', '/privacy/']
+    urls = ['/', '/search/', '/category/', '/submit/', '/about/']
     urls += [f'/category/{d["s"]}/' for d in DOORS]
-    urls += [f'/category/{s["d"]}/{s["s"]}/' for s in SUBS]
+    urls += [f'/category/{s["d"]}/{s["s"]}/' for s in VSUBS]
     urls += [f'/apps/{a["slug"]}/' for a in APPS]
+    urls += ['/privacy/']
     today = datetime.date.today().isoformat()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += '\n'.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>' for u in urls)
@@ -860,7 +873,20 @@ build_search()
 build_admin()
 build_category_index()
 for d in DOORS: build_door(d)
-for s in SUBS: build_sub(s)
+for s in VSUBS: build_sub(s)
 for a in APPS: build_app(a)
 build_meta()
+# Remove pages of listings or categories that no longer exist (keeps output exact when edited from the admin panel)
+import shutil
+_keep_apps = {a['slug'] for a in APPS}
+_apps_dir = os.path.join(ROOT, 'apps')
+if os.path.isdir(_apps_dir):
+    for n in os.listdir(_apps_dir):
+        if n not in _keep_apps: shutil.rmtree(os.path.join(_apps_dir, n), ignore_errors=True)
+_keep_cat = {(s['d'], s['s']) for s in VSUBS}
+for d in DOORS:
+    dd = os.path.join(ROOT, 'category', d['s'])
+    if os.path.isdir(dd):
+        for n in os.listdir(dd):
+            if os.path.isdir(os.path.join(dd, n)) and (d['s'], n) not in _keep_cat: shutil.rmtree(os.path.join(dd, n), ignore_errors=True)
 print('built:', len(APPS), 'apps,', len(DOORS), 'doors,', len(SUBS), 'subs')
