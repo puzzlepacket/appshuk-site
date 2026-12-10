@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>AppShuk listings editor</title>
+<style>
+:root{--navy:#171A3A;--navy2:#1F2350;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--ink:#20233F;--muted:#5A5E75;--rule:#E3E5F0}
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.45 "Atkinson Hyperlegible",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#F5F6FB}
+header{background:var(--navy);color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:24px}header h1 span{color:var(--yellow)}
+header .sp{flex:1}
+.badge{font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px;background:var(--navy2);border:1.5px solid var(--teal);color:#BFF3EE}
+.badge.live{border-color:var(--orange);color:#FFD3C2}
+main{max-width:980px;margin:0 auto;padding:22px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;background:var(--yellow);color:#1B1B1B}
+button.ghost{background:#fff;border:2px solid var(--ink);padding:9px 18px}
+button.danger{background:#fff;border:2px solid #B42318;color:#B42318;padding:9px 18px}
+button:disabled{opacity:.55;cursor:wait}
+header button{background:transparent;color:#fff;border:2px solid #fff;padding:6px 14px;font-size:15px}
+input[type=text],input[type=url],input[type=password],textarea,select{font:inherit;width:100%;border:2px solid #C9CCE0;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(46,196,182,.4);border-color:var(--teal)}
+label.f{display:block;font-weight:700;margin:16px 0 6px}
+.hint{font-weight:400;color:var(--muted);font-size:15px}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(23,26,58,.08);margin-bottom:20px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.bar input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--rule);vertical-align:middle}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-top:0}
+td.ic img,td.ic span{width:40px;height:40px;border-radius:10px;display:block;background:#E8EAF6;color:var(--navy);font-weight:800;text-align:center;line-height:40px;font-size:15px;object-fit:cover}
+.sub{color:var(--muted);font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.hide-s{display:none}}
+.chk{display:flex;flex-wrap:wrap;gap:8px 18px}
+.chk label{display:flex;gap:8px;align-items:center;font-size:17px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:#0B6B64}
+.door{margin-top:12px}.door b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.empty{color:#8a8da6}
+.msg{border-radius:12px;padding:14px 16px;margin:0 0 16px;font-weight:700}
+.msg.ok{background:#DDF6F2;color:#0B5A53}.msg.err{background:#FDE7E4;color:#9A1B10}.msg.wait{background:#FFF3D6;color:#7A5A00}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center}.actions .sp{flex:1}
+.err-t{color:#B42318;font-size:15px;margin-top:6px}
+#login{max-width:420px;margin:60px auto}
+.iconrow{display:flex;gap:14px;align-items:center}.iconrow img{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--navy)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><h1>App<span>Shuk</span> listings</h1><span class="badge" id="badge" hidden></span><span class="sp"></span><button id="out" hidden>Log out</button></header>
+<main>
+<div id="login" class="card" hidden>
+  <h2 style="margin-bottom:12px">Log in</h2>
+  <form id="lf"><label class="f" for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+  <div class="actions"><button type="submit">Log in</button></div><p class="err-t" id="le" hidden></p></form>
+</div>
+<div id="app" hidden>
+  <div id="note"></div>
+  <div id="listview">
+    <div class="bar"><input type="text" id="q" placeholder="Search listings" aria-label="Search listings"><button id="add">+ Add an app</button></div>
+    <div class="card" style="padding:8px 16px"><table><thead><tr><th></th><th>Name</th><th class="hide-s">Category</th><th class="hide-s">Added</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="sub" id="count"></p>
+  </div>
+  <div id="formview" hidden>
+    <div class="card">
+      <h2 id="ftitle" style="margin-bottom:4px">Add an app</h2>
+      <p class="sub">Fill in the basics. Pages are rebuilt and published when you press Save.</p>
+      <form id="f" novalidate>
+        <div class="grid2"><div><label class="f" for="name">App name</label><input id="name" type="text" required></div>
+        <div><label class="f" for="by">Made by <span class="hint">(maker or company)</span></label><input id="by" type="text" required></div></div>
+        <label class="f" for="url">Link to the app or website <span class="hint">(where Visit goes)</span></label><input id="url" type="url" placeholder="https://" required>
+        <label class="f" for="short">One-line summary <span class="hint">(shown in lists, about 100 to 160 characters)</span></label><input id="short" type="text" maxlength="220" required>
+        <label class="f" for="long">Full description <span class="hint">(shown on the app's page)</span></label><textarea id="long" required></textarea>
+        <label class="f">Categories <span class="hint">(pick one or more; a category with no apps stays hidden until it gets one)</span></label><div id="cats"></div>
+        <div class="grid2"><div><label class="f">Works on</label><div class="chk" id="platforms"></div></div>
+        <div><label class="f">Languages</label><div class="chk" id="langs"></div></div></div>
+        <div class="grid2"><div><label class="f">Ages</label><div class="chk" id="ages"></div></div>
+        <div><label class="f" for="age_label">Age label <span class="hint">(text shown on the card)</span></label><input id="age_label" type="text" list="agel"><datalist id="agel"></datalist></div></div>
+        <div class="grid2"><div><label class="f">Features</label><div class="chk" id="features"></div></div>
+        <div><label class="f">Nusach <span class="hint">(prayer apps only)</span></label><div class="chk" id="nusach"></div></div></div>
+        <label class="f" for="tags">Tags <span class="hint">(separate with commas; they help search)</span></label><input id="tags" type="text">
+        <label class="f">Icon <span class="hint">(optional square picture; letters are used if none)</span></label>
+        <div class="iconrow"><img id="iconprev" alt="" hidden><input id="icon" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <label style="display:flex;gap:10px;align-items:center;margin-top:18px;cursor:pointer"><input type="checkbox" id="featured" style="width:20px;height:20px"> Show in "Featured" on the home page <span class="hint">(the first 4 featured apps show)</span></label>
+        <p class="err-t" id="ferr" hidden></p>
+        <div class="actions"><button type="submit" id="save">Save and publish</button><button type="button" class="ghost" id="cancel">Cancel</button><span class="sp"></span><button type="button" class="danger" id="del" hidden>Remove this app</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+</main>
+<script>
+var LABELS={platforms:{ios:'iPhone & iPad',android:'Android',web:'Web browser',windows:'Windows',mac:'Mac'},langs:{en:'English',he:'Hebrew',yi:'Yiddish',es:'Spanish',fr:'French',ru:'Russian'},ages:{all:'All ages',preschool:'Preschool','g1-3':'Grades 1-3','g4-6':'Grades 4-6','g7-8':'Grades 7-8',hs:'High school',adults:'Adults'},features:{offline:'Works offline','no-ads':'No ads','no-signup':'No sign-up needed','kids-safe':'Safe for kids',printable:'Printable materials'},nusach:{ashkenaz:'Ashkenaz',sefard:'Sefard',edot:'Edot HaMizrach',chabad:'Chabad',any:'Any'}};
+var $=function(i){return document.getElementById(i)};
+var ST=null,DATA=null,EDIT=null,ICON=null,PY=null,ME=null;
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+async function api(path,body){
+  var r=await fetch(path,body===undefined?{credentials:'same-origin'}:{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json','x-admin':'1'},body:JSON.stringify(body)});
+  var j=await r.json().catch(function(){return{error:'Unexpected reply'}});
+  if(r.status===401&&path!=='/api/login'){showLogin();throw new Error('Please log in again')}
+  if(!r.ok)throw new Error(j.error||('Error '+r.status));
+  return j;
+}
+function note(kind,text){$('note').innerHTML=text?'<div class="msg '+kind+'">'+text+'</div>':''}
+function showLogin(){$('login').hidden=false;$('app').hidden=true;$('out').hidden=true;$('badge').hidden=true}
+async function boot(){
+  try{ME=await api('/api/me')}catch(e){showLogin();return}
+  $('login').hidden=true;$('app').hidden=false;$('out').hidden=false;
+  $('badge').hidden=false;$('badge').className='badge'+(ME.live?' live':'');$('badge').textContent=ME.live?'Publishing to the LIVE site':'Staging: not live yet';
+  await load();
+}
+async function load(){
+  note('wait','Loading the listings...');
+  ST=await api('/api/state');DATA=JSON.parse(ST.listings);note('','');
+  renderList();
+}
+function catName(c){var s=DATA.subs.find(function(x){return x.s===c});return s?s.n:c}
+function renderList(){
+  var q=$('q').value.trim().toLowerCase();
+  var apps=DATA.listings.slice().sort(function(a,b){return a.name.localeCompare(b.name)}).filter(function(a){return !q||(a.name+' '+a.by).toLowerCase().indexOf(q)>=0});
+  $('rows').innerHTML=apps.map(function(a){
+    var ic=a.img?'<img src="'+esc(ST.site+'/'+a.img)+'" alt="">':'<span>'+esc(a.name.split(/\s+/).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase())+'</span>';
+    return '<tr><td class="ic">'+ic+'</td><td><b>'+esc(a.name)+'</b><div class="sub">by '+esc(a.by)+'</div></td><td class="hide-s sub">'+esc(a.cats.map(catName).join(', '))+'</td><td class="hide-s sub">'+esc(a.added||'')+'</td><td style="text-align:right"><button class="ghost" data-slug="'+esc(a.slug)+'">Edit</button></td></tr>'}).join('');
+  $('count').textContent=DATA.listings.length+' listings'+(q?' ('+apps.length+' shown)':'');
+}
+function checks(id,map,sel){$(id).innerHTML=Object.keys(map).map(function(k){return '<label><input type="checkbox" value="'+esc(k)+'"'+(sel.indexOf(k)>=0?' checked':'')+'>'+esc(map[k])+'</label>'}).join('')}
+function picked(id){return Array.prototype.map.call($(id).querySelectorAll('input:checked'),function(i){return i.value})}
+function openForm(slug){
+  EDIT=slug?DATA.listings.find(function(a){return a.slug===slug}):null;ICON=null;
+  var a=EDIT||{name:'',by:'',url:'',short:'',long:'',cats:[],ages:['all'],age_label:'All ages',platforms:['web'],langs:['en'],nusach:[],features:[],tags:[],featured:false};
+  $('ftitle').textContent=EDIT?'Edit '+EDIT.name:'Add an app';
+  $('name').value=a.name;$('by').value=a.by;$('url').value=a.url;$('short').value=a.short;$('long').value=a.long;
+  $('tags').value=(a.tags||[]).join(', ');$('age_label').value=a.age_label||'';$('featured').checked=!!a.featured;
+  var labels={};DATA.listings.forEach(function(x){labels[x.age_label]=1});$('agel').innerHTML=Object.keys(labels).map(function(l){return '<option value="'+esc(l)+'">'}).join('');
+  checks('platforms',LABELS.platforms,a.platforms);checks('langs',LABELS.langs,a.langs);checks('ages',LABELS.ages,a.ages);checks('features',LABELS.features,a.features);checks('nusach',LABELS.nusach,a.nusach||[]);
+  var used={};DATA.listings.forEach(function(x){x.cats.forEach(function(c){used[c]=1})});
+  $('cats').innerHTML=DATA.doors.map(function(d){var subs=DATA.subs.filter(function(s){return s.d===d.s});if(!subs.length)return '';
+    return '<div class="door"><b>'+esc(d.n)+'</b><div class="chk">'+subs.map(function(s){return '<label class="'+(used[s.s]?'':'empty')+'"><input type="checkbox" value="'+esc(s.s)+'"'+(a.cats.indexOf(s.s)>=0?' checked':'')+'>'+esc(s.n)+(used[s.s]?'':' (no apps yet)')+'</label>'}).join('')+'</div></div>'}).join('');
+  $('iconprev').hidden=!a.img;if(a.img)$('iconprev').src=ST.site+'/'+a.img;$('icon').value='';
+  $('del').hidden=!EDIT;$('ferr').hidden=true;note('','');
+  $('listview').hidden=true;$('formview').hidden=false;window.scrollTo(0,0);
+}
+function closeForm(){$('formview').hidden=true;$('listview').hidden=false}
+function slugify(n){return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)||'app'}
+function readIcon(file){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');var s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(u);res(c.toDataURL('image/png').split(',')[1])};im.onerror=function(){rej(new Error('That picture could not be read'))};im.src=u})}
+$('icon').addEventListener('change',async function(){var f=this.files[0];if(!f){ICON=null;return}try{ICON=await readIcon(f);$('iconprev').src='data:image/png;base64,'+ICON;$('iconprev').hidden=false}catch(e){ICON=null;$('ferr').textContent=e.message;$('ferr').hidden=false}});
+
+async function gitSha(text){var b=enc.encode(text);var h=enc.encode('blob '+b.length+'\0');var all=new Uint8Array(h.length+b.length);all.set(h);all.set(b,h.length);var d=await crypto.subtle.digest('SHA-1',all);return Array.prototype.map.call(new Uint8Array(d),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+var enc=new TextEncoder();
+async function getPy(){
+  if(PY)return PY;
+  if(!window.loadPyodide){await new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=res;s.onerror=function(){rej(new Error('Could not load the page builder. Check the internet connection and try again.'))};document.head.appendChild(s)})}
+  PY=await window.loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});return PY;
+}
+// Rebuild every page from the listings, in this browser, with the site's own build script.
+async function buildSite(st,listingsText){
+  var py=await getPy();
+  try{py.FS.rmdir('/site')}catch(e){}
+  var run=`
+import shutil, os
+shutil.rmtree('/site', ignore_errors=True)
+os.makedirs('/site/build')
+`;py.runPython(run);
+  py.FS.writeFile('/site/build/build.py',st.buildpy);py.FS.writeFile('/site/build/listings.json',listingsText);py.FS.writeFile('/site/build/admin-blob.json',st.adminblob||'{}');
+  // the build script tidies up pages that no longer exist, so give it the current page folders
+  var out=py.runPython(`
+import runpy, os, json
+runpy.run_path('/site/build/build.py', run_name='__main__')
+res={}
+for dp,dn,fn in os.walk('/site'):
+    if dp.startswith('/site/build'): continue
+    for f in fn:
+        p=os.path.join(dp,f); res[p[6:]]=open(p,encoding='utf-8').read()
+json.dumps(res, ensure_ascii=False)
+`);
+  return JSON.parse(out);
+}
+async function publish(mutate,message,extraFiles){
+  $('save').disabled=true;$('del').disabled=true;
+  try{
+    note('wait','Step 1 of 3: getting the latest site files...');
+    var st=await api('/api/state');var d=JSON.parse(st.listings);
+    mutate(d);
+    var text=JSON.stringify(d,null,2)+'\n';
+    note('wait','Step 2 of 3: rebuilding the pages (the first time takes about 20 seconds)...');
+    var out=await buildSite(st,text);
+    note('wait','Step 3 of 3: publishing...');
+    var existing={};st.tree.forEach(function(t){existing[t[0]]=t[1]});
+    var files={};
+    for(var p in out){var sha=await gitSha(out[p]);if(existing[p]!==sha)files[p]={c:out[p]}}
+    Object.keys(existing).forEach(function(p){if(!(p in out)&&(/^apps\//.test(p)||/^category\//.test(p)))files[p]=null});
+    var cur=await gitSha(st.listings);if(cur!==await gitSha(text))files['build/listings.json']={c:text};
+    Object.keys(extraFiles||{}).forEach(function(p){files[p]={b64:extraFiles[p]}});
+    if(!Object.keys(files).length){note('ok','Nothing changed.');closeForm();return}
+    var r=await api('/api/publish',{files:files,message:message,expect:st.commit});
+    ST=await api('/api/state');DATA=JSON.parse(ST.listings);renderList();closeForm();
+    note('ok',(ME.live?'Saved and published. The live site updates in about 1 to 2 minutes.':'Saved to the staged site. Open the preview to see it (it can take a few minutes to refresh).')+' ('+r.changed+' pages updated)');
+  }catch(e){note('err',esc(e.message))}
+  finally{$('save').disabled=false;$('del').disabled=false}
+}
+$('f').addEventListener('submit',function(ev){
+  ev.preventDefault();var err=[];
+  var name=$('name').value.trim(),by=$('by').value.trim(),url=$('url').value.trim(),short=$('short').value.trim(),long=$('long').value.trim(),cats=picked('cats');
+  if(!name)err.push('Add the app name.');if(!by)err.push('Add who made it.');
+  if(!/^https:\/\/[^\s]+\.[^\s]+$/i.test(url))err.push('The link must start with https:// and be a full web address.');
+  if(!short)err.push('Add the one-line summary.');if(!long)err.push('Add the full description.');if(!cats.length)err.push('Pick at least one category.');
+  var plat=picked('platforms'),langs=picked('langs'),ages=picked('ages');
+  if(!plat.length)err.push('Pick where it works.');if(!langs.length)err.push('Pick at least one language.');if(!ages.length)err.push('Pick the ages.');
+  var dupe=DATA.listings.find(function(x){return(!EDIT||x.slug!==EDIT.slug)&&x.name.toLowerCase()===name.toLowerCase()});
+  if(dupe)err.push('There is already a listing called '+dupe.name+'.');
+  if(err.length){$('ferr').innerHTML=err.map(esc).join('<br>');$('ferr').hidden=false;return}
+  $('ferr').hidden=true;
+  var tags=$('tags').value.split(',').map(function(t){return t.trim()}).filter(Boolean);
+  var ageLabel=$('age_label').value.trim()||'All ages';
+  var editSlug=EDIT&&EDIT.slug,slug=editSlug;
+  if(!slug){slug=slugify(name);var base=slug,n=2;while(DATA.listings.some(function(x){return x.slug===slug}))slug=base+'-'+(n++)}
+  var extra={},imgPath=null;if(ICON){imgPath='img/apps/'+slug+'.png';extra[imgPath]=ICON}
+  var feat=$('featured').checked;
+  publish(function(d){
+    var rec=editSlug?d.listings.find(function(x){return x.slug===editSlug}):null;
+    if(editSlug&&!rec)throw new Error('This listing was removed from another place. Reload the page.');
+    var o=rec||{slug:slug,added:(function(){var n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')})()};
+    Object.assign(o,{name:name,by:by,url:url,short:short,long:long,cats:cats,ages:ages,age_label:ageLabel,platforms:plat,langs:langs,nusach:picked('nusach'),features:picked('features'),tags:tags});
+    if(feat)o.featured=true;else delete o.featured;
+    if(imgPath)o.img=imgPath;
+    if(!rec)d.listings.push(o);
+  },(editSlug?'Edit listing: ':'Add listing: ')+name,extra);
+});
+$('del').addEventListener('click',function(){
+  if(!EDIT)return;if(!confirm('Remove '+EDIT.name+' from AppShuk? Its page will be deleted.'))return;
+  var slug=EDIT.slug,name=EDIT.name;
+  publish(function(d){d.listings=d.listings.filter(function(x){return x.slug!==slug})},'Remove listing: '+name);
+});
+$('add').onclick=function(){openForm(null)};$('cancel').onclick=closeForm;$('q').oninput=renderList;
+$('rows').addEventListener('click',function(e){var b=e.target.closest('button[data-slug]');if(b)openForm(b.getAttribute('data-slug'))});
+$('lf').addEventListener('submit',async function(e){e.preventDefault();$('le').hidden=true;
+  try{await api('/api/login',{password:$('pw').value});$('pw').value='';boot()}catch(x){$('le').textContent=x.message;$('le').hidden=false}});
+$('out').onclick=async function(){await api('/api/logout',{});location.reload()};
+boot();
+</script></body></html>
