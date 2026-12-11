@@ -39,15 +39,17 @@ AGE_L = {'preschool':'Preschool','elementary':'Elementary school','hs':'High sch
 # stay in unfiltered results. Do not derive a school stage from legacy suitability tags.
 AUDIENCE_GROUPS = {
     'preschool': {'arye-land', 'morahraizel'},
-    'elementary': {'arye-land', 'jigzi', 'crazy-kriah', 'milon-notebook', 'bereshit-play'},
-    'hs': set(),
-    'adults': {'mikvah-calendar'},
+    'elementary': {'arye-land', 'jigzi', 'crazy-kriah', 'milon-notebook', 'bereshit-play', 'kriah-spot'},
+    'hs': {'bible-contest'},
+    'adults': {'mikvah-calendar', 'kriah-spot', 'bible-contest', 'cha-ching'},
     'all': {'anydo', 'click613', 'siddur-one', 'shavua-tov', 'amud', 'zman-countdown',
             'living-torah-library', 'real-clear-daf', 'sefirat-haomer', 'hatashatz-sheli',
             'zerizut', 'chayenu', 'ucal', 'my-daily-study', 'artscroll', 'oheli',
             'hebrew-calendar-reminders', 'kosher-com', 'zalman-baras-shiurim',
             'hebrew-calendar', 'calj', 'boca-minyanim', 'nmb-minyanim',
-            'next-minyan-queens', 'next-minyan-far-rockaway', 'next-minyan-inwood'},
+            'next-minyan-queens', 'next-minyan-far-rockaway', 'next-minyan-inwood',
+            'abba-toda', 'halachic-times', 'hebrew-date-reminders', 'tzenters',
+            'monsey-market', 'shav-el-hashem', 'yahrzeit-tracker', 'shop-your-hue'},
 }
 ON_L = {'ios':'iPhone & iPad','android':'Android','web':'Web browser','windows':'Windows','mac':'Mac'}
 LANG_L = {'en':'English','he':'Hebrew','yi':'Yiddish','es':'Spanish','fr':'French','ru':'Russian'}
@@ -219,7 +221,7 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .fo input{width:18px;height:18px;accent-color:#0B6B64;flex:none}
 .fo .fo-l{flex:1}
 .fo .fo-n{font:700 13px "Rubik",sans-serif;color:var(--muted)}
-.audience-note{margin:0 0 4px 30px;color:var(--muted);font-size:13px;line-height:1.25}
+.audience-note{margin:0 0 4px 30px;color:var(--muted);font-size:13px;line-height:1.25}.audience-note.audience-coverage{margin:7px 2px 3px}
 .fo.zero{color:#B4AF9E}
 .fo.zero .fo-n{color:#C9C4B4}
 .fo-subs{margin:2px 0 8px 30px;border-left:2px solid var(--rule);padding-left:12px}
@@ -461,6 +463,7 @@ def filter_panel(place=None, counts=None):
     for v, l in AGE_L.items():
         g.append(fo('age', v, l))
         if v == 'elementary': g.append('<p class="audience-note">Includes Kindergarten through 8th grade.</p>')
+    g.append('<p class="audience-note audience-coverage">Apps can match more than one audience. Some are listed by role or topic instead of age. Clear this filter to include them.</p>')
     g.append('</details>')
     g.append('<details class="fg" data-f="on"><summary>Works on <span class="fg-n" hidden></span></summary>')
     for v, l in ON_L.items(): g.append(fo('on', v, l))
