@@ -618,6 +618,8 @@ def build_home():
 @media(max-width:1100px){#aisles .market-tile{min-height:114px;padding:14px 16px}}
 @media(max-width:760px){.hero:has(.home-lead){padding-bottom:28px}#aisles{padding-top:28px}#aisles .market-sh{margin-bottom:14px}#aisles .market-grid{gap:8px}#aisles .market-tile{min-height:66px;padding:10px 12px;gap:9px}}
 @media(max-width:360px){#aisles .market-tile{padding-inline:10px}}
+#collections{padding-top:36px}#collections .market-sh{margin-bottom:18px}#collections .market-collections{gap:12px}#collections .market-collection{min-height:0;padding:15px 17px;gap:8px;justify-content:flex-start}#collections .market-collection p{min-height:3em}#collections .market-collection b{margin-top:auto}
+@media(max-width:760px){#collections{padding-top:28px}#collections .market-sh{margin-bottom:14px}#collections .market-collections{gap:8px}#collections .market-collection p{min-height:0}}
 
 .updates-preview{margin-top:12px;max-width:560px}.updates-preview summary{width:fit-content;color:#F3F5FA;cursor:pointer;text-underline-offset:3px}.updates-preview summary:hover{text-decoration:underline}.updates-panel{background:#fff;color:var(--ink);margin-top:10px;padding:16px 18px;border-radius:12px;display:grid;gap:8px}.updates-note{font-size:14px;color:var(--muted);margin:0}.updates-email{font-weight:700}.updates-panel input[type=email]{width:100%;min-width:0;background:#F4F5FA;border:1px solid #D6D9E8;border-radius:8px;padding:8px;color:var(--ink);font:inherit}.updates-panel fieldset{border:0;padding:4px 0;margin:0;min-width:0}.updates-panel legend{font-weight:700}.updates-panel label:not(.updates-email){display:flex;align-items:baseline;gap:.4em;cursor:pointer;margin:4px 0}.updates-panel input[type=radio],.updates-panel input[type=checkbox]{accent-color:var(--navy);flex:none}.updates-alerts{display:none;margin:6px 0 0 22px;padding-left:10px;border-left:2px solid #D6D9E8}.updates-panel fieldset:has(#updates-weekly:checked) .updates-alerts{display:block}.updates-categories{display:none;margin-left:16px}.updates-alerts:has(#updates-selected:checked) .updates-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));column-gap:8px}.updates-submit{justify-self:start;background:#E8EAF1;border:1px solid #D6D9E8;color:#54596F;padding:6px 14px;border-radius:8px;font:700 16px 'Atkinson Hyperlegible',sans-serif}.updates-panel :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
@@ -639,7 +641,7 @@ def build_home():
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
 <main id="main" class="market-inner">
   <section class="market-section" aria-labelledby="h-sect" id="aisles">
-    <div class="market-sh"><h2 id="h-sect">Walk the aisles</h2><a href="category/">All categories</a></div>
+    <div class="market-sh"><h2 id="h-sect">Walk the aisles</h2><a href="category/">All subcategories</a></div>
     <div class="market-grid">{''.join(doors_html)}</div>
   </section>
   <section class="market-section" aria-labelledby="h-collections" id="collections">
