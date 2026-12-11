@@ -578,19 +578,17 @@ def build_home():
     else:
         spotlight = ''
     collection_specs = [
-        ('For Shabbos', 'Zmanim and tools for Shabbos and Yom Tov.', 'daily', ('zmanim-calendar', 'shabbos-yomtov')),
-        ('For the classroom', 'Teaching tools, activities and games for the classroom.', 'learning/teacher-tools', ('teacher-tools',)),
-        ('For your shul', 'Find minyanim, shul tools and community apps.', 'shul', tuple(s['s'] for s in SUBS_OF['shul'])),
+        ('For Shabbos', 'daily', ('zmanim-calendar', 'shabbos-yomtov')),
+        ('For the classroom', 'learning/teacher-tools', ('teacher-tools',)),
+        ('For your shul', 'shul', tuple(s['s'] for s in SUBS_OF['shul'])),
     ]
     collections = []
-    for title, desc, dest, categories in collection_specs:
-        group = [a for a in APPS if any(cat in categories for cat in a['cats'])]
-        if not group:
+    for title, dest, categories in collection_specs:
+        if not any(cat in categories for a in APPS for cat in a['cats']):
             continue
         q = '?cat=' + ','.join(categories) if '/' not in dest and dest != 'shul' else ''
-        collections.append(f'<a class="market-collection" href="category/{dest}/{q}"><h3>{esc(title)}</h3>'
-                           f'<p>{esc(desc)}</p>{market_icons(group, max_count=3, overflow=False)}'
-                           f'<b>{app_count(len(group))} <span aria-hidden="true">&rarr;</span></b></a>')
+        collections.append(f'<a class="shortcut-link" href="category/{dest}/{q}">{esc(title)}'
+                           '<span aria-hidden="true">&rarr;</span></a>')
     new = sorted(enumerate(APPS), key=lambda t: (t[1].get('added', ''), t[0]), reverse=True)
     none = empty_state('No apps here yet.').replace('{root}', root)
     signup_categories = ''.join(f'<label><input type="checkbox"> {esc(d["n"])}</label>' for d in DOORS)
@@ -618,8 +616,10 @@ def build_home():
 @media(max-width:1100px){#aisles .market-tile{min-height:114px;padding:14px 16px}}
 @media(max-width:760px){.hero:has(.home-lead){padding-bottom:28px}#aisles{padding-top:28px}#aisles .market-sh{margin-bottom:14px}#aisles .market-grid{gap:8px}#aisles .market-tile{min-height:66px;padding:10px 12px;gap:9px}}
 @media(max-width:360px){#aisles .market-tile{padding-inline:10px}}
-#collections{padding-top:36px}#collections .market-sh{margin-bottom:18px}#collections .market-collections{gap:12px}#collections .market-collection{min-height:0;padding:15px 17px;gap:8px;justify-content:flex-start}#collections .market-collection p{min-height:3em}#collections .market-collection b{margin-top:auto}
-@media(max-width:760px){#collections{padding-top:28px}#collections .market-sh{margin-bottom:14px}#collections .market-collections{gap:8px}#collections .market-collection p{min-height:0}}
+#collections{padding:22px 0 0}#collections h2{font:700 22px/1.2 Rubik,sans-serif;margin-bottom:12px}#collections+.market-section{padding-top:27px}
+.shortcut-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.shortcut-link{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #B9CFD1;border-radius:10px;background:#fff;color:#0B6B64;text-decoration:none;font-size:16px;font-weight:700;line-height:1.15}.shortcut-link:hover{text-decoration:underline}.shortcut-link:focus-visible{outline:2px solid #0B6B64;outline-offset:2px}
+@media(max-width:760px){#collections{padding-top:16px}#collections h2{font-size:19px;margin-bottom:9px}#collections+.market-section{padding-top:19px}.shortcut-row{gap:6px}.shortcut-link{font-size:14px;padding:7px 8px}}
+@media(max-width:360px){.shortcut-row{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcut-link{padding-inline:9px}}
 
 .updates-preview{margin-top:12px;max-width:560px}.updates-preview summary{width:fit-content;color:#F3F5FA;cursor:pointer;text-underline-offset:3px}.updates-preview summary:hover{text-decoration:underline}.updates-panel{background:#fff;color:var(--ink);margin-top:10px;padding:16px 18px;border-radius:12px;display:grid;gap:8px}.updates-note{font-size:14px;color:var(--muted);margin:0}.updates-email{font-weight:700}.updates-panel input[type=email]{width:100%;min-width:0;background:#F4F5FA;border:1px solid #D6D9E8;border-radius:8px;padding:8px;color:var(--ink);font:inherit}.updates-panel fieldset{border:0;padding:4px 0;margin:0;min-width:0}.updates-panel legend{font-weight:700}.updates-panel label:not(.updates-email){display:flex;align-items:baseline;gap:.4em;cursor:pointer;margin:4px 0}.updates-panel input[type=radio],.updates-panel input[type=checkbox]{accent-color:var(--navy);flex:none}.updates-alerts{display:none;margin:6px 0 0 22px;padding-left:10px;border-left:2px solid #D6D9E8}.updates-panel fieldset:has(#updates-weekly:checked) .updates-alerts{display:block}.updates-categories{display:none;margin-left:16px}.updates-alerts:has(#updates-selected:checked) .updates-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));column-gap:8px}.updates-submit{justify-self:start;background:#E8EAF1;border:1px solid #D6D9E8;color:#54596F;padding:6px 14px;border-radius:8px;font:700 16px 'Atkinson Hyperlegible',sans-serif}.updates-panel :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
@@ -640,13 +640,13 @@ def build_home():
 </header>
 <div class="demo-note" hidden><div class="wrap">Demo mode: pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
 <main id="main" class="market-inner">
+  <section class="market-section" aria-labelledby="h-collections" id="collections">
+    <h2 id="h-collections">Shop by what you need</h2>
+    <div class="shortcut-row">{''.join(collections)}</div>
+  </section>
   <section class="market-section" aria-labelledby="h-sect" id="aisles">
     <div class="market-sh"><h2 id="h-sect">Walk the aisles</h2><a href="category/">All subcategories</a></div>
     <div class="market-grid">{''.join(doors_html)}</div>
-  </section>
-  <section class="market-section" aria-labelledby="h-collections" id="collections">
-    <div class="market-sh"><h2 id="h-collections">Shop by what you need</h2></div>
-    <div class="market-collections">{''.join(collections)}</div>
   </section>
   <section class="market-section" aria-labelledby="h-new">
     <div class="market-sh"><h2 id="h-new">Just added</h2></div>
