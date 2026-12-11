@@ -822,7 +822,15 @@ def build_app(a):
     rel = ('<section class="detail-related" aria-labelledby="h-rel"><h2 id="h-rel">More from this aisle</h2>'
            f'<div class="market-related">{"".join(market_card(x, root) for x in related)}</div></section>') if related else ''
     host = re.sub(r'^https?://(www\.)?', '', a['url']).split('/')[0].split('?')[0]
-    body = f'''{head(f'{a["name"]} · AppShuk', a["short"], root)}
+    kv += (f'<dt>Website</dt><dd><a class="listing-website" href="{esc(a["url"])}" '
+           f'target="_blank" rel="noopener">{esc(host)} <span aria-hidden="true">&#8599;</span>'
+           '<span class="listing-sr"> (opens in a new tab)</span></a></dd>')
+    extra = """<style>
+.listing-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.listing-website,.listing-note a{color:#0B6B64;text-underline-offset:3px}.listing-website:hover,.listing-note a:hover{color:var(--navy)}
+.listing-note{margin-top:34px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px;line-height:1.5}.listing-note p+p{margin-top:4px}
+</style>"""
+    body = f'''{head(f'{a["name"]} · AppShuk', a["short"], root, extra=extra)}
 <body data-root="{root}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero slim market-detail">
@@ -837,10 +845,13 @@ def build_app(a):
 {f'<div class="market-inner">{strip}</div>' if strip else ''}
 <main id="main" class="main detail-main{' with-shots' if strip else ''}"><div class="main-in">
   <div class="detail-grid"><section aria-labelledby="h-about"><h2 id="h-about">What it does</h2>
-      <p>{etx(a['long'])}</p><p class="url-hint">{esc(host)} · AppShuk lists links only; the app itself is on the maker's site.</p>
-      <p class="url-hint">Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a>.</p></section>
+      <p>{etx(a['long'])}</p></section>
     <aside class="detail-facts" aria-label="Listing details"><dl>{kv}</dl></aside></div>
   {rel}
+  <aside class="listing-note" aria-label="About this listing">
+    <p>AppShuk lists links only; the app itself is on the maker's site.</p>
+    <p>Spot a broken link or outdated info? <a href="mailto:info@theappshuk.com">Email us</a>.</p>
+  </aside>
 </div></main>
 {foot(root)}
 {scripts(root)}
