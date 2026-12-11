@@ -582,15 +582,25 @@ def build_home():
                           f'<small>{app_count(len(group))}</small></div></a>')
     feat = [a for a in APPS if a.get('featured')][:4]
     if feat:
-        # Keep the existing Featured selections and their order. Do not add a new endorsement.
-        lead = feat[0]
-        others = ''.join(f'<li><a href="apps/{esc(a["slug"])}/">{esc(a["name"])} <span aria-hidden="true">&rarr;</span></a></li>' for a in feat[1:])
-        spotlight = f'''<aside class="spotlight" aria-labelledby="featured-label">
-        <p class="spotlight-tag" id="featured-label">Featured</p>
-        <div class="row-top">{ico_html(lead, root)}<div><h2>{esc(lead['name'])}</h2><p>{esc(SUB[lead['cats'][0]]['n'])}</p></div></div>
-        <p class="featured-summary">{esc(lead['short'])}</p>
-        <a class="btn" href="apps/{esc(lead['slug'])}/">Explore {esc(lead['name'])} <span aria-hidden="true">&rarr;</span></a>
-        {'<ul aria-label="More featured apps">' + others + '</ul>' if others else ''}
+        # Keep the existing feature flags as the source of truth. Arrange the
+        # reviewed picks as shown in the approved grid; other picks keep list order.
+        pick_order = ('jigzi', 'puzzlepacket', 'anydo', 'click613')
+        feat.sort(key=lambda a: pick_order.index(a['slug']) if a['slug'] in pick_order else len(pick_order))
+        pick_captions = {
+            'jigzi': 'Jewish learning games',
+            'puzzlepacket': 'Classroom puzzles & games',
+            'anydo': 'Tasks & calendars',
+            'click613': 'Luach & minyan finder',
+        }
+        picks = ''.join(
+            f'<a class="hero-pick" href="{root}apps/{esc(a["slug"])}/">{ico_html(a, root)}'
+            f'<span><b>{esc(a["name"])}</b>'
+            f'<small>{esc(pick_captions.get(a["slug"], SUB[a["cats"][0]]["n"]))}</small></span></a>'
+            for a in feat
+        )
+        spotlight = f'''<aside class="spotlight hero-picks" aria-labelledby="featured-label">
+        <h2 class="spotlight-tag" id="featured-label">Featured</h2>
+        <div class="picks-grid">{picks}</div>
         <a class="search-all" href="{root}search/?all=1">Search all apps <span aria-hidden="true">&rarr;</span></a></aside>'''
     else:
         spotlight = ''
@@ -640,7 +650,14 @@ def build_home():
 
 .updates-preview{margin-top:12px;max-width:560px}.updates-preview summary{width:fit-content;color:#F3F5FA;cursor:pointer;text-underline-offset:3px}.updates-preview summary:hover{text-decoration:underline}.updates-panel{background:#fff;color:var(--ink);margin-top:10px;padding:16px 18px;border-radius:12px;display:grid;gap:8px}.updates-note{font-size:14px;color:var(--muted);margin:0}.updates-email{font-weight:700}.updates-panel input[type=email]{width:100%;min-width:0;background:#F4F5FA;border:1px solid #D6D9E8;border-radius:8px;padding:8px;color:var(--ink);font:inherit}.updates-panel fieldset{border:0;padding:4px 0;margin:0;min-width:0}.updates-panel legend{font-weight:700}.updates-panel label:not(.updates-email){display:flex;align-items:baseline;gap:.4em;cursor:pointer;margin:4px 0}.updates-panel input[type=radio],.updates-panel input[type=checkbox]{accent-color:var(--navy);flex:none}.updates-alerts{display:none;margin:6px 0 0 22px;padding-left:10px;border-left:2px solid #D6D9E8}.updates-panel fieldset:has(#updates-weekly:checked) .updates-alerts{display:block}.updates-categories{display:none;margin-left:16px}.updates-alerts:has(#updates-selected:checked) .updates-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));column-gap:8px}.updates-submit{justify-self:start;background:#E8EAF1;border:1px solid #D6D9E8;color:#54596F;padding:6px 14px;border-radius:8px;font:700 16px 'Atkinson Hyperlegible',sans-serif}.updates-panel :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
-.spotlight ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:20px;border-top:1px solid var(--rule);padding:15px 0 0}.spotlight ul a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:36px;border:1px solid #D6D9E8;background:#F4F5FA;color:var(--navy);border-radius:999px;font-weight:700;text-decoration:none}.spotlight ul a:hover{background:#E9EBF5;text-decoration:underline}.spotlight .search-all{display:inline-block;margin-top:14px;padding:4px 0;color:var(--navy);font-weight:700;text-underline-offset:3px}.spotlight a:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.hero-picks{min-width:0;padding:22px 23px 17px}.hero-picks .spotlight-tag{font:700 14px/1.35 'Atkinson Hyperlegible',sans-serif;margin:0 0 12px}
+.picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.hero-pick{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;color:var(--ink);text-decoration:none;padding:9px;border:1px solid #DBDEEB;background:#F8F9FC;border-radius:10px;min-height:68px}
+.hero-pick:hover{background:#EFF1F8}.hero-pick:hover b{text-decoration:underline}.hero-pick .ico{width:34px;height:34px;border-radius:8px}.hero-pick .ico-letters{font-size:14px}.hero-pick b{display:block;font:700 15px/1.13 Rubik,sans-serif;overflow-wrap:anywhere}.hero-pick small{display:block;margin-top:4px;font:400 13px/1.16 'Atkinson Hyperlegible',sans-serif;color:#515772}
+.hero-picks .search-all{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:6px 13px;min-height:44px;border:1px solid #D6D9E8;border-radius:999px;background:#F4F5FA;color:var(--navy);text-decoration:none;font:700 15px/1.15 'Atkinson Hyperlegible',sans-serif}.hero-picks .search-all:hover{background:#E9EBF5;text-decoration:underline}.hero-picks a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media(max-width:1100px){.hero-picks{width:100%;max-width:590px}}
+@media(max-width:760px){.hero .home-lead{gap:20px}.hero-picks{padding:13px 12px 12px}.hero-picks .spotlight-tag{margin-bottom:8px}.hero-pick{grid-template-columns:26px minmax(0,1fr);min-height:58px;padding:7px;gap:6px}.hero-pick .ico{width:26px;height:26px}.hero-pick b{font-size:13px}.hero-pick small{font-size:11px;line-height:1.1}.hero-picks .search-all{margin-top:7px;font-size:14px}}
+@media(max-width:355px){.hero-picks{padding-inline:10px}.hero-pick{grid-template-columns:22px minmax(0,1fr);padding-inline:5px;gap:4px}.hero-pick .ico{width:22px;height:22px}.hero-pick b{font-size:12px}}
 </style>\n"""
     body = f'''{head('AppShuk · Jewish apps. One shuk.', 'AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.', root, extra=home_css)}
 <body data-root="{root}">
