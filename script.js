@@ -235,7 +235,14 @@
       // a category whose section was unticked goes with it
       if (panel.querySelector('.fo-subs')) st.cat = st.cat.filter(function (c) { return st.sec.indexOf(CTX.subDoor[c]) >= 0; });
     }
-    inputs.forEach(function (i) { i.addEventListener('change', function () { fromInputs(); toInputs(); shown = 20; render(true); }); });
+    inputs.forEach(function (i) { i.addEventListener('change', function () {
+      fromInputs(); toInputs(); shown = 20; render(true);
+      if (wide.matches) {
+        var start = ul.firstElementChild || (!none.hidden ? none : nEl);
+        var top = start.getBoundingClientRect().top;
+        if (top < 16) window.scrollTo({top: Math.max(0, window.scrollY + top - 16), behavior: 'instant'});
+      }
+    }); });
     function clearAll() { var keepQ = st.q, keepSort = st.sort; st = F.empty(); st.q = keepQ; st.sort = keepSort; toInputs(); shown = 20; render(true); }
     el.querySelectorAll('.fp-clear').forEach(function (b) { b.addEventListener('click', clearAll); });
     // Phone: the panel is a full-height sheet

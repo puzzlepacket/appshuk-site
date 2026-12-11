@@ -2,7 +2,7 @@
 // State lives in the URL: ?sec=work&cat=work-business&price=free,one-time&max=20&age=g1-3&on=ios&lang=he&nusach=sefard&feat=offline,no-ads&sort=az&q=...
 (function (root) {
   var GROUPS = ['sec', 'cat', 'price', 'age', 'on', 'lang', 'nusach', 'feat'];
-  var AGE_ONLY = ['preschool', 'g1-3', 'g4-6', 'g7-8', 'hs', 'adults']; // an app marked 'all' shows under these
+  var LEGACY_AGE = {'g1-3':'elementary','g4-6':'elementary','g7-8':'elementary'}; // keep bookmarked filters usable
   var SORTS = ['new', 'popular', 'price', 'az', 'best'];
   var trim = function (s) { return String(s).trim(); };
   var has = function (list, v) { return (list || []).indexOf(v) >= 0; };
@@ -10,6 +10,7 @@
   function parse(search) {
     var u = new URLSearchParams(search || ''), s = empty();
     GROUPS.forEach(function (k) { s[k] = (u.get(k) || '').split(',').map(trim).filter(Boolean); });
+    s.age = Array.from(new Set(s.age.map(function (v) { return LEGACY_AGE[v] || v; })));
     s.price = s.price.map(function (v) { return v === 'paid' ? 'one-time' : v; }); // old links: ?price=paid
     s.max = [5, 20].indexOf(+u.get('max')) >= 0 ? +u.get('max') : 0;
     s.sort = SORTS.indexOf(u.get('sort')) >= 0 ? u.get('sort') : '';
@@ -40,7 +41,7 @@
       case 'place': return inPlace(a, s, ctx);
       case 'price': return !v.length || has(v, priceType(a));
       case 'max': return !s.max || (a.p || 0) < s.max;
-      case 'age': return !v.length || v.some(function (x) { return has(a.ages, x) || (has(a.ages, 'all') && has(AGE_ONLY, x)); });
+      case 'age': return !v.length || v.some(function (x) { return has(a.audience, x); });
       case 'on': return !v.length || v.some(function (x) { return has(a.pf, x); });
       case 'lang': return !v.length || v.some(function (x) { return has(a.ln, x); });
       case 'nusach': return !v.length || v.some(function (x) { return has(a.ns, x) || (x !== 'any' && has(a.ns, 'any')); });
@@ -63,7 +64,7 @@
       if (match(a, s, ctx, 'price')) bump('price', priceType(a));
       if (match(a, s, ctx, 'max')) { bump('max', 0); if ((a.p || 0) < 5) bump('max', 5); if ((a.p || 0) < 20) bump('max', 20); }
       if (match(a, s, ctx, 'age')) {
-        var ag = {}; (a.ages || []).forEach(function (x) { ag[x] = 1; if (x === 'all') AGE_ONLY.forEach(function (y) { ag[y] = 1; }); });
+        var ag = {}; (a.audience || []).forEach(function (x) { ag[x] = 1; });
         Object.keys(ag).forEach(function (x) { bump('age', x); });
       }
       if (match(a, s, ctx, 'on')) (a.pf || []).forEach(function (x) { bump('on', x); });

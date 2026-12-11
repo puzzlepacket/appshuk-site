@@ -34,7 +34,21 @@ def fold(s):
     s = re.sub(r"['’\"`״׳]", '', s)
     return s.replace('o', 'a')
 
-AGE_L = {'preschool':'Preschool','g1-3':'Grades 1-3','g4-6':'Grades 4-6','g7-8':'Grades 7-8','hs':'High school','adults':'Adults'}
+AGE_L = {'preschool':'Preschool','elementary':'Elementary school','hs':'High school','adults':'Adults','all':'General audience'}
+# Intended audiences reviewed from AppShuk listing descriptions. Unreviewed listings
+# stay in unfiltered results. Do not derive a school stage from legacy suitability tags.
+AUDIENCE_GROUPS = {
+    'preschool': {'arye-land', 'morahraizel'},
+    'elementary': {'arye-land', 'jigzi', 'crazy-kriah', 'milon-notebook', 'bereshit-play'},
+    'hs': set(),
+    'adults': {'mikvah-calendar'},
+    'all': {'anydo', 'click613', 'siddur-one', 'shavua-tov', 'amud', 'zman-countdown',
+            'living-torah-library', 'real-clear-daf', 'sefirat-haomer', 'hatashatz-sheli',
+            'zerizut', 'chayenu', 'ucal', 'my-daily-study', 'artscroll', 'oheli',
+            'hebrew-calendar-reminders', 'kosher-com', 'zalman-baras-shiurim',
+            'hebrew-calendar', 'calj', 'boca-minyanim', 'nmb-minyanim',
+            'next-minyan-queens', 'next-minyan-far-rockaway', 'next-minyan-inwood'},
+}
 ON_L = {'ios':'iPhone & iPad','android':'Android','web':'Web browser','windows':'Windows','mac':'Mac'}
 LANG_L = {'en':'English','he':'Hebrew','yi':'Yiddish','es':'Spanish','fr':'French','ru':'Russian'}
 NS_L = {'ashkenaz':'Ashkenaz','sefard':'Sefard','edot':'Edot HaMizrach','chabad':'Chabad','any':'Any'}
@@ -46,7 +60,7 @@ def app_record(a):
     hay = ' '.join([a['name'], a['by'], a['short'], a['long'], ' '.join(a.get('tags', [])),
                     ' '.join(SUB[c]['n'] for c in cats), ' '.join(DOOR[SUB[c]['d']]['n'] for c in cats)])
     rec = {'s': a['slug'], 't': a['name'], 'a': a['by'], 'd': a['short'], 'c': cats,
-           'g': a['age_label'], 'ages': a['ages'], 'pf': a['platforms'], 'ln': a['langs'],
+           'g': a['age_label'], 'audience': [stage for stage, slugs in AUDIENCE_GROUPS.items() if a['slug'] in slugs], 'pf': a['platforms'], 'ln': a['langs'],
            'tags': a.get('tags', []), 'dt': a['added'], 'h': fold(hay), 'ht': fold(a['name'])}
     if a.get('nusach'): rec['ns'] = a['nusach']
     if a.get('features'): rec['ft'] = a['features']
@@ -205,6 +219,7 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
 .fo input{width:18px;height:18px;accent-color:#0B6B64;flex:none}
 .fo .fo-l{flex:1}
 .fo .fo-n{font:700 13px "Rubik",sans-serif;color:var(--muted)}
+.audience-note{margin:0 0 4px 30px;color:var(--muted);font-size:13px;line-height:1.25}
 .fo.zero{color:#B4AF9E}
 .fo.zero .fo-n{color:#C9C4B4}
 .fo-subs{margin:2px 0 8px 30px;border-left:2px solid var(--rule);padding-left:12px}
@@ -442,8 +457,10 @@ def filter_panel(place=None, counts=None):
         else:
             for s in SUBS_OF[place[1]]: g.append(fo('cat', s['s'], s['n']))
         g.append('</details>')
-    g.append('<details class="fg" data-f="age"><summary>Age <span class="fg-n" hidden></span></summary>')
-    for v, l in AGE_L.items(): g.append(fo('age', v, l))
+    g.append('<details class="fg" data-f="age"><summary>Intended audience <span class="fg-n" hidden></span></summary>')
+    for v, l in AGE_L.items():
+        g.append(fo('age', v, l))
+        if v == 'elementary': g.append('<p class="audience-note">Includes Kindergarten through 8th grade.</p>')
     g.append('</details>')
     g.append('<details class="fg" data-f="on"><summary>Works on <span class="fg-n" hidden></span></summary>')
     for v, l in ON_L.items(): g.append(fo('on', v, l))
