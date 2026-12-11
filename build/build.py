@@ -41,7 +41,9 @@ AUDIENCE_GROUPS = {
     'preschool': {'arye-land', 'morahraizel'},
     'elementary': {'arye-land', 'jigzi', 'crazy-kriah', 'milon-notebook', 'bereshit-play', 'kriah-spot'},
     'hs': {'bible-contest'},
-    'adults': {'mikvah-calendar', 'kriah-spot', 'bible-contest', 'cha-ching'},
+    'adults': {'mikvah-calendar', 'kriah-spot', 'bible-contest', 'cha-ching',
+               'puzzlepacket', 'avocadoclass', 'mamash', 'lessondj', 'a10-education',
+               'kehillahone', 'simcha-planner', 'israel-property-hub'},
     'all': {'anydo', 'click613', 'siddur-one', 'shavua-tov', 'amud', 'zman-countdown',
             'living-torah-library', 'real-clear-daf', 'sefirat-haomer', 'hatashatz-sheli',
             'zerizut', 'chayenu', 'ucal', 'my-daily-study', 'artscroll', 'oheli',
@@ -49,7 +51,8 @@ AUDIENCE_GROUPS = {
             'hebrew-calendar', 'calj', 'boca-minyanim', 'nmb-minyanim',
             'next-minyan-queens', 'next-minyan-far-rockaway', 'next-minyan-inwood',
             'abba-toda', 'halachic-times', 'hebrew-date-reminders', 'tzenters',
-            'monsey-market', 'shav-el-hashem', 'yahrzeit-tracker', 'shop-your-hue'},
+            'monsey-market', 'shav-el-hashem', 'yahrzeit-tracker', 'shop-your-hue',
+            'tefilat-haderech'},
 }
 ON_L = {'ios':'iPhone & iPad','android':'Android','web':'Web browser','windows':'Windows','mac':'Mac'}
 LANG_L = {'en':'English','he':'Hebrew','yi':'Yiddish','es':'Spanish','fr':'French','ru':'Russian'}
