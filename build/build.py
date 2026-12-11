@@ -269,7 +269,7 @@ select[data-f=sort].on{border-color:var(--teal);color:#0B6B64}
   .browse{grid-template-columns:290px minmax(0,1fr)}
   .btools{grid-column:1/-1}
   .achips{grid-column:1/-1}
-  .fpanel{position:sticky;top:16px}
+  .fpanel{position:sticky;top:16px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-color:#8E93AC #F1F3F8}
 }
 @media(max-width:959px){
   .fpanel{position:fixed;inset:0;z-index:60;border-radius:0;overflow-y:auto;transform:translateX(100%%);transition:transform .2s ease;box-shadow:none;padding:22px 24px 90px}
