@@ -416,7 +416,7 @@ def foot(root):
       <div><a class="wordmark" href="{root or './'}">App<span>Shuk</span></a>
       <p class="foot-copy">A free directory of apps and websites made by Jewish creators. We list links; every app lives on its maker's <span class="foot-end">own site.</span></p>
       <p class="foot-copy">Every app listed here was submitted by its owner, <span class="foot-end">with permission.</span></p>
-      <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root or './'}#collections">Collections</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a><a href="{root}privacy/">Privacy</a></nav><p class="foot-copy"><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div>
+      <nav aria-label="Footer"><a href="{root}category/">Categories</a><a href="{root}search/">Search</a><a href="{root or './'}#collections">Collections</a><a href="{root}submit/">Submit an app</a><a href="{root}about/">About &amp; contact</a><a href="{root}privacy/">Privacy</a><a href="mailto:info@theappshuk.com?subject=AppShuk%20feedback">Feedback</a></nav><p class="foot-copy"><a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div>
       <div class="signup" data-signup-wrap>
         <p class="signup-h">Get new apps in your inbox</p>
         <form class="signup-form" data-signup><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></form>
