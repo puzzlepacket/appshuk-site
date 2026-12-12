@@ -2301,6 +2301,44 @@
       ],
       "added": "2026-12-10",
       "img": "img/apps/calj.png"
+    },
+    {
+      "slug": "sugya",
+      "name": "Sugya",
+      "by": "The Sugya team",
+      "url": "https://sugya.app",
+      "short": "Learn the Hebrew and Aramaic words of the Gemara one short lesson at a time, with courses for every masechta plus Tanach and Siddur.",
+      "long": "Sugya teaches the Hebrew and Aramaic words of the Gemara, one short lesson at a time. It covers every masechta, plus Tanach and Siddur courses. Words are shown in real lines from the text, and practice brings them back so they stick. It is for anyone learning to follow a sugya on their own, in yeshiva, in school or as an adult. Free in any browser, and as an iPhone app.",
+      "cats": [
+        "torah-study"
+      ],
+      "ages": [
+        "g7-8",
+        "hs",
+        "adults"
+      ],
+      "age_label": "Teens & adults",
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "langs": [
+        "en"
+      ],
+      "nusach": [],
+      "features": [
+        "offline",
+        "no-signup"
+      ],
+      "tags": [
+        "Gemara",
+        "Talmud",
+        "Aramaic",
+        "vocabulary",
+        "daf yomi"
+      ],
+      "added": "2026-12-12",
+      "img": "img/apps/sugya.png"
     }
   ]
 }
