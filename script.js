@@ -413,11 +413,7 @@ document.addEventListener('submit', function(e){
   e.preventDefault();
   var wrap = f.closest('[data-signup-wrap]') || document, msg = wrap.querySelector('.signup-msg'), btn = f.querySelector('button');
   btn.disabled = true;
-  var body = new FormData();
-  body.append('email', f.email.value);
-  body.append('_subject', 'AppShuk updates signup');
-  body.append('page', location.pathname);
-  fetch('https://formspree.io/f/xzernqld', {method: 'POST', body: body, headers: {'Accept': 'application/json'}}).then(function(r){
+  fetch('https://appshuk-autoreply.puzzlepacket.workers.dev/signup', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: f.email.value, page: location.pathname})}).then(function(r){
     if (!r.ok) throw new Error('bad status');
     f.hidden = true;
     msg.textContent = 'You are on the list. Thanks!';

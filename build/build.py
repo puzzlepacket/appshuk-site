@@ -425,7 +425,7 @@ def foot(root):
       <div class="signup" data-signup-wrap>
         <p class="signup-h">Get new apps in your inbox</p>
         <form class="signup-form" data-signup><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></form>
-        <p class="signup-note">One email when new apps land. No spam, unsubscribe anytime.</p><p class="signup-msg" role="status" hidden></p>
+        <p class="signup-note">An occasional email when new apps are worth a look. No spam, unsubscribe anytime.</p><p class="signup-msg" role="status" hidden></p>
       </div>
     </div></footer>'''
 
@@ -682,6 +682,13 @@ def build_home():
 
 .updates-preview{margin-top:12px;max-width:560px}.updates-preview summary{width:fit-content;color:#F3F5FA;cursor:pointer;text-underline-offset:3px}.updates-preview summary:hover{text-decoration:underline}.updates-panel{background:#fff;color:var(--ink);margin-top:10px;padding:16px 18px;border-radius:12px;display:grid;gap:8px}.updates-note{font-size:14px;color:var(--muted);margin:0}.updates-email{font-weight:700}.updates-panel input[type=email]{width:100%;min-width:0;background:#F4F5FA;border:1px solid #D6D9E8;border-radius:8px;padding:8px;color:var(--ink);font:inherit}.updates-panel fieldset{border:0;padding:4px 0;margin:0;min-width:0}.updates-panel legend{font-weight:700}.updates-panel label:not(.updates-email){display:flex;align-items:baseline;gap:.4em;cursor:pointer;margin:4px 0}.updates-panel input[type=radio],.updates-panel input[type=checkbox]{accent-color:var(--navy);flex:none}.updates-alerts{display:none;margin:6px 0 0 22px;padding-left:10px;border-left:2px solid #D6D9E8}.updates-panel fieldset:has(#updates-weekly:checked) .updates-alerts{display:block}.updates-categories{display:none;margin-left:16px}.updates-alerts:has(#updates-selected:checked) .updates-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));column-gap:8px}.updates-submit{justify-self:start;background:#E8EAF1;border:1px solid #D6D9E8;color:#54596F;padding:6px 14px;border-radius:8px;font:700 16px 'Atkinson Hyperlegible',sans-serif}.updates-panel :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
+.updates-card{background:#fff;border:1px solid #DDE1EE;border-radius:14px;padding:22px 24px;max-width:640px}
+.updates-card h2{font:800 24px Rubik,sans-serif;margin:0 0 8px}
+.updates-card>p{margin:0 0 14px;color:#515772;font-size:17px}
+.updates-card .signup-form{justify-content:flex-start}
+.updates-card .signup-form input{border-color:#D6D9E8}
+.updates-card .signup-msg{color:var(--ink);font-size:15px}
+.updates-card .signup-msg a{color:#0B6B64}
 .hero-picks{min-width:0;padding:22px 23px 17px}.hero-picks .spotlight-tag{font:700 14px/1.35 'Atkinson Hyperlegible',sans-serif;margin:0 0 12px}
 .picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
 .hero-pick{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:center;color:var(--ink);text-decoration:none;padding:9px;border:1px solid #DBDEEB;background:#F8F9FC;border-radius:10px;min-height:68px}
@@ -716,6 +723,14 @@ def build_home():
   <section class="market-section" aria-labelledby="h-new">
     <div class="market-sh"><h2 id="h-new">Just added</h2></div>
     <div class="market-new">{''.join(market_card(a) for _, a in new[:4])}</div>
+  </section>
+  <section class="market-section" aria-labelledby="h-updates">
+    <div class="updates-card" data-signup-wrap>
+      <h2 id="h-updates">Get new apps in your inbox</h2>
+      <p>Get an email when we add new Jewish apps worth checking out. No spam, unsubscribe anytime.</p>
+      <form class="signup-form" data-signup><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email"><button type="submit">Sign up</button></form>
+      <p class="signup-msg" role="status" hidden></p>
+    </div>
   </section>
   <section class="market-section market-all" aria-labelledby="h-all">
     <div class="market-sh"><h2 id="h-all">All apps</h2></div>
