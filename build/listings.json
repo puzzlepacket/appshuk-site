@@ -1582,7 +1582,17 @@
         "omer"
       ],
       "added": "2026-12-01",
-      "img": "img/apps/sefirat-haomer.png"
+      "img": "img/apps/sefirat-haomer.png",
+      "links": [
+        [
+          "App Store (iPhone & iPad)",
+          "https://apps.apple.com/us/app/%D7%A1%D7%A4%D7%99%D7%A8%D7%AA-%D7%94%D7%A2%D7%95%D7%9E%D7%A8-%D7%94%D7%A9%D7%9C%D7%9D/id1219708987"
+        ],
+        [
+          "Google Play (Android)",
+          "https://play.google.com/store/apps/details?id=com.alkobyshai.sefirathaomer"
+        ]
+      ]
     },
     {
       "slug": "hatashatz-sheli",
@@ -1615,7 +1625,21 @@
         "Hebrew"
       ],
       "added": "2026-12-01",
-      "img": "img/apps/hatashatz-sheli.png"
+      "img": "img/apps/hatashatz-sheli.png",
+      "links": [
+        [
+          "App Store (iPhone & iPad)",
+          "https://apps.apple.com/us/app/%D7%94%D7%AA%D7%A9%D7%97%D7%A5-%D7%A9%D7%9C%D7%99/id1137440163"
+        ],
+        [
+          "Google Play (Android)",
+          "https://play.google.com/store/apps/details?id=com.alkobyshai.crosswordsheb"
+        ],
+        [
+          "Web (xword.co.il)",
+          "https://xword.co.il/"
+        ]
+      ]
     },
     {
       "slug": "tefilat-haderech",
@@ -1971,7 +1995,17 @@
         "daf yomi"
       ],
       "added": "2026-12-09",
-      "img": "img/apps/artscroll.png"
+      "img": "img/apps/artscroll.png",
+      "links": [
+        [
+          "App Store (iPhone, iPad, Mac)",
+          "https://apps.apple.com/us/app/artscroll-digital-library/id536661409"
+        ],
+        [
+          "Google Play (Android)",
+          "https://play.google.com/store/apps/details?id=com.artscroll.digitallibrary"
+        ]
+      ]
     },
     {
       "slug": "oheli",

@@ -7,17 +7,10 @@
   for (var i = 0; i < sel.options.length; i++) if (sel.options[i].getAttribute('data-c') === c) { sel.selectedIndex = i; break; }
 })();
 
-// ---- Search, filters, sort, list/grid view, "Show more", demo mode ----
+// ---- Search, filters, sort, list/grid view, "Show more" ----
 (function () {
   var body = document.body, ROOT = body.getAttribute('data-root') || '';
   var qs = new URLSearchParams(location.search);
-  // Demo mode: ?demo=1 mixes in 30 pretend apps (remembered for this visit); ?demo=0 turns it off
-  try {
-    if (qs.get('demo') === '1') sessionStorage.setItem('appshuk-demo', '1');
-    if (qs.get('demo') === '0') sessionStorage.removeItem('appshuk-demo');
-  } catch (e) {}
-  var DEMO = false; try { DEMO = sessionStorage.getItem('appshuk-demo') === '1'; } catch (e) {}
-  if (DEMO) { var dn = document.querySelector('.demo-note'); if (dn) dn.hidden = false; }
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').toLowerCase().replace(/['’"`״׳]/g, '').replace(/o/g, 'a'); };
@@ -26,20 +19,19 @@
   function load() {
     if (IDX) return Promise.resolve(IDX);
     var get = function (f) { return fetch(ROOT + f).then(function (r) { return r.json(); }); };
-    // The pretend apps sit in their own file, fetched only in demo mode
-    if (!loading) loading = Promise.all([get('search-index.json'), DEMO ? get('demo-index.json').catch(function () { return { apps: [] }; }) : null]).then(function (x) {
+    if (!loading) loading = Promise.all([get('search-index.json')]).then(function (x) {
       return window.AppShukIndexHook ? window.AppShukIndexHook(x) : x;   // backend build only: listings from the database
     }).then(function (x) {
-      var j = x[0]; if (x[1]) j.apps = j.apps.concat(x[1].apps);
+      var j = x[0];
       j.subBy = {}; j.doorBy = {};
       j.doors.forEach(function (d) { j.doorBy[d.s] = d; });
       j.subs.forEach(function (s) { j.subBy[s.s] = s; });
-      j.all = j.apps.filter(function (a) { return DEMO || !a.demo; });
+      j.all = j.apps;
       IDX = j; return j;
     });
     return loading;
   }
-  function href(a) { if (a.dyn) return ROOT + 'app/?s=' + encodeURIComponent(a.s); return a.demo ? (a.pg ? ROOT + 'demo/' + a.s + '/' : ROOT + 'demo/?a=' + encodeURIComponent(a.s)) : ROOT + 'apps/' + a.s + '/'; }
+  function href(a) { if (a.dyn) return ROOT + 'app/?s=' + encodeURIComponent(a.s); return ROOT + 'apps/' + a.s + '/'; }
   function thumb(a) {
     if (a.img) return '<img src="' + (/^https?:/.test(a.img) ? '' : ROOT) + esc(a.img) + '" alt="" width="56" height="56" loading="lazy">';
     return '<span class="ico-letters" aria-hidden="true">' + esc(a.t.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('')) + '</span>';
@@ -204,9 +196,8 @@
   document.querySelectorAll('.browse').forEach(function (el) {
     var scope = el.getAttribute('data-scope');
     var ul = el.querySelector('.rows');
-    if (el.classList.contains('plain')) { if (DEMO && scope === 'featured') load().then(function (j) { ul.innerHTML = j.all.filter(function (a) { return a.f || a.demo; }).sort(byNew).slice(0, 8).map(row).join(''); var e = el.parentNode.querySelector('.empty'); if (e && ul.children.length) e.hidden = true; }); return; }
+    if (el.classList.contains('plain')) return;
     var st = F.parse(location.search);
-    var showAll = scope === 'search' && new URLSearchParams(location.search).get('all') === '1';
     var shown = 20, view = getView();
     var nEl = el.querySelector('[data-n]'), more = el.querySelector('.more-wrap'), none = el.querySelector('.none-msg');
     var panel = el.querySelector('.fpanel'), fbtn = el.querySelector('.fbtn'), badge = el.querySelector('.fbadge');
@@ -290,8 +281,7 @@
       var q = qInput ? qInput.value.trim() : '';
       st.q = scope === 'search' ? q : '';
       var nf = F.activeCount(st);
-      var waiting = scope === 'search' && !q && !nf && !showAll;
-      var base = scope === 'search' ? (q ? search(q, IDX.all) : (nf || showAll ? IDX.all : [])) : IDX.all.filter(inScope);
+      var base = scope === 'search' ? (q ? search(q, IDX.all) : IDX.all) : IDX.all.filter(inScope);
       var list = F.apply(base, st, CTX);
       var defaultSort = q ? 'best' : 'az';
       var effectiveSort = (q || st.sort !== 'best') && st.sort || defaultSort;
@@ -302,9 +292,9 @@
       if (effectiveSort !== 'best') list = F.sort(list, effectiveSort);
       ul.innerHTML = list.slice(0, shown).map(row).join('');
       var nTxt = list.length + ' app' + (list.length === 1 ? '' : 's');
-      nEl.textContent = waiting ? 'Type to search, or open Filters' : (nf ? 'Showing ' : '') + nTxt + (q ? ' for “' + q + '”' : '');
-      panel.querySelector('[data-fp-n]').textContent = waiting ? '0 apps' : nTxt;
-      panel.querySelector('[data-fp-n2]').textContent = waiting ? 'results' : nTxt;
+      nEl.textContent = (nf ? 'Showing ' : '') + nTxt + (q ? ' for “' + q + '”' : '');
+      panel.querySelector('[data-fp-n]').textContent = nTxt;
+      panel.querySelector('[data-fp-n2]').textContent = nTxt;
       badge.hidden = !nf; badge.textContent = nf;
       fbtn.classList.toggle('on', !!nf);
       fbtn.setAttribute('aria-label', 'Filters' + (nf ? ', ' + nf + ' on' : ''));
@@ -312,7 +302,7 @@
       // No apps in this place at all (before the first are listed): keep the friendly note, hide the filter bar and count
       var bare = !(scope === 'search' ? IDX.all : IDX.all.filter(inScope)).length;
       el.classList.toggle('is-empty', bare);
-      none.hidden = bare ? false : !!list.length || waiting;
+      none.hidden = bare ? false : !!list.length;
       if (!list.length && nf && !waiting && !bare) {
         none.innerHTML = '<div class="empty"><p><strong>No apps match these filters.</strong></p><p>Try removing one, or <button type="button" class="linkbtn">clear all filters</button>.</p></div>';
         none.querySelector('.linkbtn').onclick = clearAll;
@@ -352,17 +342,6 @@
   function byNew(x, y) { return (y.dt || '').localeCompare(x.dt || '') || x.t.localeCompare(y.t); }
   function slug(t) { return String(t).trim().toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9\u0590-\u05ff]+/g, '-').replace(/^-|-$/g, ''); }
 
-  // Live counts on chips (they change in demo mode)
-  var counts = document.querySelectorAll('[data-count]');
-  if (counts.length && DEMO) load().then(function (j) {
-    counts.forEach(function (c) {
-      var p = c.getAttribute('data-count').split(':');
-      c.textContent = j.all.filter(function (a) { return p[0] === 'door' ? a.c.some(function (x) { return j.subBy[x].d === p[1]; }) : a.c.indexOf(p[1]) >= 0; }).length;
-    });
-  });
-  // Demo stand-in page shows the pretend app's name
-  var dt = document.getElementById('demo-title');
-  if (dt && qs.get('a')) load().then(function (j) { var a = j.apps.filter(function (x) { return x.s === qs.get('a'); })[0]; if (a) dt.textContent = a.t; });
 })();
 
 // Submit form: tags limited to 5
