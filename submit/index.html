@@ -79,6 +79,7 @@ details.more .more-in{padding:6px 28px 26px}
 .btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;border:0;cursor:pointer;padding:17px 40px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .send .form-note{margin-top:14px}
+.send-note-line{display:block;text-wrap:balance}.send-note-keep{white-space:nowrap}
 /* side panel */
 .side{position:sticky;top:24px}
 .panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
@@ -223,9 +224,9 @@ details.more .more-in{padding:6px 28px 26px}
   </details>
 
   <div class="send">
-    <button class="btn" type="submit">Send submission</button>
+    <button class="btn" type="submit">Submit your app</button>
     <p class="form-note">See how we use your submission details in our <a href="../privacy/">Privacy Policy</a>.</p>
-    <p class="form-note">We get it right away. If sending from this page ever fails, you will see a few ways to email it to us instead.</p>
+    <p class="form-note">We get it right away.<span class="send-note-line">If sending from this page ever fails, you'll see a few ways to email it <span class="send-note-keep">to us instead.</span></span></p>
   </div>
 </form>
 </div>
