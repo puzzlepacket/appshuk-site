@@ -7,17 +7,10 @@
   for (var i = 0; i < sel.options.length; i++) if (sel.options[i].getAttribute('data-c') === c) { sel.selectedIndex = i; break; }
 })();
 
-// ---- Search, filters, sort, list/grid view, "Show more", demo mode ----
+// ---- Search, filters, sort, list/grid view, "Show more" ----
 (function () {
   var body = document.body, ROOT = body.getAttribute('data-root') || '';
   var qs = new URLSearchParams(location.search);
-  // Demo mode: ?demo=1 mixes in 30 pretend apps (remembered for this visit); ?demo=0 turns it off
-  try {
-    if (qs.get('demo') === '1') sessionStorage.setItem('appshuk-demo', '1');
-    if (qs.get('demo') === '0') sessionStorage.removeItem('appshuk-demo');
-  } catch (e) {}
-  var DEMO = false; try { DEMO = sessionStorage.getItem('appshuk-demo') === '1'; } catch (e) {}
-  if (DEMO) { var dn = document.querySelector('.demo-note'); if (dn) dn.hidden = false; }
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').toLowerCase().replace(/['’"`״׳]/g, '').replace(/o/g, 'a'); };
@@ -26,20 +19,19 @@
   function load() {
     if (IDX) return Promise.resolve(IDX);
     var get = function (f) { return fetch(ROOT + f).then(function (r) { return r.json(); }); };
-    // The pretend apps sit in their own file, fetched only in demo mode
-    if (!loading) loading = Promise.all([get('search-index.json'), DEMO ? get('demo-index.json').catch(function () { return { apps: [] }; }) : null]).then(function (x) {
+    if (!loading) loading = Promise.all([get('search-index.json')]).then(function (x) {
       return window.AppShukIndexHook ? window.AppShukIndexHook(x) : x;   // backend build only: listings from the database
     }).then(function (x) {
-      var j = x[0]; if (x[1]) j.apps = j.apps.concat(x[1].apps);
+      var j = x[0];
       j.subBy = {}; j.doorBy = {};
       j.doors.forEach(function (d) { j.doorBy[d.s] = d; });
       j.subs.forEach(function (s) { j.subBy[s.s] = s; });
-      j.all = j.apps.filter(function (a) { return DEMO || !a.demo; });
+      j.all = j.apps;
       IDX = j; return j;
     });
     return loading;
   }
-  function href(a) { if (a.dyn) return ROOT + 'app/?s=' + encodeURIComponent(a.s); return a.demo ? (a.pg ? ROOT + 'demo/' + a.s + '/' : ROOT + 'demo/?a=' + encodeURIComponent(a.s)) : ROOT + 'apps/' + a.s + '/'; }
+  function href(a) { if (a.dyn) return ROOT + 'app/?s=' + encodeURIComponent(a.s); return ROOT + 'apps/' + a.s + '/'; }
   function thumb(a) {
     if (a.img) return '<img src="' + (/^https?:/.test(a.img) ? '' : ROOT) + esc(a.img) + '" alt="" width="56" height="56" loading="lazy">';
     return '<span class="ico-letters" aria-hidden="true">' + esc(a.t.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('')) + '</span>';
@@ -50,26 +42,123 @@
       '</span><span class="row-by">' + (a.sm ? '<b class="tag">Sample</b> ' : '') + 'by ' + esc(a.a) + '</span><span class="row-short">' + esc(a.d) +
       '</span></span><span class="row-chips"><span class="chip chip-age">' + esc(a.g) + '</span></span></a></li>';
   }
-  // Search: every word must match somewhere; title matches rank first
+  // Synonyms: groups of words people use for the same thing (spelling variants, English and Hebrew terms).
+  // Any word in a group finds apps that use any other word in it. Edit freely: one array per group.
+  var SYN_GROUPS = [
+    ['shul', 'synagogue', 'beis knesses', 'beit knesset', 'beis haknesses', 'temple'],
+    ['siddur', 'prayer book', 'prayerbook', 'tefillah', 'tefila', 'tefilla', 'prayers', 'davening'],
+    ['daven', 'davening', 'pray', 'prayer', 'tefillah'],
+    ['tehillim', 'psalms', 'tehilim', 'tillim'],
+    ['chumash', 'bible', 'torah', 'pentateuch', 'tanach', 'tanakh', 'navi'],
+    ['gemara', 'talmud', 'gemarah', 'daf yomi', 'daf'],
+    ['mishnah', 'mishna', 'mishnayos', 'mishnayot'],
+    ['parsha', 'parshah', 'parashah', 'parasha', 'torah portion', 'weekly portion', 'sedra'],
+    ['halacha', 'halachah', 'halakha', 'halakhah', 'jewish law', 'psak'],
+    ['shabbos', 'shabbat', 'shabbas', 'sabbath', 'shabbes'],
+    ['yom tov', 'yomtov', 'holiday', 'holidays', 'chag', 'yontif', 'yom tuv'],
+    ['hanukkah', 'chanukah', 'chanuka', 'hanuka', 'channukah', 'hannukah'],
+    ['passover', 'pesach', 'pesah', 'pesakh'],
+    ['sukkos', 'sukkot', 'succos', 'succot', 'sukkah'],
+    ['shavuos', 'shavuot', 'shevuos'],
+    ['rosh hashanah', 'rosh hashana', 'rosh hashanna', 'new year'],
+    ['yom kippur', 'yom kipur'],
+    ['purim', 'megillah', 'megila', 'megilla'],
+    ['tisha bav', 'tisha b\'av', 'tishah bav', 'tisha b av'],
+    ['kosher', 'kashrus', 'kashrut', 'kashruth', 'kasher', 'hechsher', 'hechsher'],
+    ['mikvah', 'mikveh', 'mikva', 'mikvaot', 'mikvaos', 'ritual bath', 'taharas hamishpacha', 'family purity', 'niddah'],
+    ['minyan', 'minyanim', 'quorum', 'prayer times', 'prayer service'],
+    ['zmanim', 'zman', 'zmaniyot', 'halachic times', 'prayer times', 'candle lighting', 'sunset', 'sunrise', 'shkiah', 'shkia'],
+    ['luach', 'calendar', 'luach hashana', 'hebrew calendar', 'jewish calendar', 'hebrew date'],
+    ['yahrzeit', 'yahrtzeit', 'yartzeit', 'yortzeit', 'jahrzeit', 'memorial', 'kaddish'],
+    ['tzedakah', 'tzedaka', 'charity', 'donate', 'donation', 'giving', 'maaser', 'maasar', 'tithe', 'fundraising'],
+    ['kriah', 'kria', 'reading', 'learn to read', 'hebrew reading', 'aleph bais', 'alef bet', 'alef beis', 'aleph beis', 'alephbet'],
+    ['nekudos', 'nikud', 'nekudot', 'vowels'],
+    ['chavrusa', 'chevruta', 'chavruta', 'havruta', 'study partner', 'learning partner'],
+    ['shidduch', 'shidduchim', 'shiduch', 'dating', 'matchmaking'],
+    ['simcha', 'simchas', 'simchah', 'simchos', 'wedding', 'bar mitzvah', 'bas mitzvah', 'bat mitzvah'],
+    ['recipe', 'recipes', 'cooking', 'cook', 'baking'],
+    ['kids', 'children', 'child', 'kid', 'yeladim', 'little ones', 'toddler', 'preschool', 'ganenet'],
+    ['game', 'games', 'puzzle', 'puzzles', 'trivia', 'quiz', 'quizzes'],
+    ['teacher', 'teachers', 'rebbi', 'morah', 'educator', 'classroom'],
+    ['school', 'yeshiva', 'yeshivah', 'mosad', 'mosdos', 'cheder', 'seminary', 'day school'],
+    ['rav', 'rabbi', 'rebbe', 'rabbanim'],
+    ['shiur', 'shiurim', 'lecture', 'lectures', 'class', 'classes', 'audio', 'podcast', 'podcasts'],
+    ['tefillin', 'tfillin', 'phylacteries', 'tefilin'],
+    ['brachos', 'brachot', 'berachos', 'berachot', 'blessings', 'bracha', 'beracha', 'brocha'],
+    ['bentching', 'birkas hamazon', 'birkat hamazon', 'benching', 'grace after meals', 'bircas hamazon', 'bentsch'],
+    ['hebrew', 'ivrit', 'lashon kodesh', 'loshon kodesh'],
+    ['yiddish', 'mamaloshen', 'mame loshn'],
+    ['sefiras haomer', 'sefirat haomer', 'omer', 'sefira', 'sefirah', 'counting the omer', 'sfirat haomer'],
+    ['teshuva', 'teshuvah', 'repentance', 'tshuva'],
+    ['israel', 'eretz yisrael', 'eretz yisroel', 'aliyah', 'aliya'],
+    ['chabad', 'lubavitch', 'chitas', 'rebbe', 'tanya'],
+    ['ashkenaz', 'ashkenazi', 'ashkenaz'],
+    ['sefard', 'sephardi', 'sfard', 'sefardi', 'sephard', 'edot hamizrach', 'mizrach'],
+    ['business', 'productivity', 'accounting', 'invoice', 'crm'],
+    ['ai', 'artificial intelligence', 'chatbot', 'assistant', 'gpt'],
+    ['shopping', 'store', 'stores', 'buy', 'deals', 'clothing', 'clothes', 'fashion'],
+    ['community', 'neighborhood', 'regional'],
+    ['music', 'songs', 'song', 'niggun', 'nigunim', 'singing'],
+    ['stories', 'story', 'books', 'book', 'read aloud', 'sipurim'],
+    ['sefarim', 'seforim', 'sefer', 'books', 'jewish books', 'library'],
+    ['parenting', 'family', 'chinuch', 'raising kids'],
+    ['tznius', 'tznius', 'tzniut', 'modesty', 'modest'],
+    ['app', 'apps', 'application', 'software', 'program']
+  ];
+  var SYN_IDX = null;
+  function synIndex() {
+    if (SYN_IDX) return SYN_IDX;
+    SYN_IDX = {};
+    SYN_GROUPS.forEach(function (g, i) {
+      g.forEach(function (t) { var k = fold(t); (SYN_IDX[k] = SYN_IDX[k] || []).push(i); });
+    });
+    return SYN_IDX;
+  }
+  // Turns the query into "terms"; each term is a list of folded alternatives, any one of which may match.
+  // Multi-word phrases ("prayer book") are matched first, then single words.
+  function queryTerms(q) {
+    var words = fold(q).split(/\s+/).filter(Boolean), idx = synIndex(), out = [], i = 0;
+    while (i < words.length) {
+      var took = 0;
+      for (var n = Math.min(3, words.length - i); n >= 1 && !took; n--) {
+        var phrase = words.slice(i, i + n).join(' ');
+        if (n > 1 && !idx[phrase]) continue;
+        var alts = [phrase], groups = idx[phrase] || [];
+        groups.forEach(function (gi) { SYN_GROUPS[gi].forEach(function (t) { var f = fold(t); if (alts.indexOf(f) < 0) alts.push(f); }); });
+        out.push({ w: phrase, alts: alts, syn: groups.length > 0 }); took = n;
+      }
+      i += took || 1;
+    }
+    return out;
+  }
+  // Search: every word must match somewhere (or one of its synonyms); exact title matches rank first
   function search(q, list) {
-    var words = fold(q).split(/\s+/).filter(Boolean);
-    if (!words.length) return [];
+    var terms = queryTerms(q);
+    if (!terms.length) return [];
     return list.map(function (a) {
       var score = 0;
-      for (var i = 0; i < words.length; i++) {
-        var w = words[i];
-        if (a.h.indexOf(w) < 0) return null;
-        if (a.ht.indexOf(w) === 0) score += 6; else if (a.ht.indexOf(' ' + w) >= 0) score += 4; else if (a.ht.indexOf(w) >= 0) score += 3;
-        else if (a.tags.some(function (t) { return fold(t).indexOf(w) === 0; })) score += 2; else score += 1;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], best = 0;
+        for (var j = 0; j < t.alts.length; j++) {
+          var w = t.alts[j], sc = 0;
+          if (a.h.indexOf(w) < 0) continue;
+          if (a.ht.indexOf(w) === 0) sc = 6; else if (a.ht.indexOf(' ' + w) >= 0) sc = 4; else if (a.ht.indexOf(w) >= 0) sc = 3;
+          else if (a.tags.some(function (tg) { return fold(tg).indexOf(w) === 0; })) sc = 2; else sc = 1;
+          if (j > 0) sc = Math.max(1, sc - 1); // a synonym ranks just below the word typed
+          if (sc > best) best = sc;
+        }
+        if (!best) return null;
+        score += best;
       }
       return { a: a, score: score };
     }).filter(Boolean).sort(function (x, y) { return y.score - x.score || x.a.t.localeCompare(y.a.t); }).map(function (x) { return x.a; });
   }
   function sectionHits(q) {
     var w = fold(q).trim(); if (w.length < 2) return [];
-    var out = [];
-    IDX.doors.forEach(function (d) { if (d.h.indexOf(w) >= 0) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
-    IDX.subs.forEach(function (s) { if (s.h.indexOf(w) >= 0) out.push({ n: s.n + (s.he ? ' · ' + s.he : ''), u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
+    var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
+    var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
+    IDX.doors.forEach(function (d) { if (hit(d.h)) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
+    IDX.subs.forEach(function (s) { if (hit(s.h)) out.push({ n: s.n, u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
     IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'tag/' + t.s + '/', k: 'Tag' }); });
     return out.slice(0, 4);
   }
@@ -95,7 +184,24 @@
         box.innerHTML = html; box.hidden = false; input.setAttribute('aria-expanded', 'true');
       });
     });
-    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') return hide();
+      if (box.hidden) return;
+      var items = box.querySelectorAll('a[role="option"]');
+      if (!items.length) return;
+      var cur = -1;
+      items.forEach(function (it, i) { if (it.classList.contains('active')) cur = i; });
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var n = e.key === 'ArrowDown' ? (cur + 1) % items.length : (cur <= 0 ? items.length - 1 : cur - 1);
+        items.forEach(function (it) { it.classList.remove('active'); });
+        items[n].classList.add('active');
+        items[n].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && cur >= 0) {
+        e.preventDefault();
+        location.href = items[cur].href;
+      }
+    });
     document.addEventListener('click', function (e) { if (!form.contains(e.target)) hide(); });
   });
 
@@ -107,7 +213,7 @@
   document.querySelectorAll('.browse').forEach(function (el) {
     var scope = el.getAttribute('data-scope');
     var ul = el.querySelector('.rows');
-    if (el.classList.contains('plain')) { if (DEMO && scope === 'featured') load().then(function (j) { ul.innerHTML = j.all.filter(function (a) { return a.f || a.demo; }).sort(byNew).slice(0, 8).map(row).join(''); var e = el.parentNode.querySelector('.empty'); if (e && ul.children.length) e.hidden = true; }); return; }
+    if (el.classList.contains('plain')) return;
     var st = F.parse(location.search);
     var shown = 20, view = getView();
     var nEl = el.querySelector('[data-n]'), more = el.querySelector('.more-wrap'), none = el.querySelector('.none-msg');
@@ -116,8 +222,8 @@
     var qInput = scope === 'search' ? document.querySelector('.search.big .js-search') : null;
     if (qInput) qInput.value = st.q;
     var sortSel = el.querySelector('select[data-f="sort"]');
-    sortSel.value = st.sort; fitSel(sortSel); sortSel.classList.toggle('on', st.sort !== 'new');
-    sortSel.addEventListener('change', function () { st.sort = sortSel.value; fitSel(sortSel); sortSel.classList.toggle('on', st.sort !== 'new'); shown = 20; render(true); });
+    var bestOption = sortSel.querySelector('option[value="best"]');
+    sortSel.addEventListener('change', function () { st.sort = sortSel.value; shown = 20; render(true); });
     // Panel inputs <-> state
     var inputs = panel.querySelectorAll('input');
     function toInputs() {
@@ -137,7 +243,14 @@
       // a category whose section was unticked goes with it
       if (panel.querySelector('.fo-subs')) st.cat = st.cat.filter(function (c) { return st.sec.indexOf(CTX.subDoor[c]) >= 0; });
     }
-    inputs.forEach(function (i) { i.addEventListener('change', function () { fromInputs(); toInputs(); shown = 20; render(true); }); });
+    inputs.forEach(function (i) { i.addEventListener('change', function () {
+      fromInputs(); toInputs(); shown = 20; render(true);
+      if (wide.matches) {
+        var start = ul.firstElementChild || (!none.hidden ? none : nEl);
+        var top = start.getBoundingClientRect().top;
+        if (top < 16) window.scrollTo({top: Math.max(0, window.scrollY + top - 16), behavior: 'instant'});
+      }
+    }); });
     function clearAll() { var keepQ = st.q, keepSort = st.sort; st = F.empty(); st.q = keepQ; st.sort = keepSort; toInputs(); shown = 20; render(true); }
     el.querySelectorAll('.fp-clear').forEach(function (b) { b.addEventListener('click', clearAll); });
     // Phone: the panel is a full-height sheet
@@ -171,7 +284,7 @@
     }
     setView(view);
     el.querySelectorAll('[data-view]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); try { localStorage.setItem(VIEW_KEY, view); } catch (e) {} }); });
-    el.querySelector('.more-btn').addEventListener('click', function () { shown += 20; render(false); });
+    if (more) el.querySelector('.more-btn').addEventListener('click', function () { shown += 20; render(false); });
     function inScope(a) {
       var p = scope.split(':'), k = p[0], v = p[1];
       if (k === 'door') return a.c.some(function (c) { return IDX.subBy[c].d === v; });
@@ -185,23 +298,28 @@
       var q = qInput ? qInput.value.trim() : '';
       st.q = scope === 'search' ? q : '';
       var nf = F.activeCount(st);
-      var waiting = scope === 'search' && !q && !nf;
-      var base = scope === 'search' ? (q ? search(q, IDX.all) : (nf ? IDX.all : [])) : IDX.all.filter(inScope);
+      var base = scope === 'search' ? (q ? search(q, IDX.all) : IDX.all) : IDX.all.filter(inScope);
       var list = F.apply(base, st, CTX);
-      if (!(scope === 'search' && q && st.sort === 'new')) list = F.sort(list, st.sort); // a search keeps best-match order unless a sort is picked
-      ul.innerHTML = list.slice(0, shown).map(row).join('');
+      var defaultSort = q ? 'best' : 'az';
+      var effectiveSort = (q || st.sort !== 'best') && st.sort || defaultSort;
+      // A hidden legacy option may be present in a bookmarked URL; order and label must still agree.
+      if (!Array.from(sortSel.options).some(function (o) { return o.value === effectiveSort; })) effectiveSort = defaultSort;
+      if (bestOption) { bestOption.hidden = !q; bestOption.disabled = !q; }
+      sortSel.value = effectiveSort; sortSel.classList.toggle('on', effectiveSort !== defaultSort);
+      if (effectiveSort !== 'best') list = F.sort(list, effectiveSort);
+      ul.innerHTML = (scope === 'search' ? list : list.slice(0, shown)).map(row).join('');
       var nTxt = list.length + ' app' + (list.length === 1 ? '' : 's');
-      nEl.textContent = waiting ? 'Type to search, or open Filters' : (nf ? 'Showing ' : '') + nTxt + (q ? ' for “' + q + '”' : '');
-      panel.querySelector('[data-fp-n]').textContent = waiting ? '0 apps' : nTxt;
-      panel.querySelector('[data-fp-n2]').textContent = waiting ? 'results' : nTxt;
+      nEl.textContent = (nf ? 'Showing ' : '') + nTxt + (q ? ' for “' + q + '”' : '');
+      panel.querySelector('[data-fp-n]').textContent = nTxt;
+      panel.querySelector('[data-fp-n2]').textContent = nTxt;
       badge.hidden = !nf; badge.textContent = nf;
       fbtn.classList.toggle('on', !!nf);
       fbtn.setAttribute('aria-label', 'Filters' + (nf ? ', ' + nf + ' on' : ''));
-      more.hidden = list.length <= shown;
+      if (more) more.hidden = list.length <= shown;
       // No apps in this place at all (before the first are listed): keep the friendly note, hide the filter bar and count
       var bare = !(scope === 'search' ? IDX.all : IDX.all.filter(inScope)).length;
       el.classList.toggle('is-empty', bare);
-      none.hidden = bare ? false : !!list.length || waiting;
+      none.hidden = bare ? false : !!list.length;
       if (!list.length && nf && !waiting && !bare) {
         none.innerHTML = '<div class="empty"><p><strong>No apps match these filters.</strong></p><p>Try removing one, or <button type="button" class="linkbtn">clear all filters</button>.</p></div>';
         none.querySelector('.linkbtn').onclick = clearAll;
@@ -238,28 +356,9 @@
       qInput.form.addEventListener('submit', function (e) { e.preventDefault(); qInput.blur(); if (IDX) render(true); });
     }
   });
-  // Each filter is as wide as the choice it shows, so the bar stays on one line
-  var meas;
-  function fitSel(s) {
-    if (!meas) { meas = document.createElement('span'); meas.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0'; document.body.appendChild(meas); }
-    var cs = getComputedStyle(s); meas.style.font = cs.font; meas.style.letterSpacing = cs.letterSpacing;
-    meas.textContent = s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : '';
-    s.style.width = Math.ceil(meas.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4) + 'px';
-  }
   function byNew(x, y) { return (y.dt || '').localeCompare(x.dt || '') || x.t.localeCompare(y.t); }
   function slug(t) { return String(t).trim().toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9\u0590-\u05ff]+/g, '-').replace(/^-|-$/g, ''); }
 
-  // Live counts on chips (they change in demo mode)
-  var counts = document.querySelectorAll('[data-count]');
-  if (counts.length && DEMO) load().then(function (j) {
-    counts.forEach(function (c) {
-      var p = c.getAttribute('data-count').split(':');
-      c.textContent = j.all.filter(function (a) { return p[0] === 'door' ? a.c.some(function (x) { return j.subBy[x].d === p[1]; }) : a.c.indexOf(p[1]) >= 0; }).length;
-    });
-  });
-  // Demo stand-in page shows the pretend app's name
-  var dt = document.getElementById('demo-title');
-  if (dt && qs.get('a')) load().then(function (j) { var a = j.apps.filter(function (x) { return x.s === qs.get('a'); })[0]; if (a) dt.textContent = a.t; });
 })();
 
 // Submit form: tags limited to 5
@@ -319,3 +418,9 @@
   box.addEventListener('change', update);
   update();
 })();
+
+/* AppShuk analytics: visit-click events */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[data-visit]');
+  if (a && window.goatcounter && goatcounter.count) goatcounter.count({path: '/visit/' + a.getAttribute('data-visit'), title: 'Visit ' + a.getAttribute('data-visit'), event: true});
+});

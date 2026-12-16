@@ -8,6 +8,10 @@
 <meta property="og:title" content="Share your app or website · AppShuk">
 <meta property="og:description" content="Share your app or website on AppShuk, a free directory. Send it in and we'll take a look.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://theappshuk.com/submit/">
+<meta property="og:image" content="https://theappshuk.com/img/og-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://theappshuk.com/submit/">
 <meta name="theme-color" content="#171A3A">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../fonts/rubik.css">
@@ -55,7 +59,9 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
 .checks{display:flex;flex-wrap:wrap;gap:9px}
 .check{display:inline-flex;align-items:center;gap:8px;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 15px;font-size:16px;cursor:pointer}
 .check:has(:checked){background:#DCF5F2;border-color:var(--teal);color:#0B6B64;font-weight:700}
-.check input{width:17px;height:17px;accent-color:var(--teal)}
+.check input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:2px solid #C9BFA8;border-radius:5px;background:#FFFDF8;margin:0;cursor:pointer;flex:none;display:grid;place-content:center}
+.check input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
+.check input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translateY(-1px)}
 .check-all{border-style:dashed;color:var(--muted)}
 .check-all:has(:checked){background:#FEF3D0;border-color:var(--yellow);color:#A9760A}
 /* collapsible optional details */
@@ -91,8 +97,6 @@ details.more .more-in{padding:6px 28px 26px}
 .faq summary::after{content:"+";position:absolute;right:2px;top:-4px;font:800 24px "Rubik",sans-serif;color:var(--teal)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin-top:9px;color:var(--muted);font-size:15.5px;line-height:1.5}
-.demo-note{background:var(--yellow);color:#1B1B1B;font-size:16px;padding:10px 0}
-.demo-note .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
 /* footer (matches homepage) */
 .foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
 .foot .wordmark{font-size:26px}
@@ -109,24 +113,53 @@ details.more .more-in{padding:6px 28px 26px}
   .two{grid-template-columns:1fr}
   .two .field{margin-bottom:20px}
 }
+.signup{margin:18px auto 6px;max-width:480px}
+.signup-h{font:800 20px "Rubik",sans-serif;color:#fff;margin:0 0 10px}
+.signup-form{display:flex;gap:0;justify-content:center}
+.signup-form input{flex:1;min-width:0;border:2px solid #3A3F6E;border-right:0;border-radius:12px 0 0 12px;padding:11px 14px;font:400 16px "Atkinson Hyperlegible",sans-serif;background:#fff;color:var(--ink)}
+.signup-form button{flex:none;border:0;border-radius:0 12px 12px 0;background:var(--yellow);color:#1B1B1B;font:800 16px "Rubik",sans-serif;padding:11px 20px;cursor:pointer}
+.signup-form button:disabled{opacity:.6}
+.signup-note{font-size:14px;color:#9EA2C8;margin:8px 0 0}
+.signup-msg{font-size:16px;color:#fff;margin:10px 0 0}
+.signup-msg a{color:var(--teal)}
+
+:root{--cream:#F3F5FA;--ink:#171A3A;--muted:#5A5E75}
+:focus-visible{outline:3px solid #18877E;outline-offset:3px}
+.hero :focus-visible,.foot :focus-visible{outline-color:#FFC42E}
+.hero{background:#171A3A;padding:0 0 50px}.awning{display:flex;height:60px;pointer-events:none}.awning i{flex:1;border:2px solid #F3F5FA;border-top:0;border-radius:0 0 34px 34px/0 0 26px 26px}.awning i+i{margin-left:-2px}
+.head,.hero-in,.foot-inner{width:min(calc(100% - 96px),1264px);margin-inline:auto}.head{padding:22px 0;gap:18px}.head .wordmark{font-size:30px;white-space:nowrap}.head nav{gap:30px}.head nav a{font-size:16px}.head nav a.cta-mini{font:700 16px/1.35 "Atkinson Hyperlegible",sans-serif;border:1.5px solid #FFC42E;border-radius:10px;padding:11px 23px;white-space:nowrap}.hero-in{padding-top:27px}.kicker{padding:0;border-radius:0;background:none;color:#FFC42E;box-shadow:none;letter-spacing:.15em;font-size:14px}.hero h1 .u{background:none;color:#FFC42E;padding:0}.main,.card,.panel{overflow-wrap:anywhere}.card,.panel{box-shadow:none;border:1px solid #DDE1EE}.foot{padding:0;text-align:left;color:#B9BDD5}.foot-inner{display:grid;grid-template-columns:1fr;gap:26px 54px;padding:48px 0}.foot .wordmark{font-size:32px;color:#fff}.foot .foot-copy{max-width:450px;margin-top:9px}.foot nav{justify-content:flex-start;margin:15px 0 0;gap:8px 20px}.foot a:not(.wordmark){color:#D9DCED}.foot a:not(.wordmark):hover{text-decoration:underline}.foot .signup{margin:0;max-width:460px}.foot .signup-note{color:#B9BDD5}
+@media(max-width:1100px){.head,.hero-in,.foot-inner{width:calc(100% - 64px)}}
+@media(max-width:760px){.head,.hero-in,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:wrap}.head .wordmark{font-size:26px}.head nav{width:100%;gap:6px 18px}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:34px}.hero-in{padding-top:22px}.main{padding:36px 20px 50px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}}
+.asf{margin-top:64px;background:#171A3A;color:#C6C9E8;font-family:"Atkinson Hyperlegible",sans-serif}
+.asf-grid{max-width:1060px;margin:0 auto;padding:46px 26px 8px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+.asf-word{font:800 27px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.asf-word span{color:#FFC42E}
+.asf-blurb{margin:12px 0;font-size:15px;line-height:1.55;max-width:30em}
+.asf-mail{color:#FFC42E;text-decoration:none;font-weight:700}
+.asf-col h2{font:800 12px "Rubik",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8B90C4;margin:6px 0 10px}
+.asf-col a{display:block;color:#E7E9F8;text-decoration:none;font-size:15px;padding:4px 0}
+.asf-col a:hover{color:#fff;text-decoration:underline}
+.asf-base{border-top:1px solid rgba(255,255,255,.14);max-width:1060px;margin:26px auto 0;padding:16px 26px 22px;font-size:13px;color:#8B90C4}
+@media(max-width:760px){.asf-grid{grid-template-columns:1fr 1fr;gap:20px 24px;padding:36px 20px 4px}.asf-base{padding:14px 20px 20px}}
+@media(max-width:420px){.asf-grid{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.className+=' js'</script>
 <style id="send-help-css">#send-help{text-align:left;margin-top:18px;padding:18px;border:2px solid #cfd6ea;border-radius:14px;background:#f6f8ff}#send-help h3{margin:0 0 6px;font-size:1.15rem}#send-help p{margin:0 0 12px}#send-help .sh-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}#send-help .btn{display:inline-block;text-decoration:none;text-align:center;font-size:16px;padding:12px 22px}#send-help .sh-row .btn{flex:1 1 130px}#send-help>.btn{width:100%;box-sizing:border-box}#send-help .sh-alt{background:#fff;color:inherit;border:2px solid currentColor}#send-help textarea{width:100%;box-sizing:border-box;margin:0 0 10px;font:inherit;font-size:14px;padding:10px;border:1px solid #cfd6ea;border-radius:10px;background:#fff;resize:vertical}</style>
-</head>
-<body data-root="../" data-mode="coming-soon">
+<script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>@media(max-width:760px){header .head nav{flex-wrap:wrap;justify-content:flex-start}}</style></head>
+<body data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="hero">
-  <div class="head">
-    <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-    <nav aria-label="Main"><a href="../about/">About</a><a class="cta-mini" href="../submit/" aria-current="page">Submit an app</a></nav>
-  </div>
+  <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="head">
+      <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
+      <nav aria-label="Main"><a href="../category/">Browse</a><a href="../#collections">Collections</a><a href="../about/">About</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
+    </div>
   <div class="hero-in">
     <span class="kicker">Free to submit</span>
     <h1>Share your app<br><span class="u">with the shuk.</span></h1>
     <p class="sub"><b>Made something for Jewish life?</b> Send it in below. It takes a couple of minutes, and we'll take a look.</p>
   </div>
 </header>
-<div class="demo-note" hidden><div class="wrap">Demo mode: 62 pretend apps are mixed in to test the layout. <a href="?demo=0">Turn off</a></div></div>
 <main id="main" class="main">
 <div class="main-in">
 <div>
@@ -140,15 +173,15 @@ details.more .more-in{padding:6px 28px 26px}
     </div>
     <div class="two" style="margin-top:20px">
       <div class="field"><label for="f-app">App or website name</label><input id="f-app" name="App name" required></div>
-      <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="puzzlepacket.com or https://…" required><small>A web address where we can open and try it.</small></div>
+      <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="e.g. https://yourapp.com" required><small>A web address where we can open and try it.</small></div>
     </div>
-    <div class="field" style="margin-top:20px"><label for="f-cat">Category</label><select id="f-cat" name="Category" required><option value="">Choose a section and category…</option><optgroup label="Learning &amp; Education"><option value="Learning &amp; Education › Torah Study &amp; Sefarim" data-c="torah-study">Torah Study &amp; Sefarim</option><option value="Learning &amp; Education › Parsha" data-c="parsha">Parsha</option><option value="Learning &amp; Education › Chumash &amp; Navi" data-c="chumash-navi">Chumash &amp; Navi</option><option value="Learning &amp; Education › Hebrew Reading" data-c="hebrew-reading">Hebrew Reading</option><option value="Learning &amp; Education › Teacher Tools" data-c="teacher-tools">Teacher Tools</option><option value="Learning &amp; Education › Math &amp; General Studies" data-c="math-general">Math &amp; General Studies</option></optgroup><optgroup label="Daily Life"><option value="Daily Life › Zmanim &amp; Calendar" data-c="zmanim-calendar">Zmanim &amp; Calendar</option><option value="Daily Life › Shabbos &amp; Yom Tov" data-c="shabbos-yomtov">Shabbos &amp; Yom Tov</option><option value="Daily Life › Yom Tov" data-c="yom-tov">Yom Tov</option></optgroup><optgroup label="Tefillah"><option value="Tefillah › Siddur" data-c="siddur">Siddur</option><option value="Tefillah › Tehillim &amp; Special Tefillos" data-c="tehillim-special">Tehillim &amp; Special Tefillos</option><option value="Tefillah › Brachos" data-c="brachos">Brachos</option><option value="Tefillah › Tefillin" data-c="tefillin">Tefillin</option></optgroup><optgroup label="Kids &amp; Games"><option value="Kids &amp; Games › Little Ones" data-c="kids-little">Little Ones</option><option value="Kids &amp; Games › Games &amp; Puzzles" data-c="games-puzzles">Games &amp; Puzzles</option><option value="Kids &amp; Games › Quizzes &amp; Trivia" data-c="kids-quizzes">Quizzes &amp; Trivia</option><option value="Kids &amp; Games › Stories &amp; Songs" data-c="kids-stories">Stories &amp; Songs</option><option value="Kids &amp; Games › Drawing &amp; Crafts" data-c="kids-create">Drawing &amp; Crafts</option></optgroup><optgroup label="Home &amp; Family"><option value="Home &amp; Family › Kashrus" data-c="home-kashrus">Kashrus</option><option value="Home &amp; Family › Recipes &amp; Cooking" data-c="home-recipes">Recipes &amp; Cooking</option><option value="Home &amp; Family › Simchas &amp; Events" data-c="home-simchas">Simchas &amp; Events</option><option value="Home &amp; Family › Shopping" data-c="shopping">Shopping</option></optgroup><optgroup label="Personal"><option value="Personal › Mikvah" data-c="mikvah">Mikvah</option><option value="Personal › Dating &amp; Shidduchim" data-c="dating-shidduchim">Dating &amp; Shidduchim</option></optgroup><optgroup label="Shul &amp; Community"><option value="Shul &amp; Community › Minyan &amp; Shiurim" data-c="shul-minyan">Minyan &amp; Shiurim</option><option value="Shul &amp; Community › Tzedakah &amp; Fundraising" data-c="shul-tzedakah">Tzedakah &amp; Fundraising</option><option value="Shul &amp; Community › Shul &amp; Organization Office" data-c="shul-admin">Shul &amp; Organization Office</option><option value="Shul &amp; Community › Luach &amp; Shul Displays" data-c="shul-luach">Luach &amp; Shul Displays</option><option value="Shul &amp; Community › Regional" data-c="regional">Regional</option></optgroup><optgroup label="Work &amp; Productivity"><option value="Work &amp; Productivity › Small Business" data-c="work-business">Small Business</option><option value="Work &amp; Productivity › School &amp; Mosdos Office" data-c="work-school-office">School &amp; Mosdos Office</option><option value="Work &amp; Productivity › Productivity" data-c="work-productivity">Productivity</option><option value="Work &amp; Productivity › AI Apps &amp; Assistants" data-c="tools-ai">AI Apps &amp; Assistants</option><option value="Work &amp; Productivity › Calculators &amp; Converters" data-c="tools-calculators">Calculators &amp; Converters</option><option value="Work &amp; Productivity › Hebrew Typing &amp; Text" data-c="tools-hebrew">Hebrew Typing &amp; Text</option><option value="Work &amp; Productivity › Accessibility" data-c="tools-access">Accessibility</option></optgroup><optgroup label="News &amp; Media"><option value="News &amp; Media › News &amp; Magazines" data-c="news-magazines">News &amp; Magazines</option><option value="News &amp; Media › Music &amp; Podcasts" data-c="music-podcasts">Music &amp; Podcasts</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. We can list it in a second place too.</small></div>
+    <div class="field" style="margin-top:20px"><label for="f-cat">Category</label><select id="f-cat" name="Category" required><option value="">Choose a section and category…</option><optgroup label="Learning &amp; Education"><option value="Learning &amp; Education › Torah Study &amp; Sefarim" data-c="torah-study">Torah Study &amp; Sefarim</option><option value="Learning &amp; Education › Parsha" data-c="parsha">Parsha</option><option value="Learning &amp; Education › Chumash &amp; Navi" data-c="chumash-navi">Chumash &amp; Navi</option><option value="Learning &amp; Education › Hebrew Reading" data-c="hebrew-reading">Hebrew Reading</option><option value="Learning &amp; Education › Teacher Tools" data-c="teacher-tools">Teacher Tools</option><option value="Learning &amp; Education › Math &amp; General Studies" data-c="math-general">Math &amp; General Studies</option></optgroup><optgroup label="Daily Life"><option value="Daily Life › Zmanim &amp; Calendar" data-c="zmanim-calendar">Zmanim &amp; Calendar</option><option value="Daily Life › Shabbos &amp; Yom Tov" data-c="shabbos-yomtov">Shabbos &amp; Yom Tov</option><option value="Daily Life › Yom Tov" data-c="yom-tov">Yom Tov</option></optgroup><optgroup label="Tefillah"><option value="Tefillah › Siddur" data-c="siddur">Siddur</option><option value="Tefillah › Tehillim &amp; Special Tefillos" data-c="tehillim-special">Tehillim &amp; Special Tefillos</option><option value="Tefillah › Brachos" data-c="brachos">Brachos</option><option value="Tefillah › Tefillin" data-c="tefillin">Tefillin</option></optgroup><optgroup label="Kids &amp; Games"><option value="Kids &amp; Games › Little Ones" data-c="kids-little">Little Ones</option><option value="Kids &amp; Games › Games &amp; Puzzles" data-c="games-puzzles">Games &amp; Puzzles</option><option value="Kids &amp; Games › Quizzes &amp; Trivia" data-c="kids-quizzes">Quizzes &amp; Trivia</option><option value="Kids &amp; Games › Stories &amp; Songs" data-c="kids-stories">Stories &amp; Songs</option><option value="Kids &amp; Games › Drawing &amp; Crafts" data-c="kids-create">Drawing &amp; Crafts</option></optgroup><optgroup label="Home &amp; Family"><option value="Home &amp; Family › Kashrus" data-c="home-kashrus">Kashrus</option><option value="Home &amp; Family › Recipes &amp; Cooking" data-c="home-recipes">Recipes &amp; Cooking</option><option value="Home &amp; Family › Simchas &amp; Events" data-c="home-simchas">Simchas &amp; Events</option><option value="Home &amp; Family › Shopping" data-c="shopping">Shopping</option></optgroup><optgroup label="Personal"><option value="Personal › Mikvah" data-c="mikvah">Mikvah</option><option value="Personal › Dating &amp; Shidduchim" data-c="dating-shidduchim">Dating &amp; Shidduchim</option></optgroup><optgroup label="Shul &amp; Community"><option value="Shul &amp; Community › Minyan &amp; Shiurim" data-c="shul-minyan">Minyan &amp; Shiurim</option><option value="Shul &amp; Community › Tzedakah &amp; Fundraising" data-c="shul-tzedakah">Tzedakah &amp; Fundraising</option><option value="Shul &amp; Community › Shul &amp; Organization Office" data-c="shul-admin">Shul &amp; Organization Office</option><option value="Shul &amp; Community › Luach &amp; Shul Displays" data-c="shul-luach">Luach &amp; Shul Displays</option><option value="Shul &amp; Community › Regional" data-c="regional">Regional</option></optgroup><optgroup label="Work &amp; Productivity"><option value="Work &amp; Productivity › Small Business" data-c="work-business">Small Business</option><option value="Work &amp; Productivity › School &amp; Mosdos Office" data-c="work-school-office">School &amp; Mosdos Office</option><option value="Work &amp; Productivity › Productivity" data-c="work-productivity">Productivity</option><option value="Work &amp; Productivity › AI Apps &amp; Assistants" data-c="tools-ai">AI Apps &amp; Assistants</option><option value="Work &amp; Productivity › Calculators &amp; Converters" data-c="tools-calculators">Calculators &amp; Converters</option><option value="Work &amp; Productivity › Hebrew Typing &amp; Text" data-c="tools-hebrew">Hebrew Typing &amp; Text</option><option value="Work &amp; Productivity › Accessibility" data-c="tools-access">Accessibility</option></optgroup><optgroup label="News &amp; Media"><option value="News &amp; Media › News &amp; Magazines" data-c="news-magazines">News &amp; Magazines</option><option value="News &amp; Media › Music &amp; Podcasts" data-c="music-podcasts">Music &amp; Podcasts</option></optgroup><optgroup label="Kashrus &amp; Food"><option value="Kashrus &amp; Food" data-c="kashrus-food-general">Kashrus &amp; Food</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. We can list it in a second place too.</small></div>
   </section>
 
   <section class="step" aria-labelledby="s2">
     <div class="step-h"><span class="step-n">2</span><div><h2 id="s2">About the app</h2><p>What it does, in your own words.</p></div></div>
     <div class="field"><label for="f-desc">What the app does, and who it's for</label><textarea id="f-desc" name="Description" rows="5" required></textarea></div>
-    <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for. Each tag gets its own page.</small></div>
+    <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for.</small></div>
   </section>
 
   <section class="step" aria-labelledby="s3">
@@ -222,12 +255,7 @@ details.more .more-in{padding:6px 28px 26px}
 </aside>
 </div>
 </main>
-<footer class="foot">
-  <a class="wordmark" href="../">App<span>Shuk</span></a>
-  <nav aria-label="Footer"><a href="../submit/">Share your app or website</a><a href="../submit/#faq">Author FAQ</a><a href="../about/">About &amp; contact</a></nav>
-  <p class="copy">AppShuk lists apps made by others and isn’t responsible for problems with them. For help with an app, please contact its developer.</p>
-  <p class="copy">© 2026 AppShuk · <a href="mailto:info@theappshuk.com">info@theappshuk.com</a></p>
-</footer>
+<footer class="asf"><div class="asf-grid"><div><a class="asf-word" href="../">App<span>Shuk</span></a><p class="asf-blurb">A free directory of Jewish apps and websites. Every app listed here was submitted by its owner, with permission; each app lives on its maker&#8217;s own site.</p><p class="asf-blurb"><a class="asf-mail" href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div><nav class="asf-col" aria-label="Browse categories"><h2>Browse</h2><a href="../search/">All apps</a><a href="../category/learning/">Learning &amp; Education</a><a href="../category/daily/">Daily Life</a><a href="../category/tefillah/">Tefillah</a><a href="../category/kids/">Kids &amp; Games</a><a href="../category/home/">Home &amp; Family</a><a href="../category/personal/">Personal</a><a href="../category/shul/">Shul &amp; Community</a><a href="../category/work/">Work &amp; Productivity</a><a href="../category/news/">News &amp; Media</a><a href="../category/kashrus-food/">Kashrus &amp; Food</a></nav><nav class="asf-col" aria-label="AppShuk"><h2>AppShuk</h2><a href="../collections/">Collections</a><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="../submit/#faq">Author FAQ</a></nav><nav class="asf-col" aria-label="Community"><h2>Community</h2><a href="mailto:info@theappshuk.com?subject=AppShuk%20feedback">Feedback</a><a href="../privacy/">Privacy</a></nav></div><p class="asf-base">&copy; 2026 AppShuk &middot; For help with an app, please contact its developer.</p></footer>
 <script>
 // "Select all" chips: tick every checkbox in the same group. The chip itself has no name, so it is never sent.
 (function () {

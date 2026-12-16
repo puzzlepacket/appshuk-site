@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "AppShuk",
+  "short_name": "AppShuk",
+  "description": "A directory of apps and websites for everyday Jewish life.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171a3a",
+  "icons": [
+    {"src":"/icons/appshuk-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icons/appshuk-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
