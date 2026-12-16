@@ -40,8 +40,8 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
 .sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
 .sub b{color:#fff}
 /* light content area */
-.main{padding:54px 26px 70px}
-.main-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:start}
+.main{padding:54px 24px 70px}
+.main-in{max-width:1196px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,.34fr);gap:24px;align-items:start}
 /* step cards */
 .step{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px}
 .step-h{display:flex;align-items:center;gap:14px;margin-bottom:20px}
@@ -56,7 +56,8 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
 .field small{display:block;margin-top:6px;color:var(--muted);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .two .field{margin-bottom:0}
-.checks{display:flex;flex-wrap:wrap;gap:9px}
+.checks{display:flex;flex-wrap:wrap;--chip-gap:7px;gap:var(--chip-gap)}
+.check-pair{display:inline-flex;gap:var(--chip-gap);max-width:100%}
 .check{display:inline-flex;align-items:center;gap:8px;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 15px;font-size:16px;cursor:pointer}
 .check:has(:checked){background:#DCF5F2;border-color:var(--teal);color:#0B6B64;font-weight:700}
 .check input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:2px solid #C9BFA8;border-radius:5px;background:#FFFDF8;margin:0;cursor:pointer;flex:none;display:grid;place-content:center}
@@ -130,7 +131,7 @@ details.more .more-in{padding:6px 28px 26px}
 .hero{background:#171A3A;padding:0 0 50px}.awning{display:flex;height:60px;pointer-events:none}.awning i{flex:1;border:2px solid #F3F5FA;border-top:0;border-radius:0 0 34px 34px/0 0 26px 26px}.awning i+i{margin-left:-2px}
 .head,.hero-in,.foot-inner{width:min(calc(100% - 96px),1264px);margin-inline:auto}.head{padding:22px 0;gap:18px}.head .wordmark{font-size:30px;white-space:nowrap}.head nav{gap:30px}.head nav a{font-size:16px}.head nav a.cta-mini{font:700 16px/1.35 "Atkinson Hyperlegible",sans-serif;border:1.5px solid #FFC42E;border-radius:10px;padding:11px 23px;white-space:nowrap}.hero-in{padding-top:27px}.kicker{padding:0;border-radius:0;background:none;color:#FFC42E;box-shadow:none;letter-spacing:.15em;font-size:14px}.hero h1 .u{background:none;color:#FFC42E;padding:0}.main,.card,.panel{overflow-wrap:anywhere}.card,.panel{box-shadow:none;border:1px solid #DDE1EE}.foot{padding:0;text-align:left;color:#B9BDD5}.foot-inner{display:grid;grid-template-columns:1fr;gap:26px 54px;padding:48px 0}.foot .wordmark{font-size:32px;color:#fff}.foot .foot-copy{max-width:450px;margin-top:9px}.foot nav{justify-content:flex-start;margin:15px 0 0;gap:8px 20px}.foot a:not(.wordmark){color:#D9DCED}.foot a:not(.wordmark):hover{text-decoration:underline}.foot .signup{margin:0;max-width:460px}.foot .signup-note{color:#B9BDD5}
 @media(max-width:1100px){.head,.hero-in,.foot-inner{width:calc(100% - 64px)}}
-@media(max-width:760px){.head,.hero-in,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:wrap}.head .wordmark{font-size:26px}.head nav{width:100%;gap:6px 18px}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:34px}.hero-in{padding-top:22px}.main{padding:36px 20px 50px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}}
+@media(max-width:760px){.head,.hero-in,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:wrap}.head .wordmark{font-size:26px}.head nav{width:100%;gap:6px 18px}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:34px}.hero-in{padding-top:22px}.main{padding:36px 12px 50px}.step,.send{padding-inline:14px}details.more .more-in{padding-inline:14px}.checks{--chip-gap:6px}.check{padding-inline:9px;gap:6px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}}
 .asf{margin-top:64px;background:#171A3A;color:#C6C9E8;font-family:"Atkinson Hyperlegible",sans-serif}
 .asf-grid{max-width:1060px;margin:0 auto;padding:46px 26px 8px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
 .asf-word{font:800 27px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
@@ -190,12 +191,12 @@ details.more .more-in{padding:6px 28px 26px}
     <div class="field"><label for="f-grade">Who it's for, in your words</label><input id="f-grade" name="Who it's for" placeholder="e.g. Grades K–2, parents, shul gabbaim"></div>
     <fieldset class="field ages-pick"><legend>Who it’s for (tick all that fit)</legend>
       <div class="checks">
-      <label class="check"><input type="checkbox" name="Ages" value="Early childhood"> Early childhood</label><label class="check"><input type="checkbox" name="Ages" value="Elementary"> Elementary</label><label class="check"><input type="checkbox" name="Ages" value="Middle &amp; high school"> Middle &amp; high school</label><label class="check"><input type="checkbox" name="Ages" value="Educators"> Educators</label><label class="check"><input type="checkbox" name="Ages" value="Parents &amp; families"> Parents &amp; families</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label><label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+      <label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label><label class="check"><input type="checkbox" name="Ages" value="Early childhood"> Early childhood</label><label class="check"><input type="checkbox" name="Ages" value="Elementary"> Elementary</label><label class="check"><input type="checkbox" name="Ages" value="Middle &amp; high school"> Middle &amp; high school</label><label class="check"><input type="checkbox" name="Ages" value="Educators"> Educators</label><label class="check"><input type="checkbox" name="Ages" value="Parents &amp; families"> Parents &amp; families</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label>
       </div>
     </fieldset>
     <fieldset class="field ages-pick"><legend>Works on</legend>
       <div class="checks">
-      <label class="check"><input type="checkbox" name="Works on" value="iPhone &amp; iPad"> iPhone &amp; iPad</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+      <label class="check"><input type="checkbox" name="Works on" value="iPhone &amp; iPad"> iPhone &amp; iPad</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><span class="check-pair"><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></span>
       </div>
     </fieldset>
     <fieldset class="field ages-pick"><legend>Language</legend>
