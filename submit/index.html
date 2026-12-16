@@ -52,6 +52,8 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
 .field{margin-bottom:20px;border:0;padding:0}
 .field:last-child{margin-bottom:0}
 .field label:not(.check),.field legend{display:block;font:700 17px "Rubik",sans-serif;color:var(--ink);margin-bottom:7px}
+.ages-pick legend{display:flex!important;width:100%;align-items:center;justify-content:space-between;gap:12px}
+.ages-pick legend .check{margin:0;font:700 13px "Rubik",sans-serif;letter-spacing:.02em;padding:5px 10px;gap:5px;flex:none}
 .field input:not([type=checkbox]),.field select,.field textarea{width:100%;font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#FFFDF8;border:2px solid #E7DCC6;border-radius:12px;padding:13px 15px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
 .field small{display:block;margin-top:6px;color:var(--muted);font-size:15px}
@@ -191,19 +193,19 @@ details.more .more-in{padding:6px 28px 26px}
   <section class="step" aria-labelledby="s3">
     <div class="step-h"><span class="step-n">3</span><div><h2 id="s3">Who it's for</h2><p>So the right people find it.</p></div></div>
     <div class="field"><label for="f-grade">Who it's for, in your words <span class="optional">(optional)</span></label><input id="f-grade" name="Who it's for" placeholder="e.g. Grades K–2, parents, shul gabbaim"></div>
-    <fieldset class="field ages-pick"><legend>Who it’s for (tick all that fit)</legend>
+    <fieldset class="field ages-pick"><legend><span>Who it’s for (tick all that fit)</span><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></legend>
       <div class="checks">
-      <label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label><label class="check"><input type="checkbox" name="Ages" value="Early childhood"> Early childhood</label><label class="check"><input type="checkbox" name="Ages" value="Elementary"> Elementary</label><label class="check"><input type="checkbox" name="Ages" value="Middle &amp; high school"> Middle &amp; high school</label><label class="check"><input type="checkbox" name="Ages" value="Educators"> Educators</label><label class="check"><input type="checkbox" name="Ages" value="Parents &amp; families"> Parents &amp; families</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label>
+      <label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label><label class="check"><input type="checkbox" name="Ages" value="Early childhood"> Early childhood</label><label class="check"><input type="checkbox" name="Ages" value="Elementary"> Elementary</label><label class="check"><input type="checkbox" name="Ages" value="Middle &amp; high school"> Middle &amp; high school</label><label class="check"><input type="checkbox" name="Ages" value="Educators"> Educators</label><label class="check"><input type="checkbox" name="Ages" value="Parents &amp; families"> Parents &amp; families</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label>
       </div>
     </fieldset>
-    <fieldset class="field ages-pick"><legend>Works on</legend>
+    <fieldset class="field ages-pick"><legend><span>Works on</span><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></legend>
       <div class="checks">
-      <label class="check"><input type="checkbox" name="Works on" value="iPhone &amp; iPad"> iPhone &amp; iPad</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><span class="check-pair"><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></span>
+      <label class="check"><input type="checkbox" name="Works on" value="iPhone &amp; iPad"> iPhone &amp; iPad</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label>
       </div>
     </fieldset>
-    <fieldset class="field ages-pick"><legend>Language</legend>
+    <fieldset class="field ages-pick"><legend><span>Language</span><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></legend>
       <div class="checks">
-      <label class="check"><input type="checkbox" name="Language" value="English"> English</label><label class="check"><input type="checkbox" name="Language" value="Hebrew"> Hebrew</label><label class="check"><input type="checkbox" name="Language" value="Yiddish"> Yiddish</label><label class="check"><input type="checkbox" name="Language" value="Spanish"> Spanish</label><label class="check"><input type="checkbox" name="Language" value="French"> French</label><label class="check"><input type="checkbox" name="Language" value="Russian"> Russian</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
+      <label class="check"><input type="checkbox" name="Language" value="English"> English</label><label class="check"><input type="checkbox" name="Language" value="Hebrew"> Hebrew</label><label class="check"><input type="checkbox" name="Language" value="Yiddish"> Yiddish</label><label class="check"><input type="checkbox" name="Language" value="Spanish"> Spanish</label><label class="check"><input type="checkbox" name="Language" value="French"> French</label><label class="check"><input type="checkbox" name="Language" value="Russian"> Russian</label>
       </div>
     </fieldset>
   </section>
@@ -264,7 +266,7 @@ details.more .more-in{padding:6px 28px 26px}
 (function () {
   document.querySelectorAll('[data-select-all]').forEach(function (box) {
     box.addEventListener('change', function () {
-      var group = box.closest('.checks');
+      var group = box.closest('fieldset').querySelector('.checks');
       if (!group) return;
       group.querySelectorAll('input[type="checkbox"][name]').forEach(function (c) { c.checked = box.checked; });
     });
