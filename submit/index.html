@@ -54,7 +54,7 @@ h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--ye
 .field label:not(.check),.field legend{display:block;font:700 17px "Rubik",sans-serif;color:var(--ink);margin-bottom:7px}
 .ages-pick legend{display:flex!important;width:100%;align-items:center;justify-content:space-between;gap:12px}
 .ages-pick legend .check{margin:0;font:700 13px "Rubik",sans-serif;letter-spacing:.02em;padding:5px 10px;gap:5px;flex:none}
-.field input:not([type=checkbox]),.field select,.field textarea{width:100%;font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#FFFDF8;border:2px solid #E7DCC6;border-radius:12px;padding:13px 15px}
+.field input:not([type=checkbox]):not([type=file]),.field select,.field textarea{width:100%;font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#FFFDF8;border:2px solid #E7DCC6;border-radius:12px;padding:13px 15px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
 .field small{display:block;margin-top:6px;color:var(--muted);font-size:15px}
 .field .optional{color:var(--muted);font-weight:400;font-size:.86em}
@@ -79,6 +79,14 @@ details.more[open]>summary .arrow{transform:rotate(45deg)}
 details.more>summary small{display:block;font:400 15.5px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
 details.more .more-in{padding:6px 28px 26px}
 .form-note{color:var(--muted);font-size:15.5px;margin-top:10px}
+
+.shots{border:2px dashed #DCCFB4;border-radius:14px;background:#FFFDF8;padding:14px}
+.shots input[type=file]{width:100%;font:400 15.5px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
+.shots-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.shot-thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:2px solid #E7DCC6;background:#fff}
+.shot-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.shot-thumb button{position:absolute;top:4px;right:4px;width:25px;height:25px;border:0;border-radius:50%;background:rgba(23,26,58,.86);color:#fff;font:800 16px/1 "Rubik",sans-serif;cursor:pointer}
+.shots-status{margin-top:8px;color:var(--muted);font-size:15px}
 /* submit card */
 .send{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;text-align:center}
 .btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;border:0;cursor:pointer;padding:17px 40px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
@@ -188,6 +196,8 @@ details.more .more-in{padding:6px 28px 26px}
     <div class="step-h"><span class="step-n">2</span><div><h2 id="s2">About the app</h2><p>What it does, in your own words.</p></div></div>
     <div class="field"><label for="f-desc">What the app does, and who it's for</label><textarea id="f-desc" name="Description" rows="5" required></textarea></div>
     <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for.</small></div>
+    <div class="field" style="margin-top:20px"><label for="f-shots">Screenshots <span class="optional">(optional)</span></label><div class="shots" id="shots-box"><input id="f-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple><small>Choose up to 3 screenshots, or paste one here. PNG, JPG, or WebP, up to 5 MB each. We review them before anything appears on your listing.</small><div class="shots-list" id="shots-list"></div><p class="shots-status" id="shots-status" aria-live="polite"></p></div></div>
+
   </section>
 
   <section class="step" aria-labelledby="s3">
@@ -352,12 +362,53 @@ details.more .more-in{padding:6px 28px 26px}
     if (h) h.textContent = 'We could not send it from this page';
     if (p) p.textContent = 'Sorry about that. Nothing was lost: your answers are still in the form. Please send the submission by email instead. It reaches us when you send the email to ' + TO + '. Pick how you want to send it:';
   }
+
+  /* Screenshot upload staging: keeps up to three chosen or pasted images locally. Upload is disabled until the new mail key is verified. */
+  var SHOTS_UPLOAD_ENDPOINT = 'https://appshuk-screenshot-intake.puzzlepacket.workers.dev/v1/screenshots';
+  var shotsInput = document.getElementById('f-shots'), shotsBox = document.getElementById('shots-box'), shotsList = document.getElementById('shots-list'), shotsStatus = document.getElementById('shots-status'), shotFiles = [];
+  function shotBytes(n) { return n >= 1048576 ? (Math.round(n / 104857.6) / 10) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function renderShots() {
+    if (!shotsList) return; shotsList.innerHTML = '';
+    shotFiles.forEach(function (file, i) {
+      var d = document.createElement('div'); d.className = 'shot-thumb';
+      var img = document.createElement('img'); img.alt = 'Screenshot ' + (i + 1); var rd = new FileReader(); rd.onload = function () { img.src = rd.result; }; rd.readAsDataURL(file); d.appendChild(img);
+      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove screenshot ' + (i + 1)); x.textContent = '×'; x.addEventListener('click', function () { shotFiles.splice(i, 1); renderShots(); }); d.appendChild(x); shotsList.appendChild(d);
+    });
+    if (shotsStatus) shotsStatus.textContent = shotFiles.length ? shotFiles.length + ' screenshot' + (shotFiles.length === 1 ? '' : 's') + ' ready.' : '';
+  }
+  function addShots(files) {
+    Array.prototype.forEach.call(files || [], function (file) {
+      if (shotFiles.length >= 3) return;
+      if (!/^image\/(png|jpeg|webp)$/i.test(file.type || '')) { if (shotsStatus) shotsStatus.textContent = 'Please use PNG, JPG, or WebP images.'; return; }
+      if (file.size > 5 * 1024 * 1024) { if (shotsStatus) shotsStatus.textContent = file.name + ' is over 5 MB.'; return; }
+      shotFiles.push(file);
+    });
+    if (shotFiles.length > 3) shotFiles = shotFiles.slice(0, 3);
+    if (shotsInput) { try { var dt = new DataTransfer(); shotFiles.forEach(function (f) { dt.items.add(f); }); shotsInput.files = dt.files; } catch (e) {} }
+    renderShots();
+  }
+  if (shotsInput) shotsInput.addEventListener('change', function () { addShots(shotsInput.files); });
+  if (shotsBox) shotsBox.addEventListener('paste', function (e) {
+    var files = [];
+    Array.prototype.forEach.call((e.clipboardData && e.clipboardData.items) || [], function (item) { if (item.kind === 'file') { var f = item.getAsFile(); if (f) files.push(f); } });
+    if (files.length) { e.preventDefault(); addShots(files); }
+  });
+  function uploadShots() {
+    if (!shotFiles.length) return Promise.resolve(true);
+    if (!SHOTS_UPLOAD_ENDPOINT) { if (shotsStatus) shotsStatus.textContent = 'Screenshots are saved in this form, but upload is not enabled yet. Please send the app without them for now.'; return Promise.resolve(false); }
+    var fd = new FormData();
+    fd.append('email', document.getElementById('f-email').value || ''); fd.append('app', document.getElementById('f-app').value || 'new app');
+    shotFiles.forEach(function (f) { fd.append('screenshots', f, f.name || 'screenshot'); });
+    return fetch(SHOTS_UPLOAD_ENDPOINT, { method: 'POST', body: fd }).then(function (r) { if (r.ok) return true; if (shotsStatus) shotsStatus.textContent = 'We couldn\'t send the screenshots. Please try again.'; return false; }, function () { if (shotsStatus) shotsStatus.textContent = 'We couldn\'t send the screenshots. Please try again.'; return false; });
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault(); check(); if (link.checkValidity()) fix();
     if (!form.checkValidity()) { var bad = form.querySelector(':invalid'); if (bad) { var dt = bad.closest('details'); if (dt) dt.open = true; try { bad.scrollIntoView({ block: 'center' }); } catch (e) {} try { bad.focus({ preventScroll: true }); } catch (e) {} } if (form.reportValidity) form.reportValidity(); return; }
     var btn = form.querySelector('[type="submit"]'), label = btn.textContent, done = false;
     btn.disabled = true; btn.textContent = 'Sending…';
     var data = payload(), old = document.getElementById('send-help'); if (old) old.remove();
+    uploadShots().then(function (shotsOk) {
+      if (!shotsOk) { btn.disabled = false; btn.textContent = label; return; }
     function end(ok) { if (done) return; done = true; btn.disabled = false; btn.textContent = label; if (ok) { try { fetch('https://appshuk-autoreply.puzzlepacket.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: data.Email, app: data['App name'] }), keepalive: true }).catch(function () {}); } catch (e) {} showThanks({ app: data['App name'], email: data.Email }); } else showFail(); }
     var ctl = ('AbortController' in window) ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); end(false); }, 20000);
@@ -365,6 +416,7 @@ details.more .more-in{padding:6px 28px 26px}
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { clearTimeout(timer); end(r.ok); }, function () { clearTimeout(timer); end(false); });
     } catch (err) { clearTimeout(timer); end(false); }
+    });
   });
   form.querySelector('[type="submit"]').addEventListener('click', check);
 })();
