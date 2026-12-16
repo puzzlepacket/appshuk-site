@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · AppShuk</title>
+<meta name="description" content="What AppShuk collects and how we use it.">
+<meta name="theme-color" content="#171A3A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/rubik.css">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F}
+*{margin:0;box-sizing:border-box}
+body{background:var(--cream);font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
+.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:9}
+.skip:focus{left:8px;top:8px}
+.hero{background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:30px 26px 64px}
+.head{display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
+.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.wordmark span{color:var(--yellow)}
+.head nav{display:flex;align-items:center;gap:26px}
+.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
+.head nav a:hover{color:#fff}
+.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
+.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
+.hero-in{max-width:1060px;margin:0 auto;padding-top:46px}
+.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#062B27;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #159E91}
+h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0;max-width:16em}
+h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
+.sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
+.sub b{color:#fff}
+.main{padding:54px 26px 70px}
+.main-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px}
+.card h2{font:800 24px "Rubik",sans-serif;letter-spacing:-.01em;margin-bottom:12px}
+.card p{margin-bottom:12px;color:var(--muted)}
+.card p:last-child{margin-bottom:0}
+.card p b{color:var(--ink)}
+.sections{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
+.chip{display:inline-block;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;color:var(--ink)}
+.chip.t{background:#DCF5F2;border-color:var(--teal);color:#0B6B64}
+.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;text-decoration:none;padding:17px 34px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+a.inline{color:#0E9590;font-weight:700}
+.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
+.panel h2{font:800 22px "Rubik",sans-serif;margin-bottom:14px}
+.panel p{color:var(--muted);font-size:16.5px;margin-bottom:10px}
+.panel p:last-child{margin-bottom:0}
+.panel a{color:#0E9590;font-weight:700;text-decoration:none}
+.panel a:hover{text-decoration:underline}
+.mailchip{display:inline-block;background:#DCF5F2;border:2px solid var(--teal);color:#0B6B64;font-weight:700;border-radius:999px;padding:10px 20px;font-size:17px;text-decoration:none;margin-top:6px}
+.demo-note{background:var(--yellow);color:#1B1B1B;font-size:16px;padding:10px 0}
+.demo-note .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
+.foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
+.foot .wordmark{font-size:26px}
+.foot nav{margin:12px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.foot a{color:var(--teal);text-decoration:none}
+.foot .copy{margin-top:8px;font-size:15px;color:#7C80A8}
+@media (max-width:860px){
+  .main-in{grid-template-columns:1fr}
+  h1{font-size:42px}
+  .wordmark{font-size:32px}
+  .head nav a{font-size:16px}
+  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
+}
+
+.head{flex-wrap:wrap;gap:12px}.head nav{flex-wrap:wrap;gap:12px 20px}.policy{max-width:760px;margin:0 auto}.policy a,.form-note a{color:#086660}.policy p a{overflow-wrap:anywhere}.foot nav{flex-wrap:wrap;justify-content:center}
+@media (max-width:540px){.hero{padding:22px 16px 36px}.hero-in{padding-top:24px}h1{font-size:clamp(33px,9vw,50px)}.main{padding:28px 16px}.card{padding:20px 18px}.head nav a.cta-mini{padding:8px 13px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="head">
+    <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
+    <nav aria-label="Main"><a href="../about/">About</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
+  </div>
+  <div class="hero-in"><h1>Privacy Policy</h1><p class="sub">What AppShuk collects and how we use it.</p></div>
+</header>
+<main class="main" id="main"><div class="policy">
+  <section class="card">
+    <h2>When you submit an app or website</h2>
+    <p>We ask for your full name, email address, and details about your app or website. We use those details to review your submission, send a confirmation, and contact you about the listing if needed.</p>
+    <p>Your contact name and email address are not published as contact details on a listing. If we list your app, the listing may include the app name, link, description and public maker credit.</p>
+    <p><a href="https://formspree.io/legal/privacy-policy">Formspree</a> stores your submission and sends it to the AppShuk team. <a href="https://resend.com/legal/privacy-policy">Resend</a> helps send confirmation emails.</p>
+  </section>
+  <section class="card">
+    <h2>When you visit AppShuk</h2>
+    <p>You do not need an account to browse AppShuk. We use <a href="https://www.goatcounter.com/privacy">GoatCounter</a> to understand how people use the site. GoatCounter does not use cookies to track visitors across sites. Our website host receives basic connection information, such as your IP address, when it serves a page.</p>
+    <p>Links to other websites and app stores take you outside AppShuk. Those services have their own privacy policies.</p>
+  </section>
+  <section class="card">
+    <h2>Questions or changes</h2>
+    <p>If you email us, we use your email and message to respond. To ask what information we have about you, or to ask us to correct or delete it, write to <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p>
+    <p><b>Effective December 15, 2026</b></p>
+  </section>
+</div></main>
+<footer class="foot"><a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a><nav aria-label="Footer"><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a></nav></footer>
+</body>
+</html>
