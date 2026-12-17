@@ -100,6 +100,7 @@ a.inline{color:#0E9590;font-weight:700}
 @media(max-width:760px){.asf-grid{grid-template-columns:1fr 1fr;gap:20px 24px;padding:36px 20px 4px}.asf-base{padding:14px 20px 20px}}
 @media(max-width:420px){.asf-grid{grid-template-columns:1fr}}
 .sections a.chip:hover,.sections a.chip:focus-visible{text-decoration:underline;border-color:#0b615b}
+.maker-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 19px;margin-top:15px}.maker-badge-link{color:#0b615b;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 </style>
 <script>document.documentElement.className+=' js'</script>
 <script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -109,7 +110,7 @@ a.inline{color:#0E9590;font-weight:700}
 <header class="hero">
   <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="head">
       <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-      <nav aria-label="Main"><a href="../category/">Browse</a><a href="../collections/">Collections</a><a href="../about/" aria-current="page">About</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
+      <nav aria-label="Main"><a href="../category/">Browse</a><a href="../collections/">Collections</a><a href="../about/" aria-current="page">About</a><a href="/makers/" style="white-space:nowrap">For makers</a><a class="cta-mini" href="../submit/">Submit an app</a></nav>
     </div>
   <div class="hero-in">
     <span class="kicker">About</span>
@@ -126,16 +127,16 @@ a.inline{color:#0E9590;font-weight:700}
     <p>The Visit button on each listing takes you to the maker's own site or store.</p>
     <p>Every app listed here is included with its owner’s permission.</p>
   </section>
+  <section class="card" id="makers" aria-labelledby="makers-title">
+    <h2 id="makers-title">For makers</h2>
+    <p>Built an app or website for the community? Submit it to AppShuk. If your app is already listed, get a badge that links to your listing.</p>
+    <div class="maker-actions"><a class="btn" href="../submit/">Submit your app</a><a class="maker-badge-link" href="/badge/">Get your badge</a><a class="maker-badge-link" href="/makers/">Maker guide</a></div>
+  </section>
   <section class="card">
     <h2>Browse by section</h2>
     <div class="sections">
       <a class="chip" href="../category/learning/">Learning &amp; Education</a><a class="chip" href="../category/daily/">Daily Life</a><a class="chip" href="../category/tefillah/">Tefillah</a><a class="chip" href="../category/kids/">Kids &amp; Games</a><a class="chip" href="../category/home/">Home &amp; Family</a><a class="chip" href="../category/personal/">Personal</a><a class="chip" href="../category/shul/">Shul &amp; Community</a><a class="chip" href="../category/work/">Work &amp; Productivity</a><a class="chip" href="../category/news/">News &amp; Media</a><a class="chip" href="../category/kashrus-food/">Kashrus &amp; Food</a>
     </div>
-  </section>
-  <section class="card">
-    <h2>Made something?</h2>
-    <p>Anyone can list an app or website: teachers, parents, developers, and organizations. Send yours in and we'll take a look.</p>
-    <p style="margin-top:16px"><a class="btn" href="../submit/">Submit your app or website</a></p>
   </section>
 </div>
 <aside>
