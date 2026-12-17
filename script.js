@@ -153,6 +153,29 @@
       return { a: a, score: score };
     }).filter(Boolean).sort(function (x, y) { return y.score - x.score || x.a.t.localeCompare(y.a.t); }).map(function (x) { return x.a; });
   }
+  // Offer one correction only for a single unambiguous, one-edit miss. Keep normal matches unchanged.
+  function oneEdit(a, b) {
+    if (a === b || Math.abs(a.length - b.length) > 1) return false;
+    if (a.length > b.length) return oneEdit(b, a);
+    var i = 0; while (i < a.length && a[i] === b[i]) i++;
+    if (a.length < b.length) return a.slice(i) === b.slice(i + 1);
+    return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  function correction(q, apps) {
+    if (!/^[a-z]{4,30}$/i.test(q)) return '';
+    var word = q.toLowerCase(), candidates = new Map();
+    function add(t, preferred) {
+      (t.toLowerCase().match(/[a-z]{4,30}/g) || []).forEach(function (w) {
+        if (oneEdit(word, w)) candidates.set(w, (candidates.get(w) || false) || preferred);
+      });
+    }
+    SYN_GROUPS.forEach(function (group) { add(group[0], true); });
+    apps.forEach(function (a) { add(a.t, false); });
+    var viable = []; candidates.forEach(function (preferred, w) { if (search(w, apps).length) viable.push({w:w, canonical:preferred}); });
+    var topic = viable.filter(function (v) { return v.canonical; });
+    if (topic.length === 1) return topic[0].w;
+    return viable.length === 1 ? viable[0].w : '';
+  }
   function sectionHits(q) {
     var w = fold(q).trim(); if (w.length < 2) return [];
     var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
@@ -344,6 +367,17 @@
       }
       if (scope === 'search') {
         var ss = document.querySelector('.sugg-sections'), secs = q ? sectionHits(q) : [];
+        var fix = document.querySelector('.search-correction');
+        if (fix) {
+          var suggestion = q && !base.length && !secs.length ? correction(q, IDX.all) : '';
+          fix.hidden = !suggestion; fix.replaceChildren();
+          if (suggestion) {
+            var target = document.createElement('a');
+            target.href = '?' + F.toQuery(Object.assign({}, st, {q:suggestion}), location.search);
+            target.textContent = suggestion;
+            fix.append('Did you mean ', target, '?');
+          }
+        }
         ss.hidden = !secs.length;
         ss.innerHTML = secs.length ? '<ul class="chips">' + secs.map(function (s) { return '<li><a href="' + s.u + '"><small>' + s.k + '</small> ' + esc(s.n) + '</a></li>'; }).join('') + '</ul>' : '';
       }
@@ -426,3 +460,18 @@ document.addEventListener('click', function(e){
   var a = e.target.closest && e.target.closest('a[data-visit]');
   if (a && window.goatcounter && goatcounter.count) goatcounter.count({path: '/visit/' + a.getAttribute('data-visit'), title: 'Visit ' + a.getAttribute('data-visit'), event: true});
 });
+
+// Collection actions only copy a canonical public URL or open WhatsApp's chooser.
+(function () {
+  document.querySelectorAll('[data-copy-collection]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      var url = button.getAttribute('data-copy-collection');
+      var note = button.parentElement.querySelector('.coll-share-note');
+      try { await navigator.clipboard.writeText(url); note.textContent = 'Link copied.'; }
+      catch (_) {
+        var link = document.createElement('a'); link.href = url; link.textContent = 'Open or copy this collection link';
+        note.replaceChildren(link);
+      }
+    });
+  });
+})();
