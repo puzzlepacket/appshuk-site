@@ -178,17 +178,17 @@ details.more .more-in{padding:6px 28px 26px}
 <main id="main" class="main">
 <div class="main-in">
 <div>
-<form class="form" id="submit-form" action="https://formspree.io/f/xoedondd" method="post" data-to="info@theappshuk.com">
+<form class="form" id="submit-form" action="/submit/" method="post">
 
   <section class="step" aria-labelledby="s1">
     <div class="step-h"><span class="step-n">1</span><div><h2 id="s1">The basics</h2><p>Who you are and where we can find your app.</p></div></div>
     <div class="two">
-      <div class="field"><label for="f-name">Your full name</label><input id="f-name" name="Name" autocomplete="name" required></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-name">Your full name</label><input id="f-name" maxlength="120" name="Name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" maxlength="254" name="Email" type="email" autocomplete="email" required></div>
     </div>
     <div class="two" style="margin-top:20px">
-      <div class="field"><label for="f-app">App or website name</label><input id="f-app" name="App name" required></div>
-      <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="e.g. https://yourapp.com" required><small>A web address where we can open and try it.</small></div>
+      <div class="field"><label for="f-app">App or website name</label><input id="f-app" maxlength="140" name="App name" required></div>
+      <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" maxlength="900" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="e.g. https://yourapp.com" required><small>A web address where we can open and try it.</small></div>
     </div>
     <div class="field" style="margin-top:20px"><label for="f-cat">Category</label><select id="f-cat" name="Category" required><option value="">Choose a section and category…</option><optgroup label="Learning &amp; Education"><option value="Learning &amp; Education › Torah Study &amp; Sefarim" data-c="torah-study">Torah Study &amp; Sefarim</option><option value="Learning &amp; Education › Parsha" data-c="parsha">Parsha</option><option value="Learning &amp; Education › Chumash &amp; Navi" data-c="chumash-navi">Chumash &amp; Navi</option><option value="Learning &amp; Education › Hebrew Reading" data-c="hebrew-reading">Hebrew Reading</option><option value="Learning &amp; Education › Teacher Tools" data-c="teacher-tools">Teacher Tools</option><option value="Learning &amp; Education › Math &amp; General Studies" data-c="math-general">Math &amp; General Studies</option></optgroup><optgroup label="Daily Life"><option value="Daily Life › Zmanim &amp; Calendar" data-c="zmanim-calendar">Zmanim &amp; Calendar</option><option value="Daily Life › Shabbos &amp; Yom Tov" data-c="shabbos-yomtov">Shabbos &amp; Yom Tov</option><option value="Daily Life › Yom Tov" data-c="yom-tov">Yom Tov</option></optgroup><optgroup label="Tefillah"><option value="Tefillah › Siddur" data-c="siddur">Siddur</option><option value="Tefillah › Tehillim &amp; Special Tefillos" data-c="tehillim-special">Tehillim &amp; Special Tefillos</option><option value="Tefillah › Brachos" data-c="brachos">Brachos</option><option value="Tefillah › Tefillin" data-c="tefillin">Tefillin</option></optgroup><optgroup label="Kids &amp; Games"><option value="Kids &amp; Games › Little Ones" data-c="kids-little">Little Ones</option><option value="Kids &amp; Games › Games &amp; Puzzles" data-c="games-puzzles">Games &amp; Puzzles</option><option value="Kids &amp; Games › Quizzes &amp; Trivia" data-c="kids-quizzes">Quizzes &amp; Trivia</option><option value="Kids &amp; Games › Stories &amp; Songs" data-c="kids-stories">Stories &amp; Songs</option><option value="Kids &amp; Games › Drawing &amp; Crafts" data-c="kids-create">Drawing &amp; Crafts</option></optgroup><optgroup label="Home &amp; Family"><option value="Home &amp; Family › Kashrus" data-c="home-kashrus">Kashrus</option><option value="Home &amp; Family › Recipes &amp; Cooking" data-c="home-recipes">Recipes &amp; Cooking</option><option value="Home &amp; Family › Simchas &amp; Events" data-c="home-simchas">Simchas &amp; Events</option><option value="Home &amp; Family › Shopping" data-c="shopping">Shopping</option></optgroup><optgroup label="Personal"><option value="Personal › Mikvah" data-c="mikvah">Mikvah</option><option value="Personal › Dating &amp; Shidduchim" data-c="dating-shidduchim">Dating &amp; Shidduchim</option></optgroup><optgroup label="Shul &amp; Community"><option value="Shul &amp; Community › Minyan &amp; Shiurim" data-c="shul-minyan">Minyan &amp; Shiurim</option><option value="Shul &amp; Community › Tzedakah &amp; Fundraising" data-c="shul-tzedakah">Tzedakah &amp; Fundraising</option><option value="Shul &amp; Community › Shul &amp; Organization Office" data-c="shul-admin">Shul &amp; Organization Office</option><option value="Shul &amp; Community › Luach &amp; Shul Displays" data-c="shul-luach">Luach &amp; Shul Displays</option><option value="Shul &amp; Community › Regional" data-c="regional">Regional</option></optgroup><optgroup label="Work &amp; Productivity"><option value="Work &amp; Productivity › Small Business" data-c="work-business">Small Business</option><option value="Work &amp; Productivity › School &amp; Mosdos Office" data-c="work-school-office">School &amp; Mosdos Office</option><option value="Work &amp; Productivity › Productivity" data-c="work-productivity">Productivity</option><option value="Work &amp; Productivity › AI Apps &amp; Assistants" data-c="tools-ai">AI Apps &amp; Assistants</option><option value="Work &amp; Productivity › Calculators &amp; Converters" data-c="tools-calculators">Calculators &amp; Converters</option><option value="Work &amp; Productivity › Hebrew Typing &amp; Text" data-c="tools-hebrew">Hebrew Typing &amp; Text</option><option value="Work &amp; Productivity › Accessibility" data-c="tools-access">Accessibility</option></optgroup><optgroup label="News &amp; Media"><option value="News &amp; Media › News &amp; Magazines" data-c="news-magazines">News &amp; Magazines</option><option value="News &amp; Media › Music &amp; Podcasts" data-c="music-podcasts">Music &amp; Podcasts</option></optgroup><optgroup label="Kashrus &amp; Food"><option value="Kashrus &amp; Food" data-c="kashrus-food-general">Kashrus &amp; Food</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. We can list it in a second place too.</small></div>
   </section>
@@ -199,11 +199,11 @@ details.more .more-in{padding:6px 28px 26px}
       <style>.draft-inline{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:1px 0 8px}.draft-inline button,#draft-use{border:1px solid #c9d9d7;border-radius:9px;background:#f2fbf8;color:#0b615b;padding:5px 10px;min-height:33px;font:700 15px/1.3 "Atkinson Hyperlegible",sans-serif;cursor:pointer}.draft-inline button:disabled{opacity:.65;cursor:wait}.draft-inline a,.draft-inline [role=status]{font-size:14px}.draft-inline [role=status]:empty{display:none}#draft-result{margin-top:13px}#draft-result label{margin-bottom:2px}#draft-result small{margin:2px 0 5px}#draft-use{margin-top:6px}.draft-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}</style>
 <div class="draft-inline" id="draft-demo" data-draft-endpoint="https://appshuk-ai-draft-production.puzzlepacket.workers.dev/v1/draft" data-turnstile-sitekey="0x4AAAAAAG0kvhVqdmyn7jQf"><button type="button" id="draft-start" aria-controls="draft-result">Draft your description with AI</button><a href="../privacy/#ai-draft" target="_blank" rel="noopener">AI privacy<span class="draft-sr"> (opens in a new tab)</span></a><span id="draft-status" role="status" aria-live="polite"></span></div>
       <div id="draft-challenge"></div>
-      <textarea id="f-desc" name="Description" rows="5" required></textarea>
+      <textarea id="f-desc" maxlength="2300" name="Description" rows="5" required></textarea>
       <div id="draft-result" hidden><label for="draft-edit">AI-suggested draft</label><small>Review and edit before submitting.</small><textarea id="draft-edit" rows="4"></textarea><button type="button" id="draft-use">Use this draft</button></div>
 </div>
-    <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for.</small></div>
-    <div class="field" style="margin-top:20px"><label for="f-shots">Screenshots <span class="optional">(optional)</span></label><div class="shots" id="shots-box"><input id="f-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple><small>Choose up to 3 screenshots, or paste one here. PNG, JPG, or WebP, up to 5 MB each. We review them before anything appears on your listing.</small><div class="shots-list" id="shots-list"></div><p class="shots-status" id="shots-status" aria-live="polite"></p></div></div>
+    <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" maxlength="260" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for.</small></div>
+    <div class="field" style="margin-top:20px"><label for="f-shots">Screenshots <span class="optional">(optional)</span></label><div class="shots" id="shots-box" tabindex="0" aria-label="Paste a screenshot here"><input id="f-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple><small>Choose or paste up to three PNG, JPG or WebP screenshots (up to 5 MB each). Use sample data. Leave out private details and faces. We review screenshots before publishing them.</small><div id="shots-list"></div><p id="shot-status" role="status"></p></div></div>
 
   </section>
 
@@ -245,10 +245,13 @@ details.more .more-in{padding:6px 28px 26px}
   </details>
 
   <div class="send">
-    <button class="btn" type="submit">Submit your app</button>
+    <div id="intake-challenge" aria-label="Spam check" data-key="0x4AAAAAAG05_5J6ckaTq1bi"></div>
+    <p id="submit-status" role="status" aria-live="polite"></p>
+    <button class="btn" id="submit-btn" type="submit" disabled>Submit your app</button>
+    <noscript><p>Turn on JavaScript to submit this form.</p></noscript>
     <p class="form-note">We review your link and submission before publishing your listing.</p>
     <p class="form-note">See how we use your submission details in our <a href="../privacy/">Privacy Policy</a>.</p>
-    <p class="form-note">If the form can't send your submission, you'll see ways to email it instead.</p>
+    <p class="form-note">If there's a problem sending the form, your answers will stay here so you can try again.</p>
   </div>
 </form>
 </div>
@@ -279,160 +282,8 @@ details.more .more-in{padding:6px 28px 26px}
 </div>
 </main>
 <footer class="asf"><div class="asf-grid"><div><a class="asf-word" href="../">App<span>Shuk</span></a><p class="asf-blurb">A free directory of Jewish apps and websites. Every app listed here was submitted by its owner, with permission; each app lives on its maker&#8217;s own site.</p><p class="asf-blurb"><a class="asf-mail" href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div><nav class="asf-col" aria-label="Browse categories"><h2>Browse</h2><a href="../search/">All apps</a><a href="../category/learning/">Learning &amp; Education</a><a href="../category/daily/">Daily Life</a><a href="../category/tefillah/">Tefillah</a><a href="../category/kids/">Kids &amp; Games</a><a href="../category/home/">Home &amp; Family</a><a href="../category/personal/">Personal</a><a href="../category/shul/">Shul &amp; Community</a><a href="../category/work/">Work &amp; Productivity</a><a href="../category/news/">News &amp; Media</a><a href="../category/kashrus-food/">Kashrus &amp; Food</a></nav><nav class="asf-col" aria-label="AppShuk"><h2>AppShuk</h2><a href="../collections/">Collections</a><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="../submit/#faq">Author FAQ</a></nav><nav class="asf-col" aria-label="Community"><h2>Community</h2><a href="mailto:info@theappshuk.com?subject=AppShuk%20feedback">Feedback</a><a href="../privacy/">Privacy</a><a href="/badge/">For makers: Get your badge</a></nav></div><p class="asf-base">&copy; 2026 AppShuk &middot; For help with an app, please contact its developer.</p></footer>
-<script>
-// "Select all" chips: tick every checkbox in the same group. The chip itself has no name, so it is never sent.
-(function () {
-  document.querySelectorAll('[data-select-all]').forEach(function (box) {
-    box.addEventListener('change', function () {
-      var group = box.closest('fieldset').querySelector('.checks');
-      if (!group) return;
-      group.querySelectorAll('input[type="checkbox"][name]').forEach(function (c) { c.checked = box.checked; });
-    });
-  });
-})();
-</script>
-<script>
-// Link field: takes "puzzlepacket.com", "www.puzzlepacket.com", or a full http(s) link. Adds https:// when there's no scheme.
-(function () {
-  var form = document.getElementById('submit-form'), link = document.getElementById('f-link');
-  if (!form || !link) return;
-  function fix() {
-    var v = link.value.trim();
-    if (v && !/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, '');
-    link.value = v;
-  }
-  function check() {
-    var v = link.value.trim();
-    link.setCustomValidity(v && v.indexOf('.') < 0 ? 'Please enter a web address, like puzzlepacket.com' : '');
-  }
-  link.addEventListener('input', check);
-  link.addEventListener('change', check);
-  /* Nov 30 2026: the old form only opened the visitor's email app, and on a computer with no email app set up, pressing Send did nothing. Now the submission is shown, with one-tap ways to send it (email app, Gmail, Outlook, Yahoo) and a Copy button. */
-  var TO = form.getAttribute('data-to') || 'info@theappshuk.com';
-  function compose() {
-    var groups = {}, order = [];
-    Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.disabled) return;
-      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
-      var v = String(el.value || '').trim(); if (!v) return;
-      if (!groups[el.name]) { groups[el.name] = []; order.push(el.name); }
-      groups[el.name].push(v);
-    });
-    var lines = order.map(function (k) { return k + ': ' + groups[k].join(', '); });
-    var app = (groups['App name'] || [''])[0];
-    return { subject: 'AppShuk submission: ' + (app || 'new app'), body: lines.join('\n') };
-  }
-  function a(href, text, cls, blank) { var e = document.createElement('a'); e.href = href; e.textContent = text; if (cls) e.className = cls; if (blank) { e.target = '_blank'; e.rel = 'noopener'; } return e; }
-  function showHelp() {
-    var m = compose(), q = encodeURIComponent, box = document.getElementById('send-help');
-    if (!box) { box = document.createElement('div'); box.id = 'send-help'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); form.querySelector('.send').appendChild(box); }
-    box.innerHTML = '';
-    var h = document.createElement('h3'); h.textContent = 'Almost done: send it by email'; box.appendChild(h);
-    var p = document.createElement('p'); p.textContent = 'Your submission is ready below. It reaches us when you send the email to ' + TO + '. Pick how you want to send it:'; box.appendChild(p);
-    var row = document.createElement('div'); row.className = 'sh-row';
-    row.appendChild(a('mailto:' + TO + '?subject=' + q(m.subject) + '&body=' + q(m.body), 'Open my email app', 'btn'));
-    row.appendChild(a('https://mail.google.com/mail/?view=cm&fs=1&to=' + q(TO) + '&su=' + q(m.subject) + '&body=' + q(m.body), 'Gmail', 'btn sh-alt', true));
-    row.appendChild(a('https://outlook.live.com/mail/0/deeplink/compose?to=' + q(TO) + '&subject=' + q(m.subject) + '&body=' + q(m.body), 'Outlook', 'btn sh-alt', true));
-    row.appendChild(a('https://compose.mail.yahoo.com/?to=' + q(TO) + '&subject=' + q(m.subject) + '&body=' + q(m.body), 'Yahoo', 'btn sh-alt', true));
-    box.appendChild(row);
-    var ta = document.createElement('textarea'); ta.readOnly = true; ta.rows = 8; ta.value = 'To: ' + TO + '\nSubject: ' + m.subject + '\n\n' + m.body; ta.setAttribute('aria-label', 'Your submission text'); box.appendChild(ta);
-    var cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn sh-alt'; cp.textContent = 'Copy this text';
-    cp.addEventListener('click', function () { ta.select(); var done = function () { cp.textContent = 'Copied. Paste it into an email to ' + TO; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) {} }); else { try { document.execCommand('copy'); done(); } catch (e) {} } });
-    box.appendChild(cp);
-    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
-  }
-  /* Nov 30 2026 (Bin): real in-page submit. The form posts to Formspree (free plan, account theappshuk@gmail.com): every submission is stored in its dashboard and emailed to theappshuk@gmail.com. If the post fails, the email buttons above are shown as the fallback. */
-  var ENDPOINT = 'https://formspree.io/f/xoedondd';
-  function payload() {
-    var groups = {}, order = [];
-    Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.disabled) return;
-      if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
-      var v = String(el.value || '').trim(); if (!v) return;
-      if (!groups[el.name]) { groups[el.name] = []; order.push(el.name); }
-      groups[el.name].push(v);
-    });
-    var o = {};
-    order.forEach(function (k) { o[k] = groups[k].join(', '); });
-    o.email = o.Email || ''; o._subject = 'AppShuk submission: ' + (o['App name'] || 'new app'); o._replyto = o.Email || '';
-    return o;
-  }
-  function showThanks(m) {
-    var box = document.getElementById('send-help');
-    if (!box) { box = document.createElement('div'); box.id = 'send-help'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite'); form.querySelector('.send').appendChild(box); }
-    box.innerHTML = '';
-    var h = document.createElement('h3'); h.textContent = 'Thank you, we got it'; box.appendChild(h);
-    var p = document.createElement('p'); p.textContent = 'Your submission for ' + (m.app || 'your app') + ' reached us. We will open the link, take a look, and write to you at ' + m.email + ' if we have questions.'; box.appendChild(p);
-    var badgeNote = document.createElement('p');
-    var badgeLink = document.createElement('a'); badgeLink.href = '/badge/'; badgeLink.textContent = 'get your AppShuk badge';
-    badgeNote.append('Once your listing is live, you can ', badgeLink, '.'); box.appendChild(badgeNote);
-    try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
-  }
-  function showFail() {
-    showHelp();
-    var box = document.getElementById('send-help'), h = box.querySelector('h3'), p = box.querySelector('p');
-    if (h) h.textContent = 'We could not send it from this page';
-    if (p) p.textContent = 'Sorry about that. Nothing was lost: your answers are still in the form. Please send the submission by email instead. It reaches us when you send the email to ' + TO + '. Pick how you want to send it:';
-  }
 
-  /* Screenshot upload staging: keeps up to three chosen or pasted images locally. Upload is disabled until the new mail key is verified. */
-  var SHOTS_UPLOAD_ENDPOINT = 'https://appshuk-screenshot-intake.puzzlepacket.workers.dev/v1/screenshots';
-  var shotsInput = document.getElementById('f-shots'), shotsBox = document.getElementById('shots-box'), shotsList = document.getElementById('shots-list'), shotsStatus = document.getElementById('shots-status'), shotFiles = [];
-  function shotBytes(n) { return n >= 1048576 ? (Math.round(n / 104857.6) / 10) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-  function renderShots() {
-    if (!shotsList) return; shotsList.innerHTML = '';
-    shotFiles.forEach(function (file, i) {
-      var d = document.createElement('div'); d.className = 'shot-thumb';
-      var img = document.createElement('img'); img.alt = 'Screenshot ' + (i + 1); var rd = new FileReader(); rd.onload = function () { img.src = rd.result; }; rd.readAsDataURL(file); d.appendChild(img);
-      var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Remove screenshot ' + (i + 1)); x.textContent = '×'; x.addEventListener('click', function () { shotFiles.splice(i, 1); renderShots(); }); d.appendChild(x); shotsList.appendChild(d);
-    });
-    if (shotsStatus) shotsStatus.textContent = shotFiles.length ? shotFiles.length + ' screenshot' + (shotFiles.length === 1 ? '' : 's') + ' ready.' : '';
-  }
-  function addShots(files) {
-    Array.prototype.forEach.call(files || [], function (file) {
-      if (shotFiles.length >= 3) return;
-      if (!/^image\/(png|jpeg|webp)$/i.test(file.type || '')) { if (shotsStatus) shotsStatus.textContent = 'Please use PNG, JPG, or WebP images.'; return; }
-      if (file.size > 5 * 1024 * 1024) { if (shotsStatus) shotsStatus.textContent = file.name + ' is over 5 MB.'; return; }
-      shotFiles.push(file);
-    });
-    if (shotFiles.length > 3) shotFiles = shotFiles.slice(0, 3);
-    if (shotsInput) { try { var dt = new DataTransfer(); shotFiles.forEach(function (f) { dt.items.add(f); }); shotsInput.files = dt.files; } catch (e) {} }
-    renderShots();
-  }
-  if (shotsInput) shotsInput.addEventListener('change', function () { addShots(shotsInput.files); });
-  if (shotsBox) shotsBox.addEventListener('paste', function (e) {
-    var files = [];
-    Array.prototype.forEach.call((e.clipboardData && e.clipboardData.items) || [], function (item) { if (item.kind === 'file') { var f = item.getAsFile(); if (f) files.push(f); } });
-    if (files.length) { e.preventDefault(); addShots(files); }
-  });
-  function uploadShots() {
-    if (!shotFiles.length) return Promise.resolve(true);
-    if (!SHOTS_UPLOAD_ENDPOINT) { if (shotsStatus) shotsStatus.textContent = 'Screenshots are saved in this form, but upload is not enabled yet. Please send the app without them for now.'; return Promise.resolve(false); }
-    var fd = new FormData();
-    fd.append('email', document.getElementById('f-email').value || ''); fd.append('app', document.getElementById('f-app').value || 'new app');
-    shotFiles.forEach(function (f) { fd.append('screenshots', f, f.name || 'screenshot'); });
-    return fetch(SHOTS_UPLOAD_ENDPOINT, { method: 'POST', body: fd }).then(function (r) { if (r.ok) return true; if (shotsStatus) shotsStatus.textContent = 'We couldn\'t send the screenshots. Please try again.'; return false; }, function () { if (shotsStatus) shotsStatus.textContent = 'We couldn\'t send the screenshots. Please try again.'; return false; });
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault(); check(); if (link.checkValidity()) fix();
-    if (!form.checkValidity()) { var bad = form.querySelector(':invalid'); if (bad) { var dt = bad.closest('details'); if (dt) dt.open = true; try { bad.scrollIntoView({ block: 'center' }); } catch (e) {} try { bad.focus({ preventScroll: true }); } catch (e) {} } if (form.reportValidity) form.reportValidity(); return; }
-    var btn = form.querySelector('[type="submit"]'), label = btn.textContent, done = false;
-    btn.disabled = true; btn.textContent = 'Sending…';
-    var data = payload(), old = document.getElementById('send-help'); if (old) old.remove();
-    uploadShots().then(function (shotsOk) {
-      if (!shotsOk) { btn.disabled = false; btn.textContent = label; return; }
-    function end(ok) { if (done) return; done = true; btn.disabled = false; btn.textContent = label; if (ok) { try { fetch('https://appshuk-autoreply.puzzlepacket.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: data.Email, app: data['App name'] }), keepalive: true }).catch(function () {}); } catch (e) {} showThanks({ app: data['App name'], email: data.Email }); } else showFail(); }
-    var ctl = ('AbortController' in window) ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); end(false); }, 20000);
-    try {
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
-        .then(function (r) { clearTimeout(timer); end(r.ok); }, function () { clearTimeout(timer); end(false); });
-    } catch (err) { clearTimeout(timer); end(false); }
-    });
-  });
-  form.querySelector('[type="submit"]').addEventListener('click', check);
-})();
-</script>
+<script src="../maker-intake.js" defer></script>
 <script src="../filters.js" defer></script>
 <script src="../script.js" defer></script>
 <script src="../draft-link.js" defer></script>
