@@ -195,7 +195,12 @@ details.more .more-in{padding:6px 28px 26px}
 
   <section class="step" aria-labelledby="s2">
     <div class="step-h"><span class="step-n">2</span><div><h2 id="s2">About the app</h2><p>What it does, in your own words.</p></div></div>
-    <div class="field"><label for="f-desc">What the app does, and who it's for</label><textarea id="f-desc" name="Description" rows="5" required></textarea></div>
+    <div class="field"><label for="f-desc">What the app does, and who it's for</label><textarea id="f-desc" name="Description" rows="5" required></textarea>
+      <style>.draft-inline{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-top:6px}.draft-inline button,#draft-use{border:1px solid #c9d9d7;border-radius:9px;background:#f2fbf8;color:#0b615b;padding:5px 10px;min-height:33px;font:700 15px/1.3 "Atkinson Hyperlegible",sans-serif;cursor:pointer}.draft-inline button:disabled{opacity:.65;cursor:wait}.draft-inline a,.draft-inline [role=status]{font-size:14px}.draft-inline [role=status]:empty{display:none}#draft-result{margin-top:13px}#draft-result label{margin-bottom:2px}#draft-result small{margin:2px 0 5px}#draft-use{margin-top:6px}.draft-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}</style>
+<div class="draft-inline" id="draft-demo" data-draft-endpoint="https://appshuk-ai-draft-production.puzzlepacket.workers.dev/v1/draft" data-turnstile-sitekey="0x4AAAAAAG0kvhVqdmyn7jQf"><button type="button" id="draft-start" aria-controls="draft-result">Draft with AI</button><a href="../privacy/#ai-draft" target="_blank" rel="noopener">AI privacy<span class="draft-sr"> (opens in a new tab)</span></a><span id="draft-status" role="status" aria-live="polite"></span></div>
+      <div id="draft-challenge"></div>
+      <div id="draft-result" hidden><label for="draft-edit">AI-suggested draft</label><small>Review and edit before submitting.</small><textarea id="draft-edit" rows="4"></textarea><button type="button" id="draft-use">Use this draft</button></div>
+</div>
     <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for.</small></div>
     <div class="field" style="margin-top:20px"><label for="f-shots">Screenshots <span class="optional">(optional)</span></label><div class="shots" id="shots-box"><input id="f-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple><small>Choose up to 3 screenshots, or paste one here. PNG, JPG, or WebP, up to 5 MB each. We review them before anything appears on your listing.</small><div class="shots-list" id="shots-list"></div><p class="shots-status" id="shots-status" aria-live="polite"></p></div></div>
 
@@ -425,5 +430,6 @@ details.more .more-in{padding:6px 28px 26px}
 </script>
 <script src="../filters.js" defer></script>
 <script src="../script.js" defer></script>
+<script src="../draft-link.js" defer></script>
 </body>
 </html>
