@@ -455,10 +455,16 @@
   update();
 })();
 
-/* AppShuk analytics: visit-click events */
+/* AppShuk analytics: count outbound clicks on Visit and Website links. */
 document.addEventListener('click', function(e){
-  var a = e.target.closest && e.target.closest('a[data-visit]');
-  if (a && window.goatcounter && goatcounter.count) goatcounter.count({path: '/visit/' + a.getAttribute('data-visit'), title: 'Visit ' + a.getAttribute('data-visit'), event: true});
+  var a = e.target.closest && e.target.closest('a[data-visit], a.listing-website');
+  if (!a || !window.goatcounter || !goatcounter.count) return;
+  var slug = a.getAttribute('data-visit');
+  if (!slug && a.classList.contains('listing-website')) {
+    var route = location.pathname.match(/^\/apps\/([a-z0-9-]+)(?:\/index\.html)?\/?$/);
+    if (route) slug = route[1];
+  }
+  if (slug && /^[a-z0-9-]+$/.test(slug)) goatcounter.count({path: '/visit/' + slug, title: 'Visit ' + slug, event: true});
 });
 
 // Collection actions only copy a canonical public URL or open WhatsApp's chooser.
