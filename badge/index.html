@@ -118,6 +118,14 @@ a.inline{color:#0E9590;font-weight:700}
   </div>
 </header>
 <main id="main" class="main badge-main">
+  <section class="picker" id="badge-picker" aria-labelledby="picker-title" hidden>
+    <h2 id="picker-title">Find your listing</h2>
+    <div class="picker-fields">
+      <label>Search by app name<input type="search" id="badge-search" placeholder="e.g. EZ-Maaser" autocomplete="off"></label>
+      <label>Choose your listing<select id="badge-list"><option value="">Select an app</option></select></label>
+    </div>
+    <p class="picker-status" id="picker-status" aria-live="polite"></p>
+  </section>
   <h2>Choose a badge</h2>
   <p id="embed-help">Copy the HTML for either version. Replace <code>YOUR-LISTING</code> with the last part of your AppShuk listing URL, then paste the code into your website's HTML block.</p>
   <div class="badge-grid">
@@ -151,6 +159,8 @@ a.inline{color:#0E9590;font-weight:700}
 </main>
 <style>
 .badge-main{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:40px 0 60px}.badge-main h2,.badge-main h3{font-family:Rubik,sans-serif;color:var(--navy)}.badge-main h2{font-size:clamp(24px,4vw,34px);margin-bottom:8px}.badge-main p{max-width:700px;margin-bottom:23px}.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.badge-card{background:white;border:1px solid #E6DFD6;border-radius:17px;padding:20px;min-width:0}.badge-card h3{font-size:21px;margin-bottom:12px}.badge-proof{border-radius:12px;min-height:96px;display:grid;place-items:center;padding:12px;margin-bottom:10px}.badge-proof img{display:block;max-width:100%;height:auto}.proof-navy{background:#F4EEE7}.proof-white{background:#252846}.badge-card a{color:#155C58}.badge-card label{display:block;margin:13px 0 5px;font-weight:700;font-size:16px}.badge-card textarea{display:block;width:100%;resize:vertical;border:1px solid #C9C9D3;border-radius:8px;padding:9px;font:14px/1.35 monospace;color:#242442;background:#FAFAFC;overflow-wrap:anywhere}.badge-card button{margin-top:11px;background:var(--navy);color:white;border:0;border-radius:7px;padding:8px 13px;min-height:40px;cursor:pointer;font:700 16px "Atkinson Hyperlegible",sans-serif}.copy-status{margin-left:10px;font-size:15px}.badge-card button:focus-visible{outline:3px solid #19847B;outline-offset:3px}@media(max-width:740px){.badge-grid{grid-template-columns:1fr}.badge-card{padding:14px}.badge-main{padding-top:28px}}
+
+.picker{border:1px solid #E6DFD6;background:#fff;border-radius:17px;padding:18px 20px;margin-bottom:26px}.picker h2{font-size:23px;margin-bottom:12px}.picker-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.picker label{font-size:16px;font-weight:700;display:block;min-width:0}.picker input,.picker select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #B2B4C7;border-radius:8px;background:#FAFAFC;color:var(--navy);padding:7px 9px;font:400 16px "Atkinson Hyperlegible",sans-serif}.picker :is(input,select):focus-visible{outline:2px solid #16766F;outline-offset:2px}.picker p{margin:7px 0 0;font-size:15px;color:var(--muted)}.picker p:empty{display:none}.badge-card[hidden],.badge-card [hidden]{display:none}@media(max-width:620px){.picker-fields{grid-template-columns:1fr;gap:9px}.picker{padding:14px}}
 </style>
 <script>
 for (const button of document.querySelectorAll('[data-copy]')) {
@@ -170,22 +180,70 @@ for (const button of document.querySelectorAll('[data-copy]')) {
 </script>
 
 <script>
-(() => {
-  const listings = new Set(["a10-education","abba-toda","amud","anydo","artscroll","arye-land","avocadoclass","bereshit-play","bible-contest","boca-minyanim","calj","cha-ching","chayenu","chinuch-app","click613","crazy-kriah","easy-call-and-answer","ez-maaser","halachic-times","hatashatz-sheli","hebrew-calendar","hebrew-calendar-reminders","hebrew-date-reminders","israel-property-hub","jigzi","kehillahone","kosher-com","kriah-spot","lessondj","living-torah-library","mamash","mikvah-calendar","milon-notebook","minik-hebrew-adventures","minik-learn","monsey-market","morahraizel","my-daily-study","next-minyan-far-rockaway","next-minyan-inwood","next-minyan-queens","nmb-minyanim","oheli","portal-hadaf-hayomi","puzzlepacket","readbase","real-clear-daf","sefirat-haomer","shalev","shav-el-hashem","shavua-tov","shop-your-hue","siddur-one","simcha-planner","spud-stop","sugya","tefilat-haderech","torah-review-center","tzenters","ucal","yahrzeit-tracker","zalman-baras-shiurim","zerizut","zman-countdown"]);
-  const slug = new URLSearchParams(location.search).get('app');
-  if (!listings.has(slug)) return;
-  for (const area of document.querySelectorAll('.badge-card textarea')) {
-    area.value = area.value.replace('YOUR-LISTING', slug);
-    area.defaultValue = area.value;
-  }
+(async () => {
+  // The shipped slugs keep existing personalized links working even if the listing index is unreachable.
+  const shipped = new Set(["a10-education","abba-toda","amud","anydo","artscroll","arye-land","avocadoclass","bereshit-play","bible-contest","boca-minyanim","calj","cha-ching","chayenu","chinuch-app","click613","crazy-kriah","easy-call-and-answer","ez-maaser","halachic-times","hatashatz-sheli","hebrew-calendar","hebrew-calendar-reminders","hebrew-date-reminders","israel-property-hub","jigzi","kehillahone","kosher-com","kriah-spot","lessondj","living-torah-library","mamash","mikvah-calendar","milon-notebook","minik-hebrew-adventures","minik-learn","monsey-market","morahraizel","my-daily-study","next-minyan-far-rockaway","next-minyan-inwood","next-minyan-queens","nmb-minyanim","oheli","portal-hadaf-hayomi","puzzlepacket","readbase","real-clear-daf","sefirat-haomer","shalev","shav-el-hashem","shavua-tov","shop-your-hue","siddur-one","simcha-planner","spud-stop","sugya","tefilat-haderech","torah-review-center","tzenters","ucal","yahrzeit-tracker","zalman-baras-shiurim","zerizut","zman-countdown"]);
+  const areas = [...document.querySelectorAll('.badge-card textarea')];
+  const templates = areas.map(area => area.value);
   const help = document.querySelector('#embed-help');
-  const listing = document.createElement('a');
-  listing.href = new URL('/apps/' + slug + '/', 'https://theappshuk.com').href;
-  listing.textContent = 'your AppShuk listing';
-  help.replaceChildren('Copy the HTML for either version and paste it into your website’s HTML block. The badge will link to ', listing, '.');
+  const fallback = help.innerHTML;
+  const controls = [...document.querySelectorAll('.badge-card label, .badge-card textarea, [data-copy]')];
+  const search = document.querySelector('#badge-search');
+  const select = document.querySelector('#badge-list');
+  const status = document.querySelector('#picker-status');
+  const query = new URLSearchParams(location.search).get('app') || '';
+  let selected = shipped.has(query) ? query : '';
+
+  function showCode(slug, hasPicker) {
+    areas.forEach((area, index) => { area.value = slug ? templates[index].replace('YOUR-LISTING', slug) : templates[index]; });
+    controls.forEach(control => { control.hidden = hasPicker && !slug; });
+    document.querySelectorAll('.copy-status').forEach(node => { node.textContent = ''; });
+    if (slug) {
+      const listing = document.createElement('a');
+      listing.href = new URL('/apps/' + slug + '/', 'https://theappshuk.com').href;
+      listing.textContent = 'your AppShuk listing';
+      help.replaceChildren('Copy the HTML for either version and paste it into your website’s HTML block. The badge will link to ', listing, '.');
+    } else if (hasPicker) {
+      help.textContent = 'Pick your listing above to get the HTML for either badge.';
+    } else {
+      help.innerHTML = fallback;
+    }
+  }
+  showCode(selected, false);
+  try {
+    const response = await fetch('../search-index.json');
+    if (!response.ok) return;
+    const index = await response.json();
+    const apps = new Map(index.apps.filter(app => typeof app.t === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(app.s)).map(app => [app.s, app.t]));
+    if (!apps.size) return;
+    const sorted = [...apps].sort((a, b) => a[1].localeCompare(b[1]));
+    selected = apps.has(query) ? query : selected;
+    const findText = text => text.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    function updateChoices() {
+      const term = findText(search.value).replaceAll(' ', '');
+      const results = sorted.filter(([slug, title]) => !term || findText(title + ' ' + slug).replaceAll(' ', '').includes(term));
+      select.replaceChildren(new Option('Select an app', ''), ...results.map(([slug, title]) => new Option(title, slug)));
+      if (selected && !results.some(([slug]) => slug === selected)) select.add(new Option(apps.get(selected) || selected, selected));
+      select.value = selected;
+      status.textContent = term ? (results.length ? results.length + (results.length === 1 ? ' matching listing.' : ' matching listings.') : 'No listings match that search.') : '';
+    }
+    search.addEventListener('input', updateChoices);
+    select.addEventListener('change', () => {
+      selected = apps.has(select.value) ? select.value : '';
+      showCode(selected, true);
+      const url = new URL(location.href);
+      if (selected) url.searchParams.set('app', selected); else url.searchParams.delete('app');
+      history.replaceState(null, '', url);
+    });
+    updateChoices();
+    document.querySelector('#badge-picker').hidden = false;
+    showCode(selected, true);
+  } catch {
+    // Leave the downloadable artwork and editable-by-copy template available.
+  }
 })();
 </script>
-<footer class="asf"><div class="asf-grid"><div><a class="asf-word" href="../">App<span>Shuk</span></a><p class="asf-blurb">A free directory of Jewish apps and websites. Every app listed here was submitted by its owner, with permission; each app lives on its maker&#8217;s own site.</p><p class="asf-blurb"><a class="asf-mail" href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div><nav class="asf-col" aria-label="Browse categories"><h2>Browse</h2><a href="../search/">All apps</a><a href="../category/learning/">Learning &amp; Education</a><a href="../category/daily/">Daily Life</a><a href="../category/tefillah/">Tefillah</a><a href="../category/kids/">Kids &amp; Games</a><a href="../category/home/">Home &amp; Family</a><a href="../category/personal/">Personal</a><a href="../category/shul/">Shul &amp; Community</a><a href="../category/work/">Work &amp; Productivity</a><a href="../category/news/">News &amp; Media</a><a href="../category/kashrus-food/">Kashrus &amp; Food</a></nav><nav class="asf-col" aria-label="AppShuk"><h2>AppShuk</h2><a href="../collections/">Collections</a><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="../submit/#faq">Author FAQ</a></nav><nav class="asf-col" aria-label="Community"><h2>Community</h2><a href="mailto:info@theappshuk.com?subject=AppShuk%20feedback">Feedback</a><a href="../privacy/">Privacy</a></nav></div><p class="asf-base">&copy; 2026 AppShuk &middot; For help with an app, please contact its developer.</p></footer>
+<footer class="asf"><div class="asf-grid"><div><a class="asf-word" href="../">App<span>Shuk</span></a><p class="asf-blurb">A free directory of Jewish apps and websites. Every app listed here was submitted by its owner, with permission; each app lives on its maker&#8217;s own site.</p><p class="asf-blurb"><a class="asf-mail" href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div><nav class="asf-col" aria-label="Browse categories"><h2>Browse</h2><a href="../search/">All apps</a><a href="../category/learning/">Learning &amp; Education</a><a href="../category/daily/">Daily Life</a><a href="../category/tefillah/">Tefillah</a><a href="../category/kids/">Kids &amp; Games</a><a href="../category/home/">Home &amp; Family</a><a href="../category/personal/">Personal</a><a href="../category/shul/">Shul &amp; Community</a><a href="../category/work/">Work &amp; Productivity</a><a href="../category/news/">News &amp; Media</a><a href="../category/kashrus-food/">Kashrus &amp; Food</a></nav><nav class="asf-col" aria-label="AppShuk"><h2>AppShuk</h2><a href="../collections/">Collections</a><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="../submit/#faq">Author FAQ</a></nav><nav class="asf-col" aria-label="Community"><h2>Community</h2><a href="mailto:info@theappshuk.com?subject=AppShuk%20feedback">Feedback</a><a href="../privacy/">Privacy</a><a href="/badge/">For makers: Get your badge</a></nav></div><p class="asf-base">&copy; 2026 AppShuk &middot; For help with an app, please contact its developer.</p></footer>
 <script src="../filters.js" defer></script>
 <script src="../script.js" defer></script>
 </body>
