@@ -1,7 +1,7 @@
 // AppShuk filters: the pure logic behind the Filters panel (also loaded by the tests in node).
 // State lives in the URL: ?sec=work&cat=work-business&price=free,one-time&max=20&age=g1-3&on=ios&lang=he&nusach=sefard&feat=offline,no-ads&sort=az&q=...
 (function (root) {
-  var GROUPS = ['sec', 'cat', 'price', 'age', 'on', 'lang', 'nusach', 'feat'];
+  var GROUPS = ['sec', 'cat', 'price', 'age', 'on', 'lang', 'nusach', 'feat', 'tag'];
   var LEGACY_AGE = {'g1-3':'elementary','g4-6':'elementary','g7-8':'elementary'}; // keep bookmarked filters usable
   var SORTS = ['new', 'popular', 'price', 'az', 'best'];
   var trim = function (s) { return String(s).trim(); };
@@ -10,6 +10,7 @@
   function parse(search) {
     var u = new URLSearchParams(search || ''), s = empty();
     GROUPS.forEach(function (k) { s[k] = (u.get(k) || '').split(',').map(trim).filter(Boolean); });
+    s.tag = s.tag.filter(function (t) { return t.length <= 80 && !/[\u0000-\u001f\u007f]/.test(t); });
     s.age = Array.from(new Set(s.age.map(function (v) { return LEGACY_AGE[v] || v; })));
     s.price = s.price.map(function (v) { return v === 'paid' ? 'one-time' : v; }); // old links: ?price=paid
     s.max = [5, 20].indexOf(+u.get('max')) >= 0 ? +u.get('max') : 0;
@@ -45,11 +46,12 @@
       case 'on': return !v.length || v.some(function (x) { return has(a.pf, x); });
       case 'lang': return !v.length || v.some(function (x) { return has(a.ln, x); });
       case 'nusach': return !v.length || v.some(function (x) { return has(a.ns, x) || (x !== 'any' && has(a.ns, 'any')); });
+      case 'tag': return !v.length || v.some(function (t) { return (a.tags || []).some(function (x) { return x.normalize('NFKC').toLowerCase() === t.normalize('NFKC').toLowerCase(); }); });
       case 'feat': return v.every(function (x) { return has(a.ft, x); }); // features: every ticked one must be there
     }
     return true;
   }
-  var TESTS = ['place', 'price', 'max', 'age', 'on', 'lang', 'nusach', 'feat'];
+  var TESTS = ['place', 'price', 'max', 'age', 'on', 'lang', 'nusach', 'feat', 'tag'];
   function match(a, s, ctx, skip) { for (var i = 0; i < TESTS.length; i++) if (TESTS[i] !== skip && !test(a, TESTS[i], s, ctx)) return false; return true; }
   function apply(list, s, ctx) { return list.filter(function (a) { return match(a, s, ctx); }); }
   // How many apps each option would show, given every other filter (so a 0 can be greyed out)

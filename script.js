@@ -182,7 +182,7 @@
     var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
     IDX.doors.forEach(function (d) { if (hit(d.h)) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
     IDX.subs.forEach(function (s) { if (hit(s.h)) out.push({ n: s.n, u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
-    IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'tag/' + t.s + '/', k: 'Tag' }); });
+    IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'search/?tag=' + encodeURIComponent(t.n), k: 'Tag' }); });
     return out.slice(0, 4);
   }
 
@@ -260,7 +260,7 @@
       });
     }
     function fromInputs() {
-      F.GROUPS.forEach(function (k) { st[k] = []; });
+      F.GROUPS.forEach(function (k) { if (k !== 'tag') st[k] = []; });
       st.max = 0;
       inputs.forEach(function (i) { if (!i.checked) return; if (i.name === 'max') st.max = +i.value; else st[i.name].push(i.value); });
       // a category whose section was unticked goes with it
@@ -286,7 +286,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
     wide.addEventListener && wide.addEventListener('change', function () { if (wide.matches) closeSheet(); });
     // Chips for active filters, built from the panel's own labels
-    function labelOf(name, value) { var i = panel.querySelector('input[name="' + name + '"][value="' + value + '"]'); return i ? i.parentNode.querySelector('.fo-l').textContent : value; }
+    function labelOf(name, value) { var i = Array.from(inputs).find(function (input) { return input.name === name && input.value === value; }); return i ? i.parentNode.querySelector('.fo-l').textContent : value; }
     function chips() {
       var html = '';
       F.GROUPS.forEach(function (k) { st[k].forEach(function (v) { html += '<li><button type="button" data-k="' + k + '" data-v="' + esc(v) + '" aria-label="Remove filter: ' + esc(labelOf(k, v)) + '">' + esc(labelOf(k, v)) + '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button></li>'; }); });
