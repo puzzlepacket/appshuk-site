@@ -320,9 +320,11 @@
       var bare = !(scope === 'search' ? IDX.all : IDX.all.filter(inScope)).length;
       el.classList.toggle('is-empty', bare);
       none.hidden = bare ? false : !!list.length;
-      if (!list.length && nf && !waiting && !bare) {
+      if (!list.length && nf && !bare) {
         none.innerHTML = '<div class="empty"><p><strong>No apps match these filters.</strong></p><p>Try removing one, or <button type="button" class="linkbtn">clear all filters</button>.</p></div>';
         none.querySelector('.linkbtn').onclick = clearAll;
+      } else if (!list.length && !bare && !noneDefault) {
+        none.innerHTML = '<div class="empty"><p><strong>No apps found.</strong></p><p>Try a different search.</p></div>';
       }
       // counts next to each option; options that would show nothing are greyed
       var fc = F.facets(base, st, CTX);
