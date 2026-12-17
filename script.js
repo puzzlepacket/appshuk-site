@@ -11,9 +11,16 @@
 (function () {
   var body = document.body, ROOT = body.getAttribute('data-root') || '';
   var qs = new URLSearchParams(location.search);
+  var overview = document.querySelector('[data-category-overview]');
+  if (overview) {
+    var sections = document.querySelectorAll('.catlist .catcard').length;
+    var categories = document.querySelectorAll('.catlist .catcard li a').length;
+    overview.textContent = sections + ' sections, ' + categories + ' categories. New apps are added as makers submit them.';
+  }
+
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-  var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7]/g, '').toLowerCase().replace(/['’"`״׳]/g, '').replace(/o/g, 'a'); };
+  var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u05be\u05c0\u05c3\u05c6]/g, ' ').replace(/[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c4-\u05c5\u05c7]/g, '').replace(/[ךםןףץ]/g, function (c) { return 'כמנפצ'['ךםןףץ'.indexOf(c)]; }).toLowerCase().replace(/['’"`״׳]/g, '').replace(/o/g, 'a'); };
   var money = function (p) { return p > 0 ? '$' + Number(p).toFixed(2).replace(/\.00$/, '') : 'Free'; };
   var IDX = null, loading = null;
   function load() {
@@ -27,6 +34,7 @@
       j.doors.forEach(function (d) { j.doorBy[d.s] = d; });
       j.subs.forEach(function (s) { j.subBy[s.s] = s; });
       j.all = j.apps;
+      j.all.forEach(function (a) { a.h = fold(a.h); a.ht = fold(a.ht); });
       IDX = j; return j;
     });
     return loading;
@@ -46,7 +54,7 @@
   // Any word in a group finds apps that use any other word in it. Edit freely: one array per group.
   var SYN_GROUPS = [
     ['shul', 'synagogue', 'beis knesses', 'beit knesset', 'beis haknesses', 'temple'],
-    ['siddur', 'prayer book', 'prayerbook', 'tefillah', 'tefila', 'tefilla', 'prayers', 'davening'],
+    ['siddur', 'sidur', 'סידור', 'סדור', 'סידורים', 'prayer book', 'prayerbook', 'tefillah', 'tefila', 'tefilla', 'prayers', 'davening'],
     ['daven', 'davening', 'pray', 'prayer', 'tefillah'],
     ['tehillim', 'psalms', 'tehilim', 'tillim'],
     ['chumash', 'bible', 'torah', 'pentateuch', 'tanach', 'tanakh', 'navi'],
@@ -54,7 +62,7 @@
     ['mishnah', 'mishna', 'mishnayos', 'mishnayot'],
     ['parsha', 'parshah', 'parashah', 'parasha', 'torah portion', 'weekly portion', 'sedra'],
     ['halacha', 'halachah', 'halakha', 'halakhah', 'jewish law', 'psak'],
-    ['shabbos', 'shabbat', 'shabbas', 'sabbath', 'shabbes'],
+    ['shabbos', 'שבת', 'shabbat', 'shabbas', 'sabbath', 'shabbes'],
     ['yom tov', 'yomtov', 'holiday', 'holidays', 'chag', 'yontif', 'yom tuv'],
     ['hanukkah', 'chanukah', 'chanuka', 'hanuka', 'channukah', 'hannukah'],
     ['passover', 'pesach', 'pesah', 'pesakh'],
@@ -64,14 +72,14 @@
     ['yom kippur', 'yom kipur'],
     ['purim', 'megillah', 'megila', 'megilla'],
     ['tisha bav', 'tisha b\'av', 'tishah bav', 'tisha b av'],
-    ['kosher', 'kashrus', 'kashrut', 'kashruth', 'kasher', 'hechsher', 'hechsher'],
+    ['kosher', 'כשר', 'כשרות', 'kashrus', 'kashrut', 'kashruth', 'kasher', 'hechsher', 'hechsher'],
     ['mikvah', 'mikveh', 'mikva', 'mikvaot', 'mikvaos', 'ritual bath', 'taharas hamishpacha', 'family purity', 'niddah'],
-    ['minyan', 'minyanim', 'quorum', 'prayer times', 'prayer service'],
-    ['zmanim', 'zman', 'zmaniyot', 'halachic times', 'prayer times', 'candle lighting', 'sunset', 'sunrise', 'shkiah', 'shkia'],
+    ['minyan', 'מניין', 'מנין', 'מניינים', 'minyanim', 'quorum', 'prayer times', 'prayer service'],
+    ['zmanim', 'זמנים', 'זמני היום', 'zman', 'zmaniyot', 'halachic times', 'prayer times', 'candle lighting', 'sunset', 'sunrise', 'shkiah', 'shkia'],
     ['luach', 'calendar', 'luach hashana', 'hebrew calendar', 'jewish calendar', 'hebrew date'],
     ['yahrzeit', 'yahrtzeit', 'yartzeit', 'yortzeit', 'jahrzeit', 'memorial', 'kaddish'],
     ['tzedakah', 'tzedaka', 'charity', 'donate', 'donation', 'giving', 'maaser', 'maasar', 'tithe', 'fundraising'],
-    ['kriah', 'kria', 'reading', 'learn to read', 'hebrew reading', 'aleph bais', 'alef bet', 'alef beis', 'aleph beis', 'alephbet'],
+    ['kriah', 'קריאה', 'קריאת עברית', 'kria', 'reading', 'learn to read', 'hebrew reading', 'aleph bais', 'alef bet', 'alef beis', 'aleph beis', 'alephbet'],
     ['nekudos', 'nikud', 'nekudot', 'vowels'],
     ['chavrusa', 'chevruta', 'chavruta', 'havruta', 'study partner', 'learning partner'],
     ['shidduch', 'shidduchim', 'shiduch', 'dating', 'matchmaking'],
@@ -142,9 +150,16 @@
         for (var j = 0; j < t.alts.length; j++) {
           var w = t.alts[j], sc = 0;
           if (a.h.indexOf(w) < 0) continue;
-          if (a.ht.indexOf(w) === 0) sc = 6; else if (a.ht.indexOf(' ' + w) >= 0) sc = 4; else if (a.ht.indexOf(w) >= 0) sc = 3;
-          else if (a.tags.some(function (tg) { return fold(tg).indexOf(w) === 0; })) sc = 2; else sc = 1;
-          if (j > 0) sc = Math.max(1, sc - 1); // a synonym ranks just below the word typed
+          var boundary = new RegExp('(?:^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^\\p{L}\\p{N}])', 'u');
+          if (a.ht === w) sc = 80;
+          else if (boundary.test(a.ht)) sc = a.ht.indexOf(w) === 0 ? 63 : 58;
+          else if (a.ht.indexOf(w) >= 0) sc = 26;
+          var tagExact = a.tags.some(function (tg) { return fold(tg) === w; });
+          var tagPhrase = a.tags.some(function (tg) { return boundary.test(fold(tg)); });
+          sc = Math.max(sc, tagExact ? 36 : tagPhrase ? 31 : 0, boundary.test(fold(a.d)) ? 12 : boundary.test(a.h) ? 7 : 2);
+          // A Shabbat times feature is more relevant here than a one-off tag on a broader app.
+          if (/^(shabbas|shabbat|sabbath|shabbes)$/.test(w) && /\b(?:shabbas|shabbat|sabbath|shabbes) (?:times|zmanim)\b/.test(a.h)) sc = Math.max(sc, 48);
+          if (j > 0) sc = Math.max(1, sc - 2); // spelling variants take only a small tie-break penalty
           if (sc > best) best = sc;
         }
         if (!best) return null;
@@ -338,7 +353,7 @@
       badge.hidden = !nf; badge.textContent = nf;
       fbtn.classList.toggle('on', !!nf);
       fbtn.setAttribute('aria-label', 'Filters' + (nf ? ', ' + nf + ' on' : ''));
-      if (more) more.hidden = list.length <= shown;
+      if (more) more.hidden = scope === 'search' || list.length <= shown;
       // No apps in this place at all (before the first are listed): keep the friendly note, hide the filter bar and count
       var bare = !(scope === 'search' ? IDX.all : IDX.all.filter(inScope)).length;
       el.classList.toggle('is-empty', bare);
@@ -347,7 +362,7 @@
         none.innerHTML = '<div class="empty"><p><strong>No apps match these filters.</strong></p><p>Try removing one, or <button type="button" class="linkbtn">clear all filters</button>.</p></div>';
         none.querySelector('.linkbtn').onclick = clearAll;
       } else if (!list.length && !bare && !noneDefault) {
-        none.innerHTML = '<div class="empty"><p><strong>No apps found.</strong></p><p>Try a different search.</p></div>';
+        none.innerHTML = '<div class="empty"><p><strong>No apps found.</strong></p><p>Try a different search or <a href="' + ROOT + 'search/">browse all apps</a>.</p></div>';
       }
       // counts next to each option; options that would show nothing are greyed
       var fc = F.facets(base, st, CTX);
