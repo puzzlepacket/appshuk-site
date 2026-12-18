@@ -4,13 +4,23 @@ if(!key)return;
 const signedKey='appshuk-updates-signup-complete';let signed=false;
 function isMarked(){for(const name of ['localStorage','sessionStorage'])try{if(window[name].getItem(signedKey)==='1')return true;}catch{}return false;}
 function hideSignup(){signed=true;document.documentElement.dataset.appshukUpdatesSigned='1';}
-function rememberSignup(box){
- for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(signedKey,'1');break;}catch{}
- const note=document.createElement('p');note.className='updates-done';note.tabIndex=-1;note.textContent='Thanks for signing up for AppShuk updates!';box.after(note);hideSignup();note.focus({preventScroll:true});
+function showSignup(){signed=false;delete document.documentElement.dataset.appshukUpdatesSigned;document.querySelectorAll('.updates-done').forEach(node=>node.remove());}
+function mark(){for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(signedKey,'1');break;}catch{}hideSignup();}
+function unmark(){for(const name of ['localStorage','sessionStorage'])try{window[name].removeItem(signedKey);}catch{}showSignup();}
+function consumeReturn(){
+ const h=location.hash;
+ if(h!=='#updates-unsubscribed')return false;
+ unmark();
+ try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}
+ return true;
 }
-if(isMarked())hideSignup();
-window.addEventListener('storage',e=>{if(e.key===signedKey&&e.newValue==='1')hideSignup();});
-window.addEventListener('pageshow',()=>{if(!signed&&isMarked())hideSignup();});
+function rememberSignup(box){
+ const note=document.createElement('p');note.className='updates-done';note.tabIndex=-1;note.textContent='Thanks! We’ve received your request. If you’re already subscribed, your settings haven’t changed.';box.after(note);mark();note.focus({preventScroll:true});
+}
+if(!consumeReturn()&&isMarked())hideSignup();
+window.addEventListener('hashchange',consumeReturn);
+window.addEventListener('storage',e=>{if(e.key!==signedKey&&e.key!==null)return;if(isMarked())hideSignup();else showSignup();});
+window.addEventListener('pageshow',e=>{if(consumeReturn())return;if(isMarked())hideSignup();else if(e.persisted)showSignup();});
 
 let widgetLoader;
 function loadWidget(){if(window.turnstile?.render)return Promise.resolve(window.turnstile);if(widgetLoader)return widgetLoader;

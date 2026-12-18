@@ -13,6 +13,3 @@ body:has(#context-updates:not([hidden])) .asf>.updates-box{display:none}body:has
 @container (min-width:410px){.updates-choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 html[data-appshuk-updates-signed] .updates-box,html[data-appshuk-updates-signed] .updates-footer-shortcut{display:none!important}.updates-done{max-width:1060px;margin:12px auto;padding:10px 14px;color:#16504a;background:#edf7f3;border:1px solid #b7d6cc;border-radius:9px;font:650 15px/1.4 system-ui,sans-serif}.updates-done:focus-visible{outline:2px solid #176c63;outline-offset:2px}.asf>.updates-done{width:min(calc(100% - 28px),1008px);box-sizing:border-box}.main>.updates-done,.browse .updates-done{width:min(calc(100% - 40px),1060px);box-sizing:border-box}
-
-/* Signup stays out of view until the verified service cutover. */
-[data-updates],.updates-footer-shortcut{display:none!important}
