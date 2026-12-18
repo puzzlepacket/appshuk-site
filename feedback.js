@@ -5,13 +5,14 @@
  let pending,nonce,previous;
  if(!key||!endpoint)return;
  function load(){if(window.turnstile?.render)return Promise.resolve(window.turnstile);if(pending)return pending;
-   pending=new Promise((resolve,reject)=>{const n=document.createElement('script'), timer=setTimeout(()=>{n.remove();reject(Error('timeout'));},11500);
-     n.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';n.async=true;
-     n.onload=()=>{clearTimeout(timer);if(window.turnstile?.ready)window.turnstile.ready(()=>resolve(window.turnstile));else if(window.turnstile?.render)resolve(window.turnstile);else reject(Error('unavailable'));};
-     n.onerror=()=>{clearTimeout(timer);n.remove();reject(Error('unavailable'));};document.head.append(n);
+   pending=new Promise((resolve,reject)=>{const n=document.createElement('script');const clean=()=>{clearTimeout(timer);delete window.appshukFeedbackTurnstileReady;};
+     const timer=setTimeout(()=>{clean();n.remove();reject(Error('timeout'));},12000);
+     window.appshukFeedbackTurnstileReady=()=>{clean();resolve(window.turnstile);};
+     n.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=appshukFeedbackTurnstileReady';n.async=true;
+     n.onerror=()=>{clean();n.remove();reject(Error('unavailable'));};document.head.append(n);
    }).catch(e=>{pending=null;throw e;});return pending;
  }
- async function check(){const w=await load();return new Promise((resolve,reject)=>{let id,done=false;const timeout=setTimeout(()=>finish(),68000);
+ async function check(){const w=await load();if(!w?.render)throw Error('unavailable');return new Promise((resolve,reject)=>{let id,done=false;const timeout=setTimeout(()=>finish(),68000);
    function finish(token){if(done)return;done=true;clearTimeout(timeout);if(id!==undefined)try{w.remove(id)}catch{};if(token)resolve(token);else reject(Error('spam check'));}
    try{id=w.render(place,{sitekey:key,action:'appshuk_feedback',execution:'execute',appearance:'interaction-only','response-field':false,callback:finish,'expired-callback':()=>finish(),'error-callback':()=>finish()});w.execute(id);}catch{finish();}
  });}
