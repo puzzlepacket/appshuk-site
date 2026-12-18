@@ -6,7 +6,7 @@ const show=(id,v)=>{by(id).hidden=!v};const txt=(id,t)=>{by(id).textContent=t};c
 const sectionButtons=[...document.querySelectorAll('[data-period]')];
 function setActive(id){for(const b of sectionButtons){const on=b.dataset.period===id;b.setAttribute('aria-pressed',on);b.classList.toggle('active',on);}}
 function dailyOpen(on){show('daily',on);by('daily-toggle').setAttribute('aria-expanded',on);txt('daily-toggle',on?'Hide daily view':'View by day');}
-function signedOut(note='',focus=true){clearFeedback();session='';data=null;category='';app='';selection={days:'7'};limitDays=30;gen++;setActive('7');dailyOpen(false);show('dashboard',false);show('logout',false);show('gate',true);show('back-home',true);show('listing-focus',false);show('active-scope',false);for(const k of ['listing-rows','categories','sources','daily-rows'])by(k).replaceChildren();for(const k of [...countKeys,'range','focus-title','focus-dates','focus-views','focus-clicks','app-category-views','date-status','scope-title','scope-caption','listing-count'])txt(k,'');for(const k of ['listing-search','password'])by(k).value='';txt('login-status',note);if(focus)by('password').focus();}
+function signedOut(note='',focus=true){clearListingSources();clearFeedback();session='';data=null;category='';app='';selection={days:'7'};limitDays=30;gen++;setActive('7');dailyOpen(false);show('dashboard',false);show('logout',false);show('gate',true);show('back-home',true);show('listing-focus',false);show('active-scope',false);for(const k of ['listing-rows','categories','sources','daily-rows'])by(k).replaceChildren();for(const k of [...countKeys,'range','focus-title','focus-dates','focus-views','focus-clicks','app-category-views','date-status','scope-title','scope-caption','listing-count'])txt(k,'');for(const k of ['listing-search','password'])by(k).value='';txt('login-status',note);if(focus)by('password').focus();}
 function cell(row,text){const d=document.createElement('td');d.textContent=text;row.appendChild(d);return d;}
 function linkButton(name,label,run){const a=document.createElement('button');a.type='button';a.className='row-link';a.textContent=name;a.setAttribute('aria-label',label);a.addEventListener('click',run);return a;}
 function chosen(){const c=data?.categories?.find(x=>x.id===category),a=data?.rows?.find(x=>x.slug===app);const list=a?[a]:c?data.rows.filter(x=>x.categories.includes(c.id)):data?.rows||[];
@@ -22,11 +22,29 @@ function sums(a,key){const out=new Map();for(const x of a)for(const [day,v] of (
 function renderDaily(scope){const t=by('daily-rows');t.replaceChildren();if(by('daily').hidden||!data)return;const {c,a,list,cats}=scope;const first=Date.parse(data.first+'T00:00:00Z'),last=Date.parse(data.last+'T00:00:00Z');const all=Math.round((last-first)/86400000)+1;
  txt('daily-scope',`${a?.name||c?.name||'All AppShuk'} · ${data.first} to ${data.last} ET. Site visits are always site-wide.`);const site=new Map(data.daily_site),ca=sums(cats,'daily'),ap=sums(list,'daily_views'),cl=sums(list,'daily_clicks');
  for(let i=0;i<Math.min(all,limitDays);i++){const day=new Date(last-i*86400000).toISOString().slice(0,10);const r=document.createElement('tr');cell(r,day);cell(r,fmt(data.stats.visits==null?null:site.get(day)||0));for(const m of [ca,ap,cl])cell(r,fmt(data.pathsComplete?m.get(day)||0:null));t.append(r);}show('more-days',limitDays<all);}
-function renderScope(){if(!data)return;const scope=chosen();renderCounts(scope);renderApps(scope);renderDaily(scope);}
+let sourceKey='', sourceController=null;
+function clearListingSources(){if(sourceController)sourceController.abort();sourceController=null;sourceKey='';by('listing-sources-rows').replaceChildren();show('listing-sources-table',false);txt('listing-sources-state','');}
+async function listingSources(a){
+ if(!a||!data||!session){clearListingSources();return;}
+ const {first,last}=data, key=`${first}:${last}:${a.slug}`;if(key===sourceKey)return;
+ clearListingSources();sourceKey=key;
+ if(a.views===0){txt('listing-sources-state','No source data for this listing in this date range.');return;}
+ const controller=new AbortController();sourceController=controller;txt('listing-sources-state','Loading sources…');
+ try{
+  const p=new URLSearchParams({slug:a.slug,from:first,to:last,model:'2'});
+  const r=await fetch(`${api}/v1/listing-sources?${p}`,{headers:{Authorization:`Bearer ${session}`},credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal});
+  if(sourceController!==controller)return;if(r.status===401){signedOut('Your dashboard session expired. Sign in again.');return;}if(!r.ok)throw Error();
+  const d=await r.json();if(sourceController!==controller)return;
+  if(d.slug!==a.slug||d.first!==first||d.last!==last||!Array.isArray(d.sources))throw Error();
+  const t=by('listing-sources-rows');for(const x of d.sources){if(!Array.isArray(x)||typeof x[0]!=='string'||!Number.isSafeInteger(x[1])||x[1]<=0)continue;const tr=document.createElement('tr');cell(tr,x[0]);cell(tr,fmt(x[1]));t.append(tr);}
+  show('listing-sources-table',!!t.childElementCount);txt('listing-sources-state',t.childElementCount?'':'No source data for this listing in this date range.');
+ }catch{if(sourceController===controller)txt('listing-sources-state','Traffic sources for this listing are temporarily unavailable.');}
+}
+function renderScope(){if(!data)return;const scope=chosen();renderCounts(scope);renderApps(scope);renderDaily(scope);listingSources(scope.a);}
 function render(d){data=d;txt('range',`${d.first} to ${d.last} (Eastern time)`);by('date-from').value=d.first;by('date-to').value=d.last;
  const s=by('sources');s.replaceChildren();for(const [name,c] of d.sources){const tr=document.createElement('tr');cell(tr,name);cell(tr,fmt(c));s.append(tr);}if(d.sourcesUnavailable){const tr=document.createElement('tr');const td=cell(tr,'Traffic sources are temporarily unavailable.');td.colSpan=2;s.append(tr);}renderCategories();renderScope();
  const n=by('stats-status');n.classList.remove('waiting');n.hidden=!d.partial;n.textContent=d.partial?'Some stats are unavailable right now. A dash means unavailable, not zero.':'';}
-async function load(){const current=++gen;data=null;for(const id of ['listing-rows','categories','sources','daily-rows'])by(id).replaceChildren();show('listing-focus',false);txt('range','');txt('listing-count','');for(const k of countKeys)txt(k,'…');show('stats-status',true);by('stats-status').classList.add('waiting');txt('stats-status','Loading analytics…');
+async function load(){clearListingSources();const current=++gen;data=null;for(const id of ['listing-rows','categories','sources','daily-rows'])by(id).replaceChildren();show('listing-focus',false);txt('range','');txt('listing-count','');for(const k of countKeys)txt(k,'…');show('stats-status',true);by('stats-status').classList.add('waiting');txt('stats-status','Loading analytics…');
  try{const r=await fetch(`${api}/v1/analytics?${new URLSearchParams({...selection,model:'2'})}`,{headers:{Authorization:`Bearer ${session}`},credentials:'omit',cache:'no-store',redirect:'error'});if(current!==gen)return;if(r.status===401){signedOut('Your dashboard session expired. Sign in again.');return;}if(r.status===400){txt('date-status','Choose a date range up to two years, ending today or earlier.');throw Error('date');}if(!r.ok)throw Error();const d=await r.json();if(current===gen)render(d);}
  catch(e){if(current!==gen)return;for(const k of countKeys)txt(k,'—');by('stats-status').classList.remove('waiting');txt('stats-status',e.message==='date'?'Adjust the dates to load stats.':'Could not load stats. Choose a date range to try again.');}}
 form.addEventListener('submit',async e=>{e.preventDefault();if(sign.disabled)return;sign.disabled=true;txt('login-status','Signing in…');
