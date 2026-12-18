@@ -1,0 +1,31 @@
+(()=>{'use strict';
+ const box=document.getElementById('feedback');if(!box)return;
+ const form=box.querySelector('form'),input=form.elements.message,note=box.querySelector('.feedback-result'),status=box.querySelector('.feedback-status'),button=form.querySelector('button'),place=form.querySelector('.feedback-challenge');
+ const script=document.currentScript,key=script?.dataset.sitekey,endpoint=script?.dataset.endpoint;
+ let pending,nonce,previous;
+ if(!key||!endpoint)return;
+ function load(){if(window.turnstile?.render)return Promise.resolve(window.turnstile);if(pending)return pending;
+   pending=new Promise((resolve,reject)=>{const n=document.createElement('script'), timer=setTimeout(()=>{n.remove();reject(Error('timeout'));},11500);
+     n.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';n.async=true;
+     n.onload=()=>{clearTimeout(timer);if(window.turnstile?.ready)window.turnstile.ready(()=>resolve(window.turnstile));else if(window.turnstile?.render)resolve(window.turnstile);else reject(Error('unavailable'));};
+     n.onerror=()=>{clearTimeout(timer);n.remove();reject(Error('unavailable'));};document.head.append(n);
+   }).catch(e=>{pending=null;throw e;});return pending;
+ }
+ async function check(){const w=await load();return new Promise((resolve,reject)=>{let id,done=false;const timeout=setTimeout(()=>finish(),68000);
+   function finish(token){if(done)return;done=true;clearTimeout(timeout);if(id!==undefined)try{w.remove(id)}catch{};if(token)resolve(token);else reject(Error('spam check'));}
+   try{id=w.render(place,{sitekey:key,action:'appshuk_feedback',execution:'execute',appearance:'interaction-only','response-field':false,callback:finish,'expired-callback':()=>finish(),'error-callback':()=>finish()});w.execute(id);}catch{finish();}
+ });}
+ function fail(txt){status.textContent=txt;}
+ form.addEventListener('submit',async event=>{
+   event.preventDefault();if(button.disabled)return;
+   const message=input.value.trim();if(!message||message.length>1500){fail('Enter your idea or feedback (up to 1,500 characters).');input.focus();return;}
+   if(message!==previous){nonce=crypto.randomUUID();previous=message;}
+   button.disabled=true;input.readOnly=true;fail('Sending…');
+   try { const token=await check();const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:nonce,message,token}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(11000)});
+      if(r.status===202){form.reset();form.hidden=true;note.hidden=false;note.focus();return;}
+      fail(r.status===429?'Too many tries. Wait a minute and try again.':'Couldn’t send your feedback. Your message is still here. Try again.');
+   }catch{fail('Couldn’t finish the spam check or send your feedback. Your message is still here. Try again.');}
+   finally{input.readOnly=false;button.disabled=false;}
+ });
+ button.disabled=false;
+})();
