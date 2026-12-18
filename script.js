@@ -23,9 +23,10 @@
   var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u05be\u05c0\u05c3\u05c6]/g, ' ').replace(/[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c4-\u05c5\u05c7]/g, '').replace(/[ךםןףץ]/g, function (c) { return 'כמנפצ'['ךםןףץ'.indexOf(c)]; }).toLowerCase().replace(/['’"`״׳]/g, '').replace(/o/g, 'a'); };
   var money = function (p) { return p > 0 ? '$' + Number(p).toFixed(2).replace(/\.00$/, '') : 'Free'; };
   var IDX = null, loading = null;
+  var build = document.querySelector('meta[name="appshuk-build"]');
   function load() {
     if (IDX) return Promise.resolve(IDX);
-    var get = function (f) { return fetch(ROOT + f).then(function (r) { return r.json(); }); };
+    var get = function (f) { return fetch(ROOT + f + (build ? '?v=' + encodeURIComponent(build.content) : '')).then(function (r) { return r.json(); }); };
     if (!loading) loading = Promise.all([get('search-index.json')]).then(function (x) {
       return window.AppShukIndexHook ? window.AppShukIndexHook(x) : x;   // backend build only: listings from the database
     }).then(function (x) {
@@ -39,6 +40,34 @@
     });
     return loading;
   }
+  // Snapshot text must not be maintained separately from the published listing index.
+  var catalogCounters = document.querySelectorAll('[data-catalog-count]');
+  if (catalogCounters.length) load().then(function (j) {
+    var slugs = new Set(), subs = Object.create(null), doors = Object.create(null);
+    function record(map, key, listing) {
+      if (!map[key]) map[key] = new Set();
+      map[key].add(listing);
+    }
+    j.all.forEach(function (a) {
+      slugs.add(a.s);
+      a.c.forEach(function (key) {
+        var sub = j.subBy[key];
+        if (!sub) return;
+        record(subs, key, a.s);
+        record(doors, sub.d, a.s);
+      });
+    });
+    catalogCounters.forEach(function (el) {
+      var key = el.getAttribute('data-catalog-count').split(':'), n = slugs.size;
+      if (key[0] === 'door') n = doors[key[1]] ? doors[key[1]].size : 0;
+      if (key[0] === 'sub') n = subs[key[1]] ? subs[key[1]].size : 0;
+      if (key[0] === 'sub') { el.textContent = n; el.hidden = false; }
+      else if (key[0] === 'total') el.textContent = n === 1 ? 'Explore 1 app or website' : 'Explore ' + n + ' apps and websites';
+      else if (key[0] === 'hint') el.textContent = 'Search ' + n + (n === 1 ? ' app' : ' apps');
+      else el.textContent = n + (n === 1 ? ' app' : ' apps') + (!n && el.hasAttribute('data-empty-coming-soon') ? ' · Coming soon' : '');
+    });
+  }).catch(function () { /* Keep the neutral fallback if the index is unavailable. */ });
+
   function href(a) { if (a.dyn) return ROOT + 'app/?s=' + encodeURIComponent(a.s); return ROOT + 'apps/' + a.s + '/'; }
   function thumb(a) {
     if (a.img) return '<img src="' + (/^https?:/.test(a.img) ? '' : ROOT) + esc(a.img) + '" alt="" width="56" height="56" loading="lazy">';

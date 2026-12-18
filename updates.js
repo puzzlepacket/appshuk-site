@@ -1,0 +1,41 @@
+(()=>{'use strict';
+const source=document.currentScript, key=source?.dataset.updatesSitekey, endpoint='https://appshuk-updates-production.puzzlepacket.workers.dev/v1/signup';
+if(!key)return;
+const signedKey='appshuk-updates-signup-complete';let signed=false;
+function isMarked(){for(const name of ['localStorage','sessionStorage'])try{if(window[name].getItem(signedKey)==='1')return true;}catch{}return false;}
+function hideSignup(){signed=true;document.documentElement.dataset.appshukUpdatesSigned='1';}
+function rememberSignup(box){
+ for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(signedKey,'1');break;}catch{}
+ const note=document.createElement('p');note.className='updates-done';note.tabIndex=-1;note.textContent='Thanks for signing up for AppShuk updates!';box.after(note);hideSignup();note.focus({preventScroll:true});
+}
+if(isMarked())hideSignup();
+window.addEventListener('storage',e=>{if(e.key===signedKey&&e.newValue==='1')hideSignup();});
+window.addEventListener('pageshow',()=>{if(!signed&&isMarked())hideSignup();});
+
+let widgetLoader;
+function loadWidget(){if(window.turnstile?.render)return Promise.resolve(window.turnstile);if(widgetLoader)return widgetLoader;
+ widgetLoader=new Promise((resolve,reject)=>{const n=document.createElement('script');let timer=setTimeout(()=>{n.remove();delete window.appshukUpdatesTurnstileReady;reject(Error('timeout'));},12000);
+ window.appshukUpdatesTurnstileReady=()=>{clearTimeout(timer);delete window.appshukUpdatesTurnstileReady;resolve(window.turnstile);};
+ n.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=appshukUpdatesTurnstileReady';n.async=true;n.onerror=()=>{clearTimeout(timer);delete window.appshukUpdatesTurnstileReady;n.remove();reject(Error('widget'));};document.head.append(n);}).catch(e=>{widgetLoader=null;throw e;});return widgetLoader;
+}
+async function pass(place){const w=await loadWidget();if(!w?.render)throw Error('widget');return new Promise((resolve,reject)=>{let id,done=false;const t=setTimeout(()=>finish(),68000);const finish=token=>{if(done)return;done=true;clearTimeout(t);if(id!==undefined)try{w.remove(id)}catch{};if(token)resolve(token);else reject(Error('challenge'));};try{id=w.render(place,{sitekey:key,action:'appshuk_updates',execution:'execute',appearance:'interaction-only','response-field':false,callback:finish,'error-callback':()=>finish(),'expired-callback':()=>finish()});w.execute(id);}catch{finish();}});}
+for(const box of document.querySelectorAll('[data-updates]')){
+ const form=box.querySelector('form'), button=form.querySelector('button[type=submit]'), email=form.querySelector('input[type=email]'), status=form.querySelector('[role=status]');
+ const all=form.querySelector('[data-select-all]'), summary=form.querySelector('[data-choice-summary]'), details=form.querySelector('details'), options=[...form.querySelectorAll('[name=section]')];
+ const chosen=()=>options.filter(x=>x.checked);
+ const sync=()=>{const v=chosen();all.checked=v.length===options.length;all.indeterminate=v.length>0&&!all.checked;summary.textContent=all.checked?'All categories':v.length===1?v[0].nextElementSibling.textContent:v.length?`${v.length} selected`:'Choose at least one';};
+ all.addEventListener('change',()=>{for(const opt of options)opt.checked=all.checked;sync();});for(const opt of options)opt.addEventListener('change',sync);sync();
+ form.addEventListener('submit',async event=>{event.preventDefault();if(button.disabled||signed)return;const picks=chosen();if(!picks.length){details.open=true;status.textContent='Choose at least one category or Select all.';options[0].focus();return;}button.disabled=true;status.textContent='Checking your request…';
+ try{const challenge=await pass(box.querySelector('.updates-challenge'));const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,sections:picks.map(x=>x.value),challenge}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
+ if(res.status===202){email.value='';rememberSignup(box);}
+ else if(res.status===429)status.textContent='Too many tries. Wait a minute and try again.';
+ else status.textContent='Couldn’t save your request. Check your address and try again.';
+ }catch{status.textContent='Couldn’t finish the spam check or save your request. Try again.';}finally{button.disabled=false;}});
+ button.disabled=false;
+ if(box.dataset.updates==='search'){
+  const host=document.querySelector('.browse[data-scope=search] .none-msg');const input=document.querySelector('.search.big .js-search');
+  const link=()=>{const show=!!input?.value.trim()&&host&&!host.hidden;box.hidden=!show;};
+  if(host){new MutationObserver(link).observe(host,{attributes:true,attributeFilter:['hidden'],childList:true});input?.addEventListener('input',link);link();}
+ }
+}
+})();
