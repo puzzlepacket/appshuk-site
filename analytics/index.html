@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://appshuk-analytics.puzzlepacket.workers.dev; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>AppShuk Analytics</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="analytics.css">
-<script src="analytics.js" defer></script>
+<link rel="stylesheet" href="analytics.css?v=2026.12.17-inbox">
+<script src="analytics.js?v=2026.12.17-inbox" defer></script>
 </head>
 <body>
 <header class="site-header"><div class="header-inner"><b>App<span>Shuk</span></b><a class="back" id="back-home" href="/">Back to AppShuk</a><button id="logout" type="button" hidden>Sign out</button></div></header>
@@ -26,7 +26,7 @@
 <noscript>Turn on JavaScript to sign in. The page won't submit a password without it.</noscript>
 </section>
 <section id="dashboard" hidden aria-labelledby="dashboard-title">
-<div class="dashboard-head"><p class="eyebrow">Private dashboard</p><h1 id="dashboard-title" tabindex="-1">AppShuk Analytics</h1></div>
+<div class="dashboard-head"><p class="eyebrow">Private dashboard</p><h1 id="dashboard-title" tabindex="-1">AppShuk Analytics</h1><a class="pill feedback-jump" id="feedback-jump" href="#feedback-inbox">Feedback inbox</a></div>
 <section class="card range-card" aria-labelledby="range-heading"><div class="section-heading"><h2 id="range-heading">Date range</h2><p id="range" class="muted" aria-live="polite"></p></div>
 <nav class="periods" aria-label="Date range"><button type="button" class="pill" data-period="1" aria-pressed="false">Today</button><button type="button" class="pill active" data-period="7" aria-pressed="true">7 days</button><button type="button" class="pill" data-period="30" aria-pressed="false">30 days</button><button type="button" class="pill" data-period="3m" aria-pressed="false">3 months</button><button type="button" class="pill" data-period="6m" aria-pressed="false">6 months</button><button type="button" class="pill" data-period="1y" aria-pressed="false">1 year</button><button type="button" class="pill" data-period="2y" aria-pressed="false">2 years</button></nav>
 <details id="custom-dates"><summary>Custom dates</summary><form id="dates" class="dates" action="/analytics/" method="get"><div><label for="date-from">From</label><input id="date-from" name="from" type="date" required></div><div><label for="date-to">To</label><input id="date-to" name="to" type="date" required></div><button class="pill" type="submit">Apply dates</button></form>
@@ -42,5 +42,10 @@
 <div id="listing-focus" class="listing-focus" hidden><button type="button" class="pill" id="clear-focus">Close app stats</button><h3 id="focus-title" tabindex="-1"></h3><p id="focus-dates" class="muted"></p><p><strong id="focus-views"></strong> <span id="focus-view-label">listing views</span> · <strong id="focus-clicks"></strong> <span id="focus-click-label">clicks to maker</span></p><p id="app-category-views" class="muted"></p><a id="open-listing">Open AppShuk listing</a></div>
 <table><thead><tr><th scope="col">App listing</th><th scope="col">Views</th><th scope="col">Clicks</th></tr></thead><tbody id="listing-rows"></tbody></table></section></div>
 <details class="card"><summary>Traffic sources</summary><table><thead><tr><th scope="col">Source</th><th scope="col">Count</th></tr></thead><tbody id="sources"></tbody></table></details>
+<section class="card feedback-inbox" id="feedback-inbox" aria-labelledby="feedback-title">
+ <div class="section-heading"><div><h2 id="feedback-title" tabindex="-1">Feedback inbox</h2><p class="muted">Anonymous visitor feedback, newest first.</p></div><button class="pill" type="button" id="feedback-refresh">Refresh</button></div>
+ <p class="feedback-state muted" id="feedback-state" role="status"></p><ul class="feedback-list" id="feedback-list" aria-label="Feedback messages"></ul>
+ <button class="pill" type="button" id="feedback-more" hidden>Show older feedback</button>
+</section>
 <footer>Earlier counts can include preview traffic; use dates after launch when sharing figures. Site visits are site-wide. Category totals count category pages; app and click counts reflect current category membership, not where a click started. <a href="https://theappshuk.goatcounter.com/" rel="noreferrer">GoatCounter</a> supplies aggregate data without visitor names or email addresses.</footer>
 </section></main></body></html>
