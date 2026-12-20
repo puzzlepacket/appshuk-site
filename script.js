@@ -12,11 +12,7 @@
   var body = document.body, ROOT = body.getAttribute('data-root') || '';
   var qs = new URLSearchParams(location.search);
   var overview = document.querySelector('[data-category-overview]');
-  if (overview) {
-    var sections = document.querySelectorAll('.catlist .catcard').length;
-    var categories = document.querySelectorAll('.catlist .catcard li a').length;
-    overview.textContent = sections + ' sections, ' + categories + ' categories. New apps are added as makers submit them.';
-  }
+
 
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
@@ -44,7 +40,8 @@
   }
   // Snapshot text must not be maintained separately from the published listing index.
   var catalogCounters = document.querySelectorAll('[data-catalog-count]');
-  if (catalogCounters.length) load().then(function (j) {
+  var doorVisibility = document.querySelectorAll("[data-door-visibility], [data-door-empty-link]");
+  if (catalogCounters.length || doorVisibility.length) load().then(function (j) {
     var slugs = new Set(), subs = Object.create(null), doors = Object.create(null);
     function record(map, key, listing) {
       if (!map[key]) map[key] = new Set();
@@ -59,6 +56,16 @@
         record(doors, sub.d, a.s);
       });
     });
+    doorVisibility.forEach(function (el) {
+      var key = el.dataset.doorVisibility || el.dataset.doorEmptyLink;
+      var populated = !!doors[key] && doors[key].size > 0;
+      el.hidden = el.hasAttribute('data-door-visibility') ? !populated : populated;
+    });
+    if (overview) {
+      var sections = document.querySelectorAll('.catlist .catcard:not([hidden])').length;
+      var categories = document.querySelectorAll('.catlist .catcard:not([hidden]) li a').length;
+      overview.textContent = sections + ' sections, ' + categories + ' categories. New apps are added as makers submit them.';
+    }
     catalogCounters.forEach(function (el) {
       var key = el.getAttribute('data-catalog-count').split(':'), n = slugs.size;
       if (key[0] === 'door') n = doors[key[1]] ? doors[key[1]].size : 0;
@@ -305,6 +312,24 @@
     var scope = el.getAttribute('data-scope');
     var ul = el.querySelector('.rows');
     if (el.classList.contains('plain')) return;
+    var categoryAfter = /^(door|sub):/.test(scope) && document.querySelector('[data-category-updates-after]');
+    var categorySlot = categoryAfter ? document.createElement('li') : null;
+    if (categorySlot) {
+      categorySlot.className = 'category-updates-slot';
+      categorySlot.setAttribute('role', 'presentation');
+    }
+    function renderRows(cards) {
+      if (!categorySlot) { ul.innerHTML = cards.map(row).join(''); return; }
+      // Keep the same connected form during every filter/sort change, including zero results.
+      if (!categorySlot.parentNode) {
+        categorySlot.append.apply(categorySlot, Array.from(categoryAfter.childNodes));
+        ul.append(categorySlot);
+      }
+      if (!cards.length && none.nextElementSibling !== ul) ul.before(none);
+      Array.from(ul.children).forEach(function (child) { if (child !== categorySlot) child.remove(); });
+      categorySlot.insertAdjacentHTML('beforebegin', cards.slice(0, 3).map(row).join(''));
+      categorySlot.insertAdjacentHTML('afterend', cards.slice(3).map(row).join(''));
+    }
     var st = F.parse(location.search);
     var shown = 20, view = getView();
     var nEl = el.querySelector('[data-n]'), more = el.querySelector('.more-wrap'), none = el.querySelector('.none-msg');
@@ -398,7 +423,7 @@
       if (bestOption) { bestOption.hidden = !q; bestOption.disabled = !q; }
       sortSel.value = effectiveSort; sortSel.classList.toggle('on', effectiveSort !== defaultSort);
       if (effectiveSort !== 'best') list = F.sort(list, effectiveSort);
-      ul.innerHTML = (scope === 'search' ? list : list.slice(0, shown)).map(row).join('');
+      renderRows(scope === 'search' ? list : list.slice(0, shown));
       var nTxt = list.length + ' app' + (list.length === 1 ? '' : 's');
       nEl.textContent = (nf ? 'Showing ' : '') + nTxt + (q ? ' for “' + q + '”' : '');
       panel.querySelector('[data-fp-n]').textContent = nTxt;

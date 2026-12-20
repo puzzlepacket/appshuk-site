@@ -1,0 +1,13 @@
+[data-door-visibility][hidden],[data-door-empty-link][hidden]{display:none!important}
+.collection-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 18px}
+.collection-shortcuts a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 3px;border:1px solid #d0e7e0;border-radius:10px;text-align:center;text-decoration:none;background:#edf7f4;color:#155952;font:750 14px/1.15 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-wrap:anywhere}
+.collection-shortcuts a:hover,.collection-shortcuts a:focus-visible{background:#dcefe9;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:368px){.collection-shortcuts{gap:4px}.collection-shortcuts a{font-size:13px}}
+.category-count-help{margin:0 0 12px;color:#43516a;font-size:13px;line-height:1.4}.category-count-help.inside{margin:6px 0 0}
+.category-count-help summary{width:fit-content;min-height:28px;line-height:28px;cursor:pointer;color:#125e58;text-decoration:underline;text-underline-offset:2px;font-weight:650}
+.category-count-help p{margin:0 0 3px}.empty-aisle-entry{margin-top:17px;font-size:14px}.empty-aisle-entry a{color:#125e58;text-decoration:underline;text-underline-offset:2px}
+.category-updates-after{width:min(100% - 40px,1060px);margin:0 auto}.category-updates-after:empty{display:none}
+.rows>.category-updates-slot{grid-column:1/-1;min-width:0;list-style:none}.category-updates-slot>.updates-box{width:auto;margin:7px 0}.category-updates-slot>.updates-done{width:auto;margin:7px 0}
+html[data-appshuk-updates-signed] .category-updates-slot:not(:has(.updates-done)){display:none}
+
+.bmain>.none-msg:not([hidden])+.rows>.category-updates-slot{margin-top:8px}
