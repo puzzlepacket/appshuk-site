@@ -106,7 +106,7 @@
     ['siddur', 'sidur', 'סידור', 'סדור', 'סידורים', 'prayer book', 'prayerbook', 'tefillah', 'tefila', 'tefilla', 'prayers', 'davening'],
     ['daven', 'davening', 'pray', 'prayer', 'tefillah'],
     ['tehillim', 'psalms', 'tehilim', 'tillim'],
-    ['chumash', 'bible', 'torah', 'pentateuch', 'tanach', 'tanakh', 'navi'],
+    ['chumash', 'bible', 'torah', 'תורה', 'pentateuch', 'tanach', 'tanakh', 'navi'],
     ['gemara', 'talmud', 'gemarah', 'daf yomi', 'daf'],
     ['mishnah', 'mishna', 'mishnayos', 'mishnayot'],
     ['parsha', 'parshah', 'parashah', 'parasha', 'torah portion', 'weekly portion', 'sedra'],
