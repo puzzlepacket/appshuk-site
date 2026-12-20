@@ -21,6 +21,8 @@
 
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var fold = function (s) { return String(s || '').normalize('NFD').replace(/[\u05be\u05c0\u05c3\u05c6]/g, ' ').replace(/[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1-\u05c2\u05c4-\u05c5\u05c7]/g, '').replace(/[ךםןףץ]/g, function (c) { return 'כמנפצ'['ךםןףץ'.indexOf(c)]; }).toLowerCase().replace(/['’"`״׳]/g, '').replace(/o/g, 'a'); };
+  // Keep exact maker identity separate from the more permissive topic/transliteration search.
+  var makerKey = function (s) { return String(s || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase(); };
   var money = function (p) { return p > 0 ? '$' + Number(p).toFixed(2).replace(/\.00$/, '') : 'Free'; };
   var IDX = null, loading = null;
   var build = document.querySelector('meta[name="appshuk-build"]');
@@ -35,7 +37,7 @@
       j.doors.forEach(function (d) { j.doorBy[d.s] = d; });
       j.subs.forEach(function (s) { j.subBy[s.s] = s; });
       j.all = j.apps;
-      j.all.forEach(function (a) { a.h = fold(a.h); a.ht = fold(a.ht); });
+      j.all.forEach(function (a) { a.h = fold(a.h); a.ht = fold(a.ht); a.hm = fold(a.a); });
       IDX = j; return j;
     });
     return loading;
@@ -69,6 +71,24 @@
   }).catch(function () { /* Keep the neutral fallback if the index is unavailable. */ });
 
   function href(a) { if (a.dyn) return ROOT + 'app/?s=' + encodeURIComponent(a.s); return ROOT + 'apps/' + a.s + '/'; }
+  // Related work uses only the published directory, across all categories.
+  var listingPath = location.pathname.match(/^\/apps\/([a-z0-9-]+)(?:\/index\.html|\/)?$/);
+  var detailGrid = document.querySelector('.detail-main .detail-grid');
+  if (listingPath && detailGrid) load().then(function (j) {
+    var item = j.all.find(function (a) { return a.s === listingPath[1]; });
+    if (!item || !makerKey(item.a)) return;
+    var others = j.all.filter(function (a) { return a.s !== item.s && makerKey(a.a) === makerKey(item.a); });
+    others.sort(function (a, b) { return a.t.localeCompare(b.t); });
+    if (!others.length) return;
+    var section = document.createElement('section');
+    section.className = 'detail-related';
+    section.setAttribute('aria-labelledby', 'h-maker-related');
+    section.innerHTML = '<h2 id="h-maker-related">More from this maker</h2><div class="market-related">' + others.map(function (a) {
+      var category = j.subBy[a.c[0]];
+      return '<a class="market-card" href="' + esc(href(a)) + '"><span class="ico">' + thumb(a) + '</span><div><h3>' + esc(a.t) + '</h3>' + (category ? '<small>' + esc(category.n) + '</small>' : '') + '</div><p>' + esc(a.d) + '</p></a>';
+    }).join('') + '</div><p><a class="app-tag-link" href="' + ROOT + 'search/?q=' + encodeURIComponent(item.a) + '">See all listings from ' + esc(item.a) + '</a></p>';
+    detailGrid.after(section);
+  }).catch(function () { /* A directory load failure does not affect the listing. */ });
   function thumb(a) {
     if (a.img) return '<img src="' + (/^https?:/.test(a.img) ? '' : ROOT) + esc(a.img) + '" alt="" width="56" height="56" loading="lazy">';
     return '<span class="ico-letters" aria-hidden="true">' + esc(a.t.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join('')) + '</span>';
@@ -170,6 +190,9 @@
   }
   // Search: every word must match somewhere (or one of its synonyms); exact title matches rank first
   function search(q, list) {
+    var key = makerKey(q);
+    var makerMatches = key ? list.filter(function (a) { return makerKey(a.a) === key; }) : [];
+    if (makerMatches.length) return makerMatches.sort(function (a, b) { return a.t.localeCompare(b.t); });
     var terms = queryTerms(q);
     if (!terms.length) return [];
     return list.map(function (a) {
@@ -178,14 +201,14 @@
         var t = terms[i], best = 0;
         for (var j = 0; j < t.alts.length; j++) {
           var w = t.alts[j], sc = 0;
-          if (a.h.indexOf(w) < 0) continue;
+          if (a.h.indexOf(w) < 0 && a.hm.indexOf(w) < 0) continue;
           var boundary = new RegExp('(?:^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^\\p{L}\\p{N}])', 'u');
           if (a.ht === w) sc = 80;
           else if (boundary.test(a.ht)) sc = a.ht.indexOf(w) === 0 ? 63 : 58;
           else if (a.ht.indexOf(w) >= 0) sc = 26;
           var tagExact = a.tags.some(function (tg) { return fold(tg) === w; });
           var tagPhrase = a.tags.some(function (tg) { return boundary.test(fold(tg)); });
-          sc = Math.max(sc, tagExact ? 36 : tagPhrase ? 31 : 0, boundary.test(fold(a.d)) ? 12 : boundary.test(a.h) ? 7 : 2);
+          sc = Math.max(sc, boundary.test(a.hm) ? 54 : a.hm.indexOf(w) >= 0 ? 21 : 0, tagExact ? 36 : tagPhrase ? 31 : 0, boundary.test(fold(a.d)) ? 12 : boundary.test(a.h) ? 7 : 2);
           // A Shabbat times feature is more relevant here than a one-off tag on a broader app.
           if (/^(shabbas|shabbat|sabbath|shabbes)$/.test(w) && /\b(?:shabbas|shabbat|sabbath|shabbes) (?:times|zmanim)\b/.test(a.h)) sc = Math.max(sc, 48);
           if (j > 0) sc = Math.max(1, sc - 2); // spelling variants take only a small tie-break penalty
@@ -221,6 +244,7 @@
     return viable.length === 1 ? viable[0].w : '';
   }
   function sectionHits(q) {
+    if (IDX.all.some(function (a) { return makerKey(a.a) === makerKey(q); })) return [];
     var w = fold(q).trim(); if (w.length < 2) return [];
     var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
     var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
