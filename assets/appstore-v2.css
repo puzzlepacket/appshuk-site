@@ -632,6 +632,13 @@ input[type="search"]::-webkit-search-decoration {
 
 /* Roomier type when a card is wide (tablet, large phone) */
 .today-card { container-type: inline-size; }
+@container (max-width: 325px) {
+  .today-title { font-size: 17px; }
+  .today-kicker { font-size: 10px; }
+  .collection-apps { gap: 6px; padding: 0 12px 10px; }
+  .collection-app { flex-direction: column; justify-content: center; gap: 4px; font-size: 12px; text-align: center; }
+  .collection-app .v2-squircle { width: 42px; height: 42px; }
+}
 @container (min-width: 520px) {
   .today-card-top { padding: 24px 20px 18px 24px; }
   .today-title { font-size: 28px; }
@@ -1857,9 +1864,11 @@ input[type="search"]::-webkit-search-decoration {
   }
   .shelf-swipe-3 > * { scroll-snap-align: start; }
 }
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .today-grid > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 1024px) {
   .v2-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-body-grid { grid-template-columns: 1fr; }
   .main-in { grid-template-columns: 1fr; }
