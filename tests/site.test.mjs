@@ -248,3 +248,13 @@ test('every icon link carries the fingerprint of the current file, so old logos 
   }
   for (const [, src] of read('index.html').matchAll(/class="v2-brand-mark" src="([^"]+)"/g)) check(src, 'brand mark');
 });
+
+test('every shared link shows the current preview image', () => {
+  const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'img/og-appshuk.jpg'))).digest('hex').slice(0, 10);
+  const cat = JSON.parse(read('data/catalog.json'));
+  for (const f of ['index.html', 'submit/index.html', 'collections/index.html', ...cat.apps.map(a => `apps/${a.slug}/index.html`)]) {
+    const doc = read(f);
+    assert.ok(doc.includes(`<meta property="og:image" content="https://theappshuk.com/img/og-appshuk.jpg?v=${hash}">`), `${f}: preview image missing or out of date`);
+    assert.ok(doc.includes('<meta name="twitter:card" content="summary_large_image">'), `${f}: large preview card missing`);
+  }
+});
