@@ -1,0 +1,21 @@
+/* Catalog search on public pages. The native GET works without JavaScript. */
+.as-catalog-searchbar{box-sizing:border-box;background:#f0e9f7;border-bottom:1px solid #ddd1e9;padding:12px 20px}
+.as-catalog-search{display:flex;position:relative;width:100%;max-width:660px;gap:0;margin:0 auto;color:#242144}
+.as-catalog-search>input{flex:1;min-width:0;width:0;box-sizing:border-box;height:46px;border:2px solid #573670;border-right:0;border-radius:12px 0 0 12px;background:#fff;color:#242144;font:inherit;font-size:16px;margin:0;padding:0 13px;appearance:none}
+.as-catalog-search>button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:46px;box-sizing:border-box;padding:0 15px;border:2px solid #573670;border-radius:0 12px 12px 0;background:#573670;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;margin:0}
+.as-catalog-search>button:hover{background:#432857}.as-catalog-search>button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.as-catalog-search>input:focus-visible,.as-catalog-search>button:focus-visible{outline:3px solid #008274;outline-offset:2px;z-index:2}
+.as-catalog-search .suggest{z-index:35}.as-catalog-search .suggest[hidden]{display:none}
+@media(max-width:500px){.as-catalog-searchbar{padding:10px 16px}.as-catalog-search>button{padding:0 10px}.as-catalog-search>button svg{display:none}}
+/* Browse cards use their real primary link as a stretched link. The subcategory links sit above it. */
+.catlist .catcard{position:relative;transition:box-shadow .15s ease}
+.catlist .catcard[hidden]{display:none}
+.catlist .catcard:hover{box-shadow:0 4px 0 color-mix(in srgb,var(--c) 27%,#EFE3CE)}
+.catlist .catcard h3{display:block;margin:0}
+.catlist .catcard .as-category-primary{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;justify-content:space-between}
+.catlist .catcard .as-category-primary::after{content:"";position:absolute;inset:0;border-radius:18px}
+.catlist .catcard .as-category-primary:focus-visible{outline:none}
+.catlist .catcard .as-category-primary:focus-visible::after{outline:3px solid var(--c);outline-offset:3px}
+.catlist .catcard .as-category-primary .as-category-count{flex:none;border-radius:999px;background:var(--c);color:#fff;font:700 13px/1.25 Rubik,system-ui,sans-serif;padding:5px 10px;white-space:nowrap}
+.catlist .catcard ul,.catlist .catcard .aisle-summary{pointer-events:none}.catlist .catcard ul:empty{display:none}
+.catlist .catcard ul a{position:relative;z-index:1;pointer-events:auto}
