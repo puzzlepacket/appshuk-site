@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AppShuk · Jewish apps. One shuk.</title>
 <meta name="description" content="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.">
-<meta name="appshuk-build" content="2026.12.21-v2.1">
+<meta name="appshuk-build" content="2026.12.21-v2.2">
 <link rel="canonical" href="https://theappshuk.com/">
 <meta property="og:title" content="AppShuk · Jewish apps. One shuk.">
 <meta property="og:description" content="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.">
@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icons/appshuk-192.png">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.21-v2.1">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.21-v2.2">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
 </head>
@@ -61,11 +61,6 @@
     </div>
 
     <div class="v2-sidebar-footer">
-      <div class="v2-theme-seg" role="group" aria-label="Color theme">
-        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-      </div>
       <div class="v2-footer-mini">
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
@@ -82,11 +77,6 @@
         <span>AppShuk</span>
       </a>
       <div class="v2-mobile-topbar-right">
-        <div class="v2-theme-seg" role="group" aria-label="Color theme" style="width:128px">
-          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-        </div>
         <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
@@ -108,66 +98,823 @@
       </div>
     </div>
 
-    <section aria-label="Featured stories" class="today-grid">
-      <a class="today-card today-card--siddur" href="/apps/siddur-one/">
+    <section aria-labelledby="featured-heading">
+      <div class="v2-section-head featured-section-head"><h2 id="featured-heading">Featured</h2></div>
+      <div class="today-grid">
+        <div class="feature-carousel" role="group" aria-roledescription="carousel" aria-label="Featured apps" data-carousel="featured" data-carousel-mode="auto">
+        <div id="featured-slides" class="feature-carousel-track" data-carousel-track tabindex="-1">
+          <a class="today-card today-card--feature" href="/apps/abba-toda/" data-carousel-title="Abba Toda (אבא תודה)" data-carousel-maker="abba toda">
         <div class="today-card-top">
-          <div class="today-kicker">App of the Day</div>
-          <h2 class="today-title">Siddur One</h2>
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Abba Toda (אבא תודה)</h3>
         </div>
-        <div class="today-stage">
-          <div class="today-phone-frame">
-            <img src="/img/shots/siddur-one-mob.webp" alt="Siddur One mobile screen">
-          </div>
-        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/abba-toda.png" alt="" loading="lazy" data-app-name="Abba Toda (אבא תודה)" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/abba-toda-mob.webp" alt="Abba Toda (אבא תודה) mobile view" loading="lazy" decoding="async"></div></div>
         <div class="story-caption-bar">
-          <img class="story-caption-icon v2-squircle" src="/img/apps/siddur-one.png" alt="" width="38" height="38" data-app-name="Siddur One">
+          <img class="story-caption-icon" src="/img/apps/abba-toda.png" alt="" width="38" height="38" loading="lazy" data-app-name="Abba Toda (אבא תודה)">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Abba Toda (אבא תודה)</span>
+            <span class="story-caption-sub">Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/alef-bet-practice/" data-carousel-title="Alef Bet Practice" data-carousel-maker="goldie blank">
+        <div class="today-card-top">
+          <div class="today-kicker">Hebrew Reading</div>
+          <h3 class="today-title">Alef Bet Practice</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/alef-bet-practice.png" alt="" loading="lazy" data-app-name="Alef Bet Practice" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/alef-bet-practice-mob.webp" alt="Alef Bet Practice mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/alef-bet-practice.png" alt="" width="38" height="38" loading="lazy" data-app-name="Alef Bet Practice">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Alef Bet Practice</span>
+            <span class="story-caption-sub">Hebrew letter practice, games and printable worksheets for early readers.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/aliyahu/" data-carousel-title="Aliyahu.com" data-carousel-maker="yuri kruman">
+        <div class="today-card-top">
+          <div class="today-kicker">AI Apps &amp; Assistants</div>
+          <h3 class="today-title">Aliyahu.com</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/aliyahu.png" alt="" loading="lazy" data-app-name="Aliyahu.com" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/aliyahu-shot-1.webp" alt="Browse aliyah resources and paperwork guides" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/aliyahu.png" alt="" width="38" height="38" loading="lazy" data-app-name="Aliyahu.com">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Aliyahu.com</span>
+            <span class="story-caption-sub">A planning guide for making aliyah, with checklists and calculators.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/amud/" data-carousel-title="Amud" data-carousel-maker="computer rabbis">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Amud</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/amud.png" alt="" loading="lazy" data-app-name="Amud" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/97/22/7d/97227dc0-1985-1f8b-9a7c-0baf57dbef64/Simulator_Screenshot_-_iPhone_17_Pro_-_2026-07-14_at_16.40.52.png/320x480bb.jpg" alt="Amud screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/amud.png" alt="" width="38" height="38" loading="lazy" data-app-name="Amud">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Amud</span>
+            <span class="story-caption-sub">A dynamic siddur with zmanim and Torah for everyone.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/anydo/" data-carousel-title="Any.do" data-carousel-maker="any.do">
+        <div class="today-card-top">
+          <div class="today-kicker">Productivity</div>
+          <h3 class="today-title">Any.do</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/anydo.png" alt="" loading="lazy" data-app-name="Any.do" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/20/78/c6/2078c640-1fe1-f8ea-a39e-2ab5e1f1a784/859f007b-b74e-489e-9b7a-095aefe5584c_APPSTORE_01_IPHONE_SMALL.png/392x696bb.png" alt="Any.do screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/anydo.png" alt="" width="38" height="38" loading="lazy" data-app-name="Any.do">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Any.do</span>
+            <span class="story-caption-sub">To-do list, calendar and planner in one app, with shared boards for teams.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/artscroll/" data-carousel-title="ArtScroll Digital Library" data-carousel-maker="artscroll">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">ArtScroll Digital Library</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/artscroll.png" alt="" loading="lazy" data-app-name="ArtScroll Digital Library" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/artscroll-mob.webp" alt="ArtScroll Digital Library mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/artscroll.png" alt="" width="38" height="38" loading="lazy" data-app-name="ArtScroll Digital Library">
+          <div class="story-caption-text">
+            <span class="story-caption-name">ArtScroll Digital Library</span>
+            <span class="story-caption-sub">The ArtScroll library in an app: Talmud, Mishnah, Tanach and more, with innovative learning features.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/arye-land/" data-carousel-title="Arye Land" data-carousel-maker="niki-touch group">
+        <div class="today-card-top">
+          <div class="today-kicker">Games &amp; Puzzles</div>
+          <h3 class="today-title">Arye Land</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/arye-land.png" alt="" loading="lazy" data-app-name="Arye Land" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/arye-land-games.webp" alt="Arye Land screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/arye-land.png" alt="" width="38" height="38" loading="lazy" data-app-name="Arye Land">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Arye Land</span>
+            <span class="story-caption-sub">A kosher games and stories app for Jewish children ages 3 to 11.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/bible-contest/" data-carousel-title="Bible Contest – Tanakh Quiz" data-carousel-maker="elad finish">
+        <div class="today-card-top">
+          <div class="today-kicker">Chumash &amp; Navi</div>
+          <h3 class="today-title">Bible Contest – Tanakh Quiz</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/bible-contest.png" alt="" loading="lazy" data-app-name="Bible Contest – Tanakh Quiz" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/bible-contest-bilingual-psalm.webp" alt="Bible Contest – Tanakh Quiz screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/bible-contest.png" alt="" width="38" height="38" loading="lazy" data-app-name="Bible Contest – Tanakh Quiz">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Bible Contest – Tanakh Quiz</span>
+            <span class="story-caption-sub">Learn and test your Tanakh knowledge for the Chidon HaTanach.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/boca-minyanim/" data-carousel-title="Boca Minyanim" data-carousel-maker="baldinger apps">
+        <div class="today-card-top">
+          <div class="today-kicker">Minyan &amp; Shiurim</div>
+          <h3 class="today-title">Boca Minyanim</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/boca-minyanim.png" alt="" loading="lazy" data-app-name="Boca Minyanim" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/boca-minyanim-home.webp" alt="Boca Minyanim home screen showing an example next minyan and upcoming zman" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/boca-minyanim.png" alt="" width="38" height="38" loading="lazy" data-app-name="Boca Minyanim">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Boca Minyanim</span>
+            <span class="story-caption-sub">Shul schedules and zmanim for Boca Raton, all in one place.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/calj/" data-carousel-title="CalJ" data-carousel-maker="gabriel zerbib">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">CalJ</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/calj.png" alt="" loading="lazy" data-app-name="CalJ" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/calj-1.png" alt="CalJ screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/calj.png" alt="" width="38" height="38" loading="lazy" data-app-name="CalJ">
+          <div class="story-caption-text">
+            <span class="story-caption-name">CalJ</span>
+            <span class="story-caption-sub">Jewish calendar and zmanim for any date and place: holidays, tefilot, Tehilim, yahrzeit reminders and a compass for the Amida - works offline.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/chayenu/" data-carousel-title="Chayenu Daily Torah Study" data-carousel-maker="chayenu">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">Chayenu Daily Torah Study</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/chayenu.png" alt="" loading="lazy" data-app-name="Chayenu Daily Torah Study" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/c5/6e/3cc56e17-e578-b7b1-df47-bd1bded8e273/5.5in__U2014_01_Daily_Chumash.png/392x696bb.png" alt="Chayenu Daily Torah Study screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/chayenu.png" alt="" width="38" height="38" loading="lazy" data-app-name="Chayenu Daily Torah Study">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Chayenu Daily Torah Study</span>
+            <span class="story-caption-sub">The daily Torah study cycles in your pocket: Chumash with Rashi, Tanya, Rambam, Hayom Yom and more.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/chinuch-app/" data-carousel-title="Chinuch App" data-carousel-maker="chinuch app">
+        <div class="today-card-top">
+          <div class="today-kicker">School &amp; Mosdos Office</div>
+          <h3 class="today-title">Chinuch App</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/chinuch-app.png" alt="" loading="lazy" data-app-name="Chinuch App" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ec/7d/7a/ec7d7a88-d8d4-6cae-c77a-d4f8f3285ffd/iphone69-440-1.png/320x480bb.jpg" alt="Chinuch App screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/chinuch-app.png" alt="" width="38" height="38" loading="lazy" data-app-name="Chinuch App">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Chinuch App</span>
+            <span class="story-caption-sub">Management software for Jewish schools, camps and shuls.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/click613/" data-carousel-title="Click613" data-carousel-maker="click613">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Click613</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/click613.png" alt="" loading="lazy" data-app-name="Click613" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/click613-mob.webp" alt="Click613 mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/click613.png" alt="" width="38" height="38" loading="lazy" data-app-name="Click613">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Click613</span>
+            <span class="story-caption-sub">A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/crazy-kriah/" data-carousel-title="Crazy Kriah" data-carousel-maker="phoenix hebrew academy">
+        <div class="today-card-top">
+          <div class="today-kicker">Hebrew Reading</div>
+          <h3 class="today-title">Crazy Kriah</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/crazy-kriah.png" alt="" loading="lazy" data-app-name="Crazy Kriah" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/crazy-kriah-1.png" alt="Crazy Kriah screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/crazy-kriah.png" alt="" width="38" height="38" loading="lazy" data-app-name="Crazy Kriah">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Crazy Kriah</span>
+            <span class="story-caption-sub">A school kriah challenge program that builds independent Hebrew reading.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/doadaf/" data-carousel-title="DoaDaf" data-carousel-maker="yitzchok kohl">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">DoaDaf</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/doadaf.png" alt="" loading="lazy" data-app-name="DoaDaf" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/doadaf-mob.webp" alt="DoaDaf mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/doadaf.png" alt="" width="38" height="38" loading="lazy" data-app-name="DoaDaf">
+          <div class="story-caption-text">
+            <span class="story-caption-name">DoaDaf</span>
+            <span class="story-caption-sub">Review the daf you learned with Quick, Standard, or Deep quizzes.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/easy-call-and-answer/" data-carousel-title="Easy Call &amp; Answer" data-carousel-maker="apps by bros">
+        <div class="today-card-top">
+          <div class="today-kicker">Accessibility</div>
+          <h3 class="today-title">Easy Call &amp; Answer</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/easy-call-and-answer.png" alt="" loading="lazy" data-app-name="Easy Call &amp; Answer" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/easy-call-and-answer-shot-answer.webp" alt="Easy Call &amp; Answer screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/easy-call-and-answer.png" alt="" width="38" height="38" loading="lazy" data-app-name="Easy Call &amp; Answer">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Easy Call &amp; Answer</span>
+            <span class="story-caption-sub">An Android calling app designed for seniors, with large controls and voice-activated calling.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/ez-maaser/" data-carousel-title="EZ-Maaser" data-carousel-maker="talicom">
+        <div class="today-card-top">
+          <div class="today-kicker">Tzedakah &amp; Fundraising</div>
+          <h3 class="today-title">EZ-Maaser</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/ez-maaser.png" alt="" loading="lazy" data-app-name="EZ-Maaser" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/ez-maaser-1.png" alt="EZ-Maaser screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/ez-maaser.png" alt="" width="38" height="38" loading="lazy" data-app-name="EZ-Maaser">
+          <div class="story-caption-text">
+            <span class="story-caption-name">EZ-Maaser</span>
+            <span class="story-caption-sub">A free app that tracks income, donations and expenses so your maaser is exact.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/filterplus/" data-carousel-title="FilterPlus" data-carousel-maker="nachum lifsitz">
+        <div class="today-card-top">
+          <div class="today-kicker">Internet Safety</div>
+          <h3 class="today-title">FilterPlus</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/filterplus.png" alt="" loading="lazy" data-app-name="FilterPlus" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/filterplus-filtertube.webp" alt="FilterPlus screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/filterplus.png" alt="" width="38" height="38" loading="lazy" data-app-name="FilterPlus">
+          <div class="story-caption-text">
+            <span class="story-caption-name">FilterPlus</span>
+            <span class="story-caption-sub">A Windows internet filter for families and schools that opens only approved sites and videos.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/halachic-times/" data-carousel-title="Halachic Times" data-carousel-maker="moshe waisberg">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Halachic Times</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/halachic-times.png" alt="" loading="lazy" data-app-name="Halachic Times" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/halachic-times-daily-review.webp" alt="Halachic Times phone screen with a sample morning schedule from July 17, 2014" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/halachic-times.png" alt="" width="38" height="38" loading="lazy" data-app-name="Halachic Times">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Halachic Times</span>
+            <span class="story-caption-sub">Halachic prayer times for Android, calculated from your location.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/hatashatz-sheli/" data-carousel-title="התשחץ שלי (My Crossword)" data-carousel-maker="shai alkoby">
+        <div class="today-card-top">
+          <div class="today-kicker">Games &amp; Puzzles</div>
+          <h3 class="today-title">התשחץ שלי (My Crossword)</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/hatashatz-sheli.png" alt="" loading="lazy" data-app-name="התשחץ שלי (My Crossword)" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/ff/ee/e8ffee3d-c847-5ce4-3975-238284434813/_U05de_U05d5_U05e7_U05d0_U05e4__U05de_U05d5_U05d2_U05d3_U05dc.jpg/320x480bb.jpg" alt="התשחץ שלי (My Crossword) screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/hatashatz-sheli.png" alt="" width="38" height="38" loading="lazy" data-app-name="התשחץ שלי (My Crossword)">
+          <div class="story-caption-text">
+            <span class="story-caption-name">התשחץ שלי (My Crossword)</span>
+            <span class="story-caption-sub">Hebrew word games: crosswords, daily quizzes, logic quizzes and more.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/hebrew-calendar/" data-carousel-title="Hebrew Calendar - הלוח העברי" data-carousel-maker="iend software">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Hebrew Calendar - הלוח העברי</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/hebrew-calendar.png" alt="" loading="lazy" data-app-name="Hebrew Calendar - הלוח העברי" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f1/69/62/f1696256-d5cd-5d74-b679-903bed5d000a/d551ca45-c549-4c18-b8c9-473399db97da_Simulator_Screenshot_-_iPhone_8_Plus_-_2023-07-04_at_15.39.24.png/392x696bb.png" alt="Hebrew Calendar - הלוח העברי screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/hebrew-calendar.png" alt="" width="38" height="38" loading="lazy" data-app-name="Hebrew Calendar - הלוח העברי">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Hebrew Calendar - הלוח העברי</span>
+            <span class="story-caption-sub">A full Jewish calendar app with over 3 million downloads: zmanim, candle lighting, yahrzeit reminders and an offline siddur.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/hebrew-calendar-reminders/" data-carousel-title="Hebrew Calendar Reminders" data-carousel-maker="havivon">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Hebrew Calendar Reminders</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/hebrew-calendar-reminders.png" alt="" loading="lazy" data-app-name="Hebrew Calendar Reminders" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://play-lh.googleusercontent.com/SYj6WeyBlMS528LACFWDHIInF4-YWvqFxeuIh0kh2j9ELyAHhCBfsz3I9UGtyx6ugyVNMwTq7AsB8wtvRvGTpiA=w720" alt="Hebrew Calendar Reminders screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/hebrew-calendar-reminders.png" alt="" width="38" height="38" loading="lazy" data-app-name="Hebrew Calendar Reminders">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Hebrew Calendar Reminders</span>
+            <span class="story-caption-sub">Reminders by the Hebrew calendar: yahrzeits, Hebrew birthdays, Rosh Chodesh, Sefiras HaOmer and fast days.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/israel-property-hub/" data-carousel-title="Israel Property Hub" data-carousel-maker="rivka sharfman">
+        <div class="today-card-top">
+          <div class="today-kicker">Regional</div>
+          <h3 class="today-title">Israel Property Hub</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/israel-property-hub.png" alt="" loading="lazy" data-app-name="Israel Property Hub" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/israel-property-hub-1.jpg" alt="Israel Property Hub screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/israel-property-hub.png" alt="" width="38" height="38" loading="lazy" data-app-name="Israel Property Hub">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Israel Property Hub</span>
+            <span class="story-caption-sub">Israeli real estate portal in English, for anyone considering aliyah or buying in Israel.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/jigzi/" data-carousel-title="Jigzi" data-carousel-maker="jewish interactive">
+        <div class="today-card-top">
+          <div class="today-kicker">Teacher Tools</div>
+          <h3 class="today-title">Jigzi</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/jigzi.png" alt="" loading="lazy" data-app-name="Jigzi" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/jigzi-mob.webp" alt="Jigzi mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/jigzi.png" alt="" width="38" height="38" loading="lazy" data-app-name="Jigzi">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Jigzi</span>
+            <span class="story-caption-sub">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/kosher-com/" data-carousel-title="Kosher.com" data-carousel-maker="kosher.com">
+        <div class="today-card-top">
+          <div class="today-kicker">Kashrus &amp; Food</div>
+          <h3 class="today-title">Kosher.com</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/kosher-com.png" alt="" loading="lazy" data-app-name="Kosher.com" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/kosher-com-mob.webp" alt="Kosher.com mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/kosher-com.png" alt="" width="38" height="38" loading="lazy" data-app-name="Kosher.com">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Kosher.com</span>
+            <span class="story-caption-sub">The largest collection of kosher recipes in the world: 18,000+ recipes, articles and cooking shows, free.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/mamash/" data-carousel-title="Mamash" data-carousel-maker="yisroel pollock">
+        <div class="today-card-top">
+          <div class="today-kicker">Hebrew Typing &amp; Text</div>
+          <h3 class="today-title">Mamash</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/mamash.png" alt="" loading="lazy" data-app-name="Mamash" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/mamash-editor.webp" alt="Mamash displaying a Hebrew-English worksheet opened from a DavkaWriter file" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/mamash.png" alt="" width="38" height="38" loading="lazy" data-app-name="Mamash">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Mamash</span>
+            <span class="story-caption-sub">A full Hebrew-English word processor in your browser that opens DavkaWriter files.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/mikvah-calendar/" data-carousel-title="Mikvah Calendar" data-carousel-maker="mikvahcalendar.com">
+        <div class="today-card-top">
+          <div class="today-kicker">Mikvah</div>
+          <h3 class="today-title">Mikvah Calendar</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/mikvah-calendar.png" alt="" loading="lazy" data-app-name="Mikvah Calendar" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/mikvah-calendar-1.jpg" alt="Mikvah Calendar screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/mikvah-calendar.png" alt="" width="38" height="38" loading="lazy" data-app-name="Mikvah Calendar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Mikvah Calendar</span>
+            <span class="story-caption-sub">Rabbinically approved mikvah date calculations with discreet reminders.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/milon-notebook/" data-carousel-title="Milon Notebook" data-carousel-maker="malka berlin">
+        <div class="today-card-top">
+          <div class="today-kicker">Hebrew Reading</div>
+          <h3 class="today-title">Milon Notebook</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/milon-notebook.png" alt="" loading="lazy" data-app-name="Milon Notebook" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/milon-notebook-1.png" alt="Milon Notebook screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/milon-notebook.png" alt="" width="38" height="38" loading="lazy" data-app-name="Milon Notebook">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Milon Notebook</span>
+            <span class="story-caption-sub">Printable Hebrew learning booklets and a workbook builder for teachers.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/minik-hebrew-adventures/" data-carousel-title="Minik Hebrew Adventures" data-carousel-maker="apps by bros">
+        <div class="today-card-top">
+          <div class="today-kicker">Hebrew Reading</div>
+          <h3 class="today-title">Minik Hebrew Adventures</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/minik-hebrew-adventures.png" alt="" loading="lazy" data-app-name="Minik Hebrew Adventures" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/minik-hebrew-adventures-shot-letters.webp" alt="Minik Hebrew Adventures screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/minik-hebrew-adventures.png" alt="" width="38" height="38" loading="lazy" data-app-name="Minik Hebrew Adventures">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Minik Hebrew Adventures</span>
+            <span class="story-caption-sub">Hebrew reading games for ages 4 to 7, from the aleph bet to words with nikud.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/minik-learn/" data-carousel-title="Minik Learn" data-carousel-maker="apps by bros">
+        <div class="today-card-top">
+          <div class="today-kicker">Hebrew Reading</div>
+          <h3 class="today-title">Minik Learn</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/minik-learn.png" alt="" loading="lazy" data-app-name="Minik Learn" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/minik-learn-shot-practice.webp" alt="Minik Learn screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/minik-learn.png" alt="" width="38" height="38" loading="lazy" data-app-name="Minik Learn">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Minik Learn</span>
+            <span class="story-caption-sub">Hebrew and English reading games, math activities, and printable worksheets for children ages 4 to 7.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/morahraizel/" data-carousel-title="Learning with Morah Raizel" data-carousel-maker="morah raizel">
+        <div class="today-card-top">
+          <div class="today-kicker">Little Ones</div>
+          <h3 class="today-title">Learning with Morah Raizel</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/morahraizel.png" alt="" loading="lazy" data-app-name="Learning with Morah Raizel" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/morahraizel-homepage.webp" alt="Learning with Morah Raizel screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/morahraizel.png" alt="" width="38" height="38" loading="lazy" data-app-name="Learning with Morah Raizel">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Learning with Morah Raizel</span>
+            <span class="story-caption-sub">Beautifully illustrated Jewish books, printable activities, sing-alongs and video read-alongs for young children, parents, teachers and therapists.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/my-daily-study/" data-carousel-title="My Daily Study: Chitas &amp; Rambam" data-carousel-maker="menachem karp">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">My Daily Study: Chitas &amp; Rambam</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/my-daily-study.png" alt="" loading="lazy" data-app-name="My Daily Study: Chitas &amp; Rambam" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/my-daily-study-daily-learning.webp" alt="My Daily Study: Chitas &amp; Rambam screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/my-daily-study.png" alt="" width="38" height="38" loading="lazy" data-app-name="My Daily Study: Chitas &amp; Rambam">
+          <div class="story-caption-text">
+            <span class="story-caption-name">My Daily Study: Chitas &amp; Rambam</span>
+            <span class="story-caption-sub">Free daily Chitas and Rambam with clear explanations and a quiz, in Hebrew and English.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/nmb-minyanim/" data-carousel-title="NMB Minyanim" data-carousel-maker="baldinger apps">
+        <div class="today-card-top">
+          <div class="today-kicker">Minyan &amp; Shiurim</div>
+          <h3 class="today-title">NMB Minyanim</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/nmb-minyanim.png" alt="" loading="lazy" data-app-name="NMB Minyanim" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/nmb-minyanim-schedule.webp" alt="NMB Minyanim schedule screen showing example times for North Miami Beach shuls" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/nmb-minyanim.png" alt="" width="38" height="38" loading="lazy" data-app-name="NMB Minyanim">
+          <div class="story-caption-text">
+            <span class="story-caption-name">NMB Minyanim</span>
+            <span class="story-caption-sub">Minyan schedules and zmanim for North Miami Beach in one simple place.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/oheli/" data-carousel-title="Oheli" data-carousel-maker="oheli">
+        <div class="today-card-top">
+          <div class="today-kicker">Minyan &amp; Shiurim</div>
+          <h3 class="today-title">Oheli</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/oheli.png" alt="" loading="lazy" data-app-name="Oheli" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/47/23/80472334-d8e8-62b6-835d-3a7bae4962a7/home_en.png/320x480bb.jpg" alt="Oheli screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/oheli.png" alt="" width="38" height="38" loading="lazy" data-app-name="Oheli">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Oheli</span>
+            <span class="story-caption-sub">A worldwide directory of 44,000+ Jewish institutions, plus zmanim, the Hebrew calendar and Jewish-life guides.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/portal-hadaf-hayomi/" data-carousel-title="Portal HaDaf HaYomi - פורטל הדף היומי" data-carousel-maker="portal hadaf hayomi">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">Portal HaDaf HaYomi - פורטל הדף היומי</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/portal-hadaf-hayomi.png" alt="" loading="lazy" data-app-name="Portal HaDaf HaYomi - פורטל הדף היומי" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/f6/a2/b1/f6a2b164-3baa-725d-2585-4f62493c4dae/pr_source.png/392x696bb.png" alt="Portal HaDaf HaYomi - פורטל הדף היומי screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/portal-hadaf-hayomi.png" alt="" width="38" height="38" loading="lazy" data-app-name="Portal HaDaf HaYomi - פורטל הדף היומי">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Portal HaDaf HaYomi - פורטל הדף היומי</span>
+            <span class="story-caption-sub">A free Daf Yomi and Gemara hub with Shas text, audio and video shiurim, study aids, and a Daf Yomi calendar.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/puzzlepacket/" data-carousel-title="PuzzlePacket" data-carousel-maker="puzzlepacket">
+        <div class="today-card-top">
+          <div class="today-kicker">Teacher Tools</div>
+          <h3 class="today-title">PuzzlePacket</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/puzzlepacket.png" alt="" loading="lazy" data-app-name="PuzzlePacket" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/puzzlepacket-mob.webp" alt="PuzzlePacket mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/puzzlepacket.png" alt="" width="38" height="38" loading="lazy" data-app-name="PuzzlePacket">
+          <div class="story-caption-text">
+            <span class="story-caption-name">PuzzlePacket</span>
+            <span class="story-caption-sub">One word list becomes printable puzzles, online games, and class games.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/readbase/" data-carousel-title="ReadBase" data-carousel-maker="readbase">
+        <div class="today-card-top">
+          <div class="today-kicker">Teacher Tools</div>
+          <h3 class="today-title">ReadBase</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/readbase.png" alt="" loading="lazy" data-app-name="ReadBase" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/readbase-mob.webp" alt="ReadBase mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/readbase.png" alt="" width="38" height="38" loading="lazy" data-app-name="ReadBase">
+          <div class="story-caption-text">
+            <span class="story-caption-name">ReadBase</span>
+            <span class="story-caption-sub">Digital kriah assessments for Jewish day schools and yeshivos, with fluency and accuracy scores, progress reports, and targeted practice.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/real-clear-daf/" data-carousel-title="Real Clear Daf" data-carousel-maker="real clear daf">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">Real Clear Daf</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/real-clear-daf.png" alt="" loading="lazy" data-app-name="Real Clear Daf" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/real-clear-daf-mob.webp" alt="Real Clear Daf mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/real-clear-daf.png" alt="" width="38" height="38" loading="lazy" data-app-name="Real Clear Daf">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Real Clear Daf</span>
+            <span class="story-caption-sub">Clear, step-by-step English audio shiurim for Daf Yomi, Yerushalmi and Mishnah.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/sefirat-haomer/" data-carousel-title="ספירת העומר השלם (Sefiras HaOmer)" data-carousel-maker="shai alkoby">
+        <div class="today-card-top">
+          <div class="today-kicker">Brachos</div>
+          <h3 class="today-title">ספירת העומר השלם (Sefiras HaOmer)</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/sefirat-haomer.png" alt="" loading="lazy" data-app-name="ספירת העומר השלם (Sefiras HaOmer)" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/21/f0/0121f037-d204-2a41-31bf-b5098304f65c/mzl.wnzvqjgn.png/392x696bb.png" alt="ספירת העומר השלם (Sefiras HaOmer) screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/sefirat-haomer.png" alt="" width="38" height="38" loading="lazy" data-app-name="ספירת העומר השלם (Sefiras HaOmer)">
+          <div class="story-caption-text">
+            <span class="story-caption-name">ספירת העומר השלם (Sefiras HaOmer)</span>
+            <span class="story-caption-sub">A complete Hebrew Sefiras HaOmer app.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/shabbos-alarm/" data-carousel-title="Shabbos Alarm: Home &amp; Yeshiva" data-carousel-maker="yp simons">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Shabbos Alarm: Home &amp; Yeshiva</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/shabbos-alarm.png" alt="" loading="lazy" data-app-name="Shabbos Alarm: Home &amp; Yeshiva" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/shabbos-alarm-before-shabbos.webp" alt="Set up Shacharis and Mincha alarms before Shabbos" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/shabbos-alarm.png" alt="" width="38" height="38" loading="lazy" data-app-name="Shabbos Alarm: Home &amp; Yeshiva">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Shabbos Alarm: Home &amp; Yeshiva</span>
+            <span class="story-caption-sub">An Android alarm for Shabbos and Yom Tov with separate settings for home and yeshiva.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/shavua-tov/" data-carousel-title="Shavua Tov: Siddur &amp; Calendar" data-carousel-maker="valorem apps">
+        <div class="today-card-top">
+          <div class="today-kicker">Siddur</div>
+          <h3 class="today-title">Shavua Tov: Siddur &amp; Calendar</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/shavua-tov.png" alt="" loading="lazy" data-app-name="Shavua Tov: Siddur &amp; Calendar" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/shavua-tov-mob.webp" alt="Shavua Tov: Siddur &amp; Calendar mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/shavua-tov.png" alt="" width="38" height="38" loading="lazy" data-app-name="Shavua Tov: Siddur &amp; Calendar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Shavua Tov: Siddur &amp; Calendar</span>
+            <span class="story-caption-sub">Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/siddur-one/" data-carousel-title="Siddur One" data-carousel-maker="beezyworks studios">
+        <div class="today-card-top">
+          <div class="today-kicker">Siddur</div>
+          <h3 class="today-title">Siddur One</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/siddur-one.png" alt="" loading="lazy" data-app-name="Siddur One" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/siddur-one-mob.webp" alt="Siddur One mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/siddur-one.png" alt="" width="38" height="38" loading="lazy" data-app-name="Siddur One">
           <div class="story-caption-text">
             <span class="story-caption-name">Siddur One</span>
-            <span class="story-caption-sub">4 nusachs, zmanim &amp; shnayim mikra</span>
+            <span class="story-caption-sub">A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/sugya/" data-carousel-title="Sugya" data-carousel-maker="the sugya team">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">Sugya</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/sugya.png" alt="" loading="lazy" data-app-name="Sugya" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/93/ef/a7/93efa735-b643-aa92-accc-e146b10808b5/01-hero.png/320x480bb.jpg" alt="Sugya screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/sugya.png" alt="" width="38" height="38" loading="lazy" data-app-name="Sugya">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Sugya</span>
+            <span class="story-caption-sub">Learn the Hebrew and Aramaic words of the Gemara one short lesson at a time, with courses for every masechta plus Tanach and Siddur.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/tefilat-haderech/" data-carousel-title="Automatic Tefilat Haderech" data-carousel-maker="danielle honigstein">
+        <div class="today-card-top">
+          <div class="today-kicker">Tehillim &amp; Special Tefillos</div>
+          <h3 class="today-title">Automatic Tefilat Haderech</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/tefilat-haderech.png" alt="" loading="lazy" data-app-name="Automatic Tefilat Haderech" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/tefilat-haderech-prayer.webp" alt="Automatic Tefilat Haderech screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/tefilat-haderech.png" alt="" width="38" height="38" loading="lazy" data-app-name="Automatic Tefilat Haderech">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Automatic Tefilat Haderech</span>
+            <span class="story-caption-sub">Recites the traveler&#x27;s prayer for you at the time you set.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/torah-review-center/" data-carousel-title="Torah Review Center" data-carousel-maker="torah review center">
+        <div class="today-card-top">
+          <div class="today-kicker">Torah Study &amp; Sefarim</div>
+          <h3 class="today-title">Torah Review Center</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/torah-review-center.png" alt="" loading="lazy" data-app-name="Torah Review Center" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/shots/torah-review-center-mob.webp" alt="Torah Review Center mobile view" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/torah-review-center.png" alt="" width="38" height="38" loading="lazy" data-app-name="Torah Review Center">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Torah Review Center</span>
+            <span class="story-caption-sub">Video lessons, interactive questions and games for at-home Torah review.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/tzenters/" data-carousel-title="Tzenters" data-carousel-maker="tzenters">
+        <div class="today-card-top">
+          <div class="today-kicker">Minyan &amp; Shiurim</div>
+          <h3 class="today-title">Tzenters</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/tzenters.png" alt="" loading="lazy" data-app-name="Tzenters" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c3/d5/8f/c3d58f54-9c1b-a07f-e81a-13eafde806fa/T1.png/320x480bb.jpg" alt="Tzenters screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/tzenters.png" alt="" width="38" height="38" loading="lazy" data-app-name="Tzenters">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Tzenters</span>
+            <span class="story-caption-sub">Find, join and create minyanim anywhere in the world.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/ucal/" data-carousel-title="UCal - Jewish Hebrew Calendar" data-carousel-maker="u-code">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">UCal - Jewish Hebrew Calendar</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/ucal.png" alt="" loading="lazy" data-app-name="UCal - Jewish Hebrew Calendar" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/87/68/cf/8768cf0a-9cd2-4abb-1cd2-b00562f9c787/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2026-03-18_at_17.00.08.png/320x480bb.jpg" alt="UCal - Jewish Hebrew Calendar screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/ucal.png" alt="" width="38" height="38" loading="lazy" data-app-name="UCal - Jewish Hebrew Calendar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">UCal - Jewish Hebrew Calendar</span>
+            <span class="story-caption-sub">A free Hebrew and Gregorian calendar with parsha, holidays, zmanim and Hebrew-date reminders, no ads.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/yahrzeit-tracker/" data-carousel-title="Yahrzeit Tracker" data-carousel-maker="winograd apps">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Yahrzeit Tracker</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/yahrzeit-tracker.png" alt="" loading="lazy" data-app-name="Yahrzeit Tracker" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e5/91/be/e591beaa-30da-f4aa-8dfa-8abc4beb4d0f/Simulator_Screenshot_-_iPhone_15_Pro_Max_-_2026-02-04_at_17.16.46.png/320x480bb.jpg" alt="Yahrzeit Tracker screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/yahrzeit-tracker.png" alt="" width="38" height="38" loading="lazy" data-app-name="Yahrzeit Tracker">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Yahrzeit Tracker</span>
+            <span class="story-caption-sub">Keep track of yahrzeit dates for loved ones, converted to the Hebrew date, on iPhone, Android and web.</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/zalman-baras-shiurim/" data-carousel-title="Rabbi Zalman Baras Shiurim" data-carousel-maker="menachem karp">
+        <div class="today-card-top">
+          <div class="today-kicker">Minyan &amp; Shiurim</div>
+          <h3 class="today-title">Rabbi Zalman Baras Shiurim</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/zalman-baras-shiurim.png" alt="" loading="lazy" data-app-name="Rabbi Zalman Baras Shiurim" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="/img/apps/zalman-baras-shiurim-shiur-player.webp" alt="Rabbi Zalman Baras Shiurim screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/zalman-baras-shiurim.png" alt="" width="38" height="38" loading="lazy" data-app-name="Rabbi Zalman Baras Shiurim">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Rabbi Zalman Baras Shiurim</span>
+            <span class="story-caption-sub">A free online archive of Rabbi Zalman Baras&#x27;s shiurim: Tanya, maamarim and farbrengens, playable on the site.</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a><a class="today-card today-card--feature" href="/apps/zerizut/" data-carousel-title="Zerizut" data-carousel-maker="hankified llc">
+        <div class="today-card-top">
+          <div class="today-kicker">Zmanim &amp; Calendar</div>
+          <h3 class="today-title">Zerizut</h3>
+        </div>
+        <div class="today-stage"><img class="today-feature-icon" src="/img/apps/zerizut.png" alt="" loading="lazy" data-app-name="Zerizut" data-feature-fallback hidden><div class="today-phone-frame" data-feature-shot><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/07/f4/dd/07f4dd7d-2d06-10d2-db49-77614fb3e591/1.png/320x480bb.jpg" alt="Zerizut screenshot" loading="lazy" decoding="async"></div></div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="/img/apps/zerizut.png" alt="" width="38" height="38" loading="lazy" data-app-name="Zerizut">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Zerizut</span>
+            <span class="story-caption-sub">Build a daily Jewish practice: pick mitzvot and habits, check in at your pace, with zmanim and Shabbat-aware reminders.</span>
           </div>
           <span class="story-caption-cta">GET</span>
         </div>
       </a>
-
-      <a class="today-card today-card--classroom" href="/collections/#classroom-ready">
+        </div>
+        <div class="feature-carousel-controls" data-carousel-controls hidden>
+          <button type="button" class="feature-carousel-arrow" data-carousel-step="-1" aria-label="Previous featured apps slide" aria-controls="featured-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <div class="feature-carousel-dots" data-carousel-dots role="group" aria-label="Choose a slide"></div>
+          <button type="button" class="feature-carousel-arrow" data-carousel-step="1" aria-label="Next featured apps slide" aria-controls="featured-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          <button type="button" class="feature-carousel-toggle" data-carousel-toggle aria-label="Pause featured apps rotation" aria-controls="featured-slides"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+      </div>
+        <a class="today-card today-card--classroom" href="/collections/#classroom-ready" data-carousel-title="Classroom-ready">
         <div class="today-card-top">
           <div class="today-kicker">Curated Collection</div>
-          <h2 class="today-title">Classroom-Ready Tools</h2>
+          <h3 class="today-title">Classroom-ready</h3>
         </div>
         <div class="today-stage">
-          <div class="today-collage">
-            <div class="today-fanned-icons"><img src="/img/apps/jigzi.png" alt="" width="42" height="42" data-app-name="Jigzi"><img src="/img/apps/puzzlepacket.png" alt="" width="42" height="42" data-app-name="PuzzlePacket"><img src="/img/apps/avocadoclass.png" alt="" width="42" height="42" data-app-name="AvocadoClass"><img src="/img/apps/lessondj.png" alt="" width="42" height="42" data-app-name="LessonDJ"></div>
-            <img class="today-mini-shot" src="/img/shots/puzzlepacket-mob.webp" alt="PuzzlePacket screen">
-          </div>
+          <div class="today-collage"><div class="today-fanned-icons"><img src="/img/apps/jigzi.png" alt="" width="42" height="42" loading="lazy" data-app-name="Jigzi"><img src="/img/apps/puzzlepacket.png" alt="" width="42" height="42" loading="lazy" data-app-name="PuzzlePacket"><img src="/img/apps/avocadoclass.png" alt="" width="42" height="42" loading="lazy" data-app-name="AvocadoClass"><img src="/img/apps/lessondj.png" alt="" width="42" height="42" loading="lazy" data-app-name="LessonDJ"></div><img class="today-mini-shot" data-feature-shot src="/img/shots/puzzlepacket-mob.webp" alt="PuzzlePacket mobile view" loading="lazy" decoding="async"></div>
         </div>
         <div class="story-caption-bar">
           <div class="story-caption-text">
-            <span class="story-caption-name">Classroom-Ready</span>
-            <span class="story-caption-sub">Jigzi, PuzzlePacket, AvocadoClass &amp; LessonDJ</span>
+            <span class="story-caption-name">Classroom-ready</span>
+            <span class="story-caption-sub">Games, puzzles and tools built for Jewish classrooms and teachers.</span>
           </div>
           <span class="story-caption-cta">VIEW</span>
         </div>
       </a>
-
-      <a class="today-card today-card--readbase" href="/apps/readbase/">
+        <div class="feature-carousel" role="group" aria-roledescription="carousel" aria-label="Collection spotlight" data-carousel="collection-spotlight" data-carousel-mode="collections">
+        <div id="collection-spotlight-slides" class="feature-carousel-track" data-carousel-track tabindex="-1">
+          <a class="today-card today-card--highlight" href="/collections/#zmanim-calendar" data-carousel-title="Zmanim &amp; the Jewish calendar">
         <div class="today-card-top">
           <div class="today-kicker">Spotlight</div>
-          <h2 class="today-title">ReadBase for Yeshivos</h2>
+          <h3 class="today-title">Zmanim &amp; the Jewish calendar</h3>
         </div>
         <div class="today-stage">
-          <div class="today-browser-frame">
-            <img src="/img/shots/readbase-desk.webp" alt="ReadBase desktop view">
-          </div>
+          <div class="today-collage"><div class="today-fanned-icons"><img src="/img/apps/calj.png" alt="" width="42" height="42" loading="lazy" data-app-name="CalJ"><img src="/img/apps/hebrew-calendar.png" alt="" width="42" height="42" loading="lazy" data-app-name="Hebrew Calendar - הלוח העברי"><img src="/img/apps/ucal.png" alt="" width="42" height="42" loading="lazy" data-app-name="UCal - Jewish Hebrew Calendar"><img src="/img/apps/zman-countdown.jpg" alt="" width="42" height="42" loading="lazy" data-app-name="Zman Countdown"></div><img class="today-mini-shot" data-feature-shot src="/img/apps/calj-1.png" alt="CalJ screenshot" loading="lazy" decoding="async"></div>
         </div>
         <div class="story-caption-bar">
-          <img class="story-caption-icon v2-squircle" src="/img/apps/readbase.png" alt="" width="38" height="38" data-app-name="ReadBase">
           <div class="story-caption-text">
-            <span class="story-caption-name">ReadBase</span>
-            <span class="story-caption-sub">Kriah &amp; Torah reading assessment</span>
+            <span class="story-caption-name">Zmanim &amp; the Jewish calendar</span>
+            <span class="story-caption-sub">Never miss a zman: calendars, reminders and countdowns for every day of the year.</span>
           </div>
-          <span class="story-caption-cta">OPEN</span>
+          <span class="story-caption-cta">VIEW</span>
+        </div>
+      </a><a class="today-card today-card--highlight" href="/collections/#siddur-tefillah" data-carousel-title="Siddur &amp; tefillah">
+        <div class="today-card-top">
+          <div class="today-kicker">Spotlight</div>
+          <h3 class="today-title">Siddur &amp; tefillah</h3>
+        </div>
+        <div class="today-stage">
+          <div class="today-collage"><div class="today-fanned-icons"><img src="/img/apps/amud.png" alt="" width="42" height="42" loading="lazy" data-app-name="Amud"><img src="/img/apps/siddur-one.png" alt="" width="42" height="42" loading="lazy" data-app-name="Siddur One"><img src="/img/apps/shavua-tov.png" alt="" width="42" height="42" loading="lazy" data-app-name="Shavua Tov: Siddur &amp; Calendar"><img src="/img/apps/abba-toda.png" alt="" width="42" height="42" loading="lazy" data-app-name="Abba Toda (אבא תודה)"></div><img class="today-mini-shot" data-feature-shot src="/img/shots/abba-toda-mob.webp" alt="Abba Toda (אבא תודה) mobile view" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="story-caption-bar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Siddur &amp; tefillah</span>
+            <span class="story-caption-sub">Full siddurim and davening helpers in your pocket.</span>
+          </div>
+          <span class="story-caption-cta">VIEW</span>
+        </div>
+      </a><a class="today-card today-card--highlight" href="/collections/#kids-at-play" data-carousel-title="Kids at play">
+        <div class="today-card-top">
+          <div class="today-kicker">Spotlight</div>
+          <h3 class="today-title">Kids at play</h3>
+        </div>
+        <div class="today-stage">
+          <div class="today-collage"><div class="today-fanned-icons"><img src="/img/apps/arye-land.png" alt="" width="42" height="42" loading="lazy" data-app-name="Arye Land"><img src="/img/apps/bereshit-play.png" alt="" width="42" height="42" loading="lazy" data-app-name="Bereshit Play"><img src="/img/apps/crazy-kriah.png" alt="" width="42" height="42" loading="lazy" data-app-name="Crazy Kriah"><img src="/img/apps/morahraizel.png" alt="" width="42" height="42" loading="lazy" data-app-name="Learning with Morah Raizel"></div><img class="today-mini-shot" data-feature-shot src="/img/apps/morahraizel-homepage.webp" alt="Learning with Morah Raizel screenshot" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="story-caption-bar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Kids at play</span>
+            <span class="story-caption-sub">Kosher games, stories and books for children.</span>
+          </div>
+          <span class="story-caption-cta">VIEW</span>
+        </div>
+      </a><a class="today-card today-card--highlight" href="/collections/#organized-home" data-carousel-title="The organized home">
+        <div class="today-card-top">
+          <div class="today-kicker">Spotlight</div>
+          <h3 class="today-title">The organized home</h3>
+        </div>
+        <div class="today-stage">
+          <div class="today-collage"><div class="today-fanned-icons"><img src="/img/apps/kosher-com.png" alt="" width="42" height="42" loading="lazy" data-app-name="Kosher.com"><img src="/img/apps/simcha-planner.png" alt="" width="42" height="42" loading="lazy" data-app-name="Simcha Planner"><img src="/img/apps/shop-your-hue.png" alt="" width="42" height="42" loading="lazy" data-app-name="Shop Your Hue"><img src="/img/apps/cha-ching.png" alt="" width="42" height="42" loading="lazy" data-app-name="Cha-Ching"></div><img class="today-mini-shot" data-feature-shot src="/img/shots/kosher-com-mob.webp" alt="Kosher.com mobile view" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="story-caption-bar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">The organized home</span>
+            <span class="story-caption-sub">Recipes, simchas, shopping and family budgeting.</span>
+          </div>
+          <span class="story-caption-cta">VIEW</span>
+        </div>
+      </a><a class="today-card today-card--highlight" href="/collections/#find-a-minyan" data-carousel-title="Find a minyan">
+        <div class="today-card-top">
+          <div class="today-kicker">Spotlight</div>
+          <h3 class="today-title">Find a minyan</h3>
+        </div>
+        <div class="today-stage">
+          <div class="today-collage"><div class="today-fanned-icons"><img src="/img/apps/tzenters.png" alt="" width="42" height="42" loading="lazy" data-app-name="Tzenters"><img src="/img/apps/oheli.png" alt="" width="42" height="42" loading="lazy" data-app-name="Oheli"><img src="/img/apps/boca-minyanim.png" alt="" width="42" height="42" loading="lazy" data-app-name="Boca Minyanim"><img src="/img/apps/next-minyan-queens.png" alt="" width="42" height="42" loading="lazy" data-app-name="Next Minyan – Queens"></div><img class="today-mini-shot" data-feature-shot src="/img/apps/boca-minyanim-home.webp" alt="Boca Minyanim home screen showing an example next minyan and upcoming zman" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="story-caption-bar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Find a minyan</span>
+            <span class="story-caption-sub">Minyan finders and shul directories near you and around the world.</span>
+          </div>
+          <span class="story-caption-cta">VIEW</span>
         </div>
       </a>
+        </div>
+        <div class="feature-carousel-controls" data-carousel-controls hidden>
+          <button type="button" class="feature-carousel-arrow" data-carousel-step="-1" aria-label="Previous collection spotlight slide" aria-controls="collection-spotlight-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+          <div class="feature-carousel-dots" data-carousel-dots role="group" aria-label="Choose a slide"></div>
+          <button type="button" class="feature-carousel-arrow" data-carousel-step="1" aria-label="Next collection spotlight slide" aria-controls="collection-spotlight-slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          <button type="button" class="feature-carousel-toggle" data-carousel-toggle aria-label="Pause collection spotlight rotation" aria-controls="collection-spotlight-slides"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+      </div>
+      </div>
     </section>
 
     <section>
@@ -747,6 +1494,14 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
           <a href="/disclosure/">Disclosure</a>
           <a href="/install/">Install</a>
         </nav>
+        <details class="v2-footer-appearance">
+          <summary>Appearance</summary>
+          <div class="v2-theme-seg" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </details>
       </footer>
     </main>
   </div>
@@ -793,7 +1548,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
 <script async data-goatcounter="https://theappshuk.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
 <script defer src="/new-since.js?v=2026.12.20-1735"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.21-v2.1"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.21-v2.2"></script>
 <script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/feedback.js?v=2026.12.17-1937"></script>
 <script defer src="/install-control.js"></script>
 </body>

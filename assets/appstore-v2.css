@@ -274,31 +274,6 @@ input[type="search"]::-webkit-search-decoration {
   gap: 10px;
 }
 
-.v2-theme-seg {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: var(--surface-secondary);
-  padding: 2px;
-  border-radius: 9px;
-  gap: 2px;
-}
-.v2-theme-seg button {
-  border: 0;
-  background: transparent;
-  padding: 5px 4px;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.v2-theme-seg button[aria-pressed="true"] {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
 .v2-footer-mini {
   display: flex;
   flex-wrap: wrap;
@@ -407,20 +382,86 @@ input[type="search"]::-webkit-search-decoration {
 .v2-see-all:hover { text-decoration: underline; }
 
 /* ==========================================================================
-   Compact Editorial Today Cards (3-up on desktop, crisp ~270px height)
+   Featured Stories & Carousels
    ========================================================================== */
 .today-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 18px;
   margin-bottom: 10px;
+}
+
+.featured-section-head { margin-top: 0; }
+
+.feature-carousel { min-width: 0; }
+.feature-carousel-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-anchor: none;
+  border-radius: 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  box-shadow: var(--story-shadow);
+}
+.feature-carousel-track::-webkit-scrollbar { display: none; }
+.feature-carousel-track .today-card {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  box-shadow: none;
+  transform: none;
+}
+.feature-carousel-track .today-card:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+.feature-carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+.feature-carousel-controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.feature-carousel-controls button:hover { background: var(--surface-secondary); color: var(--ink); }
+.feature-carousel-controls button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.feature-carousel-arrow, .feature-carousel-toggle { width: 30px; height: 36px; }
+.feature-carousel-arrow svg { width: 16px; height: 16px; }
+.feature-carousel-toggle { font-size: 13px; font-weight: 700; }
+.feature-carousel-dots { display: flex; justify-content: center; }
+.feature-carousel-dot { width: 24px; height: 36px; }
+.feature-carousel-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-tertiary);
+}
+.feature-carousel-dot[aria-current="true"]::before { width: 16px; background: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  .today-grid .today-card { transition: none; transform: none; }
 }
 
 .today-card {
   position: relative;
   border-radius: 20px;
   overflow: hidden;
-  min-height: 274px;
+  height: 282px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -430,14 +471,14 @@ input[type="search"]::-webkit-search-decoration {
 }
 .today-card:hover { transform: translateY(-2px); }
 
-.today-card--siddur {
+.today-card--feature {
   background: radial-gradient(circle at 80% 18%, #3498ff 0%, #1049a8 65%, #0a2968 100%);
 }
 .today-card--classroom {
   background: radial-gradient(circle at 20% 15%, #fff3df 0%, #f5dfc1 55%, #e8c79b 100%);
   color: #1c1c1e;
 }
-.today-card--readbase {
+.today-card--highlight {
   background: radial-gradient(circle at 82% 20%, #1f8a6e 0%, #0d4a41 65%, #072826 100%);
 }
 
@@ -472,22 +513,26 @@ input[type="search"]::-webkit-search-decoration {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 /* Visual stage inside Today cards */
 .today-stage {
   position: relative;
   flex: 1;
-  min-height: 132px;
+  min-height: 0;
   overflow: hidden;
 }
 
 .today-phone-frame {
   position: absolute;
   right: 16px;
-  bottom: -24px;
+  bottom: -16px;
   width: 112px;
-  height: 170px;
+  height: min(170px, calc(100% + 16px));
   border-radius: 18px;
   padding: 5px;
   background: #111317;
@@ -522,6 +567,17 @@ input[type="search"]::-webkit-search-decoration {
   border-radius: 8px;
 }
 
+.today-feature-icon {
+  position: absolute;
+  right: 22px;
+  bottom: 4px;
+  width: 108px;
+  height: 108px;
+  border-radius: 22.5%;
+  object-fit: cover;
+  box-shadow: var(--story-shadow);
+}
+
 .today-collage {
   position: relative;
   height: 130px;
@@ -536,7 +592,7 @@ input[type="search"]::-webkit-search-decoration {
   margin-bottom: 14px;
   z-index: 2;
 }
-.today-fanned-icons img {
+.today-fanned-icons :is(img, .v2-icon-fallback) {
   width: 42px;
   height: 42px;
   border-radius: 22.5%;
@@ -545,7 +601,7 @@ input[type="search"]::-webkit-search-decoration {
   margin-left: -10px;
   background: var(--surface);
 }
-.today-fanned-icons img:first-child { margin-left: 0; }
+.today-fanned-icons :first-child { margin-left: 0; }
 .today-mini-shot {
   position: absolute;
   right: 14px;
@@ -1696,12 +1752,48 @@ input[type="search"]::-webkit-search-decoration {
   gap: 10px 18px;
 }
 .v2-site-footer-links a:hover { color: var(--blue); text-decoration: underline; }
+.v2-footer-appearance { flex-basis: 100%; }
+.v2-footer-appearance summary {
+  width: fit-content;
+  padding: 6px 2px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+}
+.v2-footer-appearance summary:hover { color: var(--ink); }
+.v2-theme-seg {
+  display: inline-grid;
+  min-width: 174px;
+  margin-top: 4px;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--surface-secondary);
+  padding: 2px;
+  border-radius: 9px;
+  gap: 2px;
+}
+.v2-theme-seg button {
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.v2-theme-seg button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
 
 /* ==========================================================================
    Responsive Breakpoints (<= 980px, <= 768px iOS Phone, <= 420px Narrow)
    ========================================================================== */
 @media (max-width: 1024px) {
-  .today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-grid { grid-template-columns: 1fr; gap: 14px; }
   .v2-shelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-body-grid { grid-template-columns: 1fr; }
   .main-in { grid-template-columns: 1fr; }
@@ -1791,11 +1883,11 @@ input[type="search"]::-webkit-search-decoration {
     gap: 10px;
   }
   .v2-page-title { font-size: 28px; }
-  .today-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .today-card { min-height: 244px; }
+  .feature-carousel-controls { gap: 6px; }
+  .feature-carousel-controls button { height: 44px; }
+  .feature-carousel-toggle, .feature-carousel-arrow { width: 36px; }
+  .feature-carousel-dot { width: 30px; }
+  .today-card { height: 258px; }
   .cat-grid { gap: 12px; }
   .cat-tile { padding: 14px; border-radius: 16px; }
   .cat-tile-top { margin-bottom: 10px; }

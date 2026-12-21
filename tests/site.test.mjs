@@ -2,8 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = '/home/user/tab/files/appshuk-pr-wt';
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const catalog = JSON.parse(read('data/catalog.json'));
 
 test('catalog.json contains all 73 apps including doadaf and halachic-times', () => {
   const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
@@ -114,5 +118,83 @@ test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab
     assert.ok(!doc.includes('<span>Today</span>'), 'Found leftover <span>Today</span> nav label');
     assert.ok(!doc.includes('>Today<'), 'Found leftover >Today< UI label');
     assert.ok(!doc.includes('Go to Today'), 'Found leftover Go to Today');
+  }
+});
+
+test('Featured renders the screenshot eligible apps once each, with no demo pins, and Spotlight rotates collections', () => {
+  const home = read('index.html');
+  const config = JSON.parse(read('data/featured.json'));
+  const shotKinds = new Set(['mob', 'desk', 'maker', 'curated', 'ios', 'android']);
+  const expected = config.mode === 'auto'
+    ? catalog.apps.filter(app => app.shots.some(shot => shot.src && shotKinds.has(shot.kind))).map(app => app.slug)
+    : config.pinned;
+  assert.match(home, /id="featured-heading">Featured<\/h2>/);
+  assert.doesNotMatch(home, /App of the Day/);
+  const featured = [...home.matchAll(/class="today-card today-card--feature" href="\/apps\/([^/]+)\/"/g)].map(([, slug]) => slug);
+  if (config.mode === 'auto') assert.deepEqual(featured.toSorted(), expected.toSorted());
+  else assert.deepEqual(featured, expected);
+  assert.equal(new Set(featured).size, featured.length);
+  if (expected.length > 1) {
+    assert.ok(home.includes(`data-carousel="featured" data-carousel-mode="${config.mode}"`));
+    assert.match(home, /data-carousel-step="-1"[^>]+aria-controls="featured-slides"/);
+    assert.match(home, /data-carousel-step="1"[^>]+aria-controls="featured-slides"/);
+    assert.match(home, /data-carousel-toggle[^>]+aria-controls="featured-slides"/);
+  }
+  const spotlight = [...home.matchAll(/class="today-card today-card--highlight" href="\/collections\/#([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(spotlight, catalog.collections.slice(1).map(collection => collection.id));
+  assert.match(home, /data-carousel="collection-spotlight"/);
+});
+
+test('Featured config preserves explicit pin order, allows single/app-icon pins, and rejects invalid pins', () => {
+  execFileSync('python3', ['-B', '-c', `
+from scripts.build_site import feature_shot, render_feature_app, render_carousel, select_featured_apps
+
+apps = [
+  {'slug': 'first', 'name': 'First', 'icon': '/first.png', 'shots': [{'src': '/shot.png', 'kind': 'mob'}]},
+  {'slug': 'second', 'name': 'Second', 'icon': '/second.png', 'shots': [{'src': '/fallback.png', 'kind': 'placeholder'}]},
+]
+assert [app['slug'] for app in select_featured_apps(apps, {'mode': 'auto', 'pinned': ['second']})] == ['first']
+pins = select_featured_apps(apps, {'mode': 'pinned', 'pinned': ['second', 'first']})
+assert [app['slug'] for app in pins] == ['second', 'first']
+assert feature_shot(pins[0]) is None
+single = render_carousel([render_feature_app(pins[0])], name='test', label='Test', mode='pinned')
+assert 'today-feature-icon' in single and 'data-carousel=' not in single
+for config in ({'mode': 'other'}, {'mode': 'pinned', 'pinned': []}, {'mode': 'pinned', 'pinned': ['typo']}, {'mode': 'pinned', 'pinned': ['first', 'first']}):
+  try:
+    select_featured_apps(apps, config)
+  except ValueError:
+    continue
+  raise AssertionError(f'Invalid featured config passed: {config}')
+`], { cwd: ROOT, stdio: 'pipe' });
+});
+
+test('canonical app URLs remain in every generated detail, sitemap, and search index', () => {
+  const sitemap = read('sitemap.xml');
+  const indexed = new Set(JSON.parse(read('search-index.json')).apps.map(app => app.s));
+  for (const { slug } of catalog.apps) {
+    const url = `https://theappshuk.com/apps/${slug}/`;
+    assert.ok(read(`apps/${slug}/index.html`).includes(`<link rel="canonical" href="${url}">`), slug);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), slug);
+    assert.ok(indexed.has(slug), slug);
+  }
+  for (const doc of ['/category/', '/category/learning/', '/category/tefillah/', '/category/kids/', '/category/shul/']) {
+    assert.ok(read(`${doc.slice(1)}index.html`));
+    assert.ok(sitemap.includes(`<loc>https://theappshuk.com${doc}</loc>`), doc);
+  }
+});
+
+test('appearance control is a collapsed page-footer setting with Auto selected by default', () => {
+  for (const doc of ['index.html', 'apps/jigzi/index.html', 'category/learning/index.html']) {
+    const html = read(doc);
+    const header = html.match(/<header class="v2-mobile-topbar">[\s\S]*?<\/header>/)?.[0];
+    const footer = html.match(/<footer class="v2-site-footer">[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(header && footer, doc);
+    assert.doesNotMatch(header, /data-theme-choice/);
+    assert.match(header, /aria-label="Quick search"/);
+    assert.doesNotMatch(html.match(/<aside class="v2-sidebar"[\s\S]*?<\/aside>/)[0], /data-theme-choice/);
+    assert.match(footer, /<details class="v2-footer-appearance">\s*<summary>Appearance<\/summary>/);
+    assert.match(footer, /data-theme-choice="auto" aria-pressed="true"/);
+    assert.match(footer, /data-theme-choice="light" aria-pressed="false"/);
+    assert.match(footer, /data-theme-choice="dark" aria-pressed="false"/);
   }
 });

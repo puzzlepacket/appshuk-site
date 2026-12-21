@@ -8,6 +8,201 @@
   const THEME_KEY = 'appshuk-theme';
   const NEW_SINCE_KEY = 'appshuk-new-since-v1';
 
+  /* Discover: native touch scrolling with discrete, click-safe autoplay. */
+  const ROTATION_DELAY = 3900;
+
+  function shuffle(values) {
+    for (let i = values.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [values[i], values[j]] = [values[j], values[i]];
+    }
+    return values;
+  }
+
+  function makerRotation(slides) {
+    const makers = new Map();
+    for (const slide of slides) {
+      const maker = slide.dataset.carouselMaker;
+      if (!makers.has(maker)) makers.set(maker, []);
+      makers.get(maker).push(slide);
+    }
+    const groups = shuffle([...makers.values()]).map(shuffle);
+    const ordered = [];
+    for (let round = 0; ordered.length < slides.length; round++) {
+      for (const group of groups) if (group[round]) ordered.push(group[round]);
+    }
+    return ordered;
+  }
+
+  function initCarousel(carousel) {
+    const track = carousel.querySelector('[data-carousel-track]');
+    const controls = carousel.querySelector('[data-carousel-controls]');
+    const dotGroup = carousel.querySelector('[data-carousel-dots]');
+    const toggle = carousel.querySelector('[data-carousel-toggle]');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const label = carousel.getAttribute('aria-label').toLowerCase();
+    let slides = [...track.children];
+    const total = slides.length;
+    if (total < 2) return;
+    if (carousel.dataset.carouselMode === 'auto') slides = makerRotation(slides);
+    if (carousel.dataset.carouselMode === 'collections') slides = shuffle(slides);
+    track.append(...slides);
+    track.scrollTo({ left: 0, behavior: 'instant' });
+
+    let active = -1;
+    let timer;
+    let settleTimer;
+    let onScreen = false;
+    let paused = false;
+    let hovering = false;
+    let moving = false;
+    const pointers = new Set();
+    const dots = Array.from({ length: Math.min(5, total) }, () => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'feature-carousel-dot';
+      dot.setAttribute('aria-controls', track.id);
+      dot.addEventListener('click', () => goTo(Number(dot.dataset.slide)));
+      dotGroup.append(dot);
+      return dot;
+    });
+
+    // Offset in the track's own coordinate space, unaffected by vertical page scroll.
+    function position(index) {
+      return slides[index].offsetLeft - slides[0].offsetLeft;
+    }
+    function nearest() {
+      const step = position(1) || 1;
+      return Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+    }
+    function select(index) {
+      if (active === index) return;
+      if (slides[active]?.contains(document.activeElement)) track.focus({ preventScroll: true });
+      for (const [i, slide] of slides.entries()) {
+        slide.tabIndex = i === index ? 0 : -1;
+        if (i === index) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      }
+      active = index;
+      const dotStart = Math.max(0, Math.min(index - Math.floor(dots.length / 2), total - dots.length));
+      for (const [i, dot] of dots.entries()) {
+        const target = dotStart + i;
+        dot.dataset.slide = target;
+        dot.setAttribute('aria-label', `Slide ${target + 1} of ${total}: ${slides[target].dataset.carouselTitle}`);
+        if (target === active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      }
+    }
+    function canPlay() {
+      return onScreen && !document.hidden && !paused && !motion.matches && !moving &&
+        !hovering && !carousel.matches(':focus-within') && pointers.size === 0;
+    }
+    function arm() {
+      clearTimeout(timer);
+      if (!canPlay()) return;
+      timer = setTimeout(() => {
+        // Check current state too, in case an input event and timer were queued together.
+        if (canPlay()) goTo(active + 1, false);
+      }, ROTATION_DELAY);
+    }
+    function finishScroll() {
+      clearTimeout(settleTimer);
+      const next = nearest();
+      moving = Math.abs(track.scrollLeft - position(next)) > 2;
+      if (!moving) select(next);
+      arm();
+    }
+    function goTo(index, animate = true) {
+      const next = (index + total) % total;
+      if (next === nearest() && !moving) return;
+      clearTimeout(timer);
+      // Animate only deliberate adjacent moves; autoplay never moves a CTA under a pointer.
+      const smooth = animate && !motion.matches && Math.abs(next - nearest()) === 1;
+      moving = smooth;
+      track.scrollTo({ left: position(next), behavior: smooth ? 'smooth' : 'instant' });
+      if (!smooth) finishScroll();
+    }
+
+    track.addEventListener('scroll', () => {
+      moving = true;
+      clearTimeout(timer);
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(finishScroll, 120);
+    }, { passive: true });
+    track.addEventListener('scrollend', finishScroll);
+    track.addEventListener('click', (event) => {
+      const slide = event.target.closest('.today-card');
+      if (slide && (moving || slide !== slides[active] || Math.abs(track.scrollLeft - position(active)) > 2)) {
+        event.preventDefault();
+      }
+    });
+    track.addEventListener('dragstart', event => event.preventDefault());
+    carousel.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') {
+        hovering = true;
+        arm();
+      }
+    });
+    carousel.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'touch') {
+        hovering = false;
+        arm();
+      }
+    });
+    carousel.addEventListener('pointerdown', event => {
+      pointers.add(event.pointerId);
+      arm();
+    });
+    for (const type of ['pointerup', 'pointercancel']) {
+      window.addEventListener(type, event => {
+        if (pointers.delete(event.pointerId)) arm();
+      }, { passive: true });
+    }
+    carousel.addEventListener('focusin', arm);
+    carousel.addEventListener('focusout', () => queueMicrotask(arm));
+    carousel.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      goTo(nearest() + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+    for (const button of controls.querySelectorAll('[data-carousel-step]')) {
+      button.addEventListener('click', () => goTo(nearest() + Number(button.dataset.carouselStep)));
+    }
+    function updateToggle() {
+      toggle.hidden = motion.matches;
+      toggle.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} ${label} rotation`);
+      toggle.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+      if (motion.matches && moving) goTo(nearest(), false);
+      arm();
+    }
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      updateToggle();
+    });
+    motion.addEventListener('change', updateToggle);
+    document.addEventListener('visibilitychange', arm);
+    window.addEventListener('blur', () => {
+      pointers.clear();
+      arm();
+    });
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.intersectionRatio >= 0.5;
+      arm();
+    }, { threshold: 0.5 }).observe(track);
+    const resize = new ResizeObserver(() => {
+      if (active >= 0) {
+        track.scrollTo({ left: position(active), behavior: 'instant' });
+        finishScroll();
+      }
+    });
+    resize.observe(track);
+    select(0);
+    controls.hidden = false;
+    updateToggle();
+  }
+
+  document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
   /* 1. Theme Switcher (Auto | Light | Dark) */
   function applyTheme(choice) {
     const val = (choice === 'light' || choice === 'dark') ? choice : 'auto';
@@ -49,11 +244,20 @@
     span.style.background = bg;
     span.textContent = initials;
     span.setAttribute('aria-hidden', 'true');
+    span.hidden = img.hidden;
+    if (img.hasAttribute('data-feature-fallback')) span.setAttribute('data-feature-fallback', '');
     img.replaceWith(span);
   }
   document.addEventListener('error', e => {
     const img = e.target;
-    if (img && img.tagName === 'IMG' && img.classList.contains('v2-squircle')) {
+    if (!(img instanceof HTMLImageElement)) return;
+    const shot = img.closest('[data-feature-shot]');
+    if (shot) {
+      shot.hidden = true;
+      const fallback = shot.closest('.today-stage')?.querySelector('[data-feature-fallback]');
+      if (fallback) fallback.hidden = false;
+    }
+    if (img.matches('.v2-squircle, .story-caption-icon, .today-feature-icon, .today-fanned-icons img')) {
       makeFallbackIcon(img);
     }
   }, true);

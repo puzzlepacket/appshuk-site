@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Deterministic static site generator for AppShuk v2 (Apple App Store design).
-Reads data/catalog.json & data/static_pages.json and outputs all file-backed
+Reads data/catalog.json, data/featured.json & data/static_pages.json and outputs all file-backed
 HTML pages + sitemap.xml cleanly across the repository.
 """
 import argparse
@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.21-v2.1"
+BUILD_VER = "2026.12.21-v2.2"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -227,6 +227,8 @@ def load_data():
 
 
 ICONS = {
+    "chevron-right": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>',
+    "chevron-left": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>',
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     "discover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     "new": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
@@ -275,11 +277,16 @@ def app_haystack(app):
     return " ".join(parts)
 
 
+def app_cta_label(app):
+    links = app.get("ctaLinks", [])
+    if len(links) > 1 or (links and any(k in links[0]["url"] for k in ("apps.apple.com", "play.google.com"))):
+        return "GET"
+    return "OPEN"
+
+
 def render_app_row(app, rank=None, show_date=False):
     cta_json = e(json.dumps(app.get("ctaLinks", []), separators=(",", ":")))
-    cta_label = "OPEN" if len(app.get("ctaLinks", [])) <= 1 else "GET"
-    if len(app.get("ctaLinks", [])) == 1 and any(k in app["ctaLinks"][0]["url"] for k in ("apps.apple.com", "play.google.com")):
-        cta_label = "GET"
+    cta_label = app_cta_label(app)
     rank_html = f'<span class="v2-row-rank">{rank}</span>' if rank is not None else ""
     if show_date and app.get("dateAdded"):
         meta_extra = (
@@ -389,11 +396,6 @@ def render_shell(
     </div>
 
     <div class="v2-sidebar-footer">
-      <div class="v2-theme-seg" role="group" aria-label="Color theme">
-        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-      </div>
       <div class="v2-footer-mini">
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
@@ -410,11 +412,6 @@ def render_shell(
         <span>{e(mobile_title)}</span>
       </a>
       <div class="v2-mobile-topbar-right">
-        <div class="v2-theme-seg" role="group" aria-label="Color theme" style="width:128px">
-          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
-          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-        </div>
         <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
           {ICONS["search"]}
         </button>
@@ -435,6 +432,14 @@ def render_shell(
           <a href="/disclosure/">Disclosure</a>
           <a href="/install/">Install</a>
         </nav>
+        <details class="v2-footer-appearance">
+          <summary>Appearance</summary>
+          <div class="v2-theme-seg" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </details>
       </footer>
     </main>
   </div>
@@ -494,6 +499,108 @@ def write_page(rel_path, content):
         f.write(content)
 
 
+# The catalog's shot kinds represent actual captures (not the detail-page UI fallbacks).
+FEATURE_SHOT_KINDS = ("mob", "desk", "maker", "curated", "ios", "android")
+
+
+def feature_shot(app):
+    shots = [shot for shot in app.get("shots", []) if shot.get("src") and shot.get("kind") in FEATURE_SHOT_KINDS]
+    return min(shots, key=lambda shot: FEATURE_SHOT_KINDS.index(shot["kind"]), default=None)
+
+
+def select_featured_apps(apps, config):
+    mode = config.get("mode", "auto")
+    if mode == "auto":
+        return sorted((app for app in apps if feature_shot(app)), key=lambda app: app["slug"])
+    if mode != "pinned":
+        raise ValueError('data/featured.json: mode must be "auto" or "pinned"')
+    pins = config.get("pinned")
+    if not isinstance(pins, list) or not pins or not all(isinstance(pin, str) for pin in pins):
+        raise ValueError('data/featured.json: pinned mode needs a nonempty list of app slugs')
+    by_slug = {app["slug"]: app for app in apps}
+    if len(set(pins)) != len(pins):
+        raise ValueError('data/featured.json: pinned slugs must be unique')
+    unknown = [pin for pin in pins if pin not in by_slug]
+    if unknown:
+        raise ValueError(f'data/featured.json: unknown pinned app slug(s): {", ".join(unknown)}')
+    return [by_slug[pin] for pin in pins]
+
+
+def feature_shot_src(shot):
+    src = shot["src"]
+    return e(src.removeprefix(SITE_ORIGIN) if src.startswith(SITE_ORIGIN + "/") else src)
+
+
+def render_feature_app(app):
+    name = e(app["name"])
+    shot = feature_shot(app)
+    hidden = ' hidden' if shot else ''
+    art = f'<img class="today-feature-icon" src="{e(app["icon"])}" alt="" loading="lazy" data-app-name="{name}" data-feature-fallback{hidden}>'
+    if shot:
+        frame = "browser" if shot["kind"] == "desk" else "phone"
+        art += f'<div class="today-{frame}-frame" data-feature-shot><img src="{feature_shot_src(shot)}" alt="{e(shot.get("alt", ""))}" loading="lazy" decoding="async"></div>'
+    maker = (app.get("developer") or app["slug"]).strip().casefold() or app["slug"]
+    return f'''<a class="today-card today-card--feature" href="/apps/{e(app['slug'])}/" data-carousel-title="{name}" data-carousel-maker="{e(maker)}">
+        <div class="today-card-top">
+          <div class="today-kicker">{e(app.get("primaryCategoryName") or "Featured App")}</div>
+          <h3 class="today-title">{name}</h3>
+        </div>
+        <div class="today-stage">{art}</div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon" src="{e(app['icon'])}" alt="" width="38" height="38" loading="lazy" data-app-name="{name}">
+          <div class="story-caption-text">
+            <span class="story-caption-name">{name}</span>
+            <span class="story-caption-sub">{e(app.get('tagline', ''))}</span>
+          </div>
+          <span class="story-caption-cta">{app_cta_label(app)}</span>
+        </div>
+      </a>'''
+
+
+def render_feature_collection(collection, by_slug, *, editorial=False):
+    title, subtitle = e(collection["title"]), e(collection["subtitle"])
+    members = [by_slug[slug] for slug in collection["apps"] if slug in by_slug]
+    icons = "".join(
+        f'<img src="{e(app["icon"])}" alt="" width="42" height="42" loading="lazy" data-app-name="{e(app["name"])}">'
+        for app in members[:4]
+    )
+    # Collection art is supplemental: stick to a local preview or use the member icons alone.
+    shot = next((shot for app in reversed(members[:4]) if (shot := feature_shot(app)) and feature_shot_src(shot).startswith("/")), None)
+    art = f'<img class="today-mini-shot" data-feature-shot src="{feature_shot_src(shot)}" alt="{e(shot.get("alt", ""))}" loading="lazy" decoding="async">' if shot else ""
+    return f'''<a class="today-card today-card--{'classroom' if editorial else 'highlight'}" href="/collections/#{e(collection['id'])}" data-carousel-title="{title}">
+        <div class="today-card-top">
+          <div class="today-kicker">{'Curated Collection' if editorial else 'Spotlight'}</div>
+          <h3 class="today-title">{title}</h3>
+        </div>
+        <div class="today-stage">
+          <div class="today-collage"><div class="today-fanned-icons">{icons}</div>{art}</div>
+        </div>
+        <div class="story-caption-bar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">{title}</span>
+            <span class="story-caption-sub">{subtitle}</span>
+          </div>
+          <span class="story-caption-cta">VIEW</span>
+        </div>
+      </a>'''
+
+
+def render_carousel(slides, *, name, label, mode):
+    if len(slides) <= 1:
+        return "".join(slides)
+    return f'''<div class="feature-carousel" role="group" aria-roledescription="carousel" aria-label="{e(label)}" data-carousel="{name}" data-carousel-mode="{mode}">
+        <div id="{name}-slides" class="feature-carousel-track" data-carousel-track tabindex="-1">
+          {"".join(slides)}
+        </div>
+        <div class="feature-carousel-controls" data-carousel-controls hidden>
+          <button type="button" class="feature-carousel-arrow" data-carousel-step="-1" aria-label="Previous {e(label.lower())} slide" aria-controls="{name}-slides">{ICONS['chevron-left']}</button>
+          <div class="feature-carousel-dots" data-carousel-dots role="group" aria-label="Choose a slide"></div>
+          <button type="button" class="feature-carousel-arrow" data-carousel-step="1" aria-label="Next {e(label.lower())} slide" aria-controls="{name}-slides">{ICONS['chevron-right']}</button>
+          <button type="button" class="feature-carousel-toggle" data-carousel-toggle aria-label="Pause {e(label.lower())} rotation" aria-controls="{name}-slides"><span aria-hidden="true">Ⅱ</span></button>
+        </div>
+      </div>'''
+
+
 def build_all(icon_theme: str = ICON_THEME):
     apply_icon_theme(icon_theme)
     catalog, static_pages = load_data()
@@ -532,12 +639,13 @@ def build_all(icon_theme: str = ICON_THEME):
         sitemap_urls.append(f"{SITE_ORIGIN}{path}")
 
     # 1. HOME / DISCOVER (/)
-    siddur = by_slug["siddur-one"]
-    readbase = by_slug["readbase"]
-    classroom_col = collections[0]
-    classroom_icons = "".join(
-        f'<img src="{e(by_slug[s]["icon"])}" alt="" width="42" height="42" data-app-name="{e(by_slug[s]["name"])}">'
-        for s in classroom_col["apps"][:4] if s in by_slug
+    feature_config = json.loads((ROOT / "data" / "featured.json").read_text(encoding="utf-8"))
+    feature_slides = [render_feature_app(app) for app in select_featured_apps(apps, feature_config)]
+    featured_carousel = render_carousel(feature_slides, name="featured", label="Featured apps", mode=feature_config.get("mode", "auto"))
+    editorial_collection = render_feature_collection(collections[0], by_slug, editorial=True) if collections else ""
+    spotlight_carousel = render_carousel(
+        [render_feature_collection(collection, by_slug) for collection in collections[1:]],
+        name="collection-spotlight", label="Collection spotlight", mode="collections",
     )
 
     home_shelves = []
@@ -576,66 +684,13 @@ def build_all(icon_theme: str = ICON_THEME):
       </div>
     </div>
 
-    <section aria-label="Featured stories" class="today-grid">
-      <a class="today-card today-card--siddur" href="/apps/siddur-one/">
-        <div class="today-card-top">
-          <div class="today-kicker">App of the Day</div>
-          <h2 class="today-title">Siddur One</h2>
-        </div>
-        <div class="today-stage">
-          <div class="today-phone-frame">
-            <img src="/img/shots/siddur-one-mob.webp" alt="Siddur One mobile screen">
-          </div>
-        </div>
-        <div class="story-caption-bar">
-          <img class="story-caption-icon v2-squircle" src="{e(siddur['icon'])}" alt="" width="38" height="38" data-app-name="Siddur One">
-          <div class="story-caption-text">
-            <span class="story-caption-name">Siddur One</span>
-            <span class="story-caption-sub">4 nusachs, zmanim &amp; shnayim mikra</span>
-          </div>
-          <span class="story-caption-cta">GET</span>
-        </div>
-      </a>
-
-      <a class="today-card today-card--classroom" href="/collections/#classroom-ready">
-        <div class="today-card-top">
-          <div class="today-kicker">Curated Collection</div>
-          <h2 class="today-title">Classroom-Ready Tools</h2>
-        </div>
-        <div class="today-stage">
-          <div class="today-collage">
-            <div class="today-fanned-icons">{classroom_icons}</div>
-            <img class="today-mini-shot" src="/img/shots/puzzlepacket-mob.webp" alt="PuzzlePacket screen">
-          </div>
-        </div>
-        <div class="story-caption-bar">
-          <div class="story-caption-text">
-            <span class="story-caption-name">Classroom-Ready</span>
-            <span class="story-caption-sub">Jigzi, PuzzlePacket, AvocadoClass &amp; LessonDJ</span>
-          </div>
-          <span class="story-caption-cta">VIEW</span>
-        </div>
-      </a>
-
-      <a class="today-card today-card--readbase" href="/apps/readbase/">
-        <div class="today-card-top">
-          <div class="today-kicker">Spotlight</div>
-          <h2 class="today-title">ReadBase for Yeshivos</h2>
-        </div>
-        <div class="today-stage">
-          <div class="today-browser-frame">
-            <img src="/img/shots/readbase-desk.webp" alt="ReadBase desktop view">
-          </div>
-        </div>
-        <div class="story-caption-bar">
-          <img class="story-caption-icon v2-squircle" src="{e(readbase['icon'])}" alt="" width="38" height="38" data-app-name="ReadBase">
-          <div class="story-caption-text">
-            <span class="story-caption-name">ReadBase</span>
-            <span class="story-caption-sub">Kriah &amp; Torah reading assessment</span>
-          </div>
-          <span class="story-caption-cta">OPEN</span>
-        </div>
-      </a>
+    <section aria-labelledby="featured-heading">
+      <div class="v2-section-head featured-section-head"><h2 id="featured-heading">Featured</h2></div>
+      <div class="today-grid">
+        {featured_carousel}
+        {editorial_collection}
+        {spotlight_carousel}
+      </div>
     </section>
 
     <section>
