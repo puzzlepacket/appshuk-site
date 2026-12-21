@@ -330,24 +330,7 @@
     var scope = el.getAttribute('data-scope');
     var ul = el.querySelector('.rows');
     if (el.classList.contains('plain')) return;
-    var categoryAfter = /^(door|sub):/.test(scope) && document.querySelector('[data-category-updates-after]');
-    var categorySlot = categoryAfter ? document.createElement('li') : null;
-    if (categorySlot) {
-      categorySlot.className = 'category-updates-slot';
-      categorySlot.setAttribute('role', 'presentation');
-    }
-    function renderRows(cards) {
-      if (!categorySlot) { ul.innerHTML = cards.map(row).join(''); return; }
-      // Keep the same connected form during every filter/sort change, including zero results.
-      if (!categorySlot.parentNode) {
-        categorySlot.append.apply(categorySlot, Array.from(categoryAfter.childNodes));
-        ul.append(categorySlot);
-      }
-      if (!cards.length && none.nextElementSibling !== ul) ul.before(none);
-      Array.from(ul.children).forEach(function (child) { if (child !== categorySlot) child.remove(); });
-      categorySlot.insertAdjacentHTML('beforebegin', cards.slice(0, 3).map(row).join(''));
-      categorySlot.insertAdjacentHTML('afterend', cards.slice(3).map(row).join(''));
-    }
+    function renderRows(cards) { ul.innerHTML = cards.map(row).join(''); }
     var st = F.parse(location.search);
     var shown = 20, view = getView();
     var nEl = el.querySelector('[data-n]'), more = el.querySelector('.more-wrap'), none = el.querySelector('.none-msg');
