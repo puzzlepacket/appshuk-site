@@ -11,6 +11,21 @@
     var u = new URLSearchParams(search || ''), s = empty();
     GROUPS.forEach(function (k) { s[k] = (u.get(k) || '').split(',').map(trim).filter(Boolean); });
     s.tag = s.tag.filter(function (t) { return t.length <= 80 && !/[\u0000-\u001f\u007f]/.test(t); });
+    // Preserve bookmarked filters from the combined Learning & Education aisle.
+    if (has(s.sec, 'learning')) {
+      s.sec = s.sec.filter(function (v) { return v !== 'learning'; });
+      var learnerCats = ['torah-study', 'chumash-navi', 'hebrew-reading'];
+      var choseLearner = s.cat.some(function (v) { return has(learnerCats, v); });
+      var choseTeacher = has(s.cat, 'teacher-tools');
+      if (choseLearner || !choseTeacher) s.sec.push('torah-learning');
+      if (choseTeacher || !choseLearner) s.sec.push('teacher-tools');
+    }
+    // The old Teacher Tools subcategory now represents an entire section.
+    if (has(s.cat, 'teacher-tools')) {
+      s.cat = s.cat.filter(function (v) { return v !== 'teacher-tools'; });
+      s.sec.push('teacher-tools');
+    }
+    s.sec = Array.from(new Set(s.sec));
     s.age = Array.from(new Set(s.age.map(function (v) { return LEGACY_AGE[v] || v; })));
     s.price = s.price.map(function (v) { return v === 'paid' ? 'one-time' : v; }); // old links: ?price=paid
     s.max = [5, 20].indexOf(+u.get('max')) >= 0 ? +u.get('max') : 0;

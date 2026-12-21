@@ -12,6 +12,14 @@
   var body = document.body, ROOT = body.getAttribute('data-root') || '';
   var qs = new URLSearchParams(location.search);
   var overview = document.querySelector('[data-category-overview]');
+  // Old links sometimes opened Teacher Tools by filtering the former combined aisle.
+  if (location.pathname === '/category/learning/' && qs.get('cat') === 'teacher-tools') {
+    qs.delete('cat');
+    var forward = qs.toString();
+    location.replace('/category/teacher-tools/' + (forward ? '?' + forward : '') + location.hash);
+    return;
+  }
+
 
 
 
@@ -256,7 +264,7 @@
     var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
     var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
     var matchedDoors = IDX.doors.filter(function (d) { return hit(d.h); });
-    matchedDoors.forEach(function (d) { out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
+    matchedDoors.forEach(function (d) { out.push({ n: d.n, u: ROOT + 'category/' + (d.path || d.s) + '/', k: 'Section' }); });
     IDX.subs.forEach(function (s) {
       if (!hit(s.h)) return;
       var door = matchedDoors.find(function (d) { return s.d === d.s && makerKey(s.n) === makerKey(d.n); });
@@ -264,7 +272,7 @@
       if (door && IDX.all.every(function (a) {
         return a.c.includes(s.s) === a.c.some(function (key) { return IDX.subBy[key] && IDX.subBy[key].d === door.s; });
       })) return;
-      out.push({ n: s.n, u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' });
+      out.push({ n: s.n, u: ROOT + 'category/' + (s.path || ((IDX.doorBy[s.d].path || s.d) + '/' + s.s)) + '/', k: 'Category' });
     });
     IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'search/?tag=' + encodeURIComponent(t.n), k: 'Tag' }); });
     return out.slice(0, 4);

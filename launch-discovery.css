@@ -16,3 +16,7 @@ html[data-appshuk-updates-signed] .category-updates-slot:not(:has(.updates-done)
 @media(max-width:600px){.catgrid>.cat:nth-child(odd of .cat:not([hidden])):nth-last-child(1 of .cat:not([hidden])){grid-column:1/-1}}
 
 .catgrid>.cat{display:flex;align-items:center}
+
+/* Keep direct links to the related aisle and collection legible on the dark category hero. */
+.aisle-related a{color:#fff;text-underline-offset:3px}
+.aisle-summary{margin-top:8px;font-size:16px;line-height:1.4;color:var(--muted)}
