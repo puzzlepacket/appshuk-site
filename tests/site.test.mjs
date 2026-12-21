@@ -9,16 +9,16 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const catalog = JSON.parse(read('data/catalog.json'));
 
-test('catalog.json contains all 73 apps including doadaf and halachic-times', () => {
+test('catalog.json has no duplicate apps and includes doadaf and halachic-times', () => {
   const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
-  assert.equal(cat.apps.length, 73);
   const slugs = new Set(cat.apps.map(a => a.slug));
+  assert.equal(slugs.size, cat.apps.length, 'Duplicate slug in catalog');
   assert.ok(slugs.has('doadaf'), 'doadaf missing');
   assert.ok(slugs.has('halachic-times'), 'halachic-times missing');
   assert.ok(slugs.has('siddur-one'), 'siddur-one missing');
 });
 
-test('all 73 app detail HTML pages exist with real canonical links and no mockup scaffolding', () => {
+test('all app detail HTML pages exist with real canonical links and no mockup scaffolding', () => {
   const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
   for (const app of cat.apps) {
     const p = path.join(ROOT, 'apps', app.slug, 'index.html');
@@ -197,4 +197,37 @@ test('appearance control is a collapsed page-footer setting with Auto selected b
     assert.match(footer, /data-theme-choice="light" aria-pressed="false"/);
     assert.match(footer, /data-theme-choice="dark" aria-pressed="false"/);
   }
+});
+
+test('homepage and related shelves never leave a blank slot in a row', () => {
+  for (const f of ['index.html', 'apps/doadaf/index.html', 'apps/jigzi/index.html']) {
+    const doc = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const shelves = [...doc.matchAll(/<div class="(v2-shelf-grid[^"]*)"([^>]*)>([\s\S]*?)<\/button>\s*<\/div>\s*<\/div>/g)];
+    assert.ok(shelves.length, `${f}: no shelves found`);
+    for (const [, cls, attrs, inner] of shelves) {
+      const n = inner.split('class="v2-app-row"').length - 1;
+      for (const cols of [2, 3]) {
+        if (n <= cols || n % cols === 0) continue;
+        assert.ok(cls.includes(`shelf-swipe-${cols}`), `${f}: ${n} apps leave a hole in ${cols} columns`);
+        const rows = Number(attrs.match(new RegExp(`--rows-${cols}:(\\d)`))[1]);
+        assert.equal(n % rows, 0);
+      }
+    }
+  }
+});
+
+test('app count, search index, sitemap and app pages all match the catalog', () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.json'), 'utf8'));
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const slugs = cat.apps.map(a => a.slug);
+  assert.deepEqual(index.apps.map(a => a.s), slugs, 'search-index.json is out of date: run python3 scripts/build_site.py');
+  assert.ok(home.includes(`${slugs.length} apps and websites`), 'Homepage count is out of date');
+  for (const s of slugs) assert.ok(sitemap.includes(`/apps/${s}/`), `${s} missing from sitemap`);
+  for (const a of index.apps) assert.ok(a.h && a.ht && a.img && a.dt, `Incomplete search entry for ${a.s}`);
+});
+
+test('one-time appearance tip starts hidden on every page', () => {
+  for (const f of ['index.html', 'apps/doadaf/index.html', '404.html']) assert.match(read(f), /id="v2-theme-tip"[^>]*hidden/);
 });

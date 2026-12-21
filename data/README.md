@@ -14,4 +14,8 @@ For example, to feature a different app first for an event:
 }
 ```
 
-The third card rotates through the other catalog collections, independently of app pins. The middle card stays the first catalog collection.
+The third card rotates through the other catalog collections, independently of app pins. The middle card shows one collection a day, taking turns through all of them.
+
+## Adding apps
+
+Add the app to `catalog.json` and run the build. That updates the app count, pages, sitemap and `search-index.json` together. An app can list extra words people might search for in an optional `searchTerms` array.

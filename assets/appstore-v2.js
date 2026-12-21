@@ -102,7 +102,10 @@
       if (!canPlay()) return;
       timer = setTimeout(() => {
         // Check current state too, in case an input event and timer were queued together.
-        if (canPlay()) goTo(active + 1, false);
+        if (!canPlay()) return;
+        goTo(active + 1, false);
+        // Fade rather than slide: the change is soft, but no button moves under a finger.
+        track.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
       }, ROTATION_DELAY);
     }
     function finishScroll() {
@@ -201,7 +204,31 @@
     updateToggle();
   }
 
+  /* The middle card takes its turn from all the collections, one per day. */
+  function rotateDailyCollection() {
+    const card = document.querySelector('[data-daily-collection]');
+    const others = [...document.querySelectorAll('[data-carousel="collection-spotlight"] .today-card')];
+    if (!card || !others.length) return;
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    const pick = [card, ...others][day % (others.length + 1)];
+    if (pick === card) return;
+    const marker = document.createComment('');
+    card.replaceWith(marker);
+    pick.replaceWith(card);
+    marker.replaceWith(pick);
+    const label = [card, pick].map(el => el.querySelector('.today-kicker'));
+    [label[0].textContent, label[1].textContent] = [label[1].textContent, label[0].textContent];
+    [card.className, pick.className] = [pick.className, card.className];
+  }
+  rotateDailyCollection();
   document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
+  /* Wide screenshots get a wide frame, whatever the catalog calls them. */
+  document.querySelectorAll('[data-feature-shot] img').forEach(img => {
+    const fit = () => img.parentElement.classList.toggle('card-shot--wide', img.naturalWidth > img.naturalHeight);
+    if (img.complete && img.naturalWidth) fit(); else img.addEventListener('load', fit, { once: true });
+  });
 
   /* 1. Theme Switcher (Auto | Light | Dark) */
   function applyTheme(choice) {
@@ -254,8 +281,9 @@
     const shot = img.closest('[data-feature-shot]');
     if (shot) {
       shot.hidden = true;
-      const fallback = shot.closest('.today-stage')?.querySelector('[data-feature-fallback]');
-      if (fallback) fallback.hidden = false;
+      const stage = shot.closest('.today-stage');
+      const fallback = stage?.querySelector('[data-feature-fallback]');
+      if (fallback && !stage.querySelector('[data-feature-shot]:not([hidden])')) fallback.hidden = false;
     }
     if (img.matches('.v2-squircle, .story-caption-icon, .today-feature-icon, .today-fanned-icons img')) {
       makeFallbackIcon(img);
@@ -662,7 +690,38 @@
     updateBrowse();
   }
 
-  /* 8. Collections Share Buttons */
+  /* 8. One-time appearance tip, after a minute of viewing time across pages */
+  const tip = document.getElementById('v2-theme-tip');
+  const TIP_KEY = 'appshuk-theme-tip-v1'; // seconds viewed so far, then 'done'
+  const TIP_AFTER = 60;
+  function finishTip() {
+    try { localStorage.setItem(TIP_KEY, 'done'); } catch {}
+    if (tip) tip.hidden = true;
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-theme-tip-close]') || e.target.closest('[data-theme-choice]')) finishTip();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tip && !tip.hidden) finishTip(); });
+  if (tip && initialTheme === 'auto') {
+    const ticker = setInterval(() => {
+      if (document.hidden) return;
+      try {
+        const saved = localStorage.getItem(TIP_KEY);
+        if (saved === 'done') { clearInterval(ticker); return; }
+        const seen = (Number(saved) || 0) + 1;
+        if (seen < TIP_AFTER) { localStorage.setItem(TIP_KEY, String(seen)); return; }
+        // Wait while another panel is open or the visitor is typing.
+        const busy = [popover, lightbox, spotlight].some(p => p && !p.hidden) ||
+          document.activeElement?.matches('input, textarea, select');
+        if (busy) return;
+        localStorage.setItem(TIP_KEY, 'done');
+        clearInterval(ticker);
+        tip.hidden = false;
+      } catch { clearInterval(ticker); } // no storage: can't promise "once", so never show
+    }, 1000);
+  }
+
+  /* 9. Collections Share Buttons */
   document.addEventListener('click', async e => {
     const copyCol = e.target.closest('[data-col-copy]');
     if (copyCol) {

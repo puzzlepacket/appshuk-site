@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """Deterministic static site generator for AppShuk v2 (Apple App Store design).
 Reads data/catalog.json, data/featured.json & data/static_pages.json and outputs all file-backed
-HTML pages + sitemap.xml cleanly across the repository.
+HTML pages, sitemap.xml & search-index.json cleanly across the repository.
 """
 import argparse
 import html
 import json
 import re
 import shutil
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.21-v2.2"
+BUILD_VER = "2026.12.21-v2.3"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -264,6 +265,26 @@ DOOR_ICON = {
 }
 
 
+THEME_CONTROL = """<div class="v2-theme-seg" role="group" aria-label="Color theme">
+  <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+  <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+</div>"""
+
+
+def render_shelf(apps):
+    """A shelf that never leaves a blank slot: where the apps don't fill the
+    2- or 3-column grid evenly, that width gets a sideways-swiping row instead."""
+    n, cls, style = len(apps), "v2-shelf-grid", []
+    for cols in (2, 3):
+        if n > cols and n % cols:
+            rows = next(r for r in (3, 2, 1) if n % r == 0 and n // r > cols)
+            cls += f" shelf-swipe-{cols}"
+            style.append(f"--rows-{cols}:{rows}")
+    style_attr = f' style="{";".join(style)}"' if style else ""
+    return f'<div class="{cls}"{style_attr}>{"".join(render_app_row(a) for a in apps)}</div>'
+
+
 def app_haystack(app):
     parts = [
         app["name"],
@@ -453,6 +474,13 @@ def render_shell(
   <a class="v2-tab-item" href="/search/"{nav_attr("search")}>{ICONS["search"]}<span>Search</span></a>
 </nav>
 
+<div id="v2-theme-tip" class="theme-tip" role="dialog" aria-labelledby="v2-theme-tip-title" hidden>
+  <button type="button" class="theme-tip-close" data-theme-tip-close aria-label="Close">×</button>
+  <div class="theme-tip-title" id="v2-theme-tip-title">Prefer light or dark?</div>
+  <p>AppShuk matches your device. You can change this anytime at the bottom of the page.</p>
+  {THEME_CONTROL}
+</div>
+
 <div id="v2-get-popover" class="get-popover" hidden role="dialog" aria-label="Download or open links"></div>
 
 <div id="v2-spotlight" class="spotlight-backdrop" hidden>
@@ -531,26 +559,40 @@ def feature_shot_src(shot):
     return e(src.removeprefix(SITE_ORIGIN) if src.startswith(SITE_ORIGIN + "/") else src)
 
 
+def feature_shots(app, limit=3):
+    """Up to three different screenshots for a card, phone shots before desktop ones."""
+    found = {}
+    for shot in app.get("shots", []):
+        if shot.get("src") and shot.get("kind") in FEATURE_SHOT_KINDS:
+            found.setdefault(feature_shot_src(shot), shot)
+    return sorted(found.items(), key=lambda item: item[1]["kind"] == "desk")[:limit]
+
+
 def render_feature_app(app):
     name = e(app["name"])
-    shot = feature_shot(app)
-    hidden = ' hidden' if shot else ''
+    shots = feature_shots(app)
+    hidden = ' hidden' if shots else ''
     art = f'<img class="today-feature-icon" src="{e(app["icon"])}" alt="" loading="lazy" data-app-name="{name}" data-feature-fallback{hidden}>'
-    if shot:
-        frame = "browser" if shot["kind"] == "desk" else "phone"
-        art += f'<div class="today-{frame}-frame" data-feature-shot><img src="{feature_shot_src(shot)}" alt="{e(shot.get("alt", ""))}" loading="lazy" decoding="async"></div>'
+    for i, (src, shot) in enumerate(shots):
+        wide = " card-shot--wide" if shot["kind"] == "desk" else ""
+        alt = e(shot.get("alt", "")) if i == 0 else ""
+        art += f'<div class="card-shot{wide}" data-feature-shot><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></div>'
     maker = (app.get("developer") or app["slug"]).strip().casefold() or app["slug"]
-    return f'''<a class="today-card today-card--feature" href="/apps/{e(app['slug'])}/" data-carousel-title="{name}" data-carousel-maker="{e(maker)}">
-        <div class="today-card-top">
-          <div class="today-kicker">{e(app.get("primaryCategoryName") or "Featured App")}</div>
-          <h3 class="today-title">{name}</h3>
+    facts = " · ".join(x for x in (app.get("primarySectionName"), app.get("pricingLabel")) if x)
+    return f'''<a class="today-card today-card--feature" href="/apps/{e(app['slug'])}/" data-carousel-title="{name}" data-carousel-maker="{e(maker)}" style="--card-color:{e(app.get('primarySectionColor') or '#1049a8')}">
+        <div class="today-card-main">
+          <div class="today-card-top">
+            <div class="today-kicker">{e(app.get("primaryCategoryName") or "Featured App")}</div>
+            <h3 class="today-title">{name}</h3>
+            <p class="today-blurb">{e(app.get('tagline', ''))}</p>
+          </div>
+          <div class="today-stage">{art}</div>
         </div>
-        <div class="today-stage">{art}</div>
         <div class="story-caption-bar">
           <img class="story-caption-icon" src="{e(app['icon'])}" alt="" width="38" height="38" loading="lazy" data-app-name="{name}">
           <div class="story-caption-text">
-            <span class="story-caption-name">{name}</span>
-            <span class="story-caption-sub">{e(app.get('tagline', ''))}</span>
+            <span class="story-caption-name">{e(app.get("developer") or app["name"])}</span>
+            <span class="story-caption-sub">{e(facts)}</span>
           </div>
           <span class="story-caption-cta">{app_cta_label(app)}</span>
         </div>
@@ -560,24 +602,22 @@ def render_feature_app(app):
 def render_feature_collection(collection, by_slug, *, editorial=False):
     title, subtitle = e(collection["title"]), e(collection["subtitle"])
     members = [by_slug[slug] for slug in collection["apps"] if slug in by_slug]
-    icons = "".join(
-        f'<img src="{e(app["icon"])}" alt="" width="42" height="42" loading="lazy" data-app-name="{e(app["name"])}">'
+    tiles = "".join(
+        f'<span class="collection-app"><img class="v2-squircle" src="{e(app["icon"])}" alt="" width="44" height="44" loading="lazy" data-app-name="{e(app["name"])}"><span>{e(app["name"])}</span></span>'
         for app in members[:4]
     )
-    # Collection art is supplemental: stick to a local preview or use the member icons alone.
-    shot = next((shot for app in reversed(members[:4]) if (shot := feature_shot(app)) and feature_shot_src(shot).startswith("/")), None)
-    art = f'<img class="today-mini-shot" data-feature-shot src="{feature_shot_src(shot)}" alt="{e(shot.get("alt", ""))}" loading="lazy" decoding="async">' if shot else ""
-    return f'''<a class="today-card today-card--{'classroom' if editorial else 'highlight'}" href="/collections/#{e(collection['id'])}" data-carousel-title="{title}">
-        <div class="today-card-top">
-          <div class="today-kicker">{'Curated Collection' if editorial else 'Spotlight'}</div>
-          <h3 class="today-title">{title}</h3>
-        </div>
-        <div class="today-stage">
-          <div class="today-collage"><div class="today-fanned-icons">{icons}</div>{art}</div>
+    daily = " data-daily-collection" if editorial else ""
+    return f'''<a class="today-card today-card--{'classroom' if editorial else 'highlight'}" href="/collections/#{e(collection['id'])}" data-carousel-title="{title}"{daily}>
+        <div class="today-card-main today-card-main--collection">
+          <div class="today-card-top">
+            <div class="today-kicker">{'Curated Collection' if editorial else 'Spotlight'}</div>
+            <h3 class="today-title">{title}</h3>
+          </div>
+          <div class="collection-apps">{tiles}</div>
         </div>
         <div class="story-caption-bar">
           <div class="story-caption-text">
-            <span class="story-caption-name">{title}</span>
+            <span class="story-caption-name">{len(members)} apps</span>
             <span class="story-caption-sub">{subtitle}</span>
           </div>
           <span class="story-caption-cta">VIEW</span>
@@ -599,6 +639,67 @@ def render_carousel(slides, *, name, label, mode):
           <button type="button" class="feature-carousel-toggle" data-carousel-toggle aria-label="Pause {e(label.lower())} rotation" aria-controls="{name}-slides"><span aria-hidden="true">Ⅱ</span></button>
         </div>
       </div>'''
+
+
+def fold_search(text):
+    """Same spelling rules the site's search uses: no nikud or quotes, and o = a."""
+    text = unicodedata.normalize("NFD", text)
+    text = re.sub("[\u05be\u05c0\u05c3\u05c6]", " ", text)
+    text = re.sub("[\u0300-\u036f\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]", "", text)
+    text = re.sub("['\u2019\"`\u05f4\u05f3]", "", text.lower())
+    return re.sub(r"\s+", " ", text).replace("o", "a").strip()
+
+
+SEARCH_FEATURES = {
+    "Printable materials": "printable",
+    "No sign-up needed": "no-signup",
+    "Safe for kids": "kids-safe",
+    "Works offline": "offline",
+    "No ads": "no-ads",
+}
+SEARCH_NUSACH = {"Ashkenaz": "ashkenaz", "Sefard": "sefard", "Edot HaMizrach": "edot", "Chabad": "chabad", "Any": "any"}
+
+
+def build_search_index(catalog):
+    """Rebuild the app list in search-index.json from the catalog.
+
+    Section data and each app's hand-set "audience" exist only in the index
+    file, so those are carried over from the current one. An app may list extra
+    search words in the catalog as "searchTerms".
+    """
+    path = ROOT / "search-index.json"
+    index = json.loads(path.read_text(encoding="utf-8"))
+    audience = {x["s"]: x.get("audience", []) for x in index["apps"]}
+    subs = {s["slug"]: s for s in catalog["subs"]}
+
+    def codes(value, table):
+        parts = [v.strip() for v in (value or "").split(",") if v.strip()]
+        return [table.get(v, v.lower().replace(" ", "-")) for v in parts]
+
+    rows = []
+    for a in catalog["apps"]:
+        cats = [subs[c] for c in a["categories"] if c in subs]
+        words = [a["name"], a["developer"], a["tagline"], a["description"], *a.get("tags", []), *a.get("searchTerms", [])]
+        words += [c["name"] for c in cats] + [c["doorName"] for c in cats]
+        row = {"s": a["slug"]}
+        if a.get("pricing"):
+            row["pricing"] = a["pricing"]
+        row.update({
+            "t": a["name"], "a": a["developer"], "d": a["tagline"], "c": a["categories"], "g": a.get("ages", ""),
+            "audience": audience.get(a["slug"], []), "pf": a.get("platforms", []), "ln": a.get("languages", []),
+            "tags": a.get("tags", []), "dt": a.get("dateAdded", ""),
+            "h": fold_search(" ".join(words)), "ht": fold_search(a["name"]),
+        })
+        if a.get("nusach"):
+            row["ns"] = codes(a["nusach"], SEARCH_NUSACH)
+        if a.get("features"):
+            row["ft"] = codes(a["features"], SEARCH_FEATURES)
+        row["img"] = a["icon"].lstrip("/")
+        if a.get("featured"):
+            row["f"] = True
+        rows.append(row)
+    index["apps"] = rows
+    write_page("search-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 def build_all(icon_theme: str = ICON_THEME):
@@ -656,14 +757,13 @@ def build_all(icon_theme: str = ICON_THEME):
         ("Shul & Community", "/category/shul/", apps_by_door["shul"][:6]),
     ]
     for sh_title, sh_href, sh_apps in shelf_specs:
-        rows = "\n".join(render_app_row(a) for a in sh_apps)
         home_shelves.append(f'''
         <section>
           <div class="v2-section-head">
             <h2>{e(sh_title)}</h2>
             <a class="v2-see-all" href="{e(sh_href)}">See All ›</a>
           </div>
-          <div class="v2-shelf-grid">{rows}</div>
+          {render_shelf(sh_apps)}
         </section>''')
 
     install_btn = static_pages["home_widgets"]["install_html"]
@@ -698,9 +798,7 @@ def build_all(icon_theme: str = ICON_THEME):
         <h2>New on AppShuk</h2>
         <a class="v2-see-all" href="/new/">See All {len(apps)} ›</a>
       </div>
-      <div class="v2-shelf-grid">
-        {"".join(render_app_row(a) for a in newest_apps[:9])}
-      </div>
+      {render_shelf(newest_apps[:9])}
     </section>
 
     <section>
@@ -708,9 +806,7 @@ def build_all(icon_theme: str = ICON_THEME):
         <h2>Editorial Picks</h2>
         <a class="v2-see-all" href="/collections/">Collections ›</a>
       </div>
-      <div class="v2-shelf-grid">
-        {"".join(render_app_row(a) for a in featured_apps[:9])}
-      </div>
+      {render_shelf(featured_apps[:9])}
     </section>
 
     {"".join(home_shelves)}
@@ -992,7 +1088,7 @@ def build_all(icon_theme: str = ICON_THEME):
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/category/teacher-tools/"><link rel="canonical" href="https://theappshuk.com/category/teacher-tools/"><title>Redirecting…</title></head><body><p>Moved to <a href="/category/teacher-tools/">Teacher Tools</a>.</p></body></html>',
     )
 
-    # 6. ALL 73 APP DETAIL PAGES (/apps/<slug>/)
+    # 6. ALL APP DETAIL PAGES (/apps/<slug>/)
     for a in apps:
         sec_url = f"/category/{a['primarySectionSlug']}/" if a.get("primarySectionSlug") else "/category/"
         sec_name = a.get("primarySectionName") or "Categories"
@@ -1089,14 +1185,14 @@ def build_all(icon_theme: str = ICON_THEME):
                     break
         rel_html = ""
         if rel_slugs:
-            rel_rows = "\n".join(render_app_row(by_slug[s]) for s in rel_slugs[:6] if s in by_slug)
+            rel_apps = [by_slug[s] for s in rel_slugs[:6] if s in by_slug]
             rel_html = f'''
             <section>
               <div class="v2-section-head">
                 <h2>More in {e(sec_name)}</h2>
                 <a class="v2-see-all" href="{e(sec_url)}">See All ›</a>
               </div>
-              <div class="v2-shelf-grid">{rel_rows}</div>
+              {render_shelf(rel_apps)}
             </section>'''
 
         ld_json = json.dumps({
@@ -1351,6 +1447,9 @@ def build_all(icon_theme: str = ICON_THEME):
         sm_lines.append(f"  <url><loc>{e(u)}</loc></url>")
     sm_lines.append("</urlset>")
     write_page("sitemap.xml", "\n".join(sm_lines) + "\n")
+
+    # 13. search-index.json (quick search, My Shuk, New since your last visit)
+    build_search_index(catalog)
 
     print(f"Built AppShuk v2 cleanly: {len(apps)} apps, {len(unique_urls)} sitemap URLs.")
 
