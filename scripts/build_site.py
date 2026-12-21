@@ -228,7 +228,7 @@ def load_data():
 
 ICONS = {
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-    "today": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>',
+    "discover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     "new": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
     "collections": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
     "categories": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
@@ -369,9 +369,9 @@ def render_shell(
     </button>
 
     <div class="v2-nav-group">
-      <div class="v2-nav-label">Discover</div>
+      <div class="v2-nav-label">Browse</div>
       <nav aria-label="Primary">
-        <a class="v2-nav-link" href="/"{nav_attr("today")}>{ICONS["today"]}<span>Today</span></a>
+        <a class="v2-nav-link" href="/"{nav_attr("discover")}>{ICONS["discover"]}<span>Discover</span></a>
         <a class="v2-nav-link" href="/new/"{nav_attr("new")}>{ICONS["new"]}<span>New</span><span class="v2-nav-badge" data-new-since hidden></span></a>
         <a class="v2-nav-link" href="/collections/"{nav_attr("collections")}>{ICONS["collections"]}<span>Collections</span></a>
         <a class="v2-nav-link" href="/category/"{nav_attr("categories")}>{ICONS["categories"]}<span>Categories</span></a>
@@ -441,7 +441,7 @@ def render_shell(
 </div>
 
 <nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
-  <a class="v2-tab-item" href="/"{nav_attr("today")}>{ICONS["today"]}<span>Today</span></a>
+  <a class="v2-tab-item" href="/"{nav_attr("discover")}>{ICONS["discover"]}<span>Discover</span></a>
   <a class="v2-tab-item" href="/new/"{nav_attr("new")}>{ICONS["new"]}<span>New</span></a>
   <a class="v2-tab-item" href="/collections/"{nav_attr("collections")}>{ICONS["collections"]}<span>Collections</span></a>
   <a class="v2-tab-item" href="/category/"{nav_attr("categories")}>{ICONS["categories"]}<span>Categories</span></a>
@@ -531,7 +531,7 @@ def build_all(icon_theme: str = ICON_THEME):
     def add_url(path):
         sitemap_urls.append(f"{SITE_ORIGIN}{path}")
 
-    # 1. HOME / TODAY (/)
+    # 1. HOME / DISCOVER (/)
     siddur = by_slug["siddur-one"]
     readbase = by_slug["readbase"]
     classroom_col = collections[0]
@@ -566,7 +566,7 @@ def build_all(icon_theme: str = ICON_THEME):
     <div class="v2-page-head">
       <div>
         <div class="v2-eyebrow">Curated Jewish App Directory</div>
-        <h1 class="v2-page-title">Today</h1>
+        <h1 class="v2-page-title">Discover</h1>
         <p class="v2-page-sub">{len(apps)} apps and websites for learning, tefillah, home, shul, and classrooms.</p>
       </div>
       <div class="v2-head-actions">
@@ -675,7 +675,7 @@ def build_all(icon_theme: str = ICON_THEME):
             title="AppShuk · Jewish apps. One shuk.",
             description="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.",
             canonical_path="/",
-            active_nav="today",
+            active_nav="discover",
             mobile_title="AppShuk",
             body_html=home_body,
             extra_scripts=home_scripts,
@@ -854,13 +854,13 @@ def build_all(icon_theme: str = ICON_THEME):
 
         if len(d_apps) == 0:
             body = f'''
-            <div class="v2-breadcrumbs"><a href="/">Today</a> <span>›</span> <a href="/category/">Categories</a> <span>›</span> <span>{e(d['name'])}</span></div>
+            <div class="v2-breadcrumbs"><a href="/">Discover</a> <span>›</span> <a href="/category/">Categories</a> <span>›</span> <span>{e(d['name'])}</span></div>
             <div class="v2-page-head"><div><h1 class="v2-page-title">{e(d['name'])}</h1><p class="v2-page-sub">No listings in this section yet.</p></div></div>
             <div class="v2-card"><p>Know a great app for {e(d['name'])}? <a href="/submit/?c={e(d['slug'])}" style="color:var(--blue);font-weight:600">Submit it to AppShuk</a> or <a href="/category/" style="color:var(--blue);font-weight:600">browse active categories</a>.</p></div>'''
         else:
             rows_html = "\n".join(render_app_row(a) for a in d_apps)
             body = f'''
-            <div class="v2-breadcrumbs"><a href="/">Today</a> <span>›</span> <a href="/category/">Categories</a> <span>›</span> <span>{e(d['name'])}</span></div>
+            <div class="v2-breadcrumbs"><a href="/">Discover</a> <span>›</span> <a href="/category/">Categories</a> <span>›</span> <span>{e(d['name'])}</span></div>
             <div class="v2-page-head">
               <div>
                 <div class="v2-eyebrow">Category</div>
@@ -903,7 +903,7 @@ def build_all(icon_theme: str = ICON_THEME):
 
             rows_sub = "\n".join(render_app_row(a) for a in s_apps)
             s_body = f'''
-            <div class="v2-breadcrumbs"><a href="/">Today</a> <span>›</span> <a href="/category/">Categories</a> <span>›</span> <a href="{e(d['url'])}">{e(d['name'])}</a> <span>›</span> <span>{e(s['name'])}</span></div>
+            <div class="v2-breadcrumbs"><a href="/">Discover</a> <span>›</span> <a href="/category/">Categories</a> <span>›</span> <a href="{e(d['url'])}">{e(d['name'])}</a> <span>›</span> <span>{e(s['name'])}</span></div>
             <div class="v2-page-head">
               <div>
                 <div class="v2-eyebrow">{e(d['name'])}</div>
@@ -1057,7 +1057,7 @@ def build_all(icon_theme: str = ICON_THEME):
         share_url = f"{SITE_ORIGIN}/apps/{a['slug']}/"
         app_body = f'''
         <div class="v2-breadcrumbs">
-          <a href="/">Today</a> <span>›</span>
+          <a href="/">Discover</a> <span>›</span>
           <a href="{e(sec_url)}">{e(sec_name)}</a> <span>›</span>
           <span>{e(a['name'])}</span>
         </div>
@@ -1272,7 +1272,7 @@ def build_all(icon_theme: str = ICON_THEME):
       </div>
     </div>
     <div class="v2-card" style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="v2-get-btn v2-get-btn--primary" href="/">Go to Today</a>
+      <a class="v2-get-btn v2-get-btn--primary" href="/">Go to Discover</a>
       <a class="v2-action-btn" href="/search/">Search all apps</a>
       <a class="v2-action-btn" href="/category/">Browse categories</a>
     </div>
