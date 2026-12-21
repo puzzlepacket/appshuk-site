@@ -224,7 +224,8 @@ test('app count, search index, sitemap and app pages all match the catalog', () 
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const slugs = cat.apps.map(a => a.slug);
   assert.deepEqual(index.apps.map(a => a.s), slugs, 'search-index.json is out of date: run python3 scripts/build_site.py');
-  assert.ok(home.includes(`${slugs.length} apps and websites`), 'Homepage count is out of date');
+  assert.ok(home.includes(`<a class="v2-see-all" href="/new/">See All ${slugs.length} ›</a>`), 'Homepage New link count is out of date');
+  assert.ok(home.includes('<p class="v2-page-sub">Apps and websites for your Jewish life.</p>'), 'Homepage Discover hero wording is out of date');
   for (const s of slugs) assert.ok(sitemap.includes(`/apps/${s}/`), `${s} missing from sitemap`);
   for (const a of index.apps) assert.ok(a.h && a.ht && a.img && a.dt, `Incomplete search entry for ${a.s}`);
 });
