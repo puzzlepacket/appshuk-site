@@ -12,7 +12,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.21-v2.3"
+BUILD_VER = "2026.12.21-v2.4"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -1350,7 +1350,7 @@ def build_all(icon_theme: str = ICON_THEME):
       <div>
         <div class="v2-eyebrow">For Makers</div>
         <h1 class="v2-page-title">Share your app or website</h1>
-        <p class="v2-page-sub">Submit a Jewish app, tool, or website for review. Basic listings are free.</p>
+        <p class="v2-page-sub">It's currently free to submit your app or website and, if approved, list it on AppShuk. No account needed.</p>
       </div>
     </div>
     {submit_inner}
