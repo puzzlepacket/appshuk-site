@@ -3,15 +3,215 @@
 Reads data/catalog.json & data/static_pages.json and outputs all file-backed
 HTML pages + sitemap.xml cleanly across the repository.
 """
+import argparse
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.21-v2"
+BUILD_VER = "2026.12.21-v2.1"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
+
+# One-word brand icon theme switch:
+#   "blue" -> Option 2: App Store Blue (sky-to-cobalt Apple system blue)
+#   "navy" -> Option 1: Layered Navy & Gold (classic #171A3A brand navy & gold)
+ICON_THEME = "blue"  # Change to "navy" (or pass --icon navy) for Option 1 Layered Navy & Gold
+
+ICON_THEMES = {
+    "blue": {
+        "bg_top": "#33A6FF",
+        "bg_mid": "#007AFF",
+        "bg_bot": "#0051CC",
+        "glow": "rgba(255,255,255,0.24)",
+        "wall_top": "#FFFFFF",
+        "wall_bot": "#DAE7FB",
+        "stripe_a_top": "#FFFFFF",
+        "stripe_a_bot": "#EFF5FF",
+        "stripe_b_top": "#CBE1FF",
+        "stripe_b_bot": "#AECDFC",
+        "door_top": "#003D94",
+        "door_bot": "#0055BF",
+        "gold_top": "#FFD65A",
+        "gold_bot": "#F59E0B",
+        "shadow_color": "rgba(0, 34, 96, 0.28)",
+        "wall_shadow": "rgba(0, 52, 138, 0.16)",
+        "theme_color": "#007aff",
+    },
+    "navy": {
+        "bg_top": "#272C5E",
+        "bg_mid": "#171A3A",
+        "bg_bot": "#10122A",
+        "glow": "rgba(130,155,255,0.16)",
+        "wall_top": "#FFFFFF",
+        "wall_bot": "#D7E1F5",
+        "stripe_a_top": "#FFFFFF",
+        "stripe_a_bot": "#EDF3FE",
+        "stripe_b_top": "#CAD7F7",
+        "stripe_b_bot": "#AEBFF0",
+        "door_top": "#10132E",
+        "door_bot": "#1B204A",
+        "gold_top": "#FFD65A",
+        "gold_bot": "#F59E0B",
+        "shadow_color": "rgba(5, 7, 22, 0.45)",
+        "wall_shadow": "rgba(15, 18, 48, 0.18)",
+        "theme_color": "#171a3a",
+    },
+}
+
+
+def make_icon_svg(theme_name: str, *, rounded: bool = False, scale: float = 1.0) -> str:
+    t = ICON_THEMES[theme_name]
+    uid = f"{theme_name}_{'r' if rounded else 'f'}_{int(scale * 100)}"
+    rect_rx = ' rx="116"' if rounded else ""
+    clip_open = f'<g clip-path="url(#clip_{uid})">' if rounded else "<g>"
+    clip_def = f'<clipPath id="clip_{uid}"><rect width="512" height="512" rx="116"/></clipPath>' if rounded else ""
+
+    top_x = [148 + i * 43.2 for i in range(6)]
+    bot_x = [116 + i * 56.0 for i in range(6)]
+    stripe_paths = []
+    for i in range(5):
+        x0t, x1t = top_x[i], top_x[i + 1]
+        x0b, x1b = bot_x[i], bot_x[i + 1]
+        fill = f"url(#sa_{uid})" if i % 2 == 0 else f"url(#sb_{uid})"
+        if i == 0:
+            d = f"M {x0t+14:.1f} 124 L {x1t:.1f} 124 L {x1b:.1f} 198 A 28 28 0 0 1 {x0b:.1f} 198 L {x0t:.1f} 138 Q {x0t:.1f} 124 {x0t+14:.1f} 124 Z"
+        elif i == 4:
+            d = f"M {x0t:.1f} 124 L {x1t-14:.1f} 124 Q {x1t:.1f} 124 {x1t:.1f} 138 L {x1b:.1f} 198 A 28 28 0 0 1 {x0b:.1f} 198 Z"
+        else:
+            d = f"M {x0t:.1f} 124 L {x1t:.1f} 124 L {x1b:.1f} 198 A 28 28 0 0 1 {x0b:.1f} 198 Z"
+        stripe_paths.append(f'<path d="{d}" fill="{fill}"/>')
+
+    inner_transform = f' transform="translate(256 256) scale({scale}) translate(-256 -256)"' if scale != 1.0 else ""
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    {clip_def}
+    <linearGradient id="bg_{uid}" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="{t['bg_top']}"/>
+      <stop offset="52%" stop-color="{t['bg_mid']}"/>
+      <stop offset="100%" stop-color="{t['bg_bot']}"/>
+    </linearGradient>
+    <radialGradient id="glow_{uid}" cx="0.5" cy="0.18" r="0.68">
+      <stop offset="0%" stop-color="{t['glow']}"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+    <linearGradient id="wall_{uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['wall_top']}"/>
+      <stop offset="100%" stop-color="{t['wall_bot']}"/>
+    </linearGradient>
+    <linearGradient id="sa_{uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['stripe_a_top']}"/>
+      <stop offset="100%" stop-color="{t['stripe_a_bot']}"/>
+    </linearGradient>
+    <linearGradient id="sb_{uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['stripe_b_top']}"/>
+      <stop offset="100%" stop-color="{t['stripe_b_bot']}"/>
+    </linearGradient>
+    <linearGradient id="door_{uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['door_top']}"/>
+      <stop offset="100%" stop-color="{t['door_bot']}"/>
+    </linearGradient>
+    <linearGradient id="gold_{uid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['gold_top']}"/>
+      <stop offset="100%" stop-color="{t['gold_bot']}"/>
+    </linearGradient>
+    <filter id="drop_{uid}" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="{t['shadow_color']}"/>
+    </filter>
+    <filter id="awning_{uid}" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="{t['wall_shadow']}"/>
+    </filter>
+  </defs>
+  {clip_open}
+    <rect width="512" height="512"{rect_rx} fill="url(#bg_{uid})"/>
+    <rect width="512" height="512"{rect_rx} fill="url(#glow_{uid})"/>
+    <g{inner_transform}>
+      <g filter="url(#drop_{uid})">
+        <path d="M 140 194 H 372 V 338 Q 372 350 360 350 H 152 Q 140 350 140 338 Z" fill="url(#wall_{uid})"/>
+        <path d="M 226 350 V 286 Q 226 274 238 274 H 274 Q 286 274 286 286 V 350 Z" fill="url(#door_{uid})"/>
+        <rect x="128" y="366" width="256" height="24" rx="12" fill="url(#gold_{uid})"/>
+      </g>
+      <g filter="url(#awning_{uid})">
+        {"".join(stripe_paths)}
+      </g>
+    </g>
+  </g>
+</svg>
+'''
+
+
+def render_icon_variants():
+    from playwright.sync_api import sync_playwright
+    from PIL import Image
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 512, "height": 512}, device_scale_factor=2)
+        for name in ICON_THEMES:
+            vdir = ROOT / "icons" / "variants" / name
+            vdir.mkdir(parents=True, exist_ok=True)
+            svg_round = make_icon_svg(name, rounded=True, scale=1.0)
+            svg_full = make_icon_svg(name, rounded=False, scale=1.0)
+            svg_mask = make_icon_svg(name, rounded=False, scale=0.80)
+            (vdir / "favicon.svg").write_text(svg_round, encoding="utf-8")
+            (vdir / "appshuk-source.svg").write_text(svg_full, encoding="utf-8")
+            (vdir / "appshuk-maskable-source.svg").write_text(svg_mask, encoding="utf-8")
+
+            # Render full-bleed 1024x1024 -> 512, 192, 180 RGB PNGs
+            page.set_content(f'<html><body style="margin:0;background:transparent">{svg_full}</body></html>')
+            raw_full = vdir / "_tmp_full.png"
+            page.screenshot(path=str(raw_full))
+            im_full = Image.open(raw_full).convert("RGB")
+            for sz in (512, 192, 180):
+                im_full.resize((sz, sz), Image.Resampling.LANCZOS).save(vdir / f"appshuk-{sz}.png", optimize=True)
+            raw_full.unlink()
+
+            # Render maskable 512x512 RGB PNG
+            page.set_content(f'<html><body style="margin:0;background:transparent">{svg_mask}</body></html>')
+            raw_mask = vdir / "_tmp_mask.png"
+            page.screenshot(path=str(raw_mask))
+            Image.open(raw_mask).convert("RGB").resize((512, 512), Image.Resampling.LANCZOS).save(
+                vdir / "appshuk-maskable-512.png", optimize=True
+            )
+            raw_mask.unlink()
+
+            # Render rounded RGBA favicon-96.png + multi-size favicon.ico
+            page.set_content(f'<html><body style="margin:0;background:transparent">{svg_round}</body></html>')
+            raw_round = vdir / "_tmp_round.png"
+            page.screenshot(path=str(raw_round), omit_background=True)
+            im_round = Image.open(raw_round).convert("RGBA")
+            im_round.resize((96, 96), Image.Resampling.LANCZOS).save(vdir / "favicon-96.png", optimize=True)
+            im_round.resize((64, 64), Image.Resampling.LANCZOS).save(
+                vdir / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)]
+            )
+            raw_round.unlink()
+        browser.close()
+
+
+def apply_icon_theme(theme_name: str):
+    if theme_name not in ICON_THEMES:
+        raise ValueError(f"Unknown ICON_THEME {theme_name!r}; expected one of {list(ICON_THEMES)}")
+    vdir = ROOT / "icons" / "variants" / theme_name
+    if not (vdir / "appshuk-512.png").exists():
+        render_icon_variants()
+
+    (ROOT / "favicon.svg").write_text(make_icon_svg(theme_name, rounded=True, scale=1.0), encoding="utf-8")
+    (ROOT / "icons" / "appshuk-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=1.0), encoding="utf-8")
+    (ROOT / "icons" / "appshuk-maskable-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=0.80), encoding="utf-8")
+
+    shutil.copyfile(vdir / "favicon-96.png", ROOT / "favicon.png")
+    shutil.copyfile(vdir / "favicon.ico", ROOT / "favicon.ico")
+    for fn in ("appshuk-180.png", "appshuk-192.png", "appshuk-512.png", "appshuk-maskable-512.png"):
+        shutil.copyfile(vdir / fn, ROOT / "icons" / fn)
+
+    mf_path = ROOT / "manifest.webmanifest"
+    if mf_path.exists():
+        mf = json.loads(mf_path.read_text(encoding="utf-8"))
+        mf["theme_color"] = ICON_THEMES[theme_name]["theme_color"]
+        mf_path.write_text(json.dumps(mf, indent=2) + "\n", encoding="utf-8")
 
 
 def e(s):
@@ -143,9 +343,10 @@ def render_shell(
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
 <link rel="apple-touch-icon" href="/icons/appshuk-192.png">
-<link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/fonts/inter.css">
 <link rel="stylesheet" href="/assets/appstore-v2.css?v={BUILD_VER}">
 <script>(function(){{try{{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{}}}})();</script>
 {extra_head}
@@ -293,7 +494,8 @@ def write_page(rel_path, content):
         f.write(content)
 
 
-def build_all():
+def build_all(icon_theme: str = ICON_THEME):
+    apply_icon_theme(icon_theme)
     catalog, static_pages = load_data()
     apps = catalog["apps"]
     by_slug = {a["slug"]: a for a in apps}
@@ -569,7 +771,7 @@ def build_all():
         if len(d_apps) == 0:
             continue
         fan_imgs = "".join(
-            f'<img src="{e(a["icon"])}" alt="" width="30" height="30" loading="lazy" data-app-name="{e(a["name"])}">'
+            f'<img src="{e(a["icon"])}" alt="" width="32" height="32" loading="lazy" data-app-name="{e(a["name"])}">'
             for a in d_apps[:4]
         )
         d_subs = subs_by_door.get(d["slug"], [])
@@ -1099,4 +1301,10 @@ def build_all():
 
 
 if __name__ == "__main__":
-    build_all()
+    parser = argparse.ArgumentParser(description="Build AppShuk v2 static site")
+    parser.add_argument("--icon", choices=sorted(ICON_THEMES), default=ICON_THEME, help="Icon theme (blue or navy)")
+    parser.add_argument("--render-icons", action="store_true", help="Re-render variant PNG/ICO assets from SVG via Playwright")
+    args = parser.parse_args()
+    if args.render_icons:
+        render_icon_variants()
+    build_all(icon_theme=args.icon)

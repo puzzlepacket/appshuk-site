@@ -64,3 +64,33 @@ test('local assets and screenshots referenced in HTML exist on disk', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/appstore-v2.css')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/appstore-v2.js')));
 });
+
+test('typography uses Inter + Apple system stack with zero Rubik or 800 weight, and dual icon variants exist with blue active', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const catHtml = fs.readFileSync(path.join(ROOT, 'category/index.html'), 'utf8');
+  const appHtml = fs.readFileSync(path.join(ROOT, 'apps/doadaf/index.html'), 'utf8');
+  for (const doc of [home, catHtml, appHtml]) {
+    assert.ok(doc.includes('/fonts/inter.css'), 'Missing /fonts/inter.css');
+    assert.ok(!doc.includes('/fonts/rubik.css'), 'Should not load /fonts/rubik.css');
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, 'fonts/inter.css')));
+  for (const w of [400, 500, 600, 700]) {
+    assert.ok(fs.existsSync(path.join(ROOT, `fonts/inter-latin-${w}.woff2`)), `Missing inter ${w}`);
+  }
+
+  const css = fs.readFileSync(path.join(ROOT, 'assets/appstore-v2.css'), 'utf8');
+  assert.ok(css.includes('"SF Pro Display", "SF Pro Text", "Inter"'), 'Updated --font-sans missing');
+  assert.ok(!/font-weight:\s*800/.test(css), 'font-weight: 800 should be capped at 700');
+
+  const buildPy = fs.readFileSync(path.join(ROOT, 'scripts/build_site.py'), 'utf8');
+  assert.match(buildPy, /^ICON_THEME\s*=\s*"blue"/m, 'ICON_THEME should default to "blue"');
+
+  for (const v of ['blue', 'navy']) {
+    for (const f of ['favicon.svg', 'favicon-96.png', 'favicon.ico', 'appshuk-180.png', 'appshuk-192.png', 'appshuk-512.png', 'appshuk-maskable-512.png']) {
+      assert.ok(fs.existsSync(path.join(ROOT, 'icons/variants', v, f)), `Missing variant ${v}/${f}`);
+    }
+  }
+  const activeSvg = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
+  const blueSvg = fs.readFileSync(path.join(ROOT, 'icons/variants/blue/favicon.svg'), 'utf8');
+  assert.equal(activeSvg, blueSvg, 'Active favicon.svg should match blue variant');
+});

@@ -32,7 +32,7 @@
   --tabbar-h: 64px;
   --radius-card: 18px;
   --radius-sm: 12px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Rubik", "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   color-scheme: light dark;
 }
 
@@ -108,6 +108,8 @@ body {
   font-size: 15px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
@@ -352,7 +354,7 @@ input[type="search"]::-webkit-search-decoration {
 .v2-page-title {
   margin: 0;
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
@@ -467,7 +469,7 @@ input[type="search"]::-webkit-search-decoration {
 .today-title {
   margin: 0;
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -691,7 +693,7 @@ input[type="search"]::-webkit-search-decoration {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   color: #fff;
   letter-spacing: -0.02em;
   user-select: none;
@@ -785,11 +787,11 @@ input[type="search"]::-webkit-search-decoration {
 .cat-tile {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   background: var(--surface);
   border: 1px solid var(--hairline);
   border-radius: 18px;
-  padding: 18px;
+  padding: 16px 18px;
   box-shadow: var(--card-shadow);
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   min-width: 0;
@@ -804,19 +806,19 @@ input[type="search"]::-webkit-search-decoration {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .cat-icon-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.cat-icon-badge svg { width: 20px; height: 20px; }
+.cat-icon-badge svg { width: 22px; height: 22px; }
 
 .cat-fan {
   display: flex;
@@ -824,8 +826,8 @@ input[type="search"]::-webkit-search-decoration {
   flex-direction: row-reverse;
 }
 .cat-fan img, .cat-fan .v2-icon-fallback {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 22.5%;
   object-fit: cover;
   background: var(--surface-secondary);
@@ -837,22 +839,22 @@ input[type="search"]::-webkit-search-decoration {
 
 .cat-tile-name {
   margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
 }
 .cat-tile-count {
-  margin-top: 3px;
-  font-size: 13px;
+  margin-top: 4px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--blue);
 }
 .cat-tile-subs {
-  margin-top: 8px;
-  font-size: 12.5px;
+  margin-top: 6px;
+  font-size: 13px;
   color: var(--ink-secondary);
-  line-height: 1.35;
+  line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -936,7 +938,7 @@ input[type="search"]::-webkit-search-decoration {
 .detail-title {
   margin: 0;
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
@@ -1796,9 +1798,13 @@ input[type="search"]::-webkit-search-decoration {
   .today-card { min-height: 244px; }
   .cat-grid { gap: 12px; }
   .cat-tile { padding: 14px; border-radius: 16px; }
-  .cat-fan img, .cat-fan .v2-icon-fallback { width: 24px; height: 24px; }
-  .cat-tile-name { font-size: 15px; }
-  .cat-icon-badge { width: 32px; height: 32px; }
+  .cat-tile-top { margin-bottom: 10px; }
+  .cat-fan img, .cat-fan .v2-icon-fallback { width: 26px; height: 26px; }
+  .cat-tile-name { font-size: 16.5px; font-weight: 600; }
+  .cat-tile-count { font-size: 13px; }
+  .cat-tile-subs { font-size: 12.5px; line-height: 1.38; }
+  .cat-icon-badge { width: 38px; height: 38px; border-radius: 10px; }
+  .cat-icon-badge svg { width: 19px; height: 19px; }
   .v2-shelf-grid { grid-template-columns: 1fr; }
   .feature-cards { grid-template-columns: 1fr; }
   .two, .badge-grid, .ms-list { grid-template-columns: 1fr; }
