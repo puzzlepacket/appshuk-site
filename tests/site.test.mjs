@@ -259,12 +259,22 @@ test('every icon link carries the fingerprint of the current file, so old logos 
   for (const [, src] of read('index.html').matchAll(/class="v2-brand-mark" src="([^"]+)"/g)) check(src, 'brand mark');
 });
 
-test('every shared link shows the current preview image', () => {
-  const hash = createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'img/og-appshuk.jpg'))).digest('hex').slice(0, 10);
+test('every shared link shows the intended preview image for its route', () => {
   const cat = JSON.parse(read('data/catalog.json'));
-  for (const f of ['index.html', 'submit/index.html', 'collections/index.html', ...cat.apps.map(a => `apps/${a.slug}/index.html`)]) {
+  const hashes = new Map();
+  const hashOf = image => {
+    if (!hashes.has(image)) hashes.set(image, createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'img', image))).digest('hex').slice(0, 10));
+    return hashes.get(image);
+  };
+  for (const f of ['index.html', 'submit/index.html', 'makers/index.html', 'collections/index.html', ...cat.apps.map(a => `apps/${a.slug}/index.html`)]) {
+    const isHome = f === 'index.html';
+    const image = isHome ? 'og-appshuk-homepage.jpg' : 'og-appshuk.jpg';
+    const alt = isHome ? 'Jewish apps. One shuk. AppShuk storefront with shelves of app icons.' : 'AppShuk: Jewish apps. One shuk.';
     const doc = read(f);
-    assert.ok(doc.includes(`<meta property="og:image" content="https://theappshuk.com/img/og-appshuk.jpg?v=${hash}">`), `${f}: preview image missing or out of date`);
+    assert.deepEqual([...doc.matchAll(/<meta property="og:image" content="([^"]+)">/g)].map(m => m[1]), [`https://theappshuk.com/img/${image}?v=${hashOf(image)}`], `${f}: incorrect preview image or fingerprint`);
+    for (const [key, value] of Object.entries({type: 'image/jpeg', width: '1200', height: '630', alt})) {
+      assert.ok(doc.includes(`<meta property="og:image:${key}" content="${value}">`), `${f}: incorrect preview ${key}`);
+    }
     assert.ok(doc.includes('<meta name="twitter:card" content="summary_large_image">'), `${f}: large preview card missing`);
   }
 });

@@ -378,6 +378,12 @@ def render_shell(
         return ' aria-current="page"' if active_nav == key else ""
 
     canonical_url = f"{SITE_ORIGIN}{canonical_path}"
+    if canonical_path == "/":
+        preview_image = "img/og-appshuk-homepage.jpg"
+        preview_alt = "Jewish apps. One shuk. AppShuk storefront with shelves of app icons."
+    else:
+        preview_image = "img/og-appshuk.jpg"
+        preview_alt = "AppShuk: Jewish apps. One shuk."
 
     return f'''<!doctype html>
 <html lang="en">
@@ -393,11 +399,11 @@ def render_shell(
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(canonical_url)}">
 <meta property="og:site_name" content="AppShuk">
-<meta property="og:image" content="{SITE_ORIGIN}{icon_url("img/og-appshuk.jpg")}">
+<meta property="og:image" content="{SITE_ORIGIN}{icon_url(preview_image)}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AppShuk: Jewish apps. One shuk.">
+<meta property="og:image:alt" content="{e(preview_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
