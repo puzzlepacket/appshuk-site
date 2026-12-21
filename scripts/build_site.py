@@ -4,6 +4,7 @@ Reads data/catalog.json, data/featured.json & data/static_pages.json and outputs
 HTML pages, sitemap.xml & search-index.json cleanly across the repository.
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -12,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.21-v2.5"
+BUILD_VER = "2026.12.21-v2.6"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -61,6 +62,19 @@ ICON_THEMES = {
         "theme_color": "#171a3a",
     },
 }
+
+
+# How large the storefront is drawn. Browser tabs are tiny, so it fills more of
+# the tile. Android may crop to a circle: 1.05 stays inside its safe zone.
+FAVICON_SCALE = 1.3
+MASKABLE_SCALE = 1.05
+
+
+def icon_url(path):
+    """Icon address with a fingerprint of its content, so a changed icon is never
+    hidden by an old copy saved in a browser or an installed app."""
+    digest = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
+    return f"/{path}?v={digest}"
 
 
 def make_icon_svg(theme_name: str, *, rounded: bool = False, scale: float = 1.0) -> str:
@@ -154,9 +168,9 @@ def render_icon_variants():
         for name in ICON_THEMES:
             vdir = ROOT / "icons" / "variants" / name
             vdir.mkdir(parents=True, exist_ok=True)
-            svg_round = make_icon_svg(name, rounded=True, scale=1.0)
+            svg_round = make_icon_svg(name, rounded=True, scale=FAVICON_SCALE)
             svg_full = make_icon_svg(name, rounded=False, scale=1.0)
-            svg_mask = make_icon_svg(name, rounded=False, scale=0.80)
+            svg_mask = make_icon_svg(name, rounded=False, scale=MASKABLE_SCALE)
             (vdir / "favicon.svg").write_text(svg_round, encoding="utf-8")
             (vdir / "appshuk-source.svg").write_text(svg_full, encoding="utf-8")
             (vdir / "appshuk-maskable-source.svg").write_text(svg_mask, encoding="utf-8")
@@ -199,9 +213,9 @@ def apply_icon_theme(theme_name: str):
     if not (vdir / "appshuk-512.png").exists():
         render_icon_variants()
 
-    (ROOT / "favicon.svg").write_text(make_icon_svg(theme_name, rounded=True, scale=1.0), encoding="utf-8")
+    (ROOT / "favicon.svg").write_text(make_icon_svg(theme_name, rounded=True, scale=FAVICON_SCALE), encoding="utf-8")
     (ROOT / "icons" / "appshuk-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=1.0), encoding="utf-8")
-    (ROOT / "icons" / "appshuk-maskable-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=0.80), encoding="utf-8")
+    (ROOT / "icons" / "appshuk-maskable-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=MASKABLE_SCALE), encoding="utf-8")
 
     shutil.copyfile(vdir / "favicon-96.png", ROOT / "favicon.png")
     shutil.copyfile(vdir / "favicon.ico", ROOT / "favicon.ico")
@@ -212,6 +226,8 @@ def apply_icon_theme(theme_name: str):
     if mf_path.exists():
         mf = json.loads(mf_path.read_text(encoding="utf-8"))
         mf["theme_color"] = ICON_THEMES[theme_name]["theme_color"]
+        for icon in mf["icons"]:
+            icon["src"] = icon_url(icon["src"].split("?")[0].lstrip("/"))
         mf_path.write_text(json.dumps(mf, indent=2) + "\n", encoding="utf-8")
 
 
@@ -370,10 +386,10 @@ def render_shell(
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-<link rel="apple-touch-icon" href="/icons/appshuk-192.png">
+<link rel="icon" href="{icon_url("favicon.ico")}" sizes="any">
+<link rel="icon" type="image/svg+xml" href="{icon_url("favicon.svg")}">
+<link rel="icon" type="image/png" sizes="96x96" href="{icon_url("favicon.png")}">
+<link rel="apple-touch-icon" sizes="180x180" href="{icon_url("icons/appshuk-180.png")}">
 <link rel="stylesheet" href="/fonts/inter.css">
 <link rel="stylesheet" href="/assets/appstore-v2.css?v={BUILD_VER}">
 <script>(function(){{try{{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}}catch(e){{}}}})();</script>
@@ -385,7 +401,7 @@ def render_shell(
 <div class="v2-shell">
   <aside class="v2-sidebar" aria-label="AppShuk navigation">
     <a class="v2-brand" href="/">
-      <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="30" height="30">
+      <img class="v2-brand-mark" src="{icon_url("icons/appshuk-192.png")}" alt="" width="30" height="30">
       <span>AppShuk</span>
       <span class="v2-brand-sub">Shuk</span>
     </a>
@@ -429,7 +445,7 @@ def render_shell(
   <div class="v2-main-wrap">
     <header class="v2-mobile-topbar">
       <a class="v2-mobile-topbar-left" href="/">
-        <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="28" height="28">
+        <img class="v2-brand-mark" src="{icon_url("icons/appshuk-192.png")}" alt="" width="28" height="28">
         <span>{e(mobile_title)}</span>
       </a>
       <div class="v2-mobile-topbar-right">
@@ -518,6 +534,14 @@ def render_shell(
 {extra_scripts}
 </body>
 </html>'''
+
+
+def refresh_icon_links(rel_path):
+    """Update icon fingerprints in a page this script doesn't generate."""
+    page = ROOT / rel_path
+    text = page.read_text(encoding="utf-8")
+    text = re.sub(r'href="/(favicon\.(?:ico|png|svg))(?:\?v=[0-9a-f]+)?"', lambda m: f'href="{icon_url(m.group(1))}"', text)
+    page.write_text(text, encoding="utf-8")
 
 
 def write_page(rel_path, content):
@@ -1447,6 +1471,8 @@ def build_all(icon_theme: str = ICON_THEME):
         sm_lines.append(f"  <url><loc>{e(u)}</loc></url>")
     sm_lines.append("</urlset>")
     write_page("sitemap.xml", "\n".join(sm_lines) + "\n")
+
+    refresh_icon_links("analytics/index.html")
 
     # 13. search-index.json (quick search, My Shuk, New since your last visit)
     build_search_index(catalog)
