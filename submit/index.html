@@ -2,299 +2,268 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Share your app or website · AppShuk</title>
 <meta name="description" content="Submit your app or website for review by AppShuk.">
+<meta name="appshuk-build" content="2026.12.21-v2">
+<link rel="canonical" href="https://theappshuk.com/submit/">
 <meta property="og:title" content="Share your app or website · AppShuk">
 <meta property="og:description" content="Submit your app or website for review by AppShuk.">
-<meta name="twitter:description" content="Submit your app or website for review by AppShuk.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theappshuk.com/submit/">
-<meta property="og:image" content="https://theappshuk.com/img/og-share.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://theappshuk.com/submit/">
-<meta name="theme-color" content="#171A3A">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-<link rel="stylesheet" href="../fonts/rubik.css">
-<style>
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
-:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F}
-*{margin:0;box-sizing:border-box}
-body{background:var(--cream);font:400 18px/1.5 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
-.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:9}
-.skip:focus{left:8px;top:8px}
-/* hero band (matches homepage) */
-.hero{background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:30px 26px 64px}
-.head{display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
-.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
-.wordmark span{color:var(--yellow)}
-.head nav{display:flex;align-items:center;gap:26px}
-.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
-.head nav a:hover{color:#fff}
-.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
-.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
-.hero-in{max-width:1060px;margin:0 auto;padding-top:46px}
-.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#062B27;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #159E91}
-h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0;max-width:16em}
-h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
-.sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
-.sub b{color:#fff}
-.sub-lead,.sub-line{display:block}
-/* light content area */
-.main{padding:54px 24px 70px}
-.main-in{max-width:1196px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(244px,.34fr);gap:24px;align-items:start}
-/* step cards */
-.step{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px}
-.step-h{display:flex;align-items:center;gap:14px;margin-bottom:20px}
-.step-n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#062B27;font:800 20px "Rubik",sans-serif;display:flex;align-items:center;justify-content:center}
-.step-h h2{font:800 24px "Rubik",sans-serif;letter-spacing:-.01em}
-.step-h p{color:var(--muted);font-size:16.5px;margin-top:2px}
-.field{margin-bottom:20px;border:0;padding:0}
-.field:last-child{margin-bottom:0}
-.field label:not(.check),.field legend{display:block;font:700 17px "Rubik",sans-serif;color:var(--ink);margin-bottom:7px}
-.ages-pick legend{display:flex!important;width:100%;align-items:center;justify-content:space-between;gap:12px}
-.ages-pick legend .check{margin:0;font:700 13px "Rubik",sans-serif;letter-spacing:.02em;padding:5px 10px;gap:5px;flex:none}
-.field input:not([type=checkbox]):not([type=file]),.field select,.field textarea{width:100%;font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#FFFDF8;border:2px solid #E7DCC6;border-radius:12px;padding:13px 15px}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
-.field small{display:block;margin-top:6px;color:var(--muted);font-size:15px}
-.field .optional{color:var(--muted);font-weight:400;font-size:.86em}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.two .field{margin-bottom:0}
-.checks{display:flex;flex-wrap:wrap;--chip-gap:7px;gap:var(--chip-gap)}
-.check-pair{display:inline-flex;gap:var(--chip-gap);max-width:100%}
-.check{display:inline-flex;align-items:center;gap:8px;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 15px;font-size:16px;cursor:pointer}
-.check:has(:checked){background:#DCF5F2;border-color:var(--teal);color:#0B6B64;font-weight:700}
-.check input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:2px solid #C9BFA8;border-radius:5px;background:#FFFDF8;margin:0;cursor:pointer;flex:none;display:grid;place-content:center}
-.check input[type=checkbox]:checked{background:var(--teal);border-color:var(--teal)}
-.check input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translateY(-1px)}
-.check-all{border-style:dashed;color:var(--muted)}
-.check-all:has(:checked){background:#FEF3D0;border-color:var(--yellow);color:#A9760A}
-/* collapsible optional details */
-details.more{background:#fff;border-radius:18px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px;overflow:hidden}
-details.more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:20px 28px;font:800 20px "Rubik",sans-serif;color:var(--ink)}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>summary .step-n{background:var(--yellow);color:#5C4300}
-details.more>summary .arrow{margin-left:auto;font:800 26px "Rubik",sans-serif;color:var(--teal);transition:transform .15s}
-details.more[open]>summary .arrow{transform:rotate(45deg)}
-details.more>summary small{display:block;font:400 15.5px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
-details.more .more-in{padding:6px 28px 26px}
-.form-note{color:var(--muted);font-size:15.5px;margin-top:10px}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/appshuk-192.png">
+<link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.21-v2">
+<script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
-.shots{border:2px dashed #DCCFB4;border-radius:14px;background:#FFFDF8;padding:14px}
-.shots input[type=file]{width:100%;font:400 15.5px "Atkinson Hyperlegible",sans-serif;color:var(--muted)}
-.shots-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.shot-thumb{position:relative;width:92px;height:92px;border-radius:12px;overflow:hidden;border:2px solid #E7DCC6;background:#fff}
-.shot-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.shot-thumb button{position:absolute;top:4px;right:4px;width:25px;height:25px;border:0;border-radius:50%;background:rgba(23,26,58,.86);color:#fff;font:800 16px/1 "Rubik",sans-serif;cursor:pointer}
-.maker-assets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}.maker-assets>.field{margin:0;min-width:0;display:flex;flex-direction:column}.maker-assets>.field>.shots{flex:1}.maker-assets .shots-list:empty,.maker-assets .shots-status:empty{display:none}.icon-preview-thumb{background:#f7f6f0}.icon-preview-thumb img{object-fit:contain}@media(max-width:640px){.maker-assets{grid-template-columns:minmax(0,1fr);gap:4px}#shots-list .shot-thumb{width:78px;height:78px}}
-.shots-status{margin-top:8px;color:var(--muted);font-size:15px}
-/* submit card */
-.send{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;text-align:center}
-.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;border:0;cursor:pointer;padding:17px 40px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.send .form-note{margin-top:14px}
-.send-note-line{display:block;text-wrap:balance}.send-note-keep{white-space:nowrap}
-/* side panel */
-.side{position:sticky;top:24px}
-.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
-.panel h2{font:800 22px "Rubik",sans-serif;margin-bottom:16px}
-.perk{display:flex;gap:13px;align-items:flex-start;margin-bottom:15px}
-.perk:last-child{margin-bottom:0}
-.perk .ic{flex:none;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center}
-.perk .ic svg{width:25px;height:25px}
-.perk h3{font:700 17px "Rubik",sans-serif;margin-bottom:2px}
-.perk p{font-size:15.5px;color:var(--muted);line-height:1.4}
-/* faq */
-.faq h2{font:800 22px "Rubik",sans-serif;margin-bottom:14px}
-.faq details{background:#FFFDF8;border:2px solid #EFE3CE;border-radius:14px;padding:15px 18px;margin-bottom:12px}
-.faq summary{font:700 16.5px "Rubik",sans-serif;cursor:pointer;list-style:none;position:relative;padding-right:28px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:2px;top:-4px;font:800 24px "Rubik",sans-serif;color:var(--teal)}
-.faq details[open] summary::after{content:"–"}
-.faq details p{margin-top:9px;color:var(--muted);font-size:15.5px;line-height:1.5}
-/* footer (matches homepage) */
-.foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
-.foot .wordmark{font-size:26px}
-.foot nav{margin:12px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
-.foot a{color:var(--teal);text-decoration:none}
-.foot .copy{margin-top:8px;font-size:15px;color:#7C80A8}
-@media (max-width:860px){
-  .main-in{grid-template-columns:1fr}
-  .side{position:static}
-  h1{font-size:42px}
-  .wordmark{font-size:32px}
-  .head nav a{font-size:16px}
-  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
-  .two{grid-template-columns:1fr}
-  .two .field{margin-bottom:20px}
-}
-.signup{margin:18px auto 6px;max-width:480px}
-.signup-h{font:800 20px "Rubik",sans-serif;color:#fff;margin:0 0 10px}
-.signup-form{display:flex;gap:0;justify-content:center}
-.signup-form input{flex:1;min-width:0;border:2px solid #3A3F6E;border-right:0;border-radius:12px 0 0 12px;padding:11px 14px;font:400 16px "Atkinson Hyperlegible",sans-serif;background:#fff;color:var(--ink)}
-.signup-form button{flex:none;border:0;border-radius:0 12px 12px 0;background:var(--yellow);color:#1B1B1B;font:800 16px "Rubik",sans-serif;padding:11px 20px;cursor:pointer}
-.signup-form button:disabled{opacity:.6}
-.signup-note{font-size:14px;color:#9EA2C8;margin:8px 0 0}
-.signup-msg{font-size:16px;color:#fff;margin:10px 0 0}
-.signup-msg a{color:var(--teal)}
-
-:root{--cream:#F3F5FA;--ink:#171A3A;--muted:#5A5E75}
-:focus-visible{outline:3px solid #18877E;outline-offset:3px}
-.hero :focus-visible,.foot :focus-visible{outline-color:#FFC42E}
-.hero{background:#171A3A;padding:0 0 50px}.awning{display:flex;height:60px;pointer-events:none}.awning i{flex:1;border:2px solid #F3F5FA;border-top:0;border-radius:0 0 34px 34px/0 0 26px 26px}.awning i+i{margin-left:-2px}
-.head,.hero-in,.foot-inner{width:min(calc(100% - 96px),1264px);margin-inline:auto}.head{padding:22px 0;gap:18px}.head .wordmark{font-size:30px;white-space:nowrap}.head nav{gap:30px}.head nav a{font-size:16px}.head nav a.cta-mini{font:700 16px/1.35 "Atkinson Hyperlegible",sans-serif;border:1.5px solid #FFC42E;border-radius:10px;padding:11px 23px;white-space:nowrap}.hero-in{padding-top:27px}.kicker{padding:0;border-radius:0;background:none;color:#FFC42E;box-shadow:none;letter-spacing:.15em;font-size:14px}.hero h1 .u{background:none;color:#FFC42E;padding:0}.main,.card,.panel{overflow-wrap:anywhere}.card,.panel{box-shadow:none;border:1px solid #DDE1EE}.foot{padding:0;text-align:left;color:#B9BDD5}.foot-inner{display:grid;grid-template-columns:1fr;gap:26px 54px;padding:48px 0}.foot .wordmark{font-size:32px;color:#fff}.foot .foot-copy{max-width:450px;margin-top:9px}.foot nav{justify-content:flex-start;margin:15px 0 0;gap:8px 20px}.foot a:not(.wordmark){color:#D9DCED}.foot a:not(.wordmark):hover{text-decoration:underline}.foot .signup{margin:0;max-width:460px}.foot .signup-note{color:#B9BDD5}
-@media(max-width:1100px){.head,.hero-in,.foot-inner{width:calc(100% - 64px)}}
-@media(max-width:760px){.head,.hero-in,.foot-inner{width:calc(100% - 40px)}.awning{height:42px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 24px 24px/0 0 18px 18px}.head{padding:14px 0;gap:12px;flex-wrap:wrap}.head .wordmark{font-size:26px}.head nav{width:100%;gap:6px 18px}.head nav a.cta-mini{padding:9px 15px}.hero{padding-bottom:34px}.hero-in{padding-top:22px}.main{padding:36px 12px 50px}.step,.send{padding-inline:14px}details.more .more-in{padding-inline:14px}.checks{--chip-gap:6px}.check{padding-inline:9px;gap:6px}.foot-inner{grid-template-columns:1fr;gap:27px;padding:38px 0}}
-.asf{margin-top:64px;background:#171A3A;color:#C6C9E8;font-family:"Atkinson Hyperlegible",sans-serif}
-.asf-grid{max-width:1060px;margin:0 auto;padding:46px 26px 8px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
-.asf-word{font:800 27px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
-.asf-word span{color:#FFC42E}
-.asf-blurb{margin:12px 0;font-size:15px;line-height:1.55;max-width:30em}
-.asf-mail{color:#FFC42E;text-decoration:none;font-weight:700}
-.asf-col h2{font:800 12px "Rubik",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8B90C4;margin:6px 0 10px}
-.asf-col a{display:block;color:#E7E9F8;text-decoration:none;font-size:15px;padding:4px 0}
-.asf-col a:hover{color:#fff;text-decoration:underline}
-.asf-base{border-top:1px solid rgba(255,255,255,.14);max-width:1060px;margin:26px auto 0;padding:16px 26px 22px;font-size:13px;color:#8B90C4}
-@media(max-width:760px){.asf-grid{grid-template-columns:1fr 1fr;gap:20px 24px;padding:36px 20px 4px}.asf-base{padding:14px 20px 20px}}
-@media(max-width:420px){.asf-grid{grid-template-columns:1fr}}
-</style>
-<script>document.documentElement.className+=' js'</script>
-<style id="send-help-css">#send-help{text-align:left;margin-top:18px;padding:18px;border:2px solid #cfd6ea;border-radius:14px;background:#f6f8ff}#send-help h3{margin:0 0 6px;font-size:1.15rem}#send-help p{margin:0 0 12px}#send-help .sh-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}#send-help .btn{display:inline-block;text-decoration:none;text-align:center;font-size:16px;padding:12px 22px}#send-help .sh-row .btn{flex:1 1 130px}#send-help>.btn{width:100%;box-sizing:border-box}#send-help .sh-alt{background:#fff;color:inherit;border:2px solid currentColor}#send-help textarea{width:100%;box-sizing:border-box;margin:0 0 10px;font:inherit;font-size:14px;padding:10px;border:1px solid #cfd6ea;border-radius:10px;background:#fff;resize:vertical}</style>
-<script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>@media(max-width:760px){header .head nav{flex-wrap:wrap;justify-content:flex-start}}</style><meta name="appshuk-build" content="2026.12.20-2354">
-<link rel="stylesheet" href="/site-release.css?v=2026.12.20-1948">
-<link rel="stylesheet" href="/updates.css?v=2026.12.17-1937">
-<script defer src="/updates.js?v=2026.12.17-1937" data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp"></script>
-<link rel="stylesheet" href="/my-shuk.css?v=2026.12.17-retention">
-<link rel="stylesheet" href="/catalog-search.css?v=2026.12.20-2354">
 </head>
-<body data-root="../">
-<a class="skip" href="#main">Skip to content</a>
-<header class="hero">
-  <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="head">
-      <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-      <nav aria-label="Main"><a href="../category/">Browse</a><a href="../collections/">Collections</a><a class="as-nav-desktop" href="../about/">About</a><a class="as-nav-desktop" href="/makers/" style="white-space:nowrap">For makers</a><a class="as-myshuk-link" href="/my-shuk/">My Shuk</a><details class="as-nav-more"><summary>More</summary><div class="as-nav-more-links"><a href="../about/">About</a><a href="/makers/" style="white-space:nowrap">For makers</a></div></details><a class="cta-mini" href="../submit/"><span class="as-nav-full">Submit an app</span><span class="as-nav-short">Submit<span class="as-visually-hidden"> an app</span></span></a></nav>
+<body >
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="v2-shell">
+  <aside class="v2-sidebar" aria-label="AppShuk navigation">
+    <a class="v2-brand" href="/">
+      <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="30" height="30">
+      <span>AppShuk</span>
+      <span class="v2-brand-sub">Shuk</span>
+    </a>
+
+    <button type="button" class="v2-spotlight-btn" data-open-spotlight aria-label="Search all apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search apps…</span>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Discover</div>
+      <nav aria-label="Primary">
+        <a class="v2-nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Today</span></a>
+        <a class="v2-nav-link" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span><span class="v2-nav-badge" data-new-since hidden></span></a>
+        <a class="v2-nav-link" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+        <a class="v2-nav-link" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+        <a class="v2-nav-link" href="/my-shuk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>My Shuk</span></a>
+      </nav>
     </div>
-  <div class="hero-in">
-    <span class="kicker">Free to submit</span>
-    <h1>Made an app<br><span class="u">or website?</span></h1>
-    <p class="sub">Share it with the shuk. Free to submit. No account needed.</p>
-  </div>
-</header>
-<div class="as-catalog-searchbar"><form class="as-catalog-search" action="/search/" method="get" role="search" aria-label="AppShuk catalog"><input name="q" type="search" aria-label="Search apps, makers, or topics" placeholder="Search apps or makers" autocomplete="off" class="js-search" aria-controls="sg-sitewide" aria-expanded="false"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>Search</button><div class="suggest" id="sg-sitewide" role="listbox" hidden></div></form></div>
-<main id="main" class="main">
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Makers</div>
+      <nav aria-label="Makers">
+        <a class="v2-nav-link" href="/submit/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Submit an App</span></a>
+        <a class="v2-nav-link" href="/makers/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>For Makers</span></a>
+        <a class="v2-nav-link" href="/badge/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 5l4 .5.5 4L22 12l-2.5 2.5-.5 4-4 .5-3 3-3-3-4-.5-.5-4L2 12l2.5-2.5.5-4L9 5z"/></svg><span>Get a Badge</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-sidebar-footer">
+      <div class="v2-theme-seg" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="v2-footer-mini">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/disclosure/">Disclosure</a>
+        <a href="/install/">Install</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="v2-main-wrap">
+    <header class="v2-mobile-topbar">
+      <a class="v2-mobile-topbar-left" href="/">
+        <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="28" height="28">
+        <span>Submit</span>
+      </a>
+      <div class="v2-mobile-topbar-right">
+        <div class="v2-theme-seg" role="group" aria-label="Color theme" style="width:128px">
+          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="v2-canvas" id="main">
+      
+    <div class="v2-page-head">
+      <div>
+        <div class="v2-eyebrow">For Makers</div>
+        <h1 class="v2-page-title">Share your app or website</h1>
+        <p class="v2-page-sub">Submit a Jewish app, tool, or website for review. Basic listings are free.</p>
+      </div>
+    </div>
+    
 <div class="main-in">
 <div>
-<form class="form" id="submit-form" action="/submit/" method="post">
-
-  <section class="step" aria-labelledby="s1">
-    <div class="step-h"><span class="step-n">1</span><div><h2 id="s1">The basics</h2><p>Who you are and where we can find your app.</p></div></div>
-    <div class="two">
-      <div class="field"><label for="f-name">Your full name</label><input id="f-name" maxlength="120" name="Name" autocomplete="name" required></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" maxlength="254" name="Email" type="email" autocomplete="email" required></div>
-    </div>
-    <div class="two" style="margin-top:20px">
-      <div class="field"><label for="f-app">App or website name</label><input id="f-app" maxlength="140" name="App name" required></div>
-      <div class="field"><label for="f-link">Link to your app or website</label><input id="f-link" maxlength="900" name="Link" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="url" placeholder="e.g. https://yourapp.com" required><small>A web address where we can open and try it. You can leave out https://.</small></div>
-    </div>
-    <div class="field" style="margin-top:20px"><label for="f-cat">Category</label><select id="f-cat" name="Category" required><option value="">Choose a section and category…</option><optgroup label="Torah &amp; Learning"><option value="Torah &amp; Learning › Torah Study &amp; Sefarim" data-c="torah-study">Torah Study &amp; Sefarim</option><option value="Torah &amp; Learning › Chumash &amp; Navi" data-c="chumash-navi">Chumash &amp; Navi</option><option value="Torah &amp; Learning › Hebrew Reading" data-c="hebrew-reading">Hebrew Reading</option></optgroup><optgroup label="Teacher Tools"><option value="Teacher Tools" data-c="teacher-tools">Teacher Tools</option></optgroup><optgroup label="Daily Life"><option value="Daily Life › Zmanim &amp; Calendar" data-c="zmanim-calendar">Zmanim &amp; Calendar</option></optgroup><optgroup label="Tefillah"><option value="Tefillah › Siddur" data-c="siddur">Siddur</option><option value="Tefillah › Tehillim &amp; Special Tefillos" data-c="tehillim-special">Tehillim &amp; Special Tefillos</option><option value="Tefillah › Brachos" data-c="brachos">Brachos</option></optgroup><optgroup label="Kids &amp; Games"><option value="Kids &amp; Games › Online Safety" data-c="online-safety">Online Safety</option><option value="Kids &amp; Games › Little Ones" data-c="kids-little">Little Ones</option><option value="Kids &amp; Games › Games &amp; Puzzles" data-c="games-puzzles">Games &amp; Puzzles</option><option value="Kids &amp; Games › Quizzes &amp; Trivia" data-c="kids-quizzes">Quizzes &amp; Trivia</option></optgroup><optgroup label="Home &amp; Family"><option value="Home &amp; Family › Internet Safety" data-c="internet-safety">Internet Safety</option><option value="Home &amp; Family › Simchas &amp; Events" data-c="home-simchas">Simchas &amp; Events</option><option value="Home &amp; Family › Shopping" data-c="shopping">Shopping</option></optgroup><optgroup label="Personal"><option value="Personal › Mikvah" data-c="mikvah">Mikvah</option></optgroup><optgroup label="Shul &amp; Community"><option value="Shul &amp; Community › Minyan &amp; Shiurim" data-c="shul-minyan">Minyan &amp; Shiurim</option><option value="Shul &amp; Community › Tzedakah &amp; Fundraising" data-c="shul-tzedakah">Tzedakah &amp; Fundraising</option><option value="Shul &amp; Community › Shul &amp; Organization Office" data-c="shul-admin">Shul &amp; Organization Office</option><option value="Shul &amp; Community › Luach &amp; Shul Displays" data-c="shul-luach">Luach &amp; Shul Displays</option><option value="Shul &amp; Community › Regional" data-c="regional">Regional</option></optgroup><optgroup label="Work &amp; Productivity"><option value="Work &amp; Productivity › Small Business" data-c="work-business">Small Business</option><option value="Work &amp; Productivity › School &amp; Mosdos Office" data-c="work-school-office">School &amp; Mosdos Office</option><option value="Work &amp; Productivity › Productivity" data-c="work-productivity">Productivity</option><option value="Work &amp; Productivity › AI Apps &amp; Assistants" data-c="tools-ai">AI Apps &amp; Assistants</option><option value="Work &amp; Productivity › Hebrew Typing &amp; Text" data-c="tools-hebrew">Hebrew Typing &amp; Text</option><option value="Work &amp; Productivity › Accessibility" data-c="tools-access">Accessibility</option></optgroup><optgroup label="News &amp; Media"><option value="News &amp; Media" data-section="news">News &amp; Media</option></optgroup><optgroup label="Kashrus &amp; Food"><option value="Kashrus &amp; Food" data-c="kashrus-food-general">Kashrus &amp; Food</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. If nothing fits, choose “Not sure” and tell us in your description. Apps can be listed in more than one category.</small></div>
-  </section>
-
-  <section class="step" aria-labelledby="s2">
-    <div class="step-h"><span class="step-n">2</span><div><h2 id="s2">About the app</h2><p>What it does, in your own words.</p></div></div>
-    <div class="field"><label for="f-desc">What the app does, and who it's for</label>
-      <style>.draft-inline{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:1px 0 8px}.draft-inline button,#draft-use{border:1px solid #c9d9d7;border-radius:9px;background:#f2fbf8;color:#0b615b;padding:5px 10px;min-height:33px;font:700 15px/1.3 "Atkinson Hyperlegible",sans-serif;cursor:pointer}.draft-inline button:disabled{opacity:.65;cursor:wait}.draft-inline a,.draft-inline [role=status]{font-size:14px}.draft-inline [role=status]:empty{display:none}#draft-result{margin-top:13px}#draft-result label{margin-bottom:2px}#draft-result small{margin:2px 0 5px}#draft-use{margin-top:6px}.draft-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}</style>
-<div class="draft-inline" id="draft-demo" data-draft-endpoint="https://appshuk-ai-draft-production.puzzlepacket.workers.dev/v1/draft" data-turnstile-sitekey="0x4AAAAAAG0kvhVqdmyn7jQf"><button type="button" id="draft-start" aria-controls="draft-result">Draft your description with AI</button><a href="../privacy/#ai-draft" target="_blank" rel="noopener">AI privacy<span class="draft-sr"> (opens in a new tab)</span></a><span id="draft-status" role="status" aria-live="polite"></span></div>
-      <div id="draft-challenge"></div>
-      <textarea id="f-desc" maxlength="2300" name="Description" rows="5" required></textarea>
-      <div id="draft-result" hidden><label for="draft-edit">AI-suggested draft</label><small>Review and edit before submitting.</small><textarea id="draft-edit" rows="4"></textarea><button type="button" id="draft-use">Use this draft</button></div>
+<form action="/submit/" class="form" id="submit-form" method="post">
+<section aria-labelledby="s1" class="step">
+<div class="step-h"><span class="step-n">1</span><div><h2 id="s1">The basics</h2><p>Who you are and where we can find your app.</p></div></div>
+<div class="two">
+<div class="field"><label for="f-name">Your full name</label><input autocomplete="name" id="f-name" maxlength="120" name="Name" required=""/></div>
+<div class="field"><label for="f-email">Email</label><input autocomplete="email" id="f-email" maxlength="254" name="Email" required="" type="email"/></div>
 </div>
-    <div class="field"><label for="f-pricing">Pricing <span class="optional">(optional)</span></label><select id="f-pricing" name="Pricing" aria-describedby="f-pricing-help"><option value="">Choose one</option><option value="Completely free">Completely free</option><option value="Free with optional paid upgrades">Free with optional paid upgrades</option><option value="Subscription">Subscription</option><option value="One-time purchase">One-time purchase</option></select><small id="f-pricing-help">Leave blank if you’re not sure. No price amount is needed.</small></div>
-    <div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" maxlength="260" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"><small>Words people might search for.</small></div>
-    <div class="maker-assets"><div class="field"><label for="f-shots">Screenshots <span class="optional">(optional)</span></label><div class="shots" id="shots-box" tabindex="0" aria-label="Paste a screenshot here"><input id="f-shots" type="file" accept="image/png,image/jpeg,image/webp" multiple><small>Up to three PNG, JPG or WebP (5 MB each). Reviewed before publishing.</small><div id="shots-list" class="shots-list"></div><p id="shot-status" role="status"></p></div></div><div class="field"><label for="f-icon">App icon <span class="optional">(optional)</span></label><div class="shots" id="icon-box"><input id="f-icon" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="icon-help"><small id="icon-help">One square image (up to 5 MB). Skip it and we’ll pull it from your website.</small><div id="icon-preview" class="shots-list"></div><p id="icon-status" class="shots-status" role="status"></p></div></div></div>
-
-  </section>
-
-  <section class="step" aria-labelledby="s3">
-    <div class="step-h"><span class="step-n">3</span><div><h2 id="s3">Who it's for</h2><p>So the right people find it.</p></div></div>
-    <fieldset class="field ages-pick"><legend><span>Who it’s for (tick all that fit)</span><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></legend>
-      <div class="checks">
-      <label class="check"><input type="checkbox" name="Ages" value="All ages"> All ages</label><label class="check"><input type="checkbox" name="Ages" value="Early childhood"> Early childhood</label><label class="check"><input type="checkbox" name="Ages" value="Elementary"> Elementary</label><label class="check"><input type="checkbox" name="Ages" value="Middle &amp; high school"> Middle &amp; high school</label><label class="check"><input type="checkbox" name="Ages" value="Educators"> Educators</label><label class="check"><input type="checkbox" name="Ages" value="Parents &amp; families"> Parents &amp; families</label><label class="check"><input type="checkbox" name="Ages" value="Shuls &amp; organizations"> Shuls &amp; organizations</label><label class="check"><input type="checkbox" name="Ages" value="Business owners"> Business owners</label>
-      </div>
-    </fieldset>
-    <fieldset class="field ages-pick"><legend><span>Works on</span><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></legend>
-      <div class="checks">
-      <label class="check"><input type="checkbox" name="Works on" value="iOS"> iOS</label><label class="check"><input type="checkbox" name="Works on" value="Android"> Android</label><label class="check"><input type="checkbox" name="Works on" value="Web browser"> Web browser</label><label class="check"><input type="checkbox" name="Works on" value="Windows"> Windows</label><label class="check"><input type="checkbox" name="Works on" value="Mac"> Mac</label>
-      </div>
-    </fieldset>
-    <fieldset class="field ages-pick"><legend><span>Language</span><label class="check check-all"><input type="checkbox" data-select-all> Select all</label></legend>
-      <div class="checks">
-      <label class="check"><input type="checkbox" name="Language" value="English"> English</label><label class="check"><input type="checkbox" name="Language" value="Hebrew"> Hebrew</label><label class="check"><input type="checkbox" name="Language" value="Yiddish"> Yiddish</label><label class="check"><input type="checkbox" name="Language" value="Spanish"> Spanish</label><label class="check"><input type="checkbox" name="Language" value="French"> French</label><label class="check"><input type="checkbox" name="Language" value="Russian"> Russian</label>
-      </div>
-    </fieldset>
-  </section>
-
-  <details class="more">
-    <summary><span class="step-n">+</span><span>More details<small>Optional: nusach and special features. Skip if they don't apply.</small></span><span class="arrow">+</span></summary>
-    <div class="more-in">
-      <fieldset class="field ages-pick"><legend>Nusach / minhag (only if it matters for your app)</legend>
-        <div class="checks">
-        <label class="check"><input type="checkbox" name="Nusach" value="Ashkenaz"> Ashkenaz</label><label class="check"><input type="checkbox" name="Nusach" value="Sefard"> Sefard</label><label class="check"><input type="checkbox" name="Nusach" value="Edot HaMizrach"> Edot HaMizrach</label><label class="check"><input type="checkbox" name="Nusach" value="Chabad"> Chabad</label><label class="check"><input type="checkbox" name="Nusach" value="Not specific"> Not specific</label>
-        </div>
-        <small>Leave blank if nusach doesn’t apply, e.g. a business or math app.</small>
-      </fieldset>
-      <fieldset class="field ages-pick" style="margin-top:20px"><legend>Features (tick what’s true)</legend>
-        <div class="checks">
-        <label class="check"><input type="checkbox" name="Features" value="Works offline"> Works offline</label><label class="check"><input type="checkbox" name="Features" value="Shabbos &amp; Yom Tov mode"> Shabbos &amp; Yom Tov mode</label><label class="check"><input type="checkbox" name="Features" value="No ads"> No ads</label><label class="check"><input type="checkbox" name="Features" value="No sign-up needed"> No sign-up needed</label><label class="check"><input type="checkbox" name="Features" value="Kosher-filtered, safe for kids"> Kosher-filtered, safe for kids</label><label class="check"><input type="checkbox" name="Features" value="Printable materials"> Printable materials</label><label class="check check-all"><input type="checkbox" data-select-all> Select all</label>
-        </div>
-      </fieldset>
-      <p class="form-note">These boxes power the Filters on the site, so people looking for, say, a Yiddish app with no ads can find yours.</p>
-    </div>
-  </details>
-
-  <div class="send">
-    <div id="intake-challenge" aria-label="Spam check" data-key="0x4AAAAAAG05_5J6ckaTq1bi"></div>
-    <p id="submit-status" role="status" aria-live="polite"></p>
-    <button class="btn" id="submit-btn" type="submit" disabled>Submit your app</button>
-    <noscript><p>Turn on JavaScript to submit this form. If you can’t use the form, <a href="mailto:info@theappshuk.com">email AppShuk</a>.</p></noscript>
-    <p class="form-note">We review your link and submission before publishing your listing.</p>
-    <p class="form-note">See how we use your submission details in our <a href="../privacy/">Privacy Policy</a>.</p>
-    <p class="form-note">If there's a problem sending the form, your answers will stay here so you can try again.</p>
-  </div>
+<div class="two" style="margin-top:20px">
+<div class="field"><label for="f-app">App or website name</label><input id="f-app" maxlength="140" name="App name" required=""/></div>
+<div class="field"><label for="f-link">Link to your app or website</label><input autocapitalize="off" autocomplete="url" autocorrect="off" id="f-link" inputmode="url" maxlength="900" name="Link" placeholder="e.g. https://yourapp.com" required="" spellcheck="false" type="text"/><small>A web address where we can open and try it. You can leave out https://.</small></div>
+</div>
+<div class="field" style="margin-top:20px"><label for="f-cat">Category</label><select id="f-cat" name="Category" required=""><option value="">Choose a section and category…</option><optgroup label="Torah &amp; Learning"><option data-c="torah-study" value="Torah &amp; Learning › Torah Study &amp; Sefarim">Torah Study &amp; Sefarim</option><option data-c="chumash-navi" value="Torah &amp; Learning › Chumash &amp; Navi">Chumash &amp; Navi</option><option data-c="hebrew-reading" value="Torah &amp; Learning › Hebrew Reading">Hebrew Reading</option></optgroup><optgroup label="Teacher Tools"><option data-c="teacher-tools" value="Teacher Tools">Teacher Tools</option></optgroup><optgroup label="Daily Life"><option data-c="zmanim-calendar" value="Daily Life › Zmanim &amp; Calendar">Zmanim &amp; Calendar</option></optgroup><optgroup label="Tefillah"><option data-c="siddur" value="Tefillah › Siddur">Siddur</option><option data-c="tehillim-special" value="Tefillah › Tehillim &amp; Special Tefillos">Tehillim &amp; Special Tefillos</option><option data-c="brachos" value="Tefillah › Brachos">Brachos</option></optgroup><optgroup label="Kids &amp; Games"><option data-c="online-safety" value="Kids &amp; Games › Online Safety">Online Safety</option><option data-c="kids-little" value="Kids &amp; Games › Little Ones">Little Ones</option><option data-c="games-puzzles" value="Kids &amp; Games › Games &amp; Puzzles">Games &amp; Puzzles</option><option data-c="kids-quizzes" value="Kids &amp; Games › Quizzes &amp; Trivia">Quizzes &amp; Trivia</option></optgroup><optgroup label="Home &amp; Family"><option data-c="internet-safety" value="Home &amp; Family › Internet Safety">Internet Safety</option><option data-c="home-simchas" value="Home &amp; Family › Simchas &amp; Events">Simchas &amp; Events</option><option data-c="shopping" value="Home &amp; Family › Shopping">Shopping</option></optgroup><optgroup label="Personal"><option data-c="mikvah" value="Personal › Mikvah">Mikvah</option></optgroup><optgroup label="Shul &amp; Community"><option data-c="shul-minyan" value="Shul &amp; Community › Minyan &amp; Shiurim">Minyan &amp; Shiurim</option><option data-c="shul-tzedakah" value="Shul &amp; Community › Tzedakah &amp; Fundraising">Tzedakah &amp; Fundraising</option><option data-c="shul-admin" value="Shul &amp; Community › Shul &amp; Organization Office">Shul &amp; Organization Office</option><option data-c="shul-luach" value="Shul &amp; Community › Luach &amp; Shul Displays">Luach &amp; Shul Displays</option><option data-c="regional" value="Shul &amp; Community › Regional">Regional</option></optgroup><optgroup label="Work &amp; Productivity"><option data-c="work-business" value="Work &amp; Productivity › Small Business">Small Business</option><option data-c="work-school-office" value="Work &amp; Productivity › School &amp; Mosdos Office">School &amp; Mosdos Office</option><option data-c="work-productivity" value="Work &amp; Productivity › Productivity">Productivity</option><option data-c="tools-ai" value="Work &amp; Productivity › AI Apps &amp; Assistants">AI Apps &amp; Assistants</option><option data-c="tools-hebrew" value="Work &amp; Productivity › Hebrew Typing &amp; Text">Hebrew Typing &amp; Text</option><option data-c="tools-access" value="Work &amp; Productivity › Accessibility">Accessibility</option></optgroup><optgroup label="News &amp; Media"><option data-section="news" value="News &amp; Media">News &amp; Media</option></optgroup><optgroup label="Kashrus &amp; Food"><option data-c="kashrus-food-general" value="Kashrus &amp; Food">Kashrus &amp; Food</option></optgroup><optgroup label="Not sure"><option value="Not sure, please place it">Not sure, please place it</option></optgroup></select><small>Pick the closest fit. If nothing fits, choose “Not sure” and tell us in your description. Apps can be listed in more than one category.</small></div>
+</section>
+<section aria-labelledby="s2" class="step">
+<div class="step-h"><span class="step-n">2</span><div><h2 id="s2">About the app</h2><p>What it does, in your own words.</p></div></div>
+<div class="field"><label for="f-desc">What the app does, and who it's for</label>
+<style>.draft-inline{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:1px 0 8px}.draft-inline button,#draft-use{border:1px solid #c9d9d7;border-radius:9px;background:#f2fbf8;color:#0b615b;padding:5px 10px;min-height:33px;font:700 15px/1.3 "Atkinson Hyperlegible",sans-serif;cursor:pointer}.draft-inline button:disabled{opacity:.65;cursor:wait}.draft-inline a,.draft-inline [role=status]{font-size:14px}.draft-inline [role=status]:empty{display:none}#draft-result{margin-top:13px}#draft-result label{margin-bottom:2px}#draft-result small{margin:2px 0 5px}#draft-use{margin-top:6px}.draft-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}</style>
+<div class="draft-inline" data-draft-endpoint="https://appshuk-ai-draft-production.puzzlepacket.workers.dev/v1/draft" data-turnstile-sitekey="0x4AAAAAAG0kvhVqdmyn7jQf" id="draft-demo"><button aria-controls="draft-result" id="draft-start" type="button">Draft your description with AI</button><a href="../privacy/#ai-draft" rel="noopener" target="_blank">AI privacy<span class="draft-sr"> (opens in a new tab)</span></a><span aria-live="polite" id="draft-status" role="status"></span></div>
+<div id="draft-challenge"></div>
+<textarea id="f-desc" maxlength="2300" name="Description" required="" rows="5"></textarea>
+<div hidden="" id="draft-result"><label for="draft-edit">AI-suggested draft</label><small>Review and edit before submitting.</small><textarea id="draft-edit" rows="4"></textarea><button id="draft-use" type="button">Use this draft</button></div>
+</div>
+<div class="field"><label for="f-pricing">Pricing <span class="optional">(optional)</span></label><select aria-describedby="f-pricing-help" id="f-pricing" name="Pricing"><option value="">Choose one</option><option value="Completely free">Completely free</option><option value="Free with optional paid upgrades">Free with optional paid upgrades</option><option value="Subscription">Subscription</option><option value="One-time purchase">One-time purchase</option></select><small id="f-pricing-help">Leave blank if you’re not sure. No price amount is needed.</small></div>
+<div class="field"><label for="f-tags">Tags (up to 5, comma-separated)</label><input id="f-tags" maxlength="260" name="Tags" placeholder="e.g. parsha, puzzle, smartboard"/><small>Words people might search for.</small></div>
+<div class="maker-assets"><div class="field"><label for="f-shots">Screenshots <span class="optional">(optional)</span></label><div aria-label="Paste a screenshot here" class="shots" id="shots-box" tabindex="0"><input accept="image/png,image/jpeg,image/webp" id="f-shots" multiple="" type="file"/><small>Up to three PNG, JPG or WebP (5 MB each). Reviewed before publishing.</small><div class="shots-list" id="shots-list"></div><p id="shot-status" role="status"></p></div></div><div class="field"><label for="f-icon">App icon <span class="optional">(optional)</span></label><div class="shots" id="icon-box"><input accept="image/png,image/jpeg,image/webp" aria-describedby="icon-help" id="f-icon" type="file"/><small id="icon-help">One square image (up to 5 MB). Skip it and we’ll pull it from your website.</small><div class="shots-list" id="icon-preview"></div><p class="shots-status" id="icon-status" role="status"></p></div></div></div>
+</section>
+<section aria-labelledby="s3" class="step">
+<div class="step-h"><span class="step-n">3</span><div><h2 id="s3">Who it's for</h2><p>So the right people find it.</p></div></div>
+<fieldset class="field ages-pick"><legend><span>Who it’s for (tick all that fit)</span><label class="check check-all"><input data-select-all="" type="checkbox"/> Select all</label></legend>
+<div class="checks">
+<label class="check"><input name="Ages" type="checkbox" value="All ages"/> All ages</label><label class="check"><input name="Ages" type="checkbox" value="Early childhood"/> Early childhood</label><label class="check"><input name="Ages" type="checkbox" value="Elementary"/> Elementary</label><label class="check"><input name="Ages" type="checkbox" value="Middle &amp; high school"/> Middle &amp; high school</label><label class="check"><input name="Ages" type="checkbox" value="Educators"/> Educators</label><label class="check"><input name="Ages" type="checkbox" value="Parents &amp; families"/> Parents &amp; families</label><label class="check"><input name="Ages" type="checkbox" value="Shuls &amp; organizations"/> Shuls &amp; organizations</label><label class="check"><input name="Ages" type="checkbox" value="Business owners"/> Business owners</label>
+</div>
+</fieldset>
+<fieldset class="field ages-pick"><legend><span>Works on</span><label class="check check-all"><input data-select-all="" type="checkbox"/> Select all</label></legend>
+<div class="checks">
+<label class="check"><input name="Works on" type="checkbox" value="iOS"/> iOS</label><label class="check"><input name="Works on" type="checkbox" value="Android"/> Android</label><label class="check"><input name="Works on" type="checkbox" value="Web browser"/> Web browser</label><label class="check"><input name="Works on" type="checkbox" value="Windows"/> Windows</label><label class="check"><input name="Works on" type="checkbox" value="Mac"/> Mac</label>
+</div>
+</fieldset>
+<fieldset class="field ages-pick"><legend><span>Language</span><label class="check check-all"><input data-select-all="" type="checkbox"/> Select all</label></legend>
+<div class="checks">
+<label class="check"><input name="Language" type="checkbox" value="English"/> English</label><label class="check"><input name="Language" type="checkbox" value="Hebrew"/> Hebrew</label><label class="check"><input name="Language" type="checkbox" value="Yiddish"/> Yiddish</label><label class="check"><input name="Language" type="checkbox" value="Spanish"/> Spanish</label><label class="check"><input name="Language" type="checkbox" value="French"/> French</label><label class="check"><input name="Language" type="checkbox" value="Russian"/> Russian</label>
+</div>
+</fieldset>
+</section>
+<details class="more">
+<summary><span class="step-n">+</span><span>More details<small>Optional: nusach and special features. Skip if they don't apply.</small></span><span class="arrow">+</span></summary>
+<div class="more-in">
+<fieldset class="field ages-pick"><legend>Nusach / minhag (only if it matters for your app)</legend>
+<div class="checks">
+<label class="check"><input name="Nusach" type="checkbox" value="Ashkenaz"/> Ashkenaz</label><label class="check"><input name="Nusach" type="checkbox" value="Sefard"/> Sefard</label><label class="check"><input name="Nusach" type="checkbox" value="Edot HaMizrach"/> Edot HaMizrach</label><label class="check"><input name="Nusach" type="checkbox" value="Chabad"/> Chabad</label><label class="check"><input name="Nusach" type="checkbox" value="Not specific"/> Not specific</label>
+</div>
+<small>Leave blank if nusach doesn’t apply, e.g. a business or math app.</small>
+</fieldset>
+<fieldset class="field ages-pick" style="margin-top:20px"><legend>Features (tick what’s true)</legend>
+<div class="checks">
+<label class="check"><input name="Features" type="checkbox" value="Works offline"/> Works offline</label><label class="check"><input name="Features" type="checkbox" value="Shabbos &amp; Yom Tov mode"/> Shabbos &amp; Yom Tov mode</label><label class="check"><input name="Features" type="checkbox" value="No ads"/> No ads</label><label class="check"><input name="Features" type="checkbox" value="No sign-up needed"/> No sign-up needed</label><label class="check"><input name="Features" type="checkbox" value="Kosher-filtered, safe for kids"/> Kosher-filtered, safe for kids</label><label class="check"><input name="Features" type="checkbox" value="Printable materials"/> Printable materials</label><label class="check check-all"><input data-select-all="" type="checkbox"/> Select all</label>
+</div>
+</fieldset>
+<p class="form-note">These boxes power the Filters on the site, so people looking for, say, a Yiddish app with no ads can find yours.</p>
+</div>
+</details>
+<div class="send">
+<div aria-label="Spam check" data-key="0x4AAAAAAG05_5J6ckaTq1bi" id="intake-challenge"></div>
+<p aria-live="polite" id="submit-status" role="status"></p>
+<button class="btn" disabled="" id="submit-btn" type="submit">Submit your app</button>
+<noscript><p>Turn on JavaScript to submit this form. If you can’t use the form, <a href="mailto:info@theappshuk.com">email AppShuk</a>.</p></noscript>
+<p class="form-note">We review your link and submission before publishing your listing.</p>
+<p class="form-note">See how we use your submission details in our <a href="../privacy/">Privacy Policy</a>.</p>
+<p class="form-note">If there's a problem sending the form, your answers will stay here so you can try again.</p>
+</div>
 </form>
 </div>
-
 <aside class="side">
-  <div class="panel">
-    <h2>Why list with us</h2>
-    <div class="perk">
-      <div class="ic" style="background:#FFF1C2"><svg viewBox="0 0 24 24" fill="none" stroke="#B8860B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a4.95 4.95 0 0 0-7-7l-7 7 7 7z"/><path d="M9 8l7 7M5 16l-2 5 5-2"/></svg></div>
-      <div><h3>Free to submit</h3><p>Add your app in a couple of minutes.</p></div>
-    </div>
-    <div class="perk">
-      <div class="ic" style="background:#DCF5F2"><svg viewBox="0 0 24 24" fill="none" stroke="#0E9590" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="8.5" r="3"/><path d="M2.5 19c.6-3.4 2.9-5 5.5-5s4.9 1.6 5.5 5M13.5 19c.4-2.7 1.9-4.2 3.9-4.6 1.6-.3 3.4.8 4.1 4.6"/></svg></div>
-      <div><h3>Open to all</h3><p>Anyone in the worldwide Jewish community can submit an app or website. Teachers, parents, developers, shuls, schools, and businesses are all welcome.<br>No company needed.</p></div>
-    </div>
-    <div class="perk">
-      <div class="ic" style="background:#FFE9DF"><svg viewBox="0 0 24 24" fill="none" stroke="#D9551F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-      <div><h3>Your app stays yours</h3><p>Update or remove your listing anytime by emailing us.</p></div>
-    </div>
-  </div>
-  <section class="panel faq" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Author FAQ</h2>
-    <details><summary>What happens after I send my app in?</summary><p>We open the link and take a look. Once we approve it, your listing goes live on the website. Questions anytime: <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p></details>
-    <details><summary>What kind of apps can I list?</summary><p>Apps and websites are both welcome. They can open in a web browser, or on a computer, tablet, phone, or smartboard, and cover any part of Jewish life: learning, kids and games, home and family, shul and community, work and business, or productivity and tools (AI apps too). Don't see your category? Send it in anyway; we add new categories as apps come in, like Food and News recently.</p></details>
-    <details><summary>How do I get the AppShuk badge?</summary><p>Once your listing is live, <a href="/badge/">get your badge</a> and choose your app. We will give you HTML you can paste into your site.</p></details>
-    <details><summary>Who owns my app?</summary><p>You do. You can update your listing or take it down by emailing us.</p></details>
-  </section>
+<div class="panel">
+<h2>Why list with us</h2>
+<div class="perk">
+<div class="ic" style="background:#FFF1C2"><svg fill="none" stroke="#B8860B" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19l7-7a4.95 4.95 0 0 0-7-7l-7 7 7 7z"></path><path d="M9 8l7 7M5 16l-2 5 5-2"></path></svg></div>
+<div><h3>Free to submit</h3><p>Add your app in a couple of minutes.</p></div>
+</div>
+<div class="perk">
+<div class="ic" style="background:#DCF5F2"><svg fill="none" stroke="#0E9590" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="8" cy="8.5" r="3"></circle><circle cx="16.5" cy="8.5" r="3"></circle><path d="M2.5 19c.6-3.4 2.9-5 5.5-5s4.9 1.6 5.5 5M13.5 19c.4-2.7 1.9-4.2 3.9-4.6 1.6-.3 3.4.8 4.1 4.6"></path></svg></div>
+<div><h3>Open to all</h3><p>Anyone in the worldwide Jewish community can submit an app or website. Teachers, parents, developers, shuls, schools, and businesses are all welcome.<br/>No company needed.</p></div>
+</div>
+<div class="perk">
+<div class="ic" style="background:#FFE9DF"><svg fill="none" stroke="#D9551F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></div>
+<div><h3>Your app stays yours</h3><p>Update or remove your listing anytime by emailing us.</p></div>
+</div>
+</div>
+<section aria-labelledby="faq-h" class="panel faq" id="faq"><h2 id="faq-h">Author FAQ</h2>
+<details><summary>What happens after I send my app in?</summary><p>We open the link and take a look. Once we approve it, your listing goes live on the website. Questions anytime: <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p></details>
+<details><summary>What kind of apps can I list?</summary><p>Apps and websites are both welcome. They can open in a web browser, or on a computer, tablet, phone, or smartboard, and cover any part of Jewish life: learning, kids and games, home and family, shul and community, work and business, or productivity and tools (AI apps too). Don't see your category? Send it in anyway; we add new categories as apps come in, like Food and News recently.</p></details>
+<details><summary>How do I get the AppShuk badge?</summary><p>Once your listing is live, <a href="/badge/">get your badge</a> and choose your app. We will give you HTML you can paste into your site.</p></details>
+<details><summary>Who owns my app?</summary><p>You do. You can update your listing or take it down by emailing us.</p></details>
+</section>
 </aside>
 </div>
-</main>
-<footer class="asf"><section class="updates-box updates-footer" data-updates="footer"><div class="updates-copy"><h2>Get notified about new apps</h2><p>Occasional emails when new apps are added to the categories you pick. Unsubscribe anytime.</p></div><form class="updates-form" method="post" action="#appshuk-updates" autocomplete="off"><div class="updates-fields"><input type="email" maxlength="200" aria-label="Email address" placeholder="Email address" autocomplete="email" required><button type="submit" disabled>Get updates</button></div><details class="updates-categories"><summary>Categories: <span data-choice-summary>All categories</span></summary><fieldset class="updates-choices"><legend class="updates-sr">Choose categories</legend><label class="updates-chip updates-chip-all"><input type="checkbox" data-select-all checked><span>Select all</span></label><label class="updates-chip"><input type="checkbox" name="section" value="learning" checked><span>Learning &amp; Education</span></label><label class="updates-chip"><input type="checkbox" name="section" value="daily" checked><span>Daily Life</span></label><label class="updates-chip"><input type="checkbox" name="section" value="tefillah" checked><span>Tefillah</span></label><label class="updates-chip"><input type="checkbox" name="section" value="kids" checked><span>Kids &amp; Games</span></label><label class="updates-chip"><input type="checkbox" name="section" value="home" checked><span>Home &amp; Family</span></label><label class="updates-chip"><input type="checkbox" name="section" value="personal" checked><span>Personal</span></label><label class="updates-chip"><input type="checkbox" name="section" value="shul" checked><span>Shul &amp; Community</span></label><label class="updates-chip"><input type="checkbox" name="section" value="work" checked><span>Work &amp; Productivity</span></label><label class="updates-chip"><input type="checkbox" name="section" value="news" checked><span>News &amp; Media</span></label><label class="updates-chip"><input type="checkbox" name="section" value="kashrus-food" checked><span>Kashrus &amp; Food</span></label></fieldset></details><p class="updates-status" role="status"></p><div class="updates-challenge"></div><p class="updates-privacy"><a href="/privacy/#app-updates">How we use your email</a></p><noscript><p>Turn on JavaScript to sign up.</p></noscript></form></section><div class="asf-grid"><div><a class="asf-word" href="../">App<span>Shuk</span></a><p class="asf-blurb">A free directory of Jewish apps and websites. Makers can submit their apps for review. Each listing links to the app’s site or store.</p><p class="asf-blurb"><a class="asf-mail" href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div><nav class="asf-col" aria-label="Browse categories"><h2>Browse</h2><a href="../search/">All apps</a><a href="/category/learning/">Torah &amp; Learning</a><a href="/category/teacher-tools/">Teacher Tools</a><a href="/category/daily/">Daily Life</a><a href="/category/tefillah/">Tefillah</a><a href="/category/kids/">Kids &amp; Games</a><a href="/category/home/">Home &amp; Family</a><a href="/category/personal/">Personal</a><a href="/category/shul/">Shul &amp; Community</a><a href="/category/work/">Work &amp; Productivity</a><a href="/category/news/" data-door-visibility="news" hidden>News &amp; Media</a><a href="/category/kashrus-food/">Kashrus &amp; Food</a></nav><nav class="asf-col" aria-label="AppShuk"><h2>AppShuk</h2><a href="../collections/">Collections</a><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="../submit/#faq">Author FAQ</a></nav><nav class="asf-col" aria-label="Community"><h2>Community</h2><a href="/#feedback">Send feedback</a><a href="../privacy/">Privacy</a><a href="/disclosure/">Sponsorship disclosure</a><a href="/badge/">For makers: Get your badge</a></nav></div><p class="asf-base">&copy; 2026 AppShuk &middot; For help with an app, please contact its developer. · <span class="asf-stamp">Build <span class="asf-build">2026.12.20-2354</span></span></p></footer>
 
-<script src="../maker-intake.js?v=icon-upload-2026.12.18-pricing" defer></script>
-<script src="../filters.js?v=2026.12.20-1954" defer></script>
-<script src="../script.js?v=2026.12.20-1954" defer></script>
-<script src="../draft-link.js" defer></script>
+    
+
+      <footer class="v2-site-footer">
+        <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
+        <nav class="v2-site-footer-links" aria-label="Footer">
+          <a href="/my-shuk/">My Shuk</a>
+          <a href="/submit/">Submit an app</a>
+          <a href="/makers/">For makers</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/disclosure/">Disclosure</a>
+          <a href="/install/">Install</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
+  <a class="v2-tab-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Today</span></a>
+  <a class="v2-tab-item" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span></a>
+  <a class="v2-tab-item" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+  <a class="v2-tab-item" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+  <a class="v2-tab-item" href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></a>
+</nav>
+
+<div id="v2-get-popover" class="get-popover" hidden role="dialog" aria-label="Download or open links"></div>
+
+<div id="v2-spotlight" class="spotlight-backdrop" hidden>
+  <div class="spotlight-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="spotlight-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
+      <a class="v2-see-all" href="/search/">Full search</a>
+    </div>
+    <div class="spotlight-chips" role="group" aria-label="Quick filters">
+      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
+      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
+      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
+      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
+      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+    </div>
+    <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
+  </div>
+</div>
+
+<div id="v2-lightbox" class="v2-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <img id="v2-lightbox-img" class="v2-lightbox-img" alt="">
+  <div class="v2-lightbox-bar">
+    <button type="button" id="v2-lightbox-prev" class="v2-lightbox-btn">Prev</button>
+    <span id="v2-lightbox-cap"></span>
+    <button type="button" id="v2-lightbox-next" class="v2-lightbox-btn">Next</button>
+    <button type="button" id="v2-lightbox-close" class="v2-lightbox-btn">Close</button>
+  </div>
+</div>
+
+<script async data-goatcounter="https://theappshuk.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
+<script defer src="/new-since.js?v=2026.12.20-1735"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.21-v2"></script>
+<script>document.documentElement.className+=' js'</script>
+<script defer src="/maker-intake.js?v=icon-upload-2026.12.18-pricing"></script>
+<script defer src="/draft-link.js"></script>
+<script>(function(){var s=document.getElementById('f-cat');if(!s||!window.URLSearchParams)return;var c=new URLSearchParams(location.search).get('c');if(!c)return;for(var i=0;i<s.options.length;i++)if(s.options[i].getAttribute('data-c')===c){s.selectedIndex=i;break;}})();</script>
 </body>
 </html>

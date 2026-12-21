@@ -2,158 +2,798 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AppShuk · Jewish apps. One shuk.</title>
-<meta name="description" content="AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.">
+<meta name="description" content="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.">
+<meta name="appshuk-build" content="2026.12.21-v2">
+<link rel="canonical" href="https://theappshuk.com/">
 <meta property="og:title" content="AppShuk · Jewish apps. One shuk.">
-<meta property="og:description" content="AppShuk is a free directory of apps and websites made by Jewish creators: learning, kids, home, shul, work and more.">
+<meta property="og:description" content="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theappshuk.com/">
-<meta property="og:image" content="https://theappshuk.com/img/og-share.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://theappshuk.com/">
-<meta property="og:url" content="https://theappshuk.com/">
-<meta property="og:image" content="https://theappshuk.com/img/og-share.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://theappshuk.com/">
-<meta name="theme-color" content="#171A3A">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icons/appshuk-180.png">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-<link rel="stylesheet" href="fonts/rubik.css">
-<style>
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
-:root{--navy:#171a3a;--ink:#1d2440;--muted:#515c75;--line:#e3e7ef;--surface:#fff;--panel:#f7f8fb}*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--panel);color:var(--ink);font:16px/1.45 system-ui,sans-serif}a,button{color:inherit}a{text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid #345b9f;outline-offset:3px}.container{width:min(1080px,calc(100% - 56px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:22px;font-weight:780;display:flex;align-items:center;gap:9px;letter-spacing:-.04em}.submit{font-weight:650;font-size:14px;padding:8px 0}main{padding-top:24px}h1,h2,p{margin:0}h1{font-size:clamp(31px,4vw,46px);line-height:1.1;letter-spacing:-.055em}.intro{color:var(--muted);margin-top:6px}form{display:flex;align-items:center;gap:11px;margin:16px 0 22px;background:#fff;border:1px solid #d6dce8;border-radius:13px;padding:5px 6px 5px 15px}form svg{fill:none;stroke:#505d78;stroke-width:1.8;flex:none}input{min-width:0;flex:1;min-height:39px;border:0;background:transparent;color:var(--ink);padding:0 2px}form button,.pill{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:41px;border:0;border-radius:9px;padding:0 16px;font-weight:700;background:var(--navy);color:white}.featured{background:#1d244b;color:#fff;border-radius:20px;min-height:202px;padding:22px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%);gap:12px;align-items:center;overflow:hidden}.featured h2{font-size:clamp(34px,5vw,53px);letter-spacing:-.055em;line-height:1.04}.eyebrow{font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#4c6082;margin-bottom:2px}.featured .eyebrow{color:#c1d4ff}.featured p{color:#e7ebfb;max-width:345px;margin:7px 0 14px}.featured .pill{background:#fff;color:var(--navy);min-height:36px;font-size:14px}.art{height:160px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#636fc17a,transparent 70%)}.art img{width:120px;height:120px;background:#fff;border-radius:26px;object-fit:contain;box-shadow:0 11px 23px #10132e99}.shelf{margin-top:22px}.heading{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:8px}.heading h2{font-size:25px;line-height:1.1;letter-spacing:-.035em}.arrows{display:flex;gap:5px}.arrows button{background:#fff;border:1px solid var(--line);border-radius:50%;width:39px;height:39px;font-size:22px;line-height:1}.rail{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory;padding:2px 1px 7px;scrollbar-width:thin;scrollbar-color:#c7d0df transparent}.app,.cat{scroll-snap-align:start;flex:0 0 242px;min-height:82px;display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px}.app img{width:52px;height:52px;object-fit:contain;border-radius:11px;background:#f6f7fa;flex:none}.app strong,.app span{display:block}.app strong{font-size:14px;line-height:1.2;overflow-wrap:anywhere}.app span,.cat span{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.2}.app i{margin-left:auto;font-style:normal;color:#66718b}.cat{display:block;background:var(--shade);border-color:transparent;min-height:88px}.cat strong,.cat span{display:block}.cat strong{font-size:15px}footer{padding:23px 0 30px}footer a{font-weight:700;color:#263d71}@media(max-width:600px){.container{width:calc(100% - 28px)}.nav{min-height:61px}.brand svg{width:35px;height:35px}.brand{font-size:21px}main{padding-top:19px}form{margin:13px 0 17px;padding-left:9px;gap:6px}input{font-size:14px}form button{padding:0 10px;font-size:13px}.featured{padding:16px;grid-template-columns:minmax(0,1fr) 80px;min-height:158px;border-radius:15px;gap:8px}.featured p{font-size:13px;margin-bottom:10px}.art img{width:66px;height:66px;border-radius:15px}.art{height:108px}.shelf{margin-top:17px}.heading h2{font-size:22px}.arrows{display:none}.rail{gap:8px}.app{flex-basis:min(218px,76vw);min-height:71px}.app img{width:43px;height:43px}.cat{min-height:65px;flex-basis:145px}}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/appshuk-192.png">
+<link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.21-v2">
+<script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
-.install-offer{display:inline-flex;align-items:center;gap:7px;min-height:44px;width:max-content;margin-top:14px;padding:0 15px;border:2px solid #ffcd45;border-radius:999px;color:#171a3a;background:#ffcd45;font:800 15px/1 system-ui,sans-serif;text-decoration:none}.install-offer:hover{background:#ffdc75;border-color:#ffdc75}.install-offer:focus-visible{outline:2px solid #fff;outline-offset:3px}.install-offer[hidden]{display:none!important}
-.catgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.catgrid>.cat{justify-content:center;text-align:center}
-.shelf.cats{margin-top:clamp(26px,4vw,34px)}
-.shelf.cats+.shelf{margin-top:clamp(32px,5vw,42px)}
-.catgrid>.cat>strong{min-width:0;line-height:1.24;font-size:clamp(16px,calc(14px + .65vw),18px);text-wrap:balance;overflow-wrap:anywhere}
-@media (width > 600px){.catgrid>.cat{padding-inline:clamp(5px,calc(3vw - 19px),12px)}}
-@media (600px < width <= 820px){.catgrid>.cat>strong{font-size:16px}}
-@media (600px < width < 730px){.catgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.catgrid>.cat:nth-child(9 of .cat:not([hidden])):nth-last-child(2 of .cat:not([hidden])){grid-column:2}}
-@media(max-width:600px){.catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cat{min-height:74px}}
-.cat{background:#fff;border:1px solid color-mix(in srgb,var(--accent) 53%,#c1c9d5);border-top:2px solid var(--accent);padding:11px 12px;transition:border-color .15s,box-shadow .15s}
-.cat:hover{border-color:var(--accent);box-shadow:0 2px 6px #171a3a14;text-decoration:none}
-.feat-shelf{margin-top:0}.feat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.feat-card{display:flex;align-items:center;gap:10px;min-height:93px;padding:12px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px}.feat-card:hover{border-color:#a3b0c9;text-decoration:none}.feat-card img{width:48px;height:48px;object-fit:contain;border-radius:11px;flex:none}.feat-card strong,.feat-card span{display:block;overflow-wrap:anywhere}.feat-card strong{font-size:15px;line-height:1.2}.feat-card span{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}@media(max-width:800px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feat-card{min-height:80px;padding:8px;gap:7px}.feat-card img{width:34px;height:34px}.feat-card strong{font-size:13px}.feat-card span{font-size:11px}}
-:root{--panel:#f8f5ef;--line:#e7e0d6}.brand{font-size:25px}.brand svg{width:48px;height:48px}.submit{background:var(--navy);color:#fff;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;white-space:nowrap}.submit:hover{background:#2b3560;text-decoration:none}.heading h2{line-height:1.16}.rail{scrollbar-color:#bbb3a7 transparent}.feat-card:hover{border-color:#a49c8b}main>form{margin-top:14px}.intro{max-width:36rem}@media(max-width:600px){.brand{font-size:22px}.brand svg{width:40px;height:40px}.submit{padding:0 12px;font-size:13px}.nav{min-height:64px}main>form{margin-top:12px}}
-.feat-shelf{background:#fff;border:1px solid #ded6cb;border-radius:16px;padding:15px 16px 3px}.feat-shelf .heading{padding:0 0 10px}.feat-grid{gap:0;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #eae5df}.feat-card{border:0;border-radius:0;background:transparent;min-height:61px;padding:9px 14px}.feat-card:nth-child(odd){border-right:1px solid #eae5df}.feat-card:nth-child(-n+2){border-bottom:1px solid #eae5df}.feat-card:hover{background:#faf7f2}.feat-card img{width:40px;height:40px}.feat-card:focus-visible{outline-offset:-3px}@media(max-width:600px){.feat-shelf{padding:12px 9px 3px}.feat-shelf .heading{padding-inline:4px}.feat-card{gap:6px;padding:7px 5px;min-height:68px}.feat-card img{width:29px;height:29px}}
-.feat-shelf{background:radial-gradient(ellipse at right top,#343f76 0%,transparent 58%),#171a3a;border:0;padding:16px;color:#fff}.feat-shelf .heading{padding:0 0 10px}.feat-shelf .eyebrow{color:#ced8ff}.feat-grid{border:1px solid #ffffff33;border-radius:11px;overflow:hidden}.feat-card{color:#fff;background:#ffffff09}.feat-card:hover{background:#ffffff19}.feat-card span{color:#e0e5f6}.feat-card:nth-child(odd){border-right-color:#ffffff33}.feat-card:nth-child(-n+2){border-bottom-color:#ffffff33}.feat-card:focus-visible{outline-color:#fff}.feat-card img{background:#fff}@media(max-width:600px){.feat-shelf{padding:12px}.feat-card{padding-inline:7px}.feat-shelf .heading{padding:0 0 8px}}
-.updates{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:14px;padding:15px 17px;margin:0 0 24px}.updates h2{font-size:22px;letter-spacing:-.025em}.updates p{color:var(--muted);font-size:13px}.updates label{display:block;font-size:13px;font-weight:650;margin-bottom:3px}.updates-input{display:flex;gap:7px}.updates input{border:1px solid #d4d0c9;border-radius:8px;padding:0 9px;min-height:42px;background:#f8f7f5}.updates button{min-height:42px;padding:0 11px;border:0;border-radius:8px;background:#e6e7ed;color:#4d5570;font-size:14px;font-weight:700;white-space:nowrap}.updates button:disabled{cursor:default}@media(max-width:620px){.updates{grid-template-columns:1fr;gap:8px;padding:13px}.updates h2{font-size:20px}}
-.updates{margin:0 0 18px;background:#fffdf6;border-color:#d8c9ab;box-shadow:0 2px 0 #ede4d3}.updates h2{color:var(--navy)}.updates label{margin-bottom:4px}.updates input,.updates button{min-height:44px}@media(max-width:620px){.updates{margin-bottom:14px}}
-:root{--panel:#fff;--line:#dce2ed}.updates{background:#f7f9fd;border-color:#d8e0ee;box-shadow:none}.updates input{background:#f5f7fa;border-color:#d8e0ee}.rail{scrollbar-color:#c4cede transparent}.cat{box-shadow:0 1px 2px #171a3a0b}.market-hero{background:radial-gradient(ellipse at 83% 5%,#2b3369 0%,#171a3a 64%);color:#fff;border:0}.market-hero .brand{color:white}.market-hero .brand svg{border:1px solid #ffffff55;border-radius:12px}.market-hero .submit{background:white;color:var(--navy)}.market-hero .submit:hover{background:#e8ebf8}.market-hero .nav{min-height:63px}.market-lead{padding:16px 0 31px}.market-lead h1{font-size:clamp(35px,5.8vw,72px);max-width:100%;letter-spacing:-.06em;line-height:1.02}.market-lead h1 span{color:#ffcc56;white-space:nowrap}.market-lead p{color:#e1e6fa;margin-top:9px}.market-lead .market-kicker{margin:0 0 8px;color:#ffdb83;font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:11px}.awning{display:flex;height:35px;pointer-events:none;overflow:hidden}.awning i{flex:1;min-width:0;border:2px solid #f3f5fa;border-top:0;border-radius:0 0 25px 25px/0 0 16px 16px}.awning i+i{margin-left:-2px}main{padding-top:0}main>form{margin-top:17px}@media(max-width:760px){.awning{height:24px}.awning i:nth-child(n+9){display:none}.awning i{border-radius:0 0 16px 16px/0 0 11px 11px}.market-lead{padding:12px 0 22px}.market-lead h1{font-size:clamp(35px,9vw,48px)}.market-lead p:not(.market-kicker){font-size:14px}.market-hero .nav{min-height:57px}}
-.asf{margin-top:64px;background:#171A3A;color:#C6C9E8;font-family:"Atkinson Hyperlegible",sans-serif}
-.asf-grid{max-width:1060px;margin:0 auto;padding:46px 26px 8px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
-.asf-word{font:800 27px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
-.asf-word span{color:#FFC42E}
-.asf-blurb{margin:12px 0;font-size:15px;line-height:1.55;max-width:30em}
-.asf-mail{color:#FFC42E;text-decoration:none;font-weight:700}
-.asf-col h2{font:800 12px "Rubik",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8B90C4;margin:6px 0 10px}
-.asf-col a{display:block;color:#E7E9F8;text-decoration:none;font-size:15px;padding:4px 0}
-.asf-col a:hover{color:#fff;text-decoration:underline}
-.asf-base{border-top:1px solid rgba(255,255,255,.14);max-width:1060px;margin:26px auto 0;padding:16px 26px 22px;font-size:13px;color:#8B90C4}
-@media(max-width:760px){.asf-grid{grid-template-columns:1fr 1fr;gap:20px 24px;padding:36px 20px 4px}.asf-base{padding:14px 20px 20px}}
-@media(max-width:420px){.asf-grid{grid-template-columns:1fr}}
-
-.search-home{position:relative}
-.home-search-hint{display:none}
-@media(min-width:820px){.container>.search-home,.container>.collection-shortcuts,.home-search-hint{width:min(100%,760px);margin-inline:auto}.home-search-hint{display:block;margin-block:0 11px;color:#45536a;font-size:14px;text-align:left}.container>.search-home{margin-bottom:6px}}
-.suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:1px solid #d6dce8;border-radius:13px;box-shadow:0 18px 40px rgba(23,26,58,.18);overflow:hidden;color:#20233F;text-align:left}
-.suggest a{display:flex;gap:12px;align-items:center;padding:10px 14px;text-decoration:none;color:#20233F}
-.suggest a:hover,.suggest a.active{background:#F4F6FC}
-.sg-app .ico{width:40px;height:40px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:#171A3A;flex:none}
-.sg-app .ico img{width:40px;height:40px;object-fit:cover}
-.sg-app b{display:block;font-size:16px;font-weight:700}
-.sg-app small{color:#5A5E75;font-size:13.5px}
-.sg-sec{font-weight:700}
-.sg-sec small{display:inline-block;text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:800;color:#0E9590;margin-right:6px}
-.sg-all{font-weight:700;color:#0E9590}
-.sg-none{margin:0;padding:12px 14px;font-size:15px;color:#5A5E75}
-.sg-app .ico-letters{color:#fff;font:800 16px "Rubik",sans-serif;letter-spacing:.02em}
-@media(max-width:350px){.market-hero .nav{flex-wrap:wrap;gap:8px}}
-
-
-
-.market-lead .catalog-size{margin-top:8px;font-size:14px}.market-lead .catalog-size a{color:#ffd369;text-decoration:underline;text-underline-offset:3px}.market-lead .catalog-size span{color:inherit}.rail .app{align-items:flex-start;min-width:0;min-height:108px;flex-basis:min(305px,calc(100% - 18px))}.rail .app img{margin-top:4px}.new-card-copy{flex:1;min-width:0}.rail .app strong{color:var(--ink)}.rail .app .new-summary,.rail .app .new-category{white-space:normal;overflow-wrap:anywhere;color:var(--ink)}.rail .app .new-category{color:#0b615b;font-weight:700}.rail .app time{display:block;color:var(--muted);font-size:12px;margin-top:4px}.rail .app i{align-self:center;flex:none}@media(max-width:600px){.rail .app{min-height:105px}}
-
-.home-main-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 20px}.home-main-nav a:not(.submit){color:#f4f5ff;font-size:16px;font-weight:700}.home-main-nav a:not(.submit):hover{text-decoration:underline}@media(max-width:600px){.market-hero .nav{flex-wrap:wrap;gap:4px}.home-main-nav{width:100%;justify-content:flex-start;gap:6px 9px}.home-main-nav a:not(.submit){font-size:14px}.home-main-nav .submit{min-height:35px;padding-inline:8px}}
-@media(max-width:350px){.feat-grid{grid-template-columns:minmax(0,1fr)}.feat-grid .feat-card{border-right:0}.feat-grid .feat-card:not(:last-child){border-bottom:1px solid #ffffff2e}}
-
-.container>.updates-home-strip{margin:12px 0 21px;padding:9px 12px;gap:3px 16px;background:#f5faf8;border-color:#dae6e1;border-radius:12px;align-items:flex-start}
-.updates-home-strip .updates-copy{flex:0 0 auto;padding-top:13px}.updates-home-strip .updates-copy h2{font-size:15px;font-weight:720;color:#253950}
-.updates-home-strip .updates-form{max-width:none}.updates-home-strip .updates-categories{margin:0}.updates-home-strip .updates-categories summary{min-height:28px;line-height:28px}
-.updates-home-strip .updates-privacy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 9px;margin-top:0;font-size:12px}.updates-home-strip .updates-optional{font-size:12px}
-@media(max-width:580px){.updates-home-strip .updates-copy{flex-basis:100%;padding-top:0;padding-bottom:2px}.updates-home-strip .updates-copy h2{font-size:14px}.updates-home-strip .updates-form{flex-basis:100%}.updates-home-strip .updates-form input[type=email]{font-size:16px}.updates-home-strip .updates-privacy{font-size:11px}.updates-home-strip .updates-optional{font-size:11px}}
-
-.updates-home-strip .updates-strip-options{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.updates-home-strip .updates-categories{flex:1;min-width:0}.updates-home-strip .updates-privacy{margin:0;line-height:28px;flex:none}
-@media(max-width:400px){.market-hero>.container.nav>nav.home-main-nav[aria-label="Main"]{display:flex;flex-wrap:wrap;justify-content:flex-start;max-width:100%;gap:0 4px}.market-hero>.container.nav>nav.home-main-nav[aria-label="Main"] a:not(.submit){font-size:13px}.updates-home-strip .updates-form input[type=email]{padding-inline:8px}.updates-home-strip .updates-form button{padding-inline:8px;font-size:13px}}
-</style>
-<script data-goatcounter="https://theappshuk.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="appshuk-build" content="2026.12.21-0018">
-<link rel="stylesheet" href="/site-release.css?v=2026.12.20-1948">
-<link rel="stylesheet" href="/updates.css?v=2026.12.17-1937">
-<script defer src="/updates.js?v=2026.12.17-1937" data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp"></script>
-<link rel="stylesheet" href="/new-apps.css?v=2026.12.17-1937">
-<link rel="stylesheet" href="/feedback.css?v=2026.12.17-1937">
-<script src="/feedback.js?v=2026.12.17-1937" data-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" defer></script>
-<link rel="stylesheet" href="/my-shuk.css?v=2026.12.17-retention">
-<script src="/new-since.js?v=2026.12.20-1735" defer></script>
-<link rel="stylesheet" href="/launch-discovery.css?v=2026.12.20-1954">
 </head>
-<body>
-<header class="market-hero">
-<div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="container nav">
-<a class="brand" href="./">App<span>Shuk</span></a>
-<nav class="home-main-nav" aria-label="Main"><a href="category/">Browse</a><a href="collections/">Collections</a><a class="as-nav-desktop" href="about/">About</a><a class="as-nav-desktop" href="/makers/" style="white-space:nowrap">For makers</a><a class="as-myshuk-link" href="/my-shuk/">My Shuk</a><details class="as-nav-more"><summary>More</summary><div class="as-nav-more-links"><a href="about/">About</a><a href="/makers/" style="white-space:nowrap">For makers</a></div></details><a class="submit" href="submit/"><span class="as-nav-full">Submit an app</span><span class="as-nav-short">Submit<span class="as-visually-hidden"> an app</span></span></a></nav>
-</div>
-<div class="container market-lead">
-<p class="market-kicker">The Jewish app directory</p>
-<h1>Jewish apps. <span>One shuk.</span></h1>
-<p>A directory of apps and websites for everyday Jewish life.</p>
-<p class="catalog-size"><a href="search/"><span data-catalog-count="total">Explore 73 apps and websites</span></a></p>
-<a class="install-offer" href="install/" data-install-offer hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>Install AppShuk</a><script src="/install-control.js" defer></script>
-</div>
-</header>
-<main class="container">
-<form action="search/" role="search" class="search-home">
-<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
-<input class="js-search" name="q" type="search" autocomplete="off" aria-describedby="home-search-hint" aria-controls="sg-home" aria-expanded="false" placeholder="Search apps or makers" aria-label="Search apps, makers, topics or categories">
-<button>Search</button>
-<div class="suggest" id="sg-home" role="listbox" hidden></div>
-</form>
-<p class="home-search-hint" id="home-search-hint" data-catalog-count="hint">Search apps</p>
-<nav class="collection-shortcuts" aria-label="Explore shortcuts"><a href="/category/daily/">Daily Life</a><a href="/collections/#kids-at-play">Kids at play</a><a href="/collections/#find-a-minyan">Find a minyan</a></nav>
-<section class="shelf feat-shelf" aria-labelledby="feat-title">
-<div class="heading"><div><div class="eyebrow">AppShuk picks</div><h2 id="feat-title">Featured apps</h2></div></div>
-<div class="feat-grid"><a class="feat-card" href="apps/artscroll/"><img src="img/apps/artscroll.png" alt="" width="48" height="48"><div><strong>ArtScroll</strong><span>Digital library for Torah learning</span></div></a><a class="feat-card" href="apps/puzzlepacket/"><img src="img/apps/puzzlepacket.png" alt="" width="48" height="48"><div><strong>PuzzlePacket</strong><span>Printable puzzles and class games</span></div></a><a class="feat-card" href="apps/kosher-com/"><img src="img/apps/kosher-com.png" alt="" width="48" height="48"><div><strong>Kosher.com</strong><span>Kosher recipes and cooking</span></div></a><a class="feat-card" href="apps/torah-review-center/"><img src="img/apps/torah-review-center.png" alt="" width="48" height="48"><div><strong>Torah Review Center</strong><span>Torah review with videos and games</span></div></a></div>
-</section>
-<section class="shelf cats" aria-labelledby="cats">
-<div class="heading"><div><div class="eyebrow">Find your aisle</div><h2 id="cats">Browse by category</h2></div></div>
-<div class="catgrid"><a class="cat" style="--accent:#542D68" href="category/learning/"><strong>Torah &amp; Learning</strong></a><a class="cat" style="--accent:#704933" href="category/teacher-tools/"><strong>Teacher Tools</strong></a><a class="cat" style="--accent:#08716C" href="category/daily/"><strong>Daily Life</strong></a><a class="cat" style="--accent:#A7302C" href="category/tefillah/"><strong>Tefillah</strong></a><a class="cat" style="--accent:#8E5C00" href="category/kids/"><strong>Kids &amp; Games</strong></a><a class="cat" style="--accent:#1C53AA" href="category/home/"><strong>Home &amp; Family</strong></a><a class="cat" style="--accent:#315E2C" href="category/personal/"><strong>Personal</strong></a><a class="cat" style="--accent:#A62A61" href="category/shul/"><strong>Shul &amp; Community</strong></a><a class="cat" style="--accent:#535763" href="category/work/"><strong>Work &amp; Productivity</strong></a><a class="cat" data-door-visibility="news" hidden style="--accent:#6C3AB1" href="category/news/"><strong>News &amp; Media</strong></a><a class="cat" style="--accent:#A44A08" href="category/kashrus-food/"><strong>Kashrus &amp; Food</strong></a></div>
-</section>
-<section class="shelf" aria-labelledby="new">
-<div class="heading"><div><div class="eyebrow">Recently added</div><h2 id="new">New apps</h2></div>
-<div class="new-actions"><a class="new-feed-link" href="/new/">See all new apps</a><div class="arrows"><button type="button" data-move="-1" aria-label="Previous New apps">‹</button><button type="button" data-move="1" aria-label="Next New apps">›</button></div></div></div>
-<a class="ms-since" data-new-since href="/new/?since=1" hidden></a>
-<div class="rail" tabindex="0" aria-label="New apps"><a class="app" href="/apps/doadaf/"><img src="/img/apps/doadaf.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>DoaDaf</strong><span class="new-summary">Review the daf you learned with Quick, Standard, or Deep quizzes.</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-21">Dec 21, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/alef-bet-practice/"><img src="/img/apps/alef-bet-practice.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Alef Bet Practice</strong><span class="new-summary">Hebrew letter practice, games and printable worksheets for early readers.</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/classroom-arcade/"><img src="/img/apps/classroom-arcade.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Classroom Arcade</strong><span class="new-summary">Turn classroom study sets into games, flashcards and printable worksheets.</span><span class="new-category">Teacher Tools</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/baba-hebrew-translator/"><img src="/img/apps/baba-hebrew-translator.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>baba Hebrew Translator</strong><span class="new-summary">Hebrew–English translation that accounts for the speaker and listener.</span><span class="new-category">Work &amp; Productivity</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/matmidim-club/"><img src="/img/apps/matmidim-club.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>The Matmidim Club</strong><span class="new-summary">A school-run program that rewards independent Torah learning.</span><span class="new-category">Teacher Tools</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/gedolim-card-club/"><img src="/img/apps/gedolim-card-club.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Gedolim Card Club</strong><span class="new-summary">Collect, print and play with trading cards about gedolim.</span><span class="new-category">Kids &amp; Games</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/aliyahu/"><img src="/img/apps/aliyahu.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Aliyahu.com</strong><span class="new-summary">A planning guide for making aliyah, with checklists and calculators.</span><span class="new-category">Work &amp; Productivity</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/jewish-compass/"><img src="/img/apps/jewish-compass.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Jewish Compass</strong><span class="new-summary">Jewish and kosher places around the world</span><span class="new-category">Kashrus &amp; Food</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/shabbos-alarm/"><img src="/img/apps/shabbos-alarm.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Shabbos Alarm: Home &amp; Yeshiva</strong><span class="new-summary">Android alarm for Shabbos and Yom Tov</span><span class="new-category">Daily Life</span><time datetime="2026-12-20">Dec 20, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/filterplus/"><img src="/img/apps/filterplus.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>FilterPlus</strong><span class="new-summary">Windows internet filter for families and schools</span><span class="new-category">Home &amp; Family</span><time datetime="2026-12-17">Dec 17, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/readbase/"><img src="/img/apps/readbase.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>ReadBase</strong><span class="new-summary">Digital kriah assessments for Jewish day schools and yeshivos, with fluency and accuracy scores, progress reports, and targeted practice.</span><span class="new-category">Teacher Tools</span><time datetime="2026-12-15">Dec 15, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/easy-call-and-answer/"><img src="/img/apps/easy-call-and-answer.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Easy Call &amp; Answer</strong><span class="new-summary">Easier calling for seniors</span><span class="new-category">Work &amp; Productivity</span><time datetime="2026-12-14">Dec 14, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/minik-hebrew-adventures/"><img src="/img/apps/minik-hebrew-adventures.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Minik Hebrew Adventures</strong><span class="new-summary">Hebrew reading games</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-14">Dec 14, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/minik-learn/"><img src="/img/apps/minik-learn.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Minik Learn</strong><span class="new-summary">Reading, math and worksheets</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-14">Dec 14, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/portal-hadaf-hayomi/"><img src="/img/apps/portal-hadaf-hayomi.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Portal HaDaf HaYomi - פורטל הדף היומי</strong><span class="new-summary">Daf Yomi study and shiurim</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-14">Dec 14, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/chinuch-app/"><img src="/img/apps/chinuch-app.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Chinuch App</strong><span class="new-summary">School and camp management</span><span class="new-category">Work &amp; Productivity</span><time datetime="2026-12-13">Dec 13, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/torah-review-center/"><img src="/img/apps/torah-review-center.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Torah Review Center</strong><span class="new-summary">Video lessons, interactive questions and games for at-home Torah review.</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-13">Dec 13, 2026</time></div><i aria-hidden="true">›</i></a><a class="app" href="/apps/sugya/"><img src="/img/apps/sugya.png" alt="" width="56" height="56"><div class="new-card-copy"><strong>Sugya</strong><span class="new-summary">Learn Gemara vocabulary</span><span class="new-category">Torah &amp; Learning</span><time datetime="2026-12-12">Dec 12, 2026</time></div><i aria-hidden="true">›</i></a></div>
-</section>
-<section class="updates-box updates-home updates-home-strip" data-updates="home" aria-labelledby="home-updates-heading"><div class="updates-copy"><h2 id="home-updates-heading">Get notified about new apps</h2></div><form class="updates-form" method="post" action="#appshuk-updates" autocomplete="off"><div class="updates-fields"><input type="email" maxlength="200" aria-label="Email address" placeholder="Email address" autocomplete="email" required><button type="submit" disabled>Get updates</button></div><div class="updates-strip-options"><details class="updates-categories"><summary>Categories: <span data-choice-summary>All categories</span></summary><fieldset class="updates-choices"><legend class="updates-sr">Choose categories</legend><label class="updates-chip updates-chip-all"><input type="checkbox" data-select-all checked><span>Select all</span></label><label class="updates-chip"><input type="checkbox" name="section" value="learning" checked><span>Learning &amp; Education</span></label><label class="updates-chip"><input type="checkbox" name="section" value="daily" checked><span>Daily Life</span></label><label class="updates-chip"><input type="checkbox" name="section" value="tefillah" checked><span>Tefillah</span></label><label class="updates-chip"><input type="checkbox" name="section" value="kids" checked><span>Kids &amp; Games</span></label><label class="updates-chip"><input type="checkbox" name="section" value="home" checked><span>Home &amp; Family</span></label><label class="updates-chip"><input type="checkbox" name="section" value="personal" checked><span>Personal</span></label><label class="updates-chip"><input type="checkbox" name="section" value="shul" checked><span>Shul &amp; Community</span></label><label class="updates-chip"><input type="checkbox" name="section" value="work" checked><span>Work &amp; Productivity</span></label><label class="updates-chip"><input type="checkbox" name="section" value="news" checked><span>News &amp; Media</span></label><label class="updates-chip"><input type="checkbox" name="section" value="kashrus-food" checked><span>Kashrus &amp; Food</span></label></fieldset></details><p class="updates-privacy"><span class="updates-sr">Optional · Unsubscribe anytime. </span><a href="/privacy/#app-updates" aria-label="How we use your email">Privacy</a></p></div><p class="updates-status" role="status"></p><div class="updates-challenge"></div><noscript><p>Turn on JavaScript to sign up.</p></noscript></form></section>
-<section class="feedback-box" id="feedback" aria-labelledby="feedback-title">
-  <div class="feedback-copy"><div class="eyebrow">Feedback</div><h2 id="feedback-title">Tell us your ideas</h2><p>What would make AppShuk more useful? Tell us what’s missing, what’s confusing, or what you’d like to see next.</p></div>
-  <form class="feedback-form" method="post" action="#feedback" aria-describedby="feedback-help" novalidate>
-    <label for="feedback-message">Your idea or feedback</label><textarea id="feedback-message" name="message" required maxlength="1500" placeholder="I’d like to see…" rows="4"></textarea>
-    <small id="feedback-help">No email needed. Please don’t include personal information.</small><button type="submit" disabled>Send feedback</button><div class="feedback-challenge"></div><p class="feedback-status" role="status"></p><noscript><p>Turn on JavaScript to send feedback.</p></noscript>
-  </form>
-  <p class="feedback-result" hidden tabindex="-1" role="status">Thanks for sharing your feedback.</p>
-</section>
+<body >
+<a class="skip-link" href="#main">Skip to content</a>
 
-</main>
-<footer class="asf"><div class="asf-grid"><div><a class="asf-word" href="./">App<span>Shuk</span></a><p class="asf-blurb">A free directory of Jewish apps and websites. Makers can submit their apps for review. Each listing links to the app’s site or store.</p><p class="asf-blurb"><a class="asf-mail" href="mailto:info@theappshuk.com">info@theappshuk.com</a></p></div><nav class="asf-col" aria-label="Browse categories"><h2>Browse</h2><a href="search/">All apps</a><a href="/category/learning/">Torah &amp; Learning</a><a href="/category/teacher-tools/">Teacher Tools</a><a href="/category/daily/">Daily Life</a><a href="/category/tefillah/">Tefillah</a><a href="/category/kids/">Kids &amp; Games</a><a href="/category/home/">Home &amp; Family</a><a href="/category/personal/">Personal</a><a href="/category/shul/">Shul &amp; Community</a><a href="/category/work/">Work &amp; Productivity</a><a href="/category/news/" data-door-visibility="news" hidden>News &amp; Media</a><a href="/category/kashrus-food/">Kashrus &amp; Food</a></nav><nav class="asf-col" aria-label="AppShuk"><h2>AppShuk</h2><a href="collections/">Collections</a><a href="submit/">Submit an app</a><a href="about/">About &amp; contact</a><a href="submit/#faq">Author FAQ</a></nav><nav class="asf-col" aria-label="Community"><h2>Community</h2><a href="/#feedback">Send feedback</a><a href="privacy/">Privacy</a><a href="/disclosure/">Sponsorship disclosure</a><a href="/badge/">For makers: Get your badge</a></nav></div><p class="asf-base">&copy; 2026 AppShuk &middot; For help with an app, please contact its developer. · <span class="asf-stamp">Build <span class="asf-build">2026.12.21-0018</span></span></p></footer>
-<script src="script.js?v=2026.12.20-1954" defer></script>
-<script>document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{const rail=b.closest('.shelf').querySelector('.rail');rail.scrollBy({left:Number(b.dataset.move)*rail.clientWidth*.78,behavior:'smooth'});}));</script>
+<div class="v2-shell">
+  <aside class="v2-sidebar" aria-label="AppShuk navigation">
+    <a class="v2-brand" href="/">
+      <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="30" height="30">
+      <span>AppShuk</span>
+      <span class="v2-brand-sub">Shuk</span>
+    </a>
+
+    <button type="button" class="v2-spotlight-btn" data-open-spotlight aria-label="Search all apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search apps…</span>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Discover</div>
+      <nav aria-label="Primary">
+        <a class="v2-nav-link" href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Today</span></a>
+        <a class="v2-nav-link" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span><span class="v2-nav-badge" data-new-since hidden></span></a>
+        <a class="v2-nav-link" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+        <a class="v2-nav-link" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+        <a class="v2-nav-link" href="/my-shuk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>My Shuk</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Makers</div>
+      <nav aria-label="Makers">
+        <a class="v2-nav-link" href="/submit/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Submit an App</span></a>
+        <a class="v2-nav-link" href="/makers/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>For Makers</span></a>
+        <a class="v2-nav-link" href="/badge/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 5l4 .5.5 4L22 12l-2.5 2.5-.5 4-4 .5-3 3-3-3-4-.5-.5-4L2 12l2.5-2.5.5-4L9 5z"/></svg><span>Get a Badge</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-sidebar-footer">
+      <div class="v2-theme-seg" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="v2-footer-mini">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/disclosure/">Disclosure</a>
+        <a href="/install/">Install</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="v2-main-wrap">
+    <header class="v2-mobile-topbar">
+      <a class="v2-mobile-topbar-left" href="/">
+        <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="28" height="28">
+        <span>AppShuk</span>
+      </a>
+      <div class="v2-mobile-topbar-right">
+        <div class="v2-theme-seg" role="group" aria-label="Color theme" style="width:128px">
+          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="v2-canvas" id="main">
+      
+    <div class="v2-page-head">
+      <div>
+        <div class="v2-eyebrow">Curated Jewish App Directory</div>
+        <h1 class="v2-page-title">Today</h1>
+        <p class="v2-page-sub">73 apps and websites for learning, tefillah, home, shul, and classrooms.</p>
+      </div>
+      <div class="v2-head-actions">
+        <a class="install-offer" data-install-offer="" hidden="" href="install/"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="2.25" viewbox="0 0 24 24" width="17"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>Install AppShuk</a>
+        <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
+        <a class="v2-get-btn v2-get-btn--primary" href="/submit/">Submit an App</a>
+      </div>
+    </div>
+
+    <section aria-label="Featured stories" class="today-grid">
+      <a class="today-card today-card--siddur" href="/apps/siddur-one/">
+        <div class="today-card-top">
+          <div class="today-kicker">App of the Day</div>
+          <h2 class="today-title">Siddur One</h2>
+        </div>
+        <div class="today-stage">
+          <div class="today-phone-frame">
+            <img src="/img/shots/siddur-one-mob.webp" alt="Siddur One mobile screen">
+          </div>
+        </div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon v2-squircle" src="/img/apps/siddur-one.png" alt="" width="38" height="38" data-app-name="Siddur One">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Siddur One</span>
+            <span class="story-caption-sub">4 nusachs, zmanim &amp; shnayim mikra</span>
+          </div>
+          <span class="story-caption-cta">GET</span>
+        </div>
+      </a>
+
+      <a class="today-card today-card--classroom" href="/collections/#classroom-ready">
+        <div class="today-card-top">
+          <div class="today-kicker">Curated Collection</div>
+          <h2 class="today-title">Classroom-Ready Tools</h2>
+        </div>
+        <div class="today-stage">
+          <div class="today-collage">
+            <div class="today-fanned-icons"><img src="/img/apps/jigzi.png" alt="" width="42" height="42" data-app-name="Jigzi"><img src="/img/apps/puzzlepacket.png" alt="" width="42" height="42" data-app-name="PuzzlePacket"><img src="/img/apps/avocadoclass.png" alt="" width="42" height="42" data-app-name="AvocadoClass"><img src="/img/apps/lessondj.png" alt="" width="42" height="42" data-app-name="LessonDJ"></div>
+            <img class="today-mini-shot" src="/img/shots/puzzlepacket-mob.webp" alt="PuzzlePacket screen">
+          </div>
+        </div>
+        <div class="story-caption-bar">
+          <div class="story-caption-text">
+            <span class="story-caption-name">Classroom-Ready</span>
+            <span class="story-caption-sub">Jigzi, PuzzlePacket, AvocadoClass &amp; LessonDJ</span>
+          </div>
+          <span class="story-caption-cta">VIEW</span>
+        </div>
+      </a>
+
+      <a class="today-card today-card--readbase" href="/apps/readbase/">
+        <div class="today-card-top">
+          <div class="today-kicker">Spotlight</div>
+          <h2 class="today-title">ReadBase for Yeshivos</h2>
+        </div>
+        <div class="today-stage">
+          <div class="today-browser-frame">
+            <img src="/img/shots/readbase-desk.webp" alt="ReadBase desktop view">
+          </div>
+        </div>
+        <div class="story-caption-bar">
+          <img class="story-caption-icon v2-squircle" src="/img/apps/readbase.png" alt="" width="38" height="38" data-app-name="ReadBase">
+          <div class="story-caption-text">
+            <span class="story-caption-name">ReadBase</span>
+            <span class="story-caption-sub">Kriah &amp; Torah reading assessment</span>
+          </div>
+          <span class="story-caption-cta">OPEN</span>
+        </div>
+      </a>
+    </section>
+
+    <section>
+      <div class="v2-section-head">
+        <h2>New on AppShuk</h2>
+        <a class="v2-see-all" href="/new/">See All 73 ›</a>
+      </div>
+      <div class="v2-shelf-grid">
+        <div class="v2-app-row" data-app-slug="doadaf" data-title="DoaDaf" data-dt="2026-12-21" data-pf="web" data-pricing="" data-compat="" data-hay="DoaDaf Yitzchok Kohl Review the daf you learned with Quick, Standard, or Deep quizzes. DoaDaf helps you review the daf you learned. Pick Quick, Standard, or Deep to go through key points and answer review questions with explanations. The browser app starts with Berachos and includes a beginner course, Gemara vocabulary practice, and progress tracking. A free account is required to use the study tools. Torah Study &amp; Sefarim Daf Yomi Gemara Berachos Torah study review quizzes Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/doadaf/">
+    <img class="v2-squircle" src="/img/apps/doadaf.png" alt="" width="60" height="60" loading="lazy" data-app-name="DoaDaf">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">DoaDaf</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Review the daf you learned with Quick, Standard, or Deep quizzes.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="doadaf" data-get-title="DoaDaf" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://doadaf.com/&quot;}]" aria-label="OPEN DoaDaf">OPEN</button>
+</div><div class="v2-app-row" data-app-slug="alef-bet-practice" data-title="Alef Bet Practice" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Alef Bet Practice Goldie Blank Hebrew letter practice, games and printable worksheets for early readers. Choose the letters to practice, then use them in activities, games and printable worksheets. The separate student view uses the same learning activities without the print section. Hebrew Reading alef bet kriah worksheets Hebrew letters Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/alef-bet-practice/">
+    <img class="v2-squircle" src="/img/apps/alef-bet-practice.png" alt="" width="60" height="60" loading="lazy" data-app-name="Alef Bet Practice">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Alef Bet Practice</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Hebrew letter practice, games and printable worksheets for early readers.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="alef-bet-practice" data-get-title="Alef Bet Practice" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://alef-bet-practice.sites.tab.bot/&quot;},{&quot;label&quot;:&quot;Open the student view&quot;,&quot;url&quot;:&quot;https://alef-bet-practice-students.sites.tab.bot/&quot;}]" aria-label="GET Alef Bet Practice">GET</button>
+</div><div class="v2-app-row" data-app-slug="aliyahu" data-title="Aliyahu.com" data-dt="2026-12-20" data-pf="web" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Aliyahu.com Yuri Kruman A planning guide for making aliyah, with checklists and calculators. Build a checklist for your stage of aliyah, from considering the move to settling in Israel. Browse guides to paperwork, employment and benefits, or try the site&#x27;s cost and benefit calculators. Aliyahu is an independent guide, not a government service. AI Apps &amp; Assistants aliyah Israel checklists planning Work &amp; Productivity">
+  
+  <a class="v2-row-link" href="/apps/aliyahu/">
+    <img class="v2-squircle" src="/img/apps/aliyahu.png" alt="" width="60" height="60" loading="lazy" data-app-name="Aliyahu.com">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Aliyahu.com</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A planning guide for making aliyah, with checklists and calculators.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="aliyahu" data-get-title="Aliyahu.com" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://aliyahu.com/&quot;},{&quot;label&quot;:&quot;See pricing&quot;,&quot;url&quot;:&quot;https://aliyahu.com/en/pricing&quot;}]" aria-label="GET Aliyahu.com">GET</button>
+</div><div class="v2-app-row" data-app-slug="baba-hebrew-translator" data-title="baba Hebrew Translator" data-dt="2026-12-20" data-pf="web" data-pricing="free" data-compat="Filter-Friendly" data-hay="baba Hebrew Translator Isaac Horowitz Hebrew–English translation that accounts for the speaker and listener. Translate between Hebrew and English, choose forms for the speaker and listener, and read a transliteration to help pronounce the Hebrew. This listing links directly to the web translator. Hebrew Typing &amp; Text Hebrew translation transliteration Israeli Hebrew Work &amp; Productivity">
+  
+  <a class="v2-row-link" href="/apps/baba-hebrew-translator/">
+    <img class="v2-squircle" src="/img/apps/baba-hebrew-translator.png" alt="" width="60" height="60" loading="lazy" data-app-name="baba Hebrew Translator">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">baba Hebrew Translator</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Hebrew–English translation that accounts for the speaker and listener.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="baba-hebrew-translator" data-get-title="baba Hebrew Translator" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://www.itsbaba.com/translate&quot;}]" aria-label="OPEN baba Hebrew Translator">OPEN</button>
+</div><div class="v2-app-row" data-app-slug="classroom-arcade" data-title="Classroom Arcade" data-dt="2026-12-20" data-pf="web" data-pricing="free" data-compat="Filter-Friendly" data-hay="Classroom Arcade Yosaif Cohen Turn classroom study sets into games, flashcards and printable worksheets. Make your own study sets or start with the examples, including a Hebrew roots set. Use the same material for class games, flashcards, practice checks and printable worksheets. The arcade works in a browser, and classroom records stay on that device unless a teacher exports them. Teacher Tools classroom games flashcards worksheets review Teacher Tools">
+  
+  <a class="v2-row-link" href="/apps/classroom-arcade/">
+    <img class="v2-squircle" src="/img/apps/classroom-arcade.png" alt="" width="60" height="60" loading="lazy" data-app-name="Classroom Arcade">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Classroom Arcade</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Turn classroom study sets into games, flashcards and printable worksheets.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="classroom-arcade" data-get-title="Classroom Arcade" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://rabbbi-cohen-arcade1.yosaifmc.workers.dev/&quot;}]" aria-label="OPEN Classroom Arcade">OPEN</button>
+</div><div class="v2-app-row" data-app-slug="gedolim-card-club" data-title="Gedolim Card Club" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Gedolim Card Club Yosaif Cohen Collect, print and play with trading cards about gedolim. Browse illustrated trading cards about gedolim, build a deck and print cards for home or class. Six games include portrait matching, timeline sorting and a stat battle against the computer. Edits to cards stay in the browser on that device. Games &amp; Puzzles gedolim Jewish history card games printables Kids &amp; Games">
+  
+  <a class="v2-row-link" href="/apps/gedolim-card-club/">
+    <img class="v2-squircle" src="/img/apps/gedolim-card-club.png" alt="" width="60" height="60" loading="lazy" data-app-name="Gedolim Card Club">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Gedolim Card Club</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Collect, print and play with trading cards about gedolim.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="gedolim-card-club" data-get-title="Gedolim Card Club" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://gedolim-card-club.yosaifmc.workers.dev/&quot;}]" aria-label="OPEN Gedolim Card Club">OPEN</button>
+</div><div class="v2-app-row" data-app-slug="jewish-compass" data-title="Jewish Compass" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Jewish Compass Jewish Compass A worldwide directory of kosher food, shuls and mikvaos for Jewish travelers. Find kosher restaurants, shops, bakeries and hotels, plus shuls, mikvaos and other Jewish sites around the world. Browse by city to see addresses, phone numbers and opening hours. Kosher listings show certification where it is documented. The directory works in a browser on desktop or phone. Kashrus &amp; Food kosher travel shuls mikvaos hechsher Kashrus &amp; Food">
+  
+  <a class="v2-row-link" href="/apps/jewish-compass/">
+    <img class="v2-squircle" src="/img/apps/jewish-compass.png" alt="" width="60" height="60" loading="lazy" data-app-name="Jewish Compass">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Jewish Compass</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A worldwide directory of kosher food, shuls and mikvaos for Jewish travelers.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="jewish-compass" data-get-title="Jewish Compass" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://www.jewishcompass.com/&quot;}]" aria-label="OPEN Jewish Compass">OPEN</button>
+</div><div class="v2-app-row" data-app-slug="shabbos-alarm" data-title="Shabbos Alarm: Home &amp; Yeshiva" data-dt="2026-12-20" data-pf="android" data-pricing="" data-compat="Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Shabbos Alarm: Home &amp; Yeshiva YP SIMONS An Android alarm for Shabbos and Yom Tov with separate settings for home and yeshiva. Set your Shacharis and Mincha alarms before Shabbos or Yom Tov. Keep separate schedules for home and yeshiva, or set a one-week override when you are away. Choose each alarm’s time and sound, then run the setup check and test alarm before Shabbos. The Android app works offline and offers English and Hebrew interfaces. Zmanim &amp; Calendar Shabbos Yom Tov alarm clock yeshiva zmanim Daily Life">
+  
+  <a class="v2-row-link" href="/apps/shabbos-alarm/">
+    <img class="v2-squircle" src="/img/apps/shabbos-alarm.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shabbos Alarm: Home &amp; Yeshiva">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Shabbos Alarm: Home &amp; Yeshiva</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">An Android alarm for Shabbos and Yom Tov with separate settings for home and yeshiva.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="shabbos-alarm" data-get-title="Shabbos Alarm: Home &amp; Yeshiva" data-get-links="[{&quot;label&quot;:&quot;Get on Google Play&quot;,&quot;url&quot;:&quot;https://play.google.com/store/apps/details?id=com.yps.shabbosalarm.hymode&quot;}]" aria-label="GET Shabbos Alarm: Home &amp; Yeshiva">GET</button>
+</div><div class="v2-app-row" data-app-slug="matmidim-club" data-title="The Matmidim Club" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="The Matmidim Club Rabbi Moshe Shimon Zidele A school-run program that rewards independent Torah learning. Schools set up a Torah learning club where students choose what to learn and earn points for their work. Staff set point values and choose prizes. A school can run the club from a shared kiosk, add a student app, or give students individual logins. Teacher Tools Torah learning schools learning incentives student progress Teacher Tools">
+  
+  <a class="v2-row-link" href="/apps/matmidim-club/">
+    <img class="v2-squircle" src="/img/apps/matmidim-club.png" alt="" width="60" height="60" loading="lazy" data-app-name="The Matmidim Club">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">The Matmidim Club</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A school-run program that rewards independent Torah learning.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="matmidim-club" data-get-title="The Matmidim Club" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://matmidimclub.com/&quot;}]" aria-label="OPEN The Matmidim Club">OPEN</button>
+</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="v2-section-head">
+        <h2>Editorial Picks</h2>
+        <a class="v2-see-all" href="/collections/">Collections ›</a>
+      </div>
+      <div class="v2-shelf-grid">
+        <div class="v2-app-row" data-app-slug="jigzi" data-title="Jigzi" data-dt="2026-12-01" data-pf="ios,android,web,windows,mac" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Jigzi Jewish Interactive Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents. Jigzi hosts over 17,000 interactive games and lessons covering hundreds of Jewish topics including Hebrew, Tefilla, holidays, Israel and Shabbat. Use it together with your kids or students, or let them learn independently on any device. Includes tools for sharing and assigning content, tracking student progress, and creating your own interactive lessons. Teacher Tools Games &amp; Puzzles Hebrew holidays Israel Shabbat Tefilla games lessons Teacher Tools">
+  
+  <a class="v2-row-link" href="/apps/jigzi/">
+    <img class="v2-squircle" src="/img/apps/jigzi.png" alt="" width="60" height="60" loading="lazy" data-app-name="Jigzi">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Jigzi</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="jigzi" data-get-title="Jigzi" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://jigzi.org/&quot;},{&quot;label&quot;:&quot;See pricing&quot;,&quot;url&quot;:&quot;https://jigzi.org/home/pricing&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/jigzi/id6803366430?uo=4&quot;}]" aria-label="GET Jigzi">GET</button>
+</div><div class="v2-app-row" data-app-slug="anydo" data-title="Any.do" data-dt="2026-11-26" data-pf="ios,android,web,windows,mac" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Any.do Any.do To-do list, calendar and planner in one app, with shared boards for teams. Any.do is a to-do list, calendar and planner in one app, on iPhone, Android, web and desktop. Keep personal tasks, reminders and lists in one place and see your day next to your calendar. Any.do Teams gives small businesses and teams shared boards with sections, task cards, assignees, due dates, tags, comments and @mentions. Productivity Small Business to-do list planner calendar team tasks productivity Work &amp; Productivity">
+  
+  <a class="v2-row-link" href="/apps/anydo/">
+    <img class="v2-squircle" src="/img/apps/anydo.png" alt="" width="60" height="60" loading="lazy" data-app-name="Any.do">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Any.do</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">To-do list, calendar and planner in one app, with shared boards for teams.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="anydo" data-get-title="Any.do" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://www.any.do&quot;},{&quot;label&quot;:&quot;See pricing&quot;,&quot;url&quot;:&quot;https://www.any.do/pricing&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/any-do-to-do-list-planner/id497328576?uo=4&quot;}]" aria-label="GET Any.do">GET</button>
+</div><div class="v2-app-row" data-app-slug="puzzlepacket" data-title="PuzzlePacket" data-dt="2026-11-23" data-pf="web,ios,android" data-pricing="free-plus-paid" data-compat="Printable Materials|Filter-Friendly" data-hay="PuzzlePacket PuzzlePacket One word list becomes printable puzzles, online games, and class games. PuzzlePacket turns one word list into a full packet: printable puzzles with answer keys, online games students can play, and big-screen class games. Built for teachers, with AI clue help, class rosters and Word export.
+
+You can install it from the PuzzlePacket website on Android or iOS. Teacher Tools puzzles teacher worksheets class games vocabulary Teacher Tools">
+  
+  <a class="v2-row-link" href="/apps/puzzlepacket/">
+    <img class="v2-squircle" src="/img/apps/puzzlepacket.png" alt="" width="60" height="60" loading="lazy" data-app-name="PuzzlePacket">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">PuzzlePacket</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">One word list becomes printable puzzles, online games, and class games.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="puzzlepacket" data-get-title="PuzzlePacket" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://puzzlepacket.com&quot;},{&quot;label&quot;:&quot;See pricing&quot;,&quot;url&quot;:&quot;https://puzzlepacket.com/pricing&quot;}]" aria-label="GET PuzzlePacket">GET</button>
+</div><div class="v2-app-row" data-app-slug="click613" data-title="Click613" data-dt="2026-11-24" data-pf="web,ios" data-pricing="" data-compat="Filter-Friendly" data-hay="Click613 Click613 A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory. Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app. Zmanim &amp; Calendar Minyan &amp; Shiurim luach zmanim minyan shul finder kosher directory Daily Life">
+  
+  <a class="v2-row-link" href="/apps/click613/">
+    <img class="v2-squircle" src="/img/apps/click613.png" alt="" width="60" height="60" loading="lazy" data-app-name="Click613">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Click613</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="click613" data-get-title="Click613" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://click613.com/&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/click613/id6832335935?uo=4&quot;}]" aria-label="GET Click613">GET</button>
+</div>
+      </div>
+    </section>
+
+    
+        <section>
+          <div class="v2-section-head">
+            <h2>Torah &amp; Learning</h2>
+            <a class="v2-see-all" href="/category/learning/">See All ›</a>
+          </div>
+          <div class="v2-shelf-grid"><div class="v2-app-row" data-app-slug="kriah-spot" data-title="The Kriah Spot" data-dt="2026-11-06" data-pf="ios,android,web,windows,mac" data-pricing="one-time" data-compat="Filter-Friendly" data-hay="The Kriah Spot The Kriah Spot Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading. The Kriah Spot helps children and adults build accurate, fluent and confident Hebrew reading. Created for schools, rabbeim, moros, tutors and families, it brings together animated kriah lessons, a 30-minute rules refresher, practical workbooks and Fluency Films for focused reading practice. Free tools include a kriah rules sheet and a reading timer. Hebrew Reading kriah review accuracy fluency aleph beis Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/kriah-spot/">
+    <img class="v2-squircle" src="/img/apps/kriah-spot.png" alt="" width="60" height="60" loading="lazy" data-app-name="The Kriah Spot">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">The Kriah Spot</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="kriah-spot" data-get-title="The Kriah Spot" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://thekriahspot.com/&quot;}]" aria-label="OPEN The Kriah Spot">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="milon-notebook" data-title="Milon Notebook" data-dt="2026-11-04" data-pf="web" data-pricing="" data-compat="Offline-Ready|Printable Materials|Filter-Friendly" data-hay="Milon Notebook Malka Berlin Printable Hebrew learning booklets and a workbook builder for teachers. Milon Notebook makes printable Hebrew learning booklets: kriah and fluency homework, shape blending, Chumash and Gemara vocabulary, dikduk, and a Workbook Builder that makes a full packet in minutes: matching, fill-ins, puzzles, pictures and an answer key, all in clear Hebrew. Made by a teacher, for morahs, rebbeim, tutors, resource room teachers and parents, from kids just starting aleph-beis up to 8th grade. Hebrew Reading Teacher Tools kriyah milim dikduk packets ivrit Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/milon-notebook/">
+    <img class="v2-squircle" src="/img/apps/milon-notebook.png" alt="" width="60" height="60" loading="lazy" data-app-name="Milon Notebook">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Milon Notebook</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Printable Hebrew learning booklets and a workbook builder for teachers.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="milon-notebook" data-get-title="Milon Notebook" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://milonnotebook.shop/&quot;}]" aria-label="OPEN Milon Notebook">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="crazy-kriah" data-title="Crazy Kriah" data-dt="2026-10-20" data-pf="ios,android,web,windows,mac" data-pricing="" data-compat="Filter-Friendly" data-hay="Crazy Kriah Phoenix Hebrew Academy A school kriah challenge program that builds independent Hebrew reading. Classes that join Crazy Kriah strengthen their Hebrew reading through challenges, goals and group support that empower independent kriah. For grades 2-8. Hebrew Reading Teacher Tools kriah kriyah hebrew reading Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/crazy-kriah/">
+    <img class="v2-squircle" src="/img/apps/crazy-kriah.png" alt="" width="60" height="60" loading="lazy" data-app-name="Crazy Kriah">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Crazy Kriah</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A school kriah challenge program that builds independent Hebrew reading.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="crazy-kriah" data-get-title="Crazy Kriah" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://www.crazykriah.com&quot;}]" aria-label="OPEN Crazy Kriah">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="shav-el-hashem" data-title="Shav El Hashem (שב אל ה׳)" data-dt="2026-11-09" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="No Login Required|Ad-Free|Filter-Friendly" data-hay="Shav El Hashem (שב אל ה׳) Tsila Rubin A free Hebrew teshuva companion, guided by the Rambam&#x27;s four steps. A free Hebrew teshuva companion for Jews beginning or strengthening their return to Hashem. It guides users through the Rambam&#x27;s four steps of teshuva: structured self-reflection, vidui, regret and commitment for the future, with practical articles and prayers on the companion website. Works on mobile and desktop, with no ads and no sign-up. Torah Study &amp; Sefarim teshuva Rambam vidui cheshbon hanefesh Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/shav-el-hashem/">
+    <img class="v2-squircle" src="/img/apps/shav-el-hashem.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shav El Hashem (שב אל ה׳)">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Shav El Hashem (שב אל ה׳)</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A free Hebrew teshuva companion, guided by the Rambam&#x27;s four steps.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="shav-el-hashem" data-get-title="Shav El Hashem (שב אל ה׳)" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://chazara-bateshuva.com/&quot;}]" aria-label="OPEN Shav El Hashem (שב אל ה׳)">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="living-torah-library" data-title="The Living Torah Library" data-dt="2026-11-25" data-pf="web" data-pricing="free" data-compat="Printable Materials|Filter-Friendly" data-hay="The Living Torah Library Bereshit Press Torah texts explained in Hebrew and English, with a picture for every teaching. The Living Torah Library is an illustrated elucidation app: Torah texts explained in Hebrew and English, with a checked picture for every teaching. Over 3,100 illustrations are live across the Mishnah library; illustrated Chumash and Halacha (Mishnah Berurah) are in preparation. Built for rebbes, teachers and learners; opens as an app in any web browser, no download needed. Torah Study &amp; Sefarim Mishnah Torah learning elucidation Jewish education illustrated Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/living-torah-library/">
+    <img class="v2-squircle" src="/img/apps/living-torah-library.png" alt="" width="60" height="60" loading="lazy" data-app-name="The Living Torah Library">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">The Living Torah Library</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Torah texts explained in Hebrew and English, with a picture for every teaching.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="living-torah-library" data-get-title="The Living Torah Library" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://bereshitpress.com/&quot;}]" aria-label="OPEN The Living Torah Library">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="bible-contest" data-title="Bible Contest – Tanakh Quiz" data-dt="2026-11-30" data-pf="ios,android,web,windows" data-pricing="" data-compat="Filter-Friendly" data-hay="Bible Contest – Tanakh Quiz Elad Finish Learn and test your Tanakh knowledge for the Chidon HaTanach. Bible Contest – Tanakh Quiz is a free app for the Jewish Bible Contest (Chidon HaTanach). Identify the book, chapter or weekly portion of random verses; complete verses and whole chapters from memory; answer multiple-choice and open questions; play Bible matching and crossword games; and browse the Torah, Prophets and Writings with vowels. For teens and adults preparing for the Bible Contest, families, educators and shuls. Chumash &amp; Navi Quizzes &amp; Trivia tanakh bible contest chidon hatanach bible quiz parsha Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/bible-contest/">
+    <img class="v2-squircle" src="/img/apps/bible-contest.png" alt="" width="60" height="60" loading="lazy" data-app-name="Bible Contest – Tanakh Quiz">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Bible Contest – Tanakh Quiz</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Learn and test your Tanakh knowledge for the Chidon HaTanach.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="bible-contest" data-get-title="Bible Contest – Tanakh Quiz" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://biblecontest.web.app/&quot;}]" aria-label="OPEN Bible Contest – Tanakh Quiz">OPEN</button>
+</div></div>
+        </section>
+        <section>
+          <div class="v2-section-head">
+            <h2>Tefillah &amp; Zmanim</h2>
+            <a class="v2-see-all" href="/category/tefillah/">See All ›</a>
+          </div>
+          <div class="v2-shelf-grid"><div class="v2-app-row" data-app-slug="siddur-one" data-title="Siddur One" data-dt="2026-11-25" data-pf="ios,android,web" data-pricing="" data-compat="Printable Materials|Filter-Friendly" data-hay="Siddur One BeezyWorks Studios A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra. Siddur One is a full weekday siddur for Ashkenaz, Sfard, Ari and Edot HaMizrach, covering every tefilla for every yom chol: kinnos on Tisha B&#x27;Av, selichos for Elul, megila on Purim, al cheits for erev Yom Kippur and more. It is also a fully featured zmanim app with notifications, date and place lookups, printable sheets and custom Hebrew calendar events, plus a built-in shnayim mikra. Siddur siddur zmanim shnayim mikra luach calendar Tefillah">
+  
+  <a class="v2-row-link" href="/apps/siddur-one/">
+    <img class="v2-squircle" src="/img/apps/siddur-one.png" alt="" width="60" height="60" loading="lazy" data-app-name="Siddur One">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Siddur One</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="siddur-one" data-get-title="Siddur One" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://siddur.one&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/siddur-one-tefillah-zmanim/id1606691499?uo=4&quot;}]" aria-label="GET Siddur One">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="shavua-tov" data-title="Shavua Tov: Siddur &amp; Calendar" data-dt="2026-12-02" data-pf="ios,android,mac" data-pricing="" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Shavua Tov: Siddur &amp; Calendar Valorem Apps Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar. Shavua Tov brings Jewish prayer, learning and calendar tools together. On iPhone and iPad, open the Hebrew siddur in Ashkenaz, Sefard or Edot HaMizrach, check local candle-lighting and Havdalah times, and use the Hebrew calendar to find the day&#x27;s prayers and readings. On Android, read the weekly Torah portion, Haftarah and Tehillim, and check local Shabbos times. Siddur Zmanim &amp; Calendar siddur zmanim shabbat tehillim parsha Tefillah">
+  
+  <a class="v2-row-link" href="/apps/shavua-tov/">
+    <img class="v2-squircle" src="/img/apps/shavua-tov.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shavua Tov: Siddur &amp; Calendar">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Shavua Tov: Siddur &amp; Calendar</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="shavua-tov" data-get-title="Shavua Tov: Siddur &amp; Calendar" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://valorem.ing/apps/shavuatov&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/shavua-tov-siddur-calendar/id6757469095?uo=4&quot;}]" aria-label="GET Shavua Tov: Siddur &amp; Calendar">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="amud" data-title="Amud" data-dt="2026-11-10" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="Filter-Friendly" data-hay="Amud Computer Rabbis A dynamic siddur with zmanim and Torah for everyone. Amud is a dynamic siddur with zmanim and Torah for everyone, in English, Hebrew and Yiddish. Zmanim &amp; Calendar Siddur siddur zmanim torah Daily Life">
+  
+  <a class="v2-row-link" href="/apps/amud/">
+    <img class="v2-squircle" src="/img/apps/amud.png" alt="" width="60" height="60" loading="lazy" data-app-name="Amud">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Amud</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A dynamic siddur with zmanim and Torah for everyone.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="amud" data-get-title="Amud" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://amud.page&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/amud-zmanim-mikvah-davening/id6790841388?uo=4&quot;}]" aria-label="GET Amud">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="sefirat-haomer" data-title="ספירת העומר השלם (Sefiras HaOmer)" data-dt="2026-12-01" data-pf="ios,android" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="ספירת העומר השלם (Sefiras HaOmer) Shai Alkoby A complete Hebrew Sefiras HaOmer app. A complete Hebrew Sefiras HaOmer app for iPhone, iPad, and Android. Brachos sefirat haomer omer Tefillah">
+  
+  <a class="v2-row-link" href="/apps/sefirat-haomer/">
+    <img class="v2-squircle" src="/img/apps/sefirat-haomer.png" alt="" width="60" height="60" loading="lazy" data-app-name="ספירת העומר השלם (Sefiras HaOmer)">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">ספירת העומר השלם (Sefiras HaOmer)</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A complete Hebrew Sefiras HaOmer app.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="sefirat-haomer" data-get-title="ספירת העומר השלם (Sefiras HaOmer)" data-get-links="[{&quot;label&quot;:&quot;App Store (iOS)&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/%D7%A1%D7%A4%D7%99%D7%A8%D7%AA-%D7%94%D7%A2%D7%95%D7%9E%D7%A8-%D7%94%D7%A9%D7%9C%D7%9D/id1219708987&quot;},{&quot;label&quot;:&quot;Get on Google Play&quot;,&quot;url&quot;:&quot;https://play.google.com/store/apps/details?id=com.alkobyshai.sefirathaomer&quot;}]" aria-label="GET ספירת העומר השלם (Sefiras HaOmer)">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="tefilat-haderech" data-title="Automatic Tefilat Haderech" data-dt="2026-12-02" data-pf="android" data-pricing="" data-compat="Filter-Friendly" data-hay="Automatic Tefilat Haderech Danielle Honigstein Recites the traveler&#x27;s prayer for you at the time you set. The app recites Tefilat HaDerech (the traveler&#x27;s prayer) at the time you specify, in a man&#x27;s voice or a woman&#x27;s voice, returning today or not returning today. You can also upload your own recording. Default nusach is Ashkenaz, and you can record whatever nusach you want. Made for people driving alone who want to recite the prayer after leaving town limits without stopping. Tehillim &amp; Special Tefillos tefilat haderech travelers prayer travel automatic prayer Tefillah">
+  
+  <a class="v2-row-link" href="/apps/tefilat-haderech/">
+    <img class="v2-squircle" src="/img/apps/tefilat-haderech.png" alt="" width="60" height="60" loading="lazy" data-app-name="Automatic Tefilat Haderech">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Automatic Tefilat Haderech</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Recites the traveler&#x27;s prayer for you at the time you set.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="tefilat-haderech" data-get-title="Automatic Tefilat Haderech" data-get-links="[{&quot;label&quot;:&quot;Get on Google Play&quot;,&quot;url&quot;:&quot;https://play.google.com/store/apps/details?id=com.honeystone.tefilat_haderech&quot;}]" aria-label="GET Automatic Tefilat Haderech">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="click613" data-title="Click613" data-dt="2026-11-24" data-pf="web,ios" data-pricing="" data-compat="Filter-Friendly" data-hay="Click613 Click613 A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory. Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app. Zmanim &amp; Calendar Minyan &amp; Shiurim luach zmanim minyan shul finder kosher directory Daily Life">
+  
+  <a class="v2-row-link" href="/apps/click613/">
+    <img class="v2-squircle" src="/img/apps/click613.png" alt="" width="60" height="60" loading="lazy" data-app-name="Click613">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Click613</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="click613" data-get-title="Click613" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://click613.com/&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/click613/id6832335935?uo=4&quot;}]" aria-label="GET Click613">GET</button>
+</div></div>
+        </section>
+        <section>
+          <div class="v2-section-head">
+            <h2>Kids &amp; Chinuch</h2>
+            <a class="v2-see-all" href="/category/kids/">See All ›</a>
+          </div>
+          <div class="v2-shelf-grid"><div class="v2-app-row" data-app-slug="jigzi" data-title="Jigzi" data-dt="2026-12-01" data-pf="ios,android,web,windows,mac" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Jigzi Jewish Interactive Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents. Jigzi hosts over 17,000 interactive games and lessons covering hundreds of Jewish topics including Hebrew, Tefilla, holidays, Israel and Shabbat. Use it together with your kids or students, or let them learn independently on any device. Includes tools for sharing and assigning content, tracking student progress, and creating your own interactive lessons. Teacher Tools Games &amp; Puzzles Hebrew holidays Israel Shabbat Tefilla games lessons Teacher Tools">
+  
+  <a class="v2-row-link" href="/apps/jigzi/">
+    <img class="v2-squircle" src="/img/apps/jigzi.png" alt="" width="60" height="60" loading="lazy" data-app-name="Jigzi">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Jigzi</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="jigzi" data-get-title="Jigzi" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://jigzi.org/&quot;},{&quot;label&quot;:&quot;See pricing&quot;,&quot;url&quot;:&quot;https://jigzi.org/home/pricing&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/jigzi/id6803366430?uo=4&quot;}]" aria-label="GET Jigzi">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="arye-land" data-title="Arye Land" data-dt="2026-11-24" data-pf="ios,android" data-pricing="free-plus-paid" data-compat="No Login Required|Offline-Ready|Ad-Free|Printable Materials|Filter-Friendly" data-hay="Arye Land Niki-Touch Group A kosher games and stories app for Jewish children ages 3 to 11. Arye Land has over 50 educational games (alef-beis, brochos, Yomim Tovim, logic, memory, puzzles and more) with more than 20,000 levels, plus illustrated stories read aloud by a storyteller: the weekly parsha with a quiz and a message, the Yomim Tovim, and stories of our Sages. Available in English, Hebrew and French. No ads and no sign-up; a parent gate protects purchases and settings. Free to download with free games and a free story; a subscription unlocks everything. Games &amp; Puzzles kids games alef-beis parsha Jewish stories educational Kids &amp; Games">
+  
+  <a class="v2-row-link" href="/apps/arye-land/">
+    <img class="v2-squircle" src="/img/apps/arye-land.png" alt="" width="60" height="60" loading="lazy" data-app-name="Arye Land">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Arye Land</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A kosher games and stories app for Jewish children ages 3 to 11.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="arye-land" data-get-title="Arye Land" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://aryeland.com&quot;},{&quot;label&quot;:&quot;See pricing&quot;,&quot;url&quot;:&quot;https://www.aryeland.com/vitrine.html&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/arye-land-games-stories/id6811112081?uo=4&quot;}]" aria-label="GET Arye Land">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="bereshit-play" data-title="Bereshit Play" data-dt="2026-11-25" data-pf="web" data-pricing="" data-compat="Ad-Free|Filter-Friendly" data-hay="Bereshit Play Bereshit Press Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play. Bereshit Play is a free collection of Jewish learning games for kids and families: Mishnah, parsha and holiday games that teach while they play, from Bereshit Press, the Living Torah Library. No ads; kosher-filtered and safe for kids. Games &amp; Puzzles Jewish games kids learning Mishnah parsha Jewish education Kids &amp; Games">
+  
+  <a class="v2-row-link" href="/apps/bereshit-play/">
+    <img class="v2-squircle" src="/img/apps/bereshit-play.png" alt="" width="60" height="60" loading="lazy" data-app-name="Bereshit Play">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Bereshit Play</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="bereshit-play" data-get-title="Bereshit Play" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://bereshitpress.com/play/&quot;}]" aria-label="OPEN Bereshit Play">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="bible-contest" data-title="Bible Contest – Tanakh Quiz" data-dt="2026-11-30" data-pf="ios,android,web,windows" data-pricing="" data-compat="Filter-Friendly" data-hay="Bible Contest – Tanakh Quiz Elad Finish Learn and test your Tanakh knowledge for the Chidon HaTanach. Bible Contest – Tanakh Quiz is a free app for the Jewish Bible Contest (Chidon HaTanach). Identify the book, chapter or weekly portion of random verses; complete verses and whole chapters from memory; answer multiple-choice and open questions; play Bible matching and crossword games; and browse the Torah, Prophets and Writings with vowels. For teens and adults preparing for the Bible Contest, families, educators and shuls. Chumash &amp; Navi Quizzes &amp; Trivia tanakh bible contest chidon hatanach bible quiz parsha Torah &amp; Learning">
+  
+  <a class="v2-row-link" href="/apps/bible-contest/">
+    <img class="v2-squircle" src="/img/apps/bible-contest.png" alt="" width="60" height="60" loading="lazy" data-app-name="Bible Contest – Tanakh Quiz">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Bible Contest – Tanakh Quiz</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Learn and test your Tanakh knowledge for the Chidon HaTanach.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="bible-contest" data-get-title="Bible Contest – Tanakh Quiz" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://biblecontest.web.app/&quot;}]" aria-label="OPEN Bible Contest – Tanakh Quiz">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="hatashatz-sheli" data-title="התשחץ שלי (My Crossword)" data-dt="2026-12-01" data-pf="ios,android,web" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="התשחץ שלי (My Crossword) Shai Alkoby Hebrew word games: crosswords, daily quizzes, logic quizzes and more. A Hebrew word games app including crosswords, daily quizzes, logical quizzes and more. Games &amp; Puzzles puzzle game crossword Hebrew Kids &amp; Games">
+  
+  <a class="v2-row-link" href="/apps/hatashatz-sheli/">
+    <img class="v2-squircle" src="/img/apps/hatashatz-sheli.png" alt="" width="60" height="60" loading="lazy" data-app-name="התשחץ שלי (My Crossword)">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">התשחץ שלי (My Crossword)</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Hebrew word games: crosswords, daily quizzes, logic quizzes and more.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="hatashatz-sheli" data-get-title="התשחץ שלי (My Crossword)" data-get-links="[{&quot;label&quot;:&quot;App Store (iOS)&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/%D7%94%D7%AA%D7%A9%D7%97%D7%A5-%D7%A9%D7%9C%D7%99/id1137440163&quot;},{&quot;label&quot;:&quot;Get on Google Play&quot;,&quot;url&quot;:&quot;https://play.google.com/store/apps/details?id=com.alkobyshai.crosswordsheb&quot;},{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://xword.co.il/&quot;}]" aria-label="GET התשחץ שלי (My Crossword)">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="morahraizel" data-title="Learning with Morah Raizel" data-dt="2026-12-09" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Learning with Morah Raizel Morah Raizel Beautifully illustrated Jewish books, printable activities, sing-alongs and video read-alongs for young children, parents, teachers and therapists. Learning with Morah Raizel makes learning fun, meaningful, and interactive. The site offers beautifully illustrated educational books, Jewish learning materials, printable activities, sing-alongs, and video read-alongs designed for parents, teachers, therapists, and young children. New books and resources are added regularly, along with free book giveaways, educational resources, and special deals on discounted book bundles. Little Ones Teacher Tools preschool Jewish education interactive learning read-along books sing-alongs printable activities special education speech and language Kids &amp; Games">
+  
+  <a class="v2-row-link" href="/apps/morahraizel/">
+    <img class="v2-squircle" src="/img/apps/morahraizel.png" alt="" width="60" height="60" loading="lazy" data-app-name="Learning with Morah Raizel">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Learning with Morah Raizel</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Beautifully illustrated Jewish books, printable activities, sing-alongs and video read-alongs for young children, parents, teachers and therapists.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="morahraizel" data-get-title="Learning with Morah Raizel" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://morahraizel.com/&quot;}]" aria-label="OPEN Learning with Morah Raizel">OPEN</button>
+</div></div>
+        </section>
+        <section>
+          <div class="v2-section-head">
+            <h2>Shul &amp; Community</h2>
+            <a class="v2-see-all" href="/category/shul/">See All ›</a>
+          </div>
+          <div class="v2-shelf-grid"><div class="v2-app-row" data-app-slug="click613" data-title="Click613" data-dt="2026-11-24" data-pf="web,ios" data-pricing="" data-compat="Filter-Friendly" data-hay="Click613 Click613 A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory. Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app. Zmanim &amp; Calendar Minyan &amp; Shiurim luach zmanim minyan shul finder kosher directory Daily Life">
+  
+  <a class="v2-row-link" href="/apps/click613/">
+    <img class="v2-squircle" src="/img/apps/click613.png" alt="" width="60" height="60" loading="lazy" data-app-name="Click613">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Click613</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="click613" data-get-title="Click613" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://click613.com/&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/click613/id6832335935?uo=4&quot;}]" aria-label="GET Click613">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="abba-toda" data-title="Abba Toda (אבא תודה)" data-dt="2026-11-15" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Abba Toda (אבא תודה) Abba Toda Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls. Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display. Zmanim &amp; Calendar Luach &amp; Shul Displays zmanim hebrew calendar yahrzeit minyan mikvah shul display Daily Life">
+  
+  <a class="v2-row-link" href="/apps/abba-toda/">
+    <img class="v2-squircle" src="/img/apps/abba-toda.png" alt="" width="60" height="60" loading="lazy" data-app-name="Abba Toda (אבא תודה)">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Abba Toda (אבא תודה)</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="abba-toda" data-get-title="Abba Toda (אבא תודה)" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://abbatoda.co.il&quot;}]" aria-label="OPEN Abba Toda (אבא תודה)">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="tzenters" data-title="Tzenters" data-dt="2026-11-12" data-pf="ios,android,web,windows" data-pricing="" data-compat="Filter-Friendly" data-hay="Tzenters Tzenters Find, join and create minyanim anywhere in the world. Tzenters helps Yidden find, join and create minyanim anywhere in the world. Discover nearby Shacharis, Mincha and Maariv minyanim, view zmanim, RSVP, track attendance and create pop-up minyanim when needed, with automated reminders, Kaddish notifications and easy WhatsApp sharing. A live location-sharing feature helps users find each other. Minyan &amp; Shiurim minyan daven shul Shul &amp; Community">
+  
+  <a class="v2-row-link" href="/apps/tzenters/">
+    <img class="v2-squircle" src="/img/apps/tzenters.png" alt="" width="60" height="60" loading="lazy" data-app-name="Tzenters">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Tzenters</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Find, join and create minyanim anywhere in the world.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="tzenters" data-get-title="Tzenters" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://main.tzenters.com/&quot;},{&quot;label&quot;:&quot;App Store&quot;,&quot;url&quot;:&quot;https://apps.apple.com/us/app/tzenters/id6747087656?uo=4&quot;}]" aria-label="GET Tzenters">GET</button>
+</div>
+<div class="v2-app-row" data-app-slug="boca-minyanim" data-title="Boca Minyanim" data-dt="2026-11-08" data-pf="web" data-pricing="" data-compat="No Login Required|Filter-Friendly" data-hay="Boca Minyanim Baldinger Apps Shul schedules and zmanim for Boca Raton, all in one place. A free website that shows shul schedules and zmanim for Boca Raton in one place. Browse minyan times and locations, and filter by Shacharis, Mincha or Maariv. It runs in a web browser and can be saved to the home screen as a web app, with no sign-up. Times come from the shuls and public sources, so please check with your shul before going. Minyan &amp; Shiurim Regional minyan times zmanim Boca Raton shul schedule davening Shul &amp; Community">
+  
+  <a class="v2-row-link" href="/apps/boca-minyanim/">
+    <img class="v2-squircle" src="/img/apps/boca-minyanim.png" alt="" width="60" height="60" loading="lazy" data-app-name="Boca Minyanim">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Boca Minyanim</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Shul schedules and zmanim for Boca Raton, all in one place.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="boca-minyanim" data-get-title="Boca Minyanim" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://boca-minyanim.baldingerapps.com/&quot;}]" aria-label="OPEN Boca Minyanim">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="nmb-minyanim" data-title="NMB Minyanim" data-dt="2026-11-23" data-pf="web" data-pricing="" data-compat="No Login Required|Filter-Friendly" data-hay="NMB Minyanim Baldinger Apps Minyan schedules and zmanim for North Miami Beach in one simple place. NMB Minyanim is a free community app with the minyan schedules and zmanim of North Miami Beach in one simple place. Minyan &amp; Shiurim Regional minyan zmanim North Miami Beach shul schedule Shul &amp; Community">
+  
+  <a class="v2-row-link" href="/apps/nmb-minyanim/">
+    <img class="v2-squircle" src="/img/apps/nmb-minyanim.png" alt="" width="60" height="60" loading="lazy" data-app-name="NMB Minyanim">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">NMB Minyanim</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">Minyan schedules and zmanim for North Miami Beach in one simple place.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="nmb-minyanim" data-get-title="NMB Minyanim" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://nmbminyanim.baldingerapps.com/&quot;}]" aria-label="OPEN NMB Minyanim">OPEN</button>
+</div>
+<div class="v2-app-row" data-app-slug="next-minyan-queens" data-title="Next Minyan – Queens" data-dt="2026-11-05" data-pf="ios,android,web" data-pricing="" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Queens Eli Katz The next minyan at 130 shuls across Queens, with today&#x27;s zmanim and directions. Next minyan in Queens, NY: Shacharis, Mincha and Maariv at 130 shuls in Kew Gardens Hills, Forest Hills, Rego Park, Flushing and more, with today&#x27;s zmanim, shkiya-based times and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Queens Shul &amp; Community">
+  
+  <a class="v2-row-link" href="/apps/next-minyan-queens/">
+    <img class="v2-squircle" src="/img/apps/next-minyan-queens.png" alt="" width="60" height="60" loading="lazy" data-app-name="Next Minyan – Queens">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Next Minyan – Queens</span>
+        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+      </div>
+      <div class="v2-row-sub">The next minyan at 130 shuls across Queens, with today&#x27;s zmanim and directions.</div>
+    </div>
+  </a>
+  <button type="button" class="v2-get-btn" data-get-slug="next-minyan-queens" data-get-title="Next Minyan – Queens" data-get-links="[{&quot;label&quot;:&quot;Visit in browser&quot;,&quot;url&quot;:&quot;https://queens.localminyan.com/&quot;}]" aria-label="OPEN Next Minyan – Queens">OPEN</button>
+</div></div>
+        </section>
+
+    <section class="v2-widgets-grid" aria-label="Updates and feedback">
+      <section aria-labelledby="home-updates-heading" class="updates-box updates-home updates-home-strip" data-updates="home"><div class="updates-copy"><h2 id="home-updates-heading">Get notified about new apps</h2></div><form action="#appshuk-updates" autocomplete="off" class="updates-form" method="post"><div class="updates-fields"><input aria-label="Email address" autocomplete="email" maxlength="200" placeholder="Email address" required="" type="email"/><button disabled="" type="submit">Get updates</button></div><div class="updates-strip-options"><details class="updates-categories"><summary>Categories: <span data-choice-summary="">All categories</span></summary><fieldset class="updates-choices"><legend class="updates-sr">Choose categories</legend><label class="updates-chip updates-chip-all"><input checked="" data-select-all="" type="checkbox"/><span>Select all</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="learning"/><span>Learning &amp; Education</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="daily"/><span>Daily Life</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="tefillah"/><span>Tefillah</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="kids"/><span>Kids &amp; Games</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="home"/><span>Home &amp; Family</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="personal"/><span>Personal</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="shul"/><span>Shul &amp; Community</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="work"/><span>Work &amp; Productivity</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="news"/><span>News &amp; Media</span></label><label class="updates-chip"><input checked="" name="section" type="checkbox" value="kashrus-food"/><span>Kashrus &amp; Food</span></label></fieldset></details><p class="updates-privacy"><span class="updates-sr">Optional · Unsubscribe anytime. </span><a aria-label="How we use your email" href="/privacy/#app-updates">Privacy</a></p></div><p class="updates-status" role="status"></p><div class="updates-challenge"></div><noscript><p>Turn on JavaScript to sign up.</p></noscript></form></section>
+      <section aria-labelledby="feedback-title" class="feedback-box" id="feedback">
+<div class="feedback-copy"><div class="eyebrow">Feedback</div><h2 id="feedback-title">Tell us your ideas</h2><p>What would make AppShuk more useful? Tell us what’s missing, what’s confusing, or what you’d like to see next.</p></div>
+<form action="#feedback" aria-describedby="feedback-help" class="feedback-form" method="post" novalidate="">
+<label for="feedback-message">Your idea or feedback</label><textarea id="feedback-message" maxlength="1500" name="message" placeholder="I’d like to see…" required="" rows="4"></textarea>
+<small id="feedback-help">No email needed. Please don’t include personal information.</small><button disabled="" type="submit">Send feedback</button><div class="feedback-challenge"></div><p class="feedback-status" role="status"></p><noscript><p>Turn on JavaScript to send feedback.</p></noscript>
+</form>
+<p class="feedback-result" hidden="" role="status" tabindex="-1">Thanks for sharing your feedback.</p>
+</section>
+    </section>
+    
+
+      <footer class="v2-site-footer">
+        <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
+        <nav class="v2-site-footer-links" aria-label="Footer">
+          <a href="/my-shuk/">My Shuk</a>
+          <a href="/submit/">Submit an app</a>
+          <a href="/makers/">For makers</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/disclosure/">Disclosure</a>
+          <a href="/install/">Install</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
+  <a class="v2-tab-item" href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Today</span></a>
+  <a class="v2-tab-item" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span></a>
+  <a class="v2-tab-item" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+  <a class="v2-tab-item" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+  <a class="v2-tab-item" href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></a>
+</nav>
+
+<div id="v2-get-popover" class="get-popover" hidden role="dialog" aria-label="Download or open links"></div>
+
+<div id="v2-spotlight" class="spotlight-backdrop" hidden>
+  <div class="spotlight-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="spotlight-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
+      <a class="v2-see-all" href="/search/">Full search</a>
+    </div>
+    <div class="spotlight-chips" role="group" aria-label="Quick filters">
+      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
+      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
+      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
+      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
+      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+    </div>
+    <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
+  </div>
+</div>
+
+<div id="v2-lightbox" class="v2-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <img id="v2-lightbox-img" class="v2-lightbox-img" alt="">
+  <div class="v2-lightbox-bar">
+    <button type="button" id="v2-lightbox-prev" class="v2-lightbox-btn">Prev</button>
+    <span id="v2-lightbox-cap"></span>
+    <button type="button" id="v2-lightbox-next" class="v2-lightbox-btn">Next</button>
+    <button type="button" id="v2-lightbox-close" class="v2-lightbox-btn">Close</button>
+  </div>
+</div>
+
+<script async data-goatcounter="https://theappshuk.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
+<script defer src="/new-since.js?v=2026.12.20-1735"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.21-v2"></script>
+<script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/feedback.js?v=2026.12.17-1937"></script>
+<script defer src="/install-control.js"></script>
 </body>
 </html>

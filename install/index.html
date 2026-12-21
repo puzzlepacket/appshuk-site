@@ -1,31 +1,177 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171A3A"><title>Add AppShuk to your home screen</title>
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/appshuk-180.png">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/fonts/rubik.css">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f4f9;color:#171a3a;font:16px/1.5 Rubik,system-ui,sans-serif}.wrap{width:min(840px,calc(100% - 36px));margin:auto}header{background:#171a3a;color:white;padding:18px 0 34px}header a{color:#ffcc45}h1{font-size:clamp(31px,6vw,52px);line-height:1.1;margin:18px 0 10px;max-width:15ch}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}.brand img{border:1px solid #626787;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}article{background:white;border:1px solid #d8dbea;border-radius:16px;padding:20px}h2{font-size:21px;margin:0}ol{padding-left:22px;margin-bottom:0}li+li{margin-top:7px}footer{padding:0 0 24px}.back{display:inline-block;padding:11px 16px;background:#171a3a;color:white;border-radius:11px;text-decoration:none}button{font:inherit;padding:11px 16px;min-height:44px;border:0;border-radius:999px;background:#ffcc45;color:#171a3a;font-weight:700;cursor:pointer;margin-top:12px}@media(max-width:575px){.grid{grid-template-columns:1fr}}
-.ios-install{border:2px solid #a5acc9}.ios-install h3{font-size:16px;margin:12px 0 0}.ios-install ol{padding-left:25px;margin-top:14px}.ios-install li{padding-left:3px}.ios-install li+li{margin-top:12px}.ios-install li::marker{color:#273568;font-weight:800}.share-key{white-space:nowrap;color:#17478d}.share-key svg{vertical-align:-.28em;margin-right:2px}.ios-chrome{margin-top:16px;padding-top:2px;border-top:1px solid #d8dbea}.ios-chrome p,.ios-tip{font-size:14px;margin:5px 0 0}.ios-tip{margin-top:14px}
-@media(max-width:575px){header{padding-bottom:16px}.grid{margin-top:14px}}
-</style><meta name="appshuk-build" content="2026.12.21-0125">
-<link rel="stylesheet" href="/site-release.css?v=2026.12.20-1948">
-<link rel="stylesheet" href="/updates.css?v=2026.12.17-1937">
-<script defer src="/updates.js?v=2026.12.17-1937" data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp"></script>
-<link rel="stylesheet" href="/catalog-search.css?v=2026.12.20-2354">
-</head><body>
-<header><div class="wrap"><a class="brand" href="/"><img src="/icons/appshuk-180.png" width="36" height="36" alt="">AppShuk</a><h1>Add AppShuk to your home screen</h1><p>Browse from the link anytime. Adding AppShuk puts an icon on your phone. There's nothing to download from a store.</p><button id="install-now" type="button" data-install-offer hidden>Install AppShuk</button><p id="install-status" role="status" hidden></p></div></header>
-<main class="wrap"><div class="grid">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Add AppShuk to your home screen</title>
+<meta name="description" content="">
+<meta name="appshuk-build" content="2026.12.21-v2">
+<link rel="canonical" href="https://theappshuk.com/install/">
+<meta property="og:title" content="Add AppShuk to your home screen">
+<meta property="og:description" content="">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theappshuk.com/install/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/appshuk-192.png">
+<link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.21-v2">
+<script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+
+</head>
+<body >
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="v2-shell">
+  <aside class="v2-sidebar" aria-label="AppShuk navigation">
+    <a class="v2-brand" href="/">
+      <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="30" height="30">
+      <span>AppShuk</span>
+      <span class="v2-brand-sub">Shuk</span>
+    </a>
+
+    <button type="button" class="v2-spotlight-btn" data-open-spotlight aria-label="Search all apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search apps…</span>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Discover</div>
+      <nav aria-label="Primary">
+        <a class="v2-nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Today</span></a>
+        <a class="v2-nav-link" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span><span class="v2-nav-badge" data-new-since hidden></span></a>
+        <a class="v2-nav-link" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+        <a class="v2-nav-link" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+        <a class="v2-nav-link" href="/my-shuk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>My Shuk</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Makers</div>
+      <nav aria-label="Makers">
+        <a class="v2-nav-link" href="/submit/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Submit an App</span></a>
+        <a class="v2-nav-link" href="/makers/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>For Makers</span></a>
+        <a class="v2-nav-link" href="/badge/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 5l4 .5.5 4L22 12l-2.5 2.5-.5 4-4 .5-3 3-3-3-4-.5-.5-4L2 12l2.5-2.5.5-4L9 5z"/></svg><span>Get a Badge</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-sidebar-footer">
+      <div class="v2-theme-seg" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="v2-footer-mini">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/disclosure/">Disclosure</a>
+        <a href="/install/">Install</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="v2-main-wrap">
+    <header class="v2-mobile-topbar">
+      <a class="v2-mobile-topbar-left" href="/">
+        <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="28" height="28">
+        <span>Install</span>
+      </a>
+      <div class="v2-mobile-topbar-right">
+        <div class="v2-theme-seg" role="group" aria-label="Color theme" style="width:128px">
+          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="v2-canvas" id="main">
+      
+        <div class="v2-page-head">
+          <div>
+            <div class="v2-eyebrow">Install AppShuk</div>
+            <h1 class="v2-page-title">Add AppShuk to your home screen</h1>
+          </div>
+        </div>
+        <div class="grid">
 <article class="ios-install"><h2>iPhone or iPad</h2><h3>Safari</h3><ol>
 <li>Open <strong>theappshuk.com</strong> in <strong>Safari</strong>.</li>
-<li>Tap <strong class="share-key"><svg aria-hidden="true" width="23" height="25" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-3M12 16V2m-4 4 4-4 4 4"/></svg> Share</strong>, the square with an arrow pointing up. Look at the bottom of Safari or near the address bar. Don't see it? Tap <strong>Page Menu</strong>, then <strong>Share</strong>.</li>
+<li>Tap <strong class="share-key"><svg aria-hidden="true" fill="none" height="25" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 26" width="23"><path d="M8 9H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-3M12 16V2m-4 4 4-4 4 4"></path></svg> Share</strong>, the square with an arrow pointing up. Look at the bottom of Safari or near the address bar. Don't see it? Tap <strong>Page Menu</strong>, then <strong>Share</strong>.</li>
 <li><strong>Scroll down</strong> in the Share panel and tap <strong>Add to Home Screen</strong>.</li>
 <li>If you see <strong>Open as Web App</strong>, turn it on. Tap <strong>Add</strong> in the top right.</li>
 </ol>
 <div class="ios-chrome"><h3>Chrome</h3><p>Open <strong>theappshuk.com</strong> in Chrome. Tap <strong>Share</strong> to the right of the address bar, choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong> to confirm.</p></div>
 <p class="ios-tip">Opened from a text or another app? Open the link in <strong>Safari</strong> or <strong>Chrome</strong> first.</p></article>
 <article><h2>Android</h2><ol><li>Open AppShuk in <strong>Chrome</strong>.</li><li>Tap the <strong>three-dot menu</strong>, then <strong>Add to Home screen</strong> or <strong>Install</strong>.</li><li>Confirm the prompt. The wording may vary by phone.</li></ol></article>
-</div><p>If the install option is missing in a messaging app's built-in browser, open the same link in Safari or Chrome. AppShuk needs internet access to browse.</p></main>
-<div class="as-catalog-searchbar"><form class="as-catalog-search" action="/search/" method="get" role="search" aria-label="AppShuk catalog"><input name="q" type="search" aria-label="Search apps, makers, or topics" placeholder="Search apps or makers" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>Search</button></form></div>
-<footer class="wrap"><a class="back" href="/">Browse AppShuk</a> <a class="back" href="/badge/">For makers: Get your badge</a> <p class="as-build-standalone"><span class="asf-stamp">Build <span class="asf-build">2026.12.21-0125</span></span></p></footer>
-<script src="/install-control.js" defer></script></body></html>
+</div><p>If the install option is missing in a messaging app's built-in browser, open the same link in Safari or Chrome. AppShuk needs internet access to browse.</p>
+        
+
+      <footer class="v2-site-footer">
+        <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
+        <nav class="v2-site-footer-links" aria-label="Footer">
+          <a href="/my-shuk/">My Shuk</a>
+          <a href="/submit/">Submit an app</a>
+          <a href="/makers/">For makers</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/disclosure/">Disclosure</a>
+          <a href="/install/">Install</a>
+        </nav>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
+  <a class="v2-tab-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span>Today</span></a>
+  <a class="v2-tab-item" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span></a>
+  <a class="v2-tab-item" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+  <a class="v2-tab-item" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+  <a class="v2-tab-item" href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></a>
+</nav>
+
+<div id="v2-get-popover" class="get-popover" hidden role="dialog" aria-label="Download or open links"></div>
+
+<div id="v2-spotlight" class="spotlight-backdrop" hidden>
+  <div class="spotlight-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="spotlight-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
+      <a class="v2-see-all" href="/search/">Full search</a>
+    </div>
+    <div class="spotlight-chips" role="group" aria-label="Quick filters">
+      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
+      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
+      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
+      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
+      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+    </div>
+    <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
+  </div>
+</div>
+
+<div id="v2-lightbox" class="v2-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <img id="v2-lightbox-img" class="v2-lightbox-img" alt="">
+  <div class="v2-lightbox-bar">
+    <button type="button" id="v2-lightbox-prev" class="v2-lightbox-btn">Prev</button>
+    <span id="v2-lightbox-cap"></span>
+    <button type="button" id="v2-lightbox-next" class="v2-lightbox-btn">Next</button>
+    <button type="button" id="v2-lightbox-close" class="v2-lightbox-btn">Close</button>
+  </div>
+</div>
+
+<script async data-goatcounter="https://theappshuk.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
+<script defer src="/new-since.js?v=2026.12.20-1735"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.21-v2"></script>
+
+<script defer src="/install-control.js"></script>
+</body>
+</html>
