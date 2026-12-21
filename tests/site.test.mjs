@@ -98,6 +98,15 @@ test('typography uses Inter + Apple system stack with zero Rubik or 800 weight, 
   const activeSvg = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
   const blueSvg = fs.readFileSync(path.join(ROOT, 'icons/variants/blue/favicon.svg'), 'utf8');
   assert.equal(activeSvg, blueSvg, 'Active favicon.svg should match blue variant');
+  const mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+  const maskable = mf.icons.filter(icon => icon.purpose === 'maskable');
+  assert.equal(maskable.length, 1, 'Android should have one dedicated adaptive icon');
+  assert.match(maskable[0].src, /^\/icons\/appshuk-maskable-512\.png\?v=[0-9a-f]{10}$/);
+  assert.equal(maskable[0].sizes, '512x512');
+  for (const f of ['appshuk-maskable-source.svg', 'appshuk-maskable-512.png']) {
+    assert.deepEqual(fs.readFileSync(path.join(ROOT, 'icons', f)), fs.readFileSync(path.join(ROOT, 'icons/variants/blue', f)));
+  }
+  assert.match(fs.readFileSync(path.join(ROOT, 'icons/appshuk-maskable-source.svg'), 'utf8'), /scale\(1\.18 1\.05\)/, 'Current blue mark stays wide in the Android maskable icon');
 });
 
 test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab bar, breadcrumbs, and 404', () => {
