@@ -6,9 +6,9 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/fonts/rubik.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4f9;color:#171a3a;font:16px/1.5 Rubik,system-ui,sans-serif}.wrap{width:min(840px,calc(100% - 36px));margin:auto}header{background:#171a3a;color:white;padding:18px 0 34px}header a{color:#ffcc45}h1{font-size:clamp(31px,6vw,52px);line-height:1.1;margin:18px 0 10px;max-width:15ch}.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}.brand img{border:1px solid #626787;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}article{background:white;border:1px solid #d8dbea;border-radius:16px;padding:20px}h2{font-size:21px;margin:0}ol{padding-left:22px;margin-bottom:0}li+li{margin-top:7px}footer{padding:0 0 24px}.back{display:inline-block;padding:11px 16px;background:#171a3a;color:white;border-radius:11px;text-decoration:none}button{font:inherit;padding:11px 16px;min-height:44px;border:0;border-radius:999px;background:#ffcc45;color:#171a3a;font-weight:700;cursor:pointer;margin-top:12px}@media(max-width:575px){.grid{grid-template-columns:1fr}}
-.ios-install{border:2px solid #a5acc9}.ios-install ol{padding-left:25px;margin-top:14px}.ios-install li{padding-left:3px}.ios-install li+li{margin-top:12px}.ios-install li::marker{color:#273568;font-weight:800}.share-key{white-space:nowrap;color:#17478d}.share-key svg{vertical-align:-.28em;margin-right:2px}.ios-tip{font-size:14px;margin:14px 0 0;padding-top:11px;border-top:1px solid #d8dbea}
+.ios-install{border:2px solid #a5acc9}.ios-install h3{font-size:16px;margin:12px 0 0}.ios-install ol{padding-left:25px;margin-top:14px}.ios-install li{padding-left:3px}.ios-install li+li{margin-top:12px}.ios-install li::marker{color:#273568;font-weight:800}.share-key{white-space:nowrap;color:#17478d}.share-key svg{vertical-align:-.28em;margin-right:2px}.ios-chrome{margin-top:16px;padding-top:2px;border-top:1px solid #d8dbea}.ios-chrome p,.ios-tip{font-size:14px;margin:5px 0 0}.ios-tip{margin-top:14px}
 @media(max-width:575px){header{padding-bottom:16px}.grid{margin-top:14px}}
-</style><meta name="appshuk-build" content="2026.12.21-0123">
+</style><meta name="appshuk-build" content="2026.12.21-0125">
 <link rel="stylesheet" href="/site-release.css?v=2026.12.20-1948">
 <link rel="stylesheet" href="/updates.css?v=2026.12.17-1937">
 <script defer src="/updates.js?v=2026.12.17-1937" data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp"></script>
@@ -16,14 +16,16 @@
 </head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/icons/appshuk-180.png" width="36" height="36" alt="">AppShuk</a><h1>Add AppShuk to your home screen</h1><p>Browse from the link anytime. Adding AppShuk puts an icon on your phone. There's nothing to download from a store.</p><button id="install-now" type="button" data-install-offer hidden>Install AppShuk</button><p id="install-status" role="status" hidden></p></div></header>
 <main class="wrap"><div class="grid">
-<article class="ios-install"><h2>iPhone or iPad</h2><ol>
+<article class="ios-install"><h2>iPhone or iPad</h2><h3>Safari</h3><ol>
 <li>Open <strong>theappshuk.com</strong> in <strong>Safari</strong>.</li>
 <li>Tap <strong class="share-key"><svg aria-hidden="true" width="23" height="25" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V11a2 2 0 0 0-2-2h-3M12 16V2m-4 4 4-4 4 4"/></svg> Share</strong>, the square with an arrow pointing up. Look at the bottom of Safari or near the address bar. Don't see it? Tap <strong>Page Menu</strong>, then <strong>Share</strong>.</li>
 <li><strong>Scroll down</strong> in the Share panel and tap <strong>Add to Home Screen</strong>.</li>
 <li>If you see <strong>Open as Web App</strong>, turn it on. Tap <strong>Add</strong> in the top right.</li>
-</ol><p class="ios-tip">Opened from a text or another app? Open the link in <strong>Safari</strong> first.</p></article>
+</ol>
+<div class="ios-chrome"><h3>Chrome</h3><p>Open <strong>theappshuk.com</strong> in Chrome. Tap <strong>Share</strong> to the right of the address bar, choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong> to confirm.</p></div>
+<p class="ios-tip">Opened from a text or another app? Open the link in <strong>Safari</strong> or <strong>Chrome</strong> first.</p></article>
 <article><h2>Android</h2><ol><li>Open AppShuk in <strong>Chrome</strong>.</li><li>Tap the <strong>three-dot menu</strong>, then <strong>Add to Home screen</strong> or <strong>Install</strong>.</li><li>Confirm the prompt. The wording may vary by phone.</li></ol></article>
 </div><p>If the install option is missing in a messaging app's built-in browser, open the same link in Safari or Chrome. AppShuk needs internet access to browse.</p></main>
 <div class="as-catalog-searchbar"><form class="as-catalog-search" action="/search/" method="get" role="search" aria-label="AppShuk catalog"><input name="q" type="search" aria-label="Search apps, makers, or topics" placeholder="Search apps or makers" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>Search</button></form></div>
-<footer class="wrap"><a class="back" href="/">Browse AppShuk</a> <a class="back" href="/badge/">For makers: Get your badge</a> <p class="as-build-standalone"><span class="asf-stamp">Build <span class="asf-build">2026.12.21-0123</span></span></p></footer>
+<footer class="wrap"><a class="back" href="/">Browse AppShuk</a> <a class="back" href="/badge/">For makers: Get your badge</a> <p class="as-build-standalone"><span class="asf-stamp">Build <span class="asf-build">2026.12.21-0125</span></span></p></footer>
 <script src="/install-control.js" defer></script></body></html>
