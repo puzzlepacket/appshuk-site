@@ -806,7 +806,7 @@ def build_all(icon_theme: str = ICON_THEME):
       <div>
         <div class="v2-eyebrow">Curated Jewish App Directory</div>
         <h1 class="v2-page-title">Discover</h1>
-        <p class="v2-page-sub">{len(apps)} apps and websites for learning, tefillah, home, shul, and classrooms.</p>
+        <p class="v2-page-sub">Apps and websites for your Jewish life.</p>
       </div>
       <div class="v2-head-actions">
         {install_btn}
