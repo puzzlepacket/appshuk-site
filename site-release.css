@@ -14,3 +14,25 @@
 .market-hero>.container.nav>.home-main-nav>.submit{border:1.5px solid #ffc42e;border-radius:10px;background:transparent;color:#ffc42e;min-height:44px;font:700 16px/1.2 "Atkinson Hyperlegible",sans-serif}.market-hero>.container.nav>.home-main-nav>.submit:hover{background:#ffc42e20}
 @media(max-width:1100px){.market-hero>.container.nav{width:calc(100% - 64px)}}
 @media(max-width:760px){.market-hero>.container.nav{width:calc(100% - 28px)}.market-hero>.container.nav>.brand{font-size:26px}.market-hero>.container.nav>.home-main-nav>.submit{font-size:clamp(13px,3.6vw,16px)}}
+
+footer a[data-door-visibility][hidden]{display:none!important}
+.as-nav-more,.as-nav-mobile{display:none}
+.sg-app>span:last-child{min-width:0}
+.sg-app small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){
+ header .head>nav[aria-label=Main]>a.as-nav-desktop,header .nav>nav[aria-label=Main]>a.as-nav-desktop{display:none}
+ header nav[aria-label=Main]>.as-nav-more{display:block;position:relative;flex:none}
+ header nav[aria-label=Main]>.as-nav-more>summary{min-height:44px;display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer;list-style:none;color:#e7e9f8;font-family:inherit;font-size:clamp(13px,3.6vw,16px);font-weight:700;line-height:1.2}
+ header nav[aria-label=Main]>.as-nav-more>summary::-webkit-details-marker{display:none}
+ header nav[aria-label=Main]>.as-nav-more>summary::after{content:"";width:6px;height:6px;margin:-4px 2px 0 0;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+ header nav[aria-label=Main]>.as-nav-more[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+ header nav[aria-label=Main] .as-nav-more-links{position:absolute;z-index:60;inset-inline-end:0;top:100%;min-width:132px;padding:4px;background:#171a3a;border:1px solid #737ba4;border-radius:10px;box-shadow:0 7px 16px #090c2355}
+ header nav[aria-label=Main] .as-nav-more-links>a{display:flex;align-items:center;min-height:44px;padding:4px 10px;font-size:15px;color:#e7e9f8;border-radius:6px}
+ header nav[aria-label=Main] .as-nav-more-links>a:hover,header nav[aria-label=Main] .as-nav-more-links>a:focus-visible{background:#343f76;color:#fff}
+ header nav[aria-label=Main]>.as-nav-more>summary:focus-visible{outline:2px solid #ffc42e;outline-offset:3px;border-radius:3px}
+}
+
+.as-nav-more:not([open])>.as-nav-more-links{display:none}
+@media(max-width:760px){
+ .market-hero>.container.nav>nav.home-main-nav[aria-label="Main"],header .head>nav[aria-label="Main"]{flex-wrap:nowrap;justify-content:space-between;gap:8px}
+}

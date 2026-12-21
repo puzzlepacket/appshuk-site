@@ -255,8 +255,17 @@
     var w = fold(q).trim(); if (w.length < 2) return [];
     var out = [], ws = queryTerms(q).reduce(function (acc, t) { return acc.concat(t.alts); }, [w]);
     var hit = function (h) { return ws.some(function (x) { return x.length > 1 && h.indexOf(x) >= 0; }); };
-    IDX.doors.forEach(function (d) { if (hit(d.h)) out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
-    IDX.subs.forEach(function (s) { if (hit(s.h)) out.push({ n: s.n, u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' }); });
+    var matchedDoors = IDX.doors.filter(function (d) { return hit(d.h); });
+    matchedDoors.forEach(function (d) { out.push({ n: d.n, u: ROOT + 'category/' + d.s + '/', k: 'Section' }); });
+    IDX.subs.forEach(function (s) {
+      if (!hit(s.h)) return;
+      var door = matchedDoors.find(function (d) { return s.d === d.s && makerKey(s.n) === makerKey(d.n); });
+      // Keep the broader suggestion only if both names and actual listing sets are identical.
+      if (door && IDX.all.every(function (a) {
+        return a.c.includes(s.s) === a.c.some(function (key) { return IDX.subBy[key] && IDX.subBy[key].d === door.s; });
+      })) return;
+      out.push({ n: s.n, u: ROOT + 'category/' + s.d + '/' + s.s + '/', k: 'Category' });
+    });
     IDX.tags.forEach(function (t) { if (fold(t.n).indexOf(w) === 0) out.push({ n: t.n, u: ROOT + 'search/?tag=' + encodeURIComponent(t.n), k: 'Tag' }); });
     return out.slice(0, 4);
   }
@@ -274,7 +283,8 @@
       load().then(function () {
         var hits = search(q, IDX.all), secs = sectionHits(q), html = '';
         hits.slice(0, 5).forEach(function (a) {
-          html += '<a role="option" class="sg-app" href="' + href(a) + '"><span class="ico">' + thumb(a) + '</span><span><b>' + esc(a.t) + '</b><small>' + esc(a.a) + '</small></span></a>';
+          var subtitle = !makerKey(a.a) || makerKey(a.a) === makerKey(a.t) ? a.d : a.a;
+          html += '<a role="option" class="sg-app" href="' + href(a) + '"><span class="ico">' + thumb(a) + '</span><span><b>' + esc(a.t) + '</b>' + (subtitle ? '<small>' + esc(subtitle) + '</small>' : '') + '</span></a>';
         });
         secs.forEach(function (s) { html += '<a role="option" class="sg-sec" href="' + s.u + '"><small>' + s.k + '</small> ' + esc(s.n) + '</a>'; });
         html += hits.length ? '<a role="option" class="sg-all" href="' + ROOT + 'search/?q=' + encodeURIComponent(q) + '">See all ' + hits.length + ' result' + (hits.length > 1 ? 's' : '') + '</a>'
