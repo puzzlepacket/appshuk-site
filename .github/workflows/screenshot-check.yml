@@ -1,0 +1,46 @@
+name: PR Screenshot Check (Read-Only)
+
+on:
+  pull_request:
+    paths:
+      - 'data/catalog.json'
+      - 'search-index.json'
+      - 'apps/**'
+      - 'img/shots/**'
+      - 'scripts/check_screenshots.py'
+
+permissions:
+  contents: read
+
+jobs:
+  check-screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Detect changed app slugs
+        id: changed
+        run: |
+          SLUGS=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- 'apps/*/index.html' | awk -F/ '{print $2}' | sort -u | tr '\n' ' ')
+          echo "slugs=$SLUGS" >> "$GITHUB_OUTPUT"
+
+      - name: Run read-only screenshot check
+        run: |
+          python3 scripts/check_screenshots.py ${{ steps.changed.outputs.slugs }} > screenshot-report.md
+          cat screenshot-report.md
+
+      - name: Upload preview report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-check-report
+          path: screenshot-report.md
+          retention-days: 14

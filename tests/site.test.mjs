@@ -1,0 +1,233 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const catalog = JSON.parse(read('data/catalog.json'));
+
+test('catalog.json has no duplicate apps and includes doadaf and halachic-times', () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
+  const slugs = new Set(cat.apps.map(a => a.slug));
+  assert.equal(slugs.size, cat.apps.length, 'Duplicate slug in catalog');
+  assert.ok(slugs.has('doadaf'), 'doadaf missing');
+  assert.ok(slugs.has('halachic-times'), 'halachic-times missing');
+  assert.ok(slugs.has('siddur-one'), 'siddur-one missing');
+});
+
+test('all app detail HTML pages exist with real canonical links and no mockup scaffolding', () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
+  for (const app of cat.apps) {
+    const p = path.join(ROOT, 'apps', app.slug, 'index.html');
+    assert.ok(fs.existsSync(p), `Missing app page: ${p}`);
+    const html = fs.readFileSync(p, 'utf8');
+    assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
+    assert.ok(!html.includes('Admin Studio'), `Found mockup Admin Studio in ${app.slug}`);
+    assert.ok(!html.includes('href="#/'), `Found hash route in ${app.slug}`);
+  }
+});
+
+test('category grid hides empty News & Media and uses responsive grid', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'category/index.html'), 'utf8');
+  assert.ok(!html.includes('News &amp; Media'), 'Empty News & Media should be hidden from /category/ grid');
+  assert.ok(html.includes('Torah &amp; Learning'), 'Torah & Learning missing');
+  assert.ok(html.includes('class="cat-fan"'), 'Fanned squircle icons missing');
+});
+
+test('submit, home, and analytics preserve live Cloudflare Workers and Turnstile hooks', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(home.includes('updates.js'), 'updates.js missing on home');
+  assert.ok(home.includes('feedback.js'), 'feedback.js missing on home');
+  assert.ok(home.includes('new-since.js'), 'new-since.js missing on home');
+  assert.ok(home.includes('0x4AAAAAAG1A4_M0f88zCdTp'), 'Turnstile sitekey missing on home');
+  assert.ok(!home.includes('Admin Studio'), 'Mockup Admin Studio leaked onto home');
+
+  const submit = fs.readFileSync(path.join(ROOT, 'submit/index.html'), 'utf8');
+  assert.ok(submit.includes('id="submit-form"'), '#submit-form missing');
+  assert.ok(submit.includes('id="draft-demo"'), '#draft-demo missing');
+  assert.ok(submit.includes('maker-intake.js'), 'maker-intake.js missing');
+  assert.ok(submit.includes('draft-link.js'), 'draft-link.js missing');
+
+  const analytics = fs.readFileSync(path.join(ROOT, 'analytics/index.html'), 'utf8');
+  assert.ok(analytics.includes('appshuk-analytics.puzzlepacket.workers.dev'), 'analytics worker missing');
+});
+
+test('local assets and screenshots referenced in HTML exist on disk', () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
+  for (const app of cat.apps) {
+    assert.ok(fs.existsSync(path.join(ROOT, app.icon.replace(/^\/+/, ''))), `Missing icon: ${app.icon}`);
+    for (const sh of app.shots) {
+      if (sh.src.startsWith('/')) {
+        assert.ok(fs.existsSync(path.join(ROOT, sh.src.replace(/^\/+/, ''))), `Missing shot: ${sh.src}`);
+      }
+    }
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/appstore-v2.css')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/appstore-v2.js')));
+});
+
+test('typography uses Inter + Apple system stack with zero Rubik or 800 weight, and dual icon variants exist with blue active', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const catHtml = fs.readFileSync(path.join(ROOT, 'category/index.html'), 'utf8');
+  const appHtml = fs.readFileSync(path.join(ROOT, 'apps/doadaf/index.html'), 'utf8');
+  for (const doc of [home, catHtml, appHtml]) {
+    assert.ok(doc.includes('/fonts/inter.css'), 'Missing /fonts/inter.css');
+    assert.ok(!doc.includes('/fonts/rubik.css'), 'Should not load /fonts/rubik.css');
+  }
+  assert.ok(fs.existsSync(path.join(ROOT, 'fonts/inter.css')));
+  for (const w of [400, 500, 600, 700]) {
+    assert.ok(fs.existsSync(path.join(ROOT, `fonts/inter-latin-${w}.woff2`)), `Missing inter ${w}`);
+  }
+
+  const css = fs.readFileSync(path.join(ROOT, 'assets/appstore-v2.css'), 'utf8');
+  assert.ok(css.includes('"SF Pro Display", "SF Pro Text", "Inter"'), 'Updated --font-sans missing');
+  assert.ok(!/font-weight:\s*800/.test(css), 'font-weight: 800 should be capped at 700');
+
+  const buildPy = fs.readFileSync(path.join(ROOT, 'scripts/build_site.py'), 'utf8');
+  assert.match(buildPy, /^ICON_THEME\s*=\s*"blue"/m, 'ICON_THEME should default to "blue"');
+
+  for (const v of ['blue', 'navy']) {
+    for (const f of ['favicon.svg', 'favicon-96.png', 'favicon.ico', 'appshuk-180.png', 'appshuk-192.png', 'appshuk-512.png', 'appshuk-maskable-512.png']) {
+      assert.ok(fs.existsSync(path.join(ROOT, 'icons/variants', v, f)), `Missing variant ${v}/${f}`);
+    }
+  }
+  const activeSvg = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
+  const blueSvg = fs.readFileSync(path.join(ROOT, 'icons/variants/blue/favicon.svg'), 'utf8');
+  assert.equal(activeSvg, blueSvg, 'Active favicon.svg should match blue variant');
+});
+
+test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab bar, breadcrumbs, and 404', () => {
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const catHtml = fs.readFileSync(path.join(ROOT, 'category/learning/index.html'), 'utf8');
+  const appHtml = fs.readFileSync(path.join(ROOT, 'apps/doadaf/index.html'), 'utf8');
+  const notFound = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
+
+  assert.match(home, /<h1 class="v2-page-title">Discover<\/h1>/, 'Homepage H1 should be Discover');
+  assert.match(home, /<aside class="v2-sidebar"[\s\S]*?<span>Discover<\/span>/, 'Sidebar nav should have Discover');
+  assert.match(home, /<nav class="v2-mobile-tabbar"[\s\S]*?<span>Discover<\/span>/, 'Mobile tab bar should have Discover');
+
+  for (const doc of [catHtml, appHtml]) {
+    assert.match(doc, /<div class="v2-breadcrumbs">[\s\S]*?<a href="\/">Discover<\/a>/, 'Breadcrumbs should root at Discover');
+  }
+  assert.ok(notFound.includes('Go to Discover'), '404 CTA should say Go to Discover');
+
+  for (const doc of [home, catHtml, appHtml, notFound]) {
+    assert.ok(!doc.includes('<span>Today</span>'), 'Found leftover <span>Today</span> nav label');
+    assert.ok(!doc.includes('>Today<'), 'Found leftover >Today< UI label');
+    assert.ok(!doc.includes('Go to Today'), 'Found leftover Go to Today');
+  }
+});
+
+test('Featured renders the screenshot eligible apps once each, with no demo pins, and Spotlight rotates collections', () => {
+  const home = read('index.html');
+  const config = JSON.parse(read('data/featured.json'));
+  const shotKinds = new Set(['mob', 'desk', 'maker', 'curated', 'ios', 'android']);
+  const expected = config.mode === 'auto'
+    ? catalog.apps.filter(app => app.shots.some(shot => shot.src && shotKinds.has(shot.kind))).map(app => app.slug)
+    : config.pinned;
+  assert.match(home, /id="featured-heading">Featured<\/h2>/);
+  assert.doesNotMatch(home, /App of the Day/);
+  const featured = [...home.matchAll(/class="today-card today-card--feature" href="\/apps\/([^/]+)\/"/g)].map(([, slug]) => slug);
+  if (config.mode === 'auto') assert.deepEqual(featured.toSorted(), expected.toSorted());
+  else assert.deepEqual(featured, expected);
+  assert.equal(new Set(featured).size, featured.length);
+  if (expected.length > 1) {
+    assert.ok(home.includes(`data-carousel="featured" data-carousel-mode="${config.mode}"`));
+    assert.match(home, /data-carousel-step="-1"[^>]+aria-controls="featured-slides"/);
+    assert.match(home, /data-carousel-step="1"[^>]+aria-controls="featured-slides"/);
+    assert.match(home, /data-carousel-toggle[^>]+aria-controls="featured-slides"/);
+  }
+  const spotlight = [...home.matchAll(/class="today-card today-card--highlight" href="\/collections\/#([^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(spotlight, catalog.collections.slice(1).map(collection => collection.id));
+  assert.match(home, /data-carousel="collection-spotlight"/);
+});
+
+test('Featured config preserves explicit pin order, allows single/app-icon pins, and rejects invalid pins', () => {
+  execFileSync('python3', ['-B', '-c', `
+from scripts.build_site import feature_shot, render_feature_app, render_carousel, select_featured_apps
+
+apps = [
+  {'slug': 'first', 'name': 'First', 'icon': '/first.png', 'shots': [{'src': '/shot.png', 'kind': 'mob'}]},
+  {'slug': 'second', 'name': 'Second', 'icon': '/second.png', 'shots': [{'src': '/fallback.png', 'kind': 'placeholder'}]},
+]
+assert [app['slug'] for app in select_featured_apps(apps, {'mode': 'auto', 'pinned': ['second']})] == ['first']
+pins = select_featured_apps(apps, {'mode': 'pinned', 'pinned': ['second', 'first']})
+assert [app['slug'] for app in pins] == ['second', 'first']
+assert feature_shot(pins[0]) is None
+single = render_carousel([render_feature_app(pins[0])], name='test', label='Test', mode='pinned')
+assert 'today-feature-icon' in single and 'data-carousel=' not in single
+for config in ({'mode': 'other'}, {'mode': 'pinned', 'pinned': []}, {'mode': 'pinned', 'pinned': ['typo']}, {'mode': 'pinned', 'pinned': ['first', 'first']}):
+  try:
+    select_featured_apps(apps, config)
+  except ValueError:
+    continue
+  raise AssertionError(f'Invalid featured config passed: {config}')
+`], { cwd: ROOT, stdio: 'pipe' });
+});
+
+test('canonical app URLs remain in every generated detail, sitemap, and search index', () => {
+  const sitemap = read('sitemap.xml');
+  const indexed = new Set(JSON.parse(read('search-index.json')).apps.map(app => app.s));
+  for (const { slug } of catalog.apps) {
+    const url = `https://theappshuk.com/apps/${slug}/`;
+    assert.ok(read(`apps/${slug}/index.html`).includes(`<link rel="canonical" href="${url}">`), slug);
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`), slug);
+    assert.ok(indexed.has(slug), slug);
+  }
+  for (const doc of ['/category/', '/category/learning/', '/category/tefillah/', '/category/kids/', '/category/shul/']) {
+    assert.ok(read(`${doc.slice(1)}index.html`));
+    assert.ok(sitemap.includes(`<loc>https://theappshuk.com${doc}</loc>`), doc);
+  }
+});
+
+test('appearance control is a collapsed page-footer setting with Auto selected by default', () => {
+  for (const doc of ['index.html', 'apps/jigzi/index.html', 'category/learning/index.html']) {
+    const html = read(doc);
+    const header = html.match(/<header class="v2-mobile-topbar">[\s\S]*?<\/header>/)?.[0];
+    const footer = html.match(/<footer class="v2-site-footer">[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(header && footer, doc);
+    assert.doesNotMatch(header, /data-theme-choice/);
+    assert.match(header, /aria-label="Quick search"/);
+    assert.doesNotMatch(html.match(/<aside class="v2-sidebar"[\s\S]*?<\/aside>/)[0], /data-theme-choice/);
+    assert.match(footer, /<details class="v2-footer-appearance">\s*<summary>Appearance<\/summary>/);
+    assert.match(footer, /data-theme-choice="auto" aria-pressed="true"/);
+    assert.match(footer, /data-theme-choice="light" aria-pressed="false"/);
+    assert.match(footer, /data-theme-choice="dark" aria-pressed="false"/);
+  }
+});
+
+test('homepage and related shelves never leave a blank slot in a row', () => {
+  for (const f of ['index.html', 'apps/doadaf/index.html', 'apps/jigzi/index.html']) {
+    const doc = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const shelves = [...doc.matchAll(/<div class="(v2-shelf-grid[^"]*)"([^>]*)>([\s\S]*?)<\/button>\s*<\/div>\s*<\/div>/g)];
+    assert.ok(shelves.length, `${f}: no shelves found`);
+    for (const [, cls, attrs, inner] of shelves) {
+      const n = inner.split('class="v2-app-row"').length - 1;
+      for (const cols of [2, 3]) {
+        if (n <= cols || n % cols === 0) continue;
+        assert.ok(cls.includes(`shelf-swipe-${cols}`), `${f}: ${n} apps leave a hole in ${cols} columns`);
+        const rows = Number(attrs.match(new RegExp(`--rows-${cols}:(\\d)`))[1]);
+        assert.equal(n % rows, 0);
+      }
+    }
+  }
+});
+
+test('app count, search index, sitemap and app pages all match the catalog', () => {
+  const cat = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'search-index.json'), 'utf8'));
+  const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  const slugs = cat.apps.map(a => a.slug);
+  assert.deepEqual(index.apps.map(a => a.s), slugs, 'search-index.json is out of date: run python3 scripts/build_site.py');
+  assert.ok(home.includes(`${slugs.length} apps and websites`), 'Homepage count is out of date');
+  for (const s of slugs) assert.ok(sitemap.includes(`/apps/${s}/`), `${s} missing from sitemap`);
+  for (const a of index.apps) assert.ok(a.h && a.ht && a.img && a.dt, `Incomplete search entry for ${a.s}`);
+});
+
+test('one-time appearance tip starts hidden on every page', () => {
+  for (const f of ['index.html', 'apps/doadaf/index.html', '404.html']) assert.match(read(f), /id="v2-theme-tip"[^>]*hidden/);
+});

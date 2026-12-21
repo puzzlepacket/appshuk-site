@@ -1,0 +1,32 @@
+name: Site matches its source
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild and compare
+        run: |
+          python3 scripts/build_site.py
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short | head -40
+            echo "::error::Pages don't match data/. Edit the source files, run python3 scripts/build_site.py, and commit the result. See AGENTS.md."
+            exit 1
+          fi
+      - name: Tests
+        run: node --test tests/site.test.mjs

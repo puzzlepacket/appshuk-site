@@ -2,114 +2,198 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy Policy · AppShuk</title>
 <meta name="description" content="What AppShuk collects and how we use it.">
-<meta name="theme-color" content="#171A3A">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-<link rel="stylesheet" href="../fonts/rubik.css">
-<style>
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
-:root{--navy:#171A3A;--navy2:#1F2350;--cream:#FFF6E9;--ink:#20233F;--muted:#5A5E75;--yellow:#FFC42E;--teal:#2EC4B6;--orange:#FF7A45;--plum:#9B5DE5;--pink:#EF476F}
-*{margin:0;box-sizing:border-box}
-body{background:var(--cream);font:400 18px/1.55 "Atkinson Hyperlegible",sans-serif;color:var(--ink)}
-.skip{position:absolute;left:-999px;top:0;background:var(--yellow);color:#1B1B1B;padding:8px 16px;z-index:9}
-.skip:focus{left:8px;top:8px}
-.hero{background:radial-gradient(1100px 600px at 85% -10%,#2A2F6B 0%,var(--navy) 60%);color:#fff;padding:30px 26px 64px}
-.head{display:flex;justify-content:space-between;align-items:center;max-width:1060px;margin:0 auto}
-.wordmark{font:800 38px "Rubik",sans-serif;color:#fff;text-decoration:none;letter-spacing:-.02em}
-.wordmark span{color:var(--yellow)}
-.head nav{display:flex;align-items:center;gap:26px}
-.head nav a{color:#E7E9F8;text-decoration:none;font-size:19px;font-weight:700}
-.head nav a:hover{color:#fff}
-.head nav a.cta-mini{border:2.5px solid var(--yellow);color:var(--yellow);padding:11px 24px;border-radius:999px;font-size:18px}
-.head nav a.cta-mini:hover{background:rgba(255,196,46,.12)}
-.hero-in{max-width:1060px;margin:0 auto;padding-top:46px}
-.kicker{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#062B27;font:800 19px "Rubik",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #159E91}
-h1{font:800 54px/1.06 "Rubik",sans-serif;letter-spacing:-.025em;margin:22px 0 0;max-width:16em}
-h1 .u{display:inline-block;background:linear-gradient(90deg,var(--teal),var(--yellow),var(--orange)) left bottom/100% 10px no-repeat;padding-bottom:5px}
-.sub{margin-top:18px;font-size:21px;color:#C6C9E8;max-width:34em;line-height:1.45}
-.sub b{color:#fff}
-.main{padding:54px 26px 70px}
-.main-in{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:start}
-.card{background:#fff;border-radius:18px;padding:26px 28px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:24px}
-.card h2{font:800 24px "Rubik",sans-serif;letter-spacing:-.01em;margin-bottom:12px}
-.card p{margin-bottom:12px;color:var(--muted)}
-.card p:last-child{margin-bottom:0}
-.card p b{color:var(--ink)}
-.sections{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
-.chip{display:inline-block;background:#FFF8EA;border:2px solid #E7DCC6;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;color:var(--ink)}
-.chip.t{background:#DCF5F2;border-color:var(--teal);color:#0B6B64}
-.btn{display:inline-block;background:var(--yellow);color:#1B1B1B;font:800 19px "Rubik",sans-serif;text-decoration:none;padding:17px 34px;border-radius:14px;box-shadow:0 6px 0 #C99A12;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-a.inline{color:#0E9590;font-weight:700}
-.panel{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 0 #EFE3CE;margin-bottom:22px}
-.panel h2{font:800 22px "Rubik",sans-serif;margin-bottom:14px}
-.panel p{color:var(--muted);font-size:16.5px;margin-bottom:10px}
-.panel p:last-child{margin-bottom:0}
-.panel a{color:#0E9590;font-weight:700;text-decoration:none}
-.panel a:hover{text-decoration:underline}
-.mailchip{display:inline-block;background:#DCF5F2;border:2px solid var(--teal);color:#0B6B64;font-weight:700;border-radius:999px;padding:10px 20px;font-size:17px;text-decoration:none;margin-top:6px}
-.demo-note{background:var(--yellow);color:#1B1B1B;font-size:16px;padding:10px 0}
-.demo-note .wrap{max-width:1060px;margin:0 auto;padding:0 26px}
-.foot{background:var(--navy);padding:34px 26px;text-align:center;color:#9EA2C8;font-size:17px}
-.foot .wordmark{font-size:26px}
-.foot nav{margin:12px 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
-.foot a{color:var(--teal);text-decoration:none}
-.foot .copy{margin-top:8px;font-size:15px;color:#7C80A8}
-@media (max-width:860px){
-  .main-in{grid-template-columns:1fr}
-  h1{font-size:42px}
-  .wordmark{font-size:32px}
-  .head nav a{font-size:16px}
-  .head nav a.cta-mini{font-size:15px;padding:9px 18px}
-}
+<meta name="appshuk-build" content="2026.12.21-v2.5">
+<link rel="canonical" href="https://theappshuk.com/privacy/">
+<meta property="og:title" content="Privacy Policy · AppShuk">
+<meta property="og:description" content="What AppShuk collects and how we use it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theappshuk.com/privacy/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/appshuk-192.png">
+<link rel="stylesheet" href="/fonts/inter.css">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.21-v2.5">
+<script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
-.head{flex-wrap:wrap;gap:12px}.head nav{flex-wrap:wrap;gap:12px 20px}.policy{max-width:760px;margin:0 auto}.policy a,.form-note a{color:#086660}.policy p a{overflow-wrap:anywhere}.foot nav{flex-wrap:wrap;justify-content:center}
-@media (max-width:540px){.hero{padding:22px 16px 36px}.hero-in{padding-top:24px}h1{font-size:clamp(33px,9vw,50px)}.main{padding:28px 16px}.card{padding:20px 18px}.head nav a.cta-mini{padding:8px 13px}}
-</style>
-<meta name="appshuk-build" content="2026.12.20-2354">
-<link rel="stylesheet" href="/site-release.css?v=2026.12.20-1948">
-<link rel="stylesheet" href="/updates.css?v=2026.12.17-1937">
-<script defer src="/updates.js?v=2026.12.17-1937" data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp"></script>
-<link rel="stylesheet" href="/my-shuk.css?v=2026.12.17-retention">
-<link rel="stylesheet" href="/catalog-search.css?v=2026.12.20-2354">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="hero">
-  <div class="head">
-    <a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a>
-    <nav aria-label="Main"><a href="../category/">Browse</a><a href="../collections/">Collections</a><a class="as-nav-desktop" href="../about/">About</a><a class="as-nav-desktop" href="/makers/" style="white-space:nowrap">For makers</a><a class="as-myshuk-link" href="/my-shuk/">My Shuk</a><details class="as-nav-more"><summary>More</summary><div class="as-nav-more-links"><a href="../about/">About</a><a href="/makers/" style="white-space:nowrap">For makers</a></div></details><a class="cta-mini" href="../submit/"><span class="as-nav-full">Submit an app</span><span class="as-nav-short">Submit<span class="as-visually-hidden"> an app</span></span></a></nav>
+<body >
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="v2-shell">
+  <aside class="v2-sidebar" aria-label="AppShuk navigation">
+    <a class="v2-brand" href="/">
+      <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="30" height="30">
+      <span>AppShuk</span>
+      <span class="v2-brand-sub">Shuk</span>
+    </a>
+
+    <button type="button" class="v2-spotlight-btn" data-open-spotlight aria-label="Search all apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search apps…</span>
+      <kbd>⌘K</kbd>
+    </button>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Browse</div>
+      <nav aria-label="Primary">
+        <a class="v2-nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Discover</span></a>
+        <a class="v2-nav-link" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span><span class="v2-nav-badge" data-new-since hidden></span></a>
+        <a class="v2-nav-link" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+        <a class="v2-nav-link" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+        <a class="v2-nav-link" href="/my-shuk/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>My Shuk</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-nav-group">
+      <div class="v2-nav-label">Makers</div>
+      <nav aria-label="Makers">
+        <a class="v2-nav-link" href="/submit/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Submit an App</span></a>
+        <a class="v2-nav-link" href="/makers/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>For Makers</span></a>
+        <a class="v2-nav-link" href="/badge/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 5l4 .5.5 4L22 12l-2.5 2.5-.5 4-4 .5-3 3-3-3-4-.5-.5-4L2 12l2.5-2.5.5-4L9 5z"/></svg><span>Get a Badge</span></a>
+      </nav>
+    </div>
+
+    <div class="v2-sidebar-footer">
+      <div class="v2-footer-mini">
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/disclosure/">Disclosure</a>
+        <a href="/install/">Install</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="v2-main-wrap">
+    <header class="v2-mobile-topbar">
+      <a class="v2-mobile-topbar-left" href="/">
+        <img class="v2-brand-mark" src="/icons/appshuk-192.png" alt="" width="28" height="28">
+        <span>Privacy</span>
+      </a>
+      <div class="v2-mobile-topbar-right">
+        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="v2-canvas" id="main">
+      
+        <div class="v2-page-head">
+          <div>
+            <div class="v2-eyebrow">Privacy Policy</div>
+            <h1 class="v2-page-title">Privacy Policy</h1>
+          </div>
+        </div>
+        <div class="policy">
+<section class="card">
+<h2>When you submit an app or website</h2>
+<p>We ask for your full name, email address, and details about your app or website. We use those details to review your submission, send a confirmation, and contact you about the listing if needed.</p>
+<p>Your contact name and email address are not published as contact details on a listing. If we list your app, the listing may include the app name, link, description and public maker credit.</p>
+<p>We store new submissions, optional screenshots and app icons privately with <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. Older submissions may still be held by <a href="https://formspree.io/legal/privacy-policy">Formspree</a>. Cloudflare Turnstile checks for automated submissions, and <a href="https://resend.com/legal/privacy-policy">Resend</a> helps send confirmation emails.</p>
+<p>If you attach screenshots, use sample data and leave out faces, names, and other private details. The AppShuk team reviews screenshots and app icons. We publish only approved images, and we do not use contact details or submitted images for visitor analytics.</p>
+</section>
+<section class="card" id="ai-draft">
+<h2>Optional AI drafting</h2>
+<p>When you tap <b>Draft your description with AI</b>, we try to read text from the public app link you entered. We send short excerpts to <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Workers AI</a> to suggest an editable description. We do not pull images from the site or send your name, email, screenshots, or other form fields to the drafting service.</p>
+<p>Cloudflare Turnstile checks for automated requests. The drafting service uses a coded form of your connection address to limit requests. Your description is not sent to AI. It is sent with your other answers only when you submit the form. AppShuk reviews listings before publication.</p>
+</section>
+<section class="card">
+<h2>When you visit AppShuk</h2>
+<p>You do not need an account to browse AppShuk. We use <a href="https://www.goatcounter.com/privacy">GoatCounter</a> to understand how people use the site. GoatCounter does not use cookies to track visitors across sites. Our website host receives basic connection information, such as your IP address, when it serves a page.</p>
+<p>Links to other websites and app stores take you outside AppShuk. Those services have their own privacy policies.</p>
+</section>
+<section class="card">
+<h2>Saved apps and new listings</h2><p>My Shuk saves the apps you choose in this browser. The browser also remembers which listings were available the last time you used the home page or New apps page so it can show you what was added. You can erase both by clearing site data in your browser.</p><h2>Questions or changes</h2>
+<p>If you email us, we use your email and message to respond. To ask what information we have about you, or to ask us to correct or delete it, write to <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p>
+<section id="app-feedback"><h2>Feedback</h2><p>When you use the feedback box, we save what you write and when you sent it in a private queue in Cloudflare. The form doesn’t ask for your email address and doesn’t send email. Cloudflare Turnstile helps block spam. Please don’t include personal information in your feedback.</p></section><section class="main-in" id="app-updates"><h2>New app notifications by email</h2><p>When you sign up, we save your email address and your category choices. Signing up puts you on the list. We don’t send a confirmation email.</p><p>AppShuk remembers on this browser that you signed up, so we don’t show the signup box again. We don’t store your email address in that browser setting. If you unsubscribe and follow the link back to AppShuk, that browser setting is cleared.</p><p>We use your email and choices to notify you when new apps are added to the categories you pick. Each update includes links to change your categories or unsubscribe. You can also email <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p><p>Cloudflare stores signups and provides Turnstile, which helps block spam. Resend is our email provider. We don’t sell your address or link it to your browsing.</p></section><p><b>Effective December 17, 2026</b></p>
+</section>
+</div>
+        
+
+      <footer class="v2-site-footer">
+        <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
+        <nav class="v2-site-footer-links" aria-label="Footer">
+          <a href="/my-shuk/">My Shuk</a>
+          <a href="/submit/">Submit an app</a>
+          <a href="/makers/">For makers</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/disclosure/">Disclosure</a>
+          <a href="/install/">Install</a>
+        </nav>
+        <details class="v2-footer-appearance">
+          <summary>Appearance</summary>
+          <div class="v2-theme-seg" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </details>
+      </footer>
+    </main>
   </div>
-  <div class="hero-in"><h1>Privacy Policy</h1><p class="sub">What AppShuk collects and how we use it.</p></div>
-</header>
-<div class="as-catalog-searchbar"><form class="as-catalog-search" action="/search/" method="get" role="search" aria-label="AppShuk catalog"><input name="q" type="search" aria-label="Search apps, makers, or topics" placeholder="Search apps or makers" autocomplete="off"><button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>Search</button></form></div>
-<main class="main" id="main"><div class="policy">
-  <section class="card">
-    <h2>When you submit an app or website</h2>
-    <p>We ask for your full name, email address, and details about your app or website. We use those details to review your submission, send a confirmation, and contact you about the listing if needed.</p>
-    <p>Your contact name and email address are not published as contact details on a listing. If we list your app, the listing may include the app name, link, description and public maker credit.</p>
-    <p>We store new submissions, optional screenshots and app icons privately with <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. Older submissions may still be held by <a href="https://formspree.io/legal/privacy-policy">Formspree</a>. Cloudflare Turnstile checks for automated submissions, and <a href="https://resend.com/legal/privacy-policy">Resend</a> helps send confirmation emails.</p>
-    <p>If you attach screenshots, use sample data and leave out faces, names, and other private details. The AppShuk team reviews screenshots and app icons. We publish only approved images, and we do not use contact details or submitted images for visitor analytics.</p>
-  </section>
-  <section class="card" id="ai-draft">
-    <h2>Optional AI drafting</h2>
-    <p>When you tap <b>Draft your description with AI</b>, we try to read text from the public app link you entered. We send short excerpts to <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Workers AI</a> to suggest an editable description. We do not pull images from the site or send your name, email, screenshots, or other form fields to the drafting service.</p>
-    <p>Cloudflare Turnstile checks for automated requests. The drafting service uses a coded form of your connection address to limit requests. Your description is not sent to AI. It is sent with your other answers only when you submit the form. AppShuk reviews listings before publication.</p>
-  </section>
-  <section class="card">
-    <h2>When you visit AppShuk</h2>
-    <p>You do not need an account to browse AppShuk. We use <a href="https://www.goatcounter.com/privacy">GoatCounter</a> to understand how people use the site. GoatCounter does not use cookies to track visitors across sites. Our website host receives basic connection information, such as your IP address, when it serves a page.</p>
-    <p>Links to other websites and app stores take you outside AppShuk. Those services have their own privacy policies.</p>
-  </section>
-  <section class="card">
-    <h2>Saved apps and new listings</h2><p>My Shuk saves the apps you choose in this browser. The browser also remembers which listings were available the last time you used the home page or New apps page so it can show you what was added. You can erase both by clearing site data in your browser.</p><h2>Questions or changes</h2>
-    <p>If you email us, we use your email and message to respond. To ask what information we have about you, or to ask us to correct or delete it, write to <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p>
-    <section id="app-feedback"><h2>Feedback</h2><p>When you use the feedback box, we save what you write and when you sent it in a private queue in Cloudflare. The form doesn’t ask for your email address and doesn’t send email. Cloudflare Turnstile helps block spam. Please don’t include personal information in your feedback.</p></section><section id="app-updates" class="main-in"><h2>New app notifications by email</h2><p>When you sign up, we save your email address and your category choices. Signing up puts you on the list. We don’t send a confirmation email.</p><p>AppShuk remembers on this browser that you signed up, so we don’t show the signup box again. We don’t store your email address in that browser setting. If you unsubscribe and follow the link back to AppShuk, that browser setting is cleared.</p><p>We use your email and choices to notify you when new apps are added to the categories you pick. Each update includes links to change your categories or unsubscribe. You can also email <a href="mailto:info@theappshuk.com">info@theappshuk.com</a>.</p><p>Cloudflare stores signups and provides Turnstile, which helps block spam. Resend is our email provider. We don’t sell your address or link it to your browsing.</p></section><p><b>Effective December 17, 2026</b></p>
-  </section>
-</div></main>
-<footer class="foot"><a class="wordmark" href="../" aria-label="AppShuk home">App<span>Shuk</span></a><nav aria-label="Footer"><a href="../submit/">Submit an app</a><a href="../about/">About &amp; contact</a><a href="/badge/">For makers: Get your badge</a></nav> <p class="as-build-standalone"><span class="asf-stamp">Build <span class="asf-build">2026.12.20-2354</span></span></p></footer>
+</div>
+
+<nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
+  <a class="v2-tab-item" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Discover</span></a>
+  <a class="v2-tab-item" href="/new/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><span>New</span></a>
+  <a class="v2-tab-item" href="/collections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Collections</span></a>
+  <a class="v2-tab-item" href="/category/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Categories</span></a>
+  <a class="v2-tab-item" href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></a>
+</nav>
+
+<div id="v2-theme-tip" class="theme-tip" role="dialog" aria-labelledby="v2-theme-tip-title" hidden>
+  <button type="button" class="theme-tip-close" data-theme-tip-close aria-label="Close">×</button>
+  <div class="theme-tip-title" id="v2-theme-tip-title">Prefer light or dark?</div>
+  <p>AppShuk matches your device. You can change this anytime at the bottom of the page.</p>
+  <div class="v2-theme-seg" role="group" aria-label="Color theme">
+  <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+  <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+  <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+</div>
+</div>
+
+<div id="v2-get-popover" class="get-popover" hidden role="dialog" aria-label="Download or open links"></div>
+
+<div id="v2-spotlight" class="spotlight-backdrop" hidden>
+  <div class="spotlight-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+    <div class="spotlight-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
+      <a class="v2-see-all" href="/search/">Full search</a>
+    </div>
+    <div class="spotlight-chips" role="group" aria-label="Quick filters">
+      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
+      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
+      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
+      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
+      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+    </div>
+    <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
+  </div>
+</div>
+
+<div id="v2-lightbox" class="v2-lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <img id="v2-lightbox-img" class="v2-lightbox-img" alt="">
+  <div class="v2-lightbox-bar">
+    <button type="button" id="v2-lightbox-prev" class="v2-lightbox-btn">Prev</button>
+    <span id="v2-lightbox-cap"></span>
+    <button type="button" id="v2-lightbox-next" class="v2-lightbox-btn">Next</button>
+    <button type="button" id="v2-lightbox-close" class="v2-lightbox-btn">Close</button>
+  </div>
+</div>
+
+<script async data-goatcounter="https://theappshuk.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
+<script defer src="/new-since.js?v=2026.12.20-1735"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.21-v2.5"></script>
+
 </body>
 </html>
