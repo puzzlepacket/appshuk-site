@@ -94,8 +94,8 @@ by('feedback-refresh').addEventListener('click',()=>loadFeedback());by('feedback
 by('feedback-jump').addEventListener('click',()=>by('feedback-title').focus({preventScroll:true}));
 
 const makerEntry=new URLSearchParams(location.search).get('submission');
-let makerReviewRequest=0;
-function clearMakerSubmission(){makerReviewRequest++;show('maker-submission',false);by('maker-submission-details').replaceChildren();txt('maker-submission-state','');}
+let makerReviewRequest=0,makerIconUrl="";
+function clearMakerSubmission(){makerReviewRequest++;if(makerIconUrl){URL.revokeObjectURL(makerIconUrl);makerIconUrl="";}show('maker-submission',false);by('maker-submission-details').replaceChildren();txt('maker-submission-state','');}
 async function loadMakerSubmission(){
  if(!session||!makerEntry||!/^([0-9a-f]{8}-)([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(makerEntry))return;
  clearMakerSubmission();const serial=makerReviewRequest;show('maker-submission',true);txt('maker-submission-state','Loading submission…');
@@ -109,11 +109,28 @@ async function loadMakerSubmission(){
   const dl=by('maker-submission-details');
   function fact(label,value){if(typeof value!=='string'||!value)return;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}
   fact('App',row.app);fact('Maker',row.maker);fact('Reference',row.reference);
+  if(row.companion&&/^([0-9a-f]{8}-)([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(row.companion.primaryId)&&typeof row.companion.primaryReference==='string'){
+   fact('Listing review','Companion view of the same product. Do not list separately. Primary submission: ');const note=dl.lastElementChild,a=document.createElement('a');const u=new URL(location.pathname,location.origin);u.searchParams.set('submission',row.companion.primaryId);u.hash='maker-submission';a.href=u.href;a.textContent=row.companion.primaryReference;note.append(' ',a);
+  }
   if(Number.isFinite(Date.parse(row.receivedAt)))fact('Received',new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'}).format(new Date(row.receivedAt))+' ET');
   const statuses={pending_review:'Pending review',reviewed:'Reviewed',withheld:'Withheld'};fact('Review status',statuses[row.status]);fact('Category',row.category);fact('Submitted pricing',row.pricing);fact('Description',row.description);
   try{const u=new URL(row.link);if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password){fact('App link',u.href);const dd=dl.lastElementChild,a=document.createElement('a');a.href=u.href;a.textContent=u.href;a.target='_blank';a.rel='noopener noreferrer';dd.replaceChildren(a);}}catch{}
   if(Number.isSafeInteger(row.photoCount)&&row.photoCount>=0)fact('Screenshots',String(row.photoCount));
+  if(row.hasIcon===true){
+   fact('App icon','Loading private icon…');const dd=dl.lastElementChild;
+   loadMakerIcon(params,serial,dd);
+  }else fact('App icon','None uploaded');
   txt('maker-submission-state','');by('maker-submission-heading').focus();
  }catch{if(serial===makerReviewRequest)txt('maker-submission-state','Could not load this submission. Try opening the link again.');}
+}
+async function loadMakerIcon(params,serial,dd){
+ try{
+  const r=await fetch(`${api}/v1/maker-submission-icon?${params}`,{headers:{Authorization:`Bearer ${session}`},credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+  if(serial!==makerReviewRequest||!session)return;
+  if(r.status===401){signedOut('Your dashboard session expired. Sign in again.');return;}
+  if(!r.ok||r.headers.get('Content-Type')!=='image/png')throw Error();
+  const blob=await r.blob();if(serial!==makerReviewRequest||!session)return;if(blob.size>655360)throw Error();
+  makerIconUrl=URL.createObjectURL(blob);const img=new Image();img.src=makerIconUrl;img.alt='App icon submitted by the maker';img.className='maker-review-icon';img.addEventListener('error',()=>{if(serial===makerReviewRequest)dd.textContent='The app icon could not be displayed.';});dd.replaceChildren(img);
+ }catch{if(serial===makerReviewRequest)dd.textContent='The app icon could not be loaded.';}
 }
 })();
