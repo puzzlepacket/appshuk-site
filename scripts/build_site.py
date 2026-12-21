@@ -1417,11 +1417,12 @@ def build_all(icon_theme: str = ICON_THEME):
         meta = static_pages[key]
         inner = re.sub(r'^<main[^>]*>', '', meta["main_html"]).rsplit('</main>', 1)[0]
         inner = inner.replace('href="../submit/"', 'href="/submit/"').replace('href="../category/', 'href="/category/')
+        subtitle = f'<p class="v2-page-sub">{e(meta["subtitle"])}</p>' if meta.get("subtitle") else ""
         body = f'''
         <div class="v2-page-head">
           <div>
             <div class="v2-eyebrow">{e(eyebrow)}</div>
-            <h1 class="v2-page-title">{e(meta["h1"])}</h1>
+            <h1 class="v2-page-title">{e(meta["h1"])}</h1>{subtitle}
           </div>
         </div>
         {inner}
