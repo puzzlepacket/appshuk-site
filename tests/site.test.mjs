@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -230,4 +231,20 @@ test('app count, search index, sitemap and app pages all match the catalog', () 
 
 test('one-time appearance tip starts hidden on every page', () => {
   for (const f of ['index.html', 'apps/doadaf/index.html', '404.html']) assert.match(read(f), /id="v2-theme-tip"[^>]*hidden/);
+});
+
+test('every icon link carries the fingerprint of the current file, so old logos cannot linger', () => {
+  const hash = f => createHash('sha256').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 10);
+  const check = (src, where) => {
+    const m = src.match(/^\/([^?]+)\?v=([0-9a-f]{10})$/);
+    assert.ok(m, `${where}: ${src} has no fingerprint`);
+    assert.equal(m[2], hash(m[1]), `${where}: ${src} is out of date`);
+  };
+  for (const icon of JSON.parse(read('manifest.webmanifest')).icons) check(icon.src, 'manifest');
+  for (const f of ['index.html', 'apps/jigzi/index.html', '404.html', 'analytics/index.html']) {
+    const links = [...read(f).matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)];
+    assert.ok(links.length >= 2, `${f}: icon links missing`);
+    for (const [, href] of links) check(href, f);
+  }
+  for (const [, src] of read('index.html').matchAll(/class="v2-brand-mark" src="([^"]+)"/g)) check(src, 'brand mark');
 });
