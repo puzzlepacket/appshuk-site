@@ -40,7 +40,7 @@
   <g>
     <rect width="512" height="512" fill="url(#bg_blue_f_105)"/>
     <rect width="512" height="512" fill="url(#glow_blue_f_105)"/>
-    <g transform="translate(256 256) scale(1.05) translate(-256 -256)">
+    <g transform="translate(256 256) scale(1.18 1.05) translate(-256 -256)">
       <g filter="url(#drop_blue_f_105)">
         <path d="M 140 194 H 372 V 338 Q 372 350 360 350 H 152 Q 140 350 140 338 Z" fill="url(#wall_blue_f_105)"/>
         <path d="M 226 350 V 286 Q 226 274 238 274 H 274 Q 286 274 286 286 V 350 Z" fill="url(#door_blue_f_105)"/>

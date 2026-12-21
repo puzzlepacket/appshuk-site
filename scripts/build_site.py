@@ -64,10 +64,11 @@ ICON_THEMES = {
 }
 
 
-# How large the storefront is drawn. Browser tabs are tiny, so it fills more of
-# the tile. Android may crop to a circle: 1.05 stays inside its safe zone.
+# The tab icon fills its tile. The blue Android-only maskable storefront
+# is wider without changing its height; its mark stays within the 40% safe radius.
 FAVICON_SCALE = 1.3
 MASKABLE_SCALE = 1.05
+BLUE_MASKABLE_WIDTH = 1.18
 
 
 def icon_url(path):
@@ -77,7 +78,7 @@ def icon_url(path):
     return f"/{path}?v={digest}"
 
 
-def make_icon_svg(theme_name: str, *, rounded: bool = False, scale: float = 1.0) -> str:
+def make_icon_svg(theme_name: str, *, rounded: bool = False, scale: float = 1.0, width_scale: float | None = None) -> str:
     t = ICON_THEMES[theme_name]
     uid = f"{theme_name}_{'r' if rounded else 'f'}_{int(scale * 100)}"
     rect_rx = ' rx="116"' if rounded else ""
@@ -99,7 +100,8 @@ def make_icon_svg(theme_name: str, *, rounded: bool = False, scale: float = 1.0)
             d = f"M {x0t:.1f} 124 L {x1t:.1f} 124 L {x1b:.1f} 198 A 28 28 0 0 1 {x0b:.1f} 198 Z"
         stripe_paths.append(f'<path d="{d}" fill="{fill}"/>')
 
-    inner_transform = f' transform="translate(256 256) scale({scale}) translate(-256 -256)"' if scale != 1.0 else ""
+    scale_args = str(scale) if width_scale is None else f"{width_scale} {scale}"
+    inner_transform = f' transform="translate(256 256) scale({scale_args}) translate(-256 -256)"' if scale != 1.0 or width_scale is not None else ""
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
@@ -158,6 +160,13 @@ def make_icon_svg(theme_name: str, *, rounded: bool = False, scale: float = 1.0)
 '''
 
 
+def make_maskable_svg(theme_name: str) -> str:
+    return make_icon_svg(
+        theme_name, scale=MASKABLE_SCALE,
+        width_scale=BLUE_MASKABLE_WIDTH if theme_name == "blue" else None,
+    )
+
+
 def render_icon_variants():
     from playwright.sync_api import sync_playwright
     from PIL import Image
@@ -170,7 +179,7 @@ def render_icon_variants():
             vdir.mkdir(parents=True, exist_ok=True)
             svg_round = make_icon_svg(name, rounded=True, scale=FAVICON_SCALE)
             svg_full = make_icon_svg(name, rounded=False, scale=1.0)
-            svg_mask = make_icon_svg(name, rounded=False, scale=MASKABLE_SCALE)
+            svg_mask = make_maskable_svg(name)
             (vdir / "favicon.svg").write_text(svg_round, encoding="utf-8")
             (vdir / "appshuk-source.svg").write_text(svg_full, encoding="utf-8")
             (vdir / "appshuk-maskable-source.svg").write_text(svg_mask, encoding="utf-8")
@@ -215,7 +224,7 @@ def apply_icon_theme(theme_name: str):
 
     (ROOT / "favicon.svg").write_text(make_icon_svg(theme_name, rounded=True, scale=FAVICON_SCALE), encoding="utf-8")
     (ROOT / "icons" / "appshuk-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=1.0), encoding="utf-8")
-    (ROOT / "icons" / "appshuk-maskable-source.svg").write_text(make_icon_svg(theme_name, rounded=False, scale=MASKABLE_SCALE), encoding="utf-8")
+    (ROOT / "icons" / "appshuk-maskable-source.svg").write_text(make_maskable_svg(theme_name), encoding="utf-8")
 
     shutil.copyfile(vdir / "favicon-96.png", ROOT / "favicon.png")
     shutil.copyfile(vdir / "favicon.ico", ROOT / "favicon.ico")
