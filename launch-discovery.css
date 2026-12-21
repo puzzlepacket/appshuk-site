@@ -14,3 +14,5 @@ html[data-appshuk-updates-signed] .category-updates-slot:not(:has(.updates-done)
 
 /* In the two-column home grid, a final unpaired visible card fills its row. */
 @media(max-width:600px){.catgrid>.cat:nth-child(odd of .cat:not([hidden])):nth-last-child(1 of .cat:not([hidden])){grid-column:1/-1}}
+
+.catgrid>.cat{display:flex;align-items:center}
