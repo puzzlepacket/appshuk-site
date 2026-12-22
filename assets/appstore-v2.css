@@ -1164,8 +1164,8 @@ input[type="search"]::-webkit-search-decoration {
   height: 310px;
   width: auto;
   max-width: 560px;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 .shot-card figcaption {
