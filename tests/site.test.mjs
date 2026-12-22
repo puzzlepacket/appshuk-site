@@ -155,6 +155,21 @@ test('Featured renders the screenshot eligible apps once each, with no demo pins
   assert.match(home, /data-carousel="collection-spotlight"/);
 });
 
+test('narrow Discover can move the collection promos after New without duplicating cards', () => {
+  const home = read('index.html');
+  const featured = home.indexOf('data-carousel="featured"');
+  const marker = home.indexOf('<template data-discover-collection-start></template>');
+  const spotlight = home.indexOf('data-carousel="collection-spotlight"');
+  const newApps = home.indexOf('>New on AppShuk</h2>');
+  const mobile = home.indexOf('<section aria-label="Featured collections" data-discover-mobile-collections hidden>');
+  const picks = home.indexOf('>Editorial Picks</h2>');
+  assert.ok(featured >= 0 && featured < marker && marker < spotlight && spotlight < newApps && newApps < mobile && mobile < picks);
+  assert.equal(home.match(/data-carousel="collection-spotlight"/g).length, 1);
+  const asset = 'assets/discover-mobile-layout.js';
+  const hash = createHash('sha256').update(read(asset)).digest('hex').slice(0, 10);
+  assert.ok(home.includes(`<script defer src="/${asset}?v=${hash}"></script>`));
+});
+
 test('Featured config preserves explicit pin order, allows single/app-icon pins, and rejects invalid pins', () => {
   execFileSync('python3', ['-B', '-c', `
 from scripts.build_site import feature_shot, render_feature_app, render_carousel, select_featured_apps

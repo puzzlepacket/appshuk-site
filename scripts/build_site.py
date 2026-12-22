@@ -812,6 +812,13 @@ def build_all(icon_theme: str = ICON_THEME):
           {render_shelf(sh_apps)}
         </section>''')
 
+    place_collections_after_new = bool(featured_carousel and (editorial_collection or spotlight_carousel))
+    collection_start = '<template data-discover-collection-start></template>' if place_collections_after_new else ""
+    mobile_collections = ('<section aria-label="Featured collections" data-discover-mobile-collections hidden>'
+                          '<div class="today-grid"></div></section>') if place_collections_after_new else ""
+    mobile_layout_script = (f'<script defer src="{icon_url("assets/discover-mobile-layout.js")}"></script>'
+                            if place_collections_after_new else "")
+
     install_btn = static_pages["home_widgets"]["install_html"]
     updates_html = static_pages["home_widgets"]["updates_html"]
     feedback_html = static_pages["home_widgets"]["feedback_html"]
@@ -834,6 +841,7 @@ def build_all(icon_theme: str = ICON_THEME):
       <div class="v2-section-head featured-section-head"><h2 id="featured-heading">Featured</h2></div>
       <div class="today-grid">
         {featured_carousel}
+        {collection_start}
         {editorial_collection}
         {spotlight_carousel}
       </div>
@@ -846,6 +854,8 @@ def build_all(icon_theme: str = ICON_THEME):
       </div>
       {render_shelf(newest_apps[:9])}
     </section>
+
+    {mobile_collections}
 
     <section>
       <div class="v2-section-head">
@@ -863,7 +873,8 @@ def build_all(icon_theme: str = ICON_THEME):
     </section>
     '''
 
-    home_scripts = f'''<script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="{TURNSTILE_SITEKEY}" src="/feedback.js?v=2026.12.17-1937"></script>
+    home_scripts = f'''{mobile_layout_script}
+<script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="{TURNSTILE_SITEKEY}" src="/feedback.js?v=2026.12.17-1937"></script>
 <script defer src="/install-control.js"></script>'''
 
     write_page(
