@@ -732,7 +732,7 @@ def build_search_index(catalog):
             row["pricing"] = a["pricing"]
         row.update({
             "t": a["name"], "a": a["developer"], "d": a["tagline"], "c": a["categories"], "g": a.get("ages", ""),
-            "audience": audience.get(a["slug"], []), "pf": a.get("platforms", []), "ln": a.get("languages", []),
+            "audience": a.get("audience", audience.get(a["slug"], [])), "pf": a.get("platforms", []), "ln": a.get("languages", []),
             "tags": a.get("tags", []), "dt": a.get("dateAdded", ""),
             "h": fold_search(" ".join(words)), "ht": fold_search(a["name"]),
         })
