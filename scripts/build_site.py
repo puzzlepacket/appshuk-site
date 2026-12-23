@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.22-v2.10"
+BUILD_VER = "2026.12.23-v2.11"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -1175,7 +1175,7 @@ def build_all(icon_theme: str = ICON_THEME):
             ("Category", a.get("primaryCategoryName") or sec_name),
             ("Platforms", a.get("platformsLabel") or "Web"),
             ("Price", a.get("pricingLabel") or "Free"),
-            ("Ages", a.get("ages") or "All ages"),
+            ("Ages", a.get("ages", "All ages")),
         ]
         if a.get("rating"):
             rc = f" ({a['ratingCount']})" if a.get("ratingCount") else ""
@@ -1202,18 +1202,21 @@ def build_all(icon_theme: str = ICON_THEME):
                     f'<figcaption>{e(cap)}</figcaption>'
                     f'</figure>'
                 )
-            preview_html = f'<section aria-label="Screenshots">{note_html}<div class="shot-gallery">{"".join(cards)}</div></section>'
+            gallery_class = "shot-gallery"
+            if len(cards) == 3 and all(sh.get("kind") == "desk" for sh in a["shots"]):
+                gallery_class += " shot-gallery--desktop-trio"
+            preview_html = f'<section aria-label="Screenshots">{note_html}<div class="{gallery_class}">{"".join(cards)}</div></section>'
         else:
             f_cards = [
                 ("Platforms", a.get("platformsLabel") or "Web browser"),
                 ("Languages", a.get("languagesLabel") or "English"),
-                ("Audience", a.get("ages") or "All ages"),
+                ("Audience", a.get("ages", "All ages")),
             ]
             if a.get("nusach"):
                 f_cards[2] = ("Nusach", a["nusach"])
             preview_html = '<section aria-label="Highlights" class="feature-cards">' + "".join(
                 f'<div class="feature-card"><div class="feature-card-k">{e(k)}</div><div class="feature-card-v">{e(v)}</div></div>'
-                for k, v in f_cards
+                for k, v in f_cards if v
             ) + "</section>"
 
         desc_paras = "".join(f"<p>{e(p)}</p>" for p in a["description"].split("\n\n") if p.strip())

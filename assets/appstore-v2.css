@@ -1168,6 +1168,17 @@ input[type="search"]::-webkit-search-decoration {
   object-position: center;
   display: block;
 }
+@media (min-width: 1025px) {
+  .shot-gallery--desktop-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shot-gallery--desktop-trio .shot-card img {
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+}
 .shot-card figcaption {
   padding: 7px 12px;
   font-size: 12px;
