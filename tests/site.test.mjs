@@ -314,3 +314,15 @@ test('maker destination buttons and information links have a matching app marker
  assert.doesNotMatch(listing, /data-visit-slug[^>]*data-ms-save/);
  assert.match(read('assets/appstore-v2.js'), /a\.dataset\.visitSlug = slug/);
 });
+
+test('Mchon Imnusy listing keeps the approved gallery order and does not imply an age rating',()=>{
+ const listing=read('apps/mchon-imnusy/index.html');
+ assert.match(listing,/Free \+ Paid/);
+ assert.match(listing,/shot-gallery--desktop-trio/);
+ assert.match(listing,/English, Hebrew, Yiddish \(interface\)/);
+ assert.match(listing,/https:\/\/mchonimnusy\.com\/\?lang=en/);
+ assert.doesNotMatch(listing,/All ages|<dt>Ages<\/dt>|chatbot/i);
+ assert.deepEqual([...listing.matchAll(/data-shot-full="([^"]+)"/g)].map(x=>x[1]),[
+  '/img/shots/mchon-imnusy-1-home.webp','/img/shots/mchon-imnusy-2-siddurim.webp','/img/shots/mchon-imnusy-3-chumashim.webp',
+ ]);
+});
