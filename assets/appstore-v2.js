@@ -345,6 +345,7 @@
     links.forEach(item => {
       const a = document.createElement('a');
       a.href = item.url;
+      a.dataset.visitSlug = slug;
       a.target = '_blank';
       a.rel = 'noopener';
       a.innerHTML = '<span></span><span aria-hidden="true">↗</span>';

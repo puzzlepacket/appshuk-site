@@ -20,24 +20,56 @@
   const fmt = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'});
   const keys = new Set(['Enter',' ','Tab','ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Escape']);
   const queued = new Set();
-  function record(day) {
+  function eventHit(path, title, noSession = false, beforeSend = () => {}) {
     try {
-      if (localStorage.getItem(reviewKey) === '1' || localStorage.getItem(dayKey) === day) return;
+      if (localStorage.getItem(reviewKey) === '1') return;
       const gc = window.goatcounter;
       if (!gc?.url || !gc?.filter || gc.filter()) return;
-      const raw = gc.url({path:'/metric/engaged-browser-day', title:'Engaged browser-day', referrer:'', event:true, no_session:true});
+      const raw = gc.url({path, title, referrer:'', event:true, no_session:noSession});
       if (!raw) return;
       const hit = new URL(raw);
       if (hit.origin !== 'https://theappshuk.goatcounter.com' || hit.pathname !== '/count') return;
-      // The metric never sends the page, query, source, typed keys, or a browser ID.
+      // Send the event name, never the destination URL, page query, or visitor identity.
       hit.searchParams.delete('q');
-      localStorage.setItem(dayKey, day);
+      beforeSend();
       if (!navigator.sendBeacon?.(hit.href)) {
         const pixel = new Image();
         pixel.referrerPolicy = 'no-referrer';
         pixel.src = hit.href;
       }
     } catch { /* Blocked storage or analytics must not interfere with browsing. */ }
+  }
+  function record(day) {
+    try {
+      if (localStorage.getItem(dayKey) === day) return;
+      eventHit('/metric/engaged-browser-day', 'Engaged browser-day', true, () => localStorage.setItem(dayKey, day));
+    } catch { /* Storage not available. */ }
+  }
+  function makerClick(event) {
+    if (!event.isTrusted || (event.type === 'auxclick' ? event.button !== 1 : event.button !== 0)) return;
+    const anchor = event.target?.closest?.('a[data-visit-slug]');
+    let slug = anchor?.dataset.visitSlug, target = anchor?.href;
+    if (!anchor && event.type === 'click') {
+      const button = event.target?.closest?.('button[data-get-links][data-get-slug]');
+      if (!button) return;
+      try {
+        const links = JSON.parse(button.dataset.getLinks);
+        if (!Array.isArray(links) || links.length !== 1) return;
+        slug = button.dataset.getSlug;
+        target = links[0]?.url;
+      } catch { return; }
+    }
+    if (!typeSafeDestination(slug, target)) return;
+    const send = () => eventHit('/visit/' + slug, 'Visit ' + slug);
+    if (window.goatcounter?.url) send();
+    else count.addEventListener('load', send, {once:true});
+  }
+  function typeSafeDestination(slug, target) {
+    if (typeof slug !== 'string' || !/^[a-z0-9-]{1,100}$/.test(slug) || typeof target !== 'string') return false;
+    try {
+      const link = new URL(target, location.origin);
+      return /^https?:$/.test(link.protocol) && link.origin !== location.origin;
+    } catch { return false; }
   }
   function qualify(event) {
     if (!event.isTrusted || document.visibilityState !== 'visible') return;
@@ -58,4 +90,6 @@
   document.addEventListener('pointerdown', qualify, {capture:true, passive:true});
   document.addEventListener('click', qualify, {capture:true, passive:true});
   document.addEventListener('keydown', qualify, {capture:true, passive:true});
+  document.addEventListener('click', makerClick, {capture:true, passive:true});
+  document.addEventListener('auxclick', makerClick, {capture:true, passive:true});
 })();
