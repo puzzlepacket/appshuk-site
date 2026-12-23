@@ -293,3 +293,16 @@ test('every shared link shows the intended preview image for its route', () => {
     assert.ok(doc.includes('<meta name="twitter:card" content="summary_large_image">'), `${f}: large preview card missing`);
   }
 });
+
+test('the shared review wording matches About and links to the existing contact', () => {
+  const notice="Every app here is reviewed with a Jewish household in mind, but we're a directory, not the maker. Please <a href=\"/about/#contact\">tell us</a> if something seems off.";
+  for(const file of ['index.html','about/index.html','404.html','apps/living-chitas/index.html','submit/index.html']) assert.ok(read(file).includes(`<p class="v2-footer-review">${notice}</p>`), file);
+  const about=read('about/index.html'); assert.ok(about.includes(`<p class="about-review-notice">${notice}</p>`)); assert.match(about, /id="contact"/);
+});
+
+test('all public shell pages use one production-guarded tracker loader', () => {
+  for (const f of ['index.html','new/index.html','apps/living-chitas/index.html','about/index.html','404.html']) {
+    const html=read(f); assert.equal((html.match(/src="\/assets\/appshuk-analytics\.js\?/g)||[]).length,1,f); assert.doesNotMatch(html,/gc\.zgo\.at\/count\.js/);
+  }
+  assert.doesNotMatch(read('analytics/index.html'),/src="\/assets\/appshuk-analytics/);
+});

@@ -41,3 +41,5 @@ details.card{margin-top:14px;padding-block:4px}details.card[open]{padding-bottom
 .maker-submission-details{margin:.5rem 0 0;display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,3fr);gap:.7rem 1rem}.maker-submission-details dt{font-weight:700;color:#155952}.maker-submission-details dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-line}.maker-submission-details a{text-decoration:underline}@media(max-width:500px){.maker-submission-details{grid-template-columns:minmax(0,1fr);gap:.2rem}.maker-submission-details dd{margin-bottom:.55rem}}
 
 .maker-review-icon{display:block;width:92px;height:92px;object-fit:contain;background:#f8f7f0;border:1px solid #e4e7ef;border-radius:12px}
+
+.engagement-figure{background:#edf8f4;border-color:#bedbd1}.engagement-note{margin:10px 0 0;max-width:92ch}.review-traffic .muted{margin:0 0 12px}@media(min-width:741px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}

@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.22-v2.8"
+BUILD_VER = "2026.12.22-v2.9"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -556,7 +556,7 @@ def render_shell(
   </div>
 </div>
 
-<script async data-goatcounter="https://theappshuk.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<script defer src="/assets/appshuk-analytics.js?v={BUILD_VER}"></script>
 <script defer data-updates-sitekey="{TURNSTILE_SITEKEY}" src="/updates.js?v=2026.12.17-1937"></script>
 <script defer src="/new-since.js?v=2026.12.20-1735"></script>
 <script defer src="/assets/appstore-v2.js?v={BUILD_VER}"></script>
