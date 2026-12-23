@@ -362,6 +362,12 @@ def render_app_row(app, rank=None, show_date=False):
 </div>'''
 
 
+REVIEW_NOTICE_HTML = (
+    "Every app here is reviewed with a Jewish household in mind, but we're a directory, not the maker. "
+    'Please <a href="/about/#contact">tell us</a> if something seems off.'
+)
+
+
 def render_shell(
     *,
     title,
@@ -482,6 +488,7 @@ def render_shell(
 
       <footer class="v2-site-footer">
         <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
+        <p class="v2-footer-review">{REVIEW_NOTICE_HTML}</p>
         <nav class="v2-site-footer-links" aria-label="Footer">
           <a href="/my-shuk/">My Shuk</a>
           <a href="/submit/">Submit an app</a>
@@ -1443,6 +1450,8 @@ def build_all(icon_theme: str = ICON_THEME):
         meta = static_pages[key]
         inner = re.sub(r'^<main[^>]*>', '', meta["main_html"]).rsplit('</main>', 1)[0]
         inner = inner.replace('href="../submit/"', 'href="/submit/"').replace('href="../category/', 'href="/category/')
+        if key == "about":
+            inner = inner.replace("<!-- appshuk-review-notice -->", f'<p class="about-review-notice">{REVIEW_NOTICE_HTML}</p>')
         subtitle = f'<p class="v2-page-sub">{e(meta["subtitle"])}</p>' if meta.get("subtitle") else ""
         body = f'''
         <div class="v2-page-head">
