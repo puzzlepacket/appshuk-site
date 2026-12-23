@@ -1786,6 +1786,8 @@ input[type="search"]::-webkit-search-decoration {
   font-size: 13px;
   color: var(--ink-secondary);
 }
+.v2-footer-review { flex-basis: 100%; margin: 0; line-height: 1.5; }
+.v2-footer-review a, .about-review-notice a { text-decoration: underline; text-underline-offset: 0.16em; }
 .v2-site-footer-links {
   display: flex;
   flex-wrap: wrap;
