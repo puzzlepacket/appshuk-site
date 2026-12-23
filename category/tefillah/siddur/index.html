@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Siddur · Tefillah · AppShuk</title>
 <meta name="description" content="Curated Jewish apps in Siddur (Tefillah) on AppShuk.">
-<meta name="appshuk-build" content="2026.12.23-v2.11">
+<meta name="appshuk-build" content="2026.12.23-v2.14">
 <link rel="canonical" href="https://theappshuk.com/category/tefillah/siddur/">
 <meta property="og:title" content="Siddur · Tefillah · AppShuk">
 <meta property="og:description" content="Curated Jewish apps in Siddur (Tefillah) on AppShuk.">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=d69fdd9046">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/appshuk-180.png?v=db2b8b4bf1">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.23-v2.11">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.23-v2.14">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
 </head>
@@ -109,11 +109,19 @@
             <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="ios" aria-pressed="false">iOS</button>
             <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="android" aria-pressed="false">Android</button>
             <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="web" aria-pressed="false">Web</button>
-            <button type="button" class="v2-pill" data-filter-group="price" data-filter-val="free" aria-pressed="false">Free</button>
             <button type="button" class="v2-pill" data-filter-group="compat" data-filter-val="No Login Required" aria-pressed="false">No Login</button>
           </div>
-          <div class="v2-chip-row">
-            <span class="v2-page-sub" style="margin:0;font-size:13px;font-weight:600" data-v2-count>3 apps</span>
+          <div class="v2-chip-row v2-browse-options">
+            <label class="v2-filter-select-label">Pricing
+              <select class="v2-sort-select" data-v2-price>
+                <option value="all">All prices</option>
+                <option value="free">Free</option>
+                <option value="free-plus-paid">Free + paid</option>
+                <option value="one-time">One-time purchase</option>
+                <option value="subscription">Subscription</option>
+              </select>
+            </label>
+            <span class="v2-page-sub" style="margin:0;font-size:13px;font-weight:600" data-v2-count role="status">3 apps</span>
             <select class="v2-sort-select" data-v2-sort aria-label="Sort apps">
               <option value="default">Featured order</option>
               <option value="new">Recently added</option>
@@ -240,10 +248,10 @@
   </div>
 </div>
 
-<script defer src="/assets/appshuk-analytics.js?v=2026.12.23-v2.11"></script>
+<script defer src="/assets/appshuk-analytics.js?v=2026.12.23-v2.14"></script>
 <script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
 <script defer src="/new-since.js?v=2026.12.20-1735"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.23-v2.11"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.23-v2.14"></script>
 
 </body>
 </html>

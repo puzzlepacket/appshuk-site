@@ -623,6 +623,13 @@
     const searchInput = filterScope.querySelector('[data-v2-search-input]');
     const clearBtn = filterScope.querySelector('[data-v2-search-clear]');
     const sortSel = filterScope.querySelector('[data-v2-sort]');
+    const priceSel = filterScope.querySelector('[data-v2-price]');
+    const priceGroups = new Map([
+      ['free', ['free']],
+      ['free-plus-paid', ['free-plus-paid']],
+      ['one-time', ['one-time']],
+      ['subscription', ['subscription']],
+    ]);
     const rows = [...(listEl?.querySelectorAll('[data-app-slug]') || [])];
     const activeFilters = { pf: 'all', price: 'all', compat: 'all' };
 
@@ -632,7 +639,8 @@
       searchInput.value = params.get('q') || params.get('tag') || '';
     }
     if (params.get('on')) activeFilters.pf = params.get('on');
-    if (params.get('price')) activeFilters.price = params.get('price');
+    if (priceGroups.has(params.get('price'))) activeFilters.price = params.get('price');
+    if (priceSel) priceSel.value = activeFilters.price;
 
     function updateBrowse() {
       const qRaw = (searchInput?.value || '').trim();
@@ -657,7 +665,8 @@
 
         let ok = true;
         if (activeFilters.pf !== 'all' && !pfs.includes(activeFilters.pf)) ok = false;
-        if (activeFilters.price === 'free' && pricing && !['free', 'freemium', 'free-plus-paid'].includes(pricing)) ok = false;
+        const prices = priceGroups.get(activeFilters.price);
+        if (prices && !prices.includes(pricing)) ok = false;
         if (activeFilters.compat !== 'all' && !compat.includes(activeFilters.compat)) ok = false;
         if (q && !q.split(/\s+/).every(tok => hay.includes(tok))) ok = false;
 
@@ -685,6 +694,15 @@
     searchInput?.addEventListener('input', updateBrowse);
     clearBtn?.addEventListener('click', () => {
       if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+      updateBrowse();
+    });
+    priceSel?.addEventListener('change', () => {
+      const selected = priceSel.value;
+      activeFilters.price = priceGroups.has(selected) ? selected : 'all';
+      const url = new URL(location.href);
+      if (activeFilters.price === 'all') url.searchParams.delete('price');
+      else url.searchParams.set('price', activeFilters.price);
+      window.history.replaceState(window.history.state, '', url);
       updateBrowse();
     });
     sortSel?.addEventListener('change', updateBrowse);
