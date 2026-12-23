@@ -326,3 +326,37 @@ test('Mchon Imnusy listing keeps the approved gallery order and does not imply a
   '/img/shots/mchon-imnusy-1-home.webp','/img/shots/mchon-imnusy-2-siddurim.webp','/img/shots/mchon-imnusy-3-chumashim.webp',
  ]);
 });
+
+
+test('listing price shows only when the catalog has explicit pricing', () => {
+  for (const app of catalog.apps) {
+    const page = read(`apps/${app.slug}/index.html`);
+    const badge = page.match(/<div class="detail-stat-k">Price<\/div><div class="detail-stat-v">([^<]+)<\/div>/);
+    if (app.pricing) {
+      assert.equal(badge?.[1], app.pricingLabel, app.slug);
+    } else {
+      assert.equal(badge, null, app.slug);
+    }
+  }
+  const bySlug = Object.fromEntries(catalog.apps.map(a => [a.slug, a.pricing]));
+  assert.equal(bySlug['nmb-minyanim'], 'free');
+  assert.equal(bySlug['shalev'], 'free-plus-paid');
+  assert.equal(bySlug['bible-contest'], 'free-plus-paid');
+  assert.equal(bySlug['minik-hebrew-adventures'], 'one-time');
+  assert.ok(!bySlug['lessondj']);
+  assert.ok(!bySlug['easy-call-and-answer']);
+  assert.ok(!bySlug['doadaf']);
+});
+
+test('Pricing filter is labeled on Search and category pages without changing stored pricing',()=>{
+ const filterOptions=[['all','All prices'],['free','Free'],['free-plus-paid','Free + paid'],['one-time','One-time purchase'],['subscription','Subscription']];
+ for(const path of ['search/index.html','category/learning/index.html','category/learning/torah-study/index.html']){
+  const page=read(path);
+  const select=page.match(/<label[^>]*>Pricing\s*<select[^>]*data-v2-price[^>]*>(.*?)<\/select>/s)?.[1];
+  assert.ok(select,path); assert.deepEqual([...select.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(x=>[x[1],x[2]]),filterOptions);
+  assert.doesNotMatch(page,/data-filter-group="price"/);
+ }
+ const page=read('search/index.html');
+ assert.match(page,/data-app-slug="doadaf"[^>]*data-pricing=""/);
+ assert.match(page,/data-app-slug="mchon-imnusy"[^>]*data-pricing="free-plus-paid"/);
+});

@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.11"
+BUILD_VER = "2026.12.23-v2.14"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -631,7 +631,7 @@ def render_feature_app(app):
         alt = e(shot.get("alt", "")) if i == 0 else ""
         art += f'<div class="card-shot{wide}" data-feature-shot><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></div>'
     maker = (app.get("developer") or app["slug"]).strip().casefold() or app["slug"]
-    facts = " · ".join(x for x in (app.get("primarySectionName"), app.get("pricingLabel")) if x)
+    facts = " · ".join(x for x in (app.get("primarySectionName"), (app.get("pricingLabel") if app.get("pricing") else "")) if x)
     return f'''<a class="today-card today-card--feature" href="/apps/{e(app['slug'])}/" data-carousel-title="{name}" data-carousel-maker="{e(maker)}" style="--card-color:{e(app.get('primarySectionColor') or '#1049a8')}">
         <div class="today-card-main">
           <div class="today-card-top">
@@ -1044,11 +1044,19 @@ def build_all(icon_theme: str = ICON_THEME):
             <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="ios" aria-pressed="false">iOS</button>
             <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="android" aria-pressed="false">Android</button>
             <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="web" aria-pressed="false">Web</button>
-            <button type="button" class="v2-pill" data-filter-group="price" data-filter-val="free" aria-pressed="false">Free</button>
             <button type="button" class="v2-pill" data-filter-group="compat" data-filter-val="No Login Required" aria-pressed="false">No Login</button>
           </div>
-          <div class="v2-chip-row">
-            <span class="v2-page-sub" style="margin:0;font-size:13px;font-weight:600" data-v2-count>{count} {"app" if count == 1 else "apps"}</span>
+          <div class="v2-chip-row v2-browse-options">
+            <label class="v2-filter-select-label">Pricing
+              <select class="v2-sort-select" data-v2-price>
+                <option value="all">All prices</option>
+                <option value="free">Free</option>
+                <option value="free-plus-paid">Free + paid</option>
+                <option value="one-time">One-time purchase</option>
+                <option value="subscription">Subscription</option>
+              </select>
+            </label>
+            <span class="v2-page-sub" style="margin:0;font-size:13px;font-weight:600" data-v2-count role="status">{count} {"app" if count == 1 else "apps"}</span>
             <select class="v2-sort-select" data-v2-sort aria-label="Sort apps">
               <option value="default">Featured order</option>
               <option value="new">Recently added</option>
@@ -1174,7 +1182,7 @@ def build_all(icon_theme: str = ICON_THEME):
         stats = [
             ("Category", a.get("primaryCategoryName") or sec_name),
             ("Platforms", a.get("platformsLabel") or "Web"),
-            ("Price", a.get("pricingLabel") or "Free"),
+            ("Price", a.get("pricingLabel") if a.get("pricing") else ""),
             ("Ages", a.get("ages", "All ages")),
         ]
         if a.get("rating"):
@@ -1363,7 +1371,7 @@ def build_all(icon_theme: str = ICON_THEME):
         "search/index.html",
         render_shell(
             title="Search · AppShuk",
-            description="Search Jewish apps and websites by keyword, platform, category, or tag.",
+            description="Search Jewish apps and websites by keyword, pricing, platform, category, or tag.",
             canonical_path="/search/",
             active_nav="search",
             mobile_title="Search",
