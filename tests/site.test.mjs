@@ -306,3 +306,11 @@ test('all public shell pages use one production-guarded tracker loader', () => {
   }
   assert.doesNotMatch(read('analytics/index.html'),/src="\/assets\/appshuk-analytics/);
 });
+
+test('maker destination buttons and information links have a matching app marker',()=>{
+ const listing=read('apps/living-chitas/index.html');
+ assert.equal((listing.match(/data-visit-slug="living-chitas"/g)||[]).length,4);
+ assert.match(listing, /href="https:\/\/livingchitas\.com\/" data-visit-slug="living-chitas"/);
+ assert.doesNotMatch(listing, /data-visit-slug[^>]*data-ms-save/);
+ assert.match(read('assets/appstore-v2.js'), /a\.dataset\.visitSlug = slug/);
+});

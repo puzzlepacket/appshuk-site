@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.22-v2.9"
+BUILD_VER = "2026.12.22-v2.10"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -1169,7 +1169,7 @@ def build_all(icon_theme: str = ICON_THEME):
                 lbl = "Visit Website ↗"
             elif "↗" not in lbl:
                 lbl = lbl + " ↗"
-            cta_buttons.append(f'<a class="{cls}" href="{e(cl["url"])}" target="_blank" rel="noopener">{e(lbl)}</a>')
+            cta_buttons.append(f'<a class="{cls}" href="{e(cl["url"])}" data-visit-slug="{e(a["slug"])}" target="_blank" rel="noopener">{e(lbl)}</a>')
 
         stats = [
             ("Category", a.get("primaryCategoryName") or sec_name),
@@ -1234,7 +1234,7 @@ def build_all(icon_theme: str = ICON_THEME):
         if a.get("features"):
             info_rows.append(("Features", e(a["features"])))
         if a.get("officialUrl"):
-            info_rows.append(("Website", f'<a href="{e(a["officialUrl"])}" target="_blank" rel="noopener">{e(a.get("websiteLabel") or a["officialUrl"])} ↗</a>'))
+            info_rows.append(("Website", f'<a href="{e(a["officialUrl"])}" data-visit-slug="{e(a["slug"])}" target="_blank" rel="noopener">{e(a.get("websiteLabel") or a["officialUrl"])} ↗</a>'))
         if a.get("dateAdded"):
             info_rows.append(("Date added", f'<time datetime="{e(a["dateAdded"])}">{e(a.get("dateAddedLabel", a["dateAdded"]))}</time>'))
 
