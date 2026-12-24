@@ -1993,6 +1993,13 @@ input[type="search"]::-webkit-search-decoration {
   .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.home-category-chip { border-color: #364464; }
+.home-category-chip:hover { border-color: #25324f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-category-chip { border-color: #7183b0; }
+}
+:root[data-theme="dark"] .home-category-chip { border-color: #7183b0; }
+
 /* Curated collection previews and full-list navigation */
 .col-card-links { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 9px; }
 .col-card-links a { color: var(--blue-hover); display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 700; }
