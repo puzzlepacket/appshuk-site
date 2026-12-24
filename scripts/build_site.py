@@ -503,7 +503,7 @@ def render_shell(
 </div>
 
 <nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
-  <a class="v2-tab-item" href="/"{nav_attr("discover")}>{ICONS["discover"]}<span>Discover</span></a>
+  <a class="v2-tab-item" href="/"{nav_attr("discover")}>{ICONS["discover"]}<span>Home</span></a>
   <a class="v2-tab-item" href="/new/"{nav_attr("new")}>{ICONS["new"]}<span>New</span></a>
   <a class="v2-tab-item" href="/collections/"{nav_attr("collections")}>{ICONS["collections"]}<span>Collections</span></a>
   <a class="v2-tab-item" href="/category/"{nav_attr("categories")}>{ICONS["categories"]}<span>Categories</span></a>

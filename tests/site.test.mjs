@@ -109,7 +109,7 @@ test('typography uses Inter + Apple system stack with zero Rubik or 800 weight, 
   assert.match(fs.readFileSync(path.join(ROOT, 'icons/appshuk-maskable-source.svg'), 'utf8'), /scale\(1\.18 1\.05\)/, 'Current blue mark stays wide in the Android maskable icon');
 });
 
-test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab bar, breadcrumbs, and 404', () => {
+test('Discover remains the homepage and the first mobile tab is labeled Home', () => {
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const catHtml = fs.readFileSync(path.join(ROOT, 'category/learning/index.html'), 'utf8');
   const appHtml = fs.readFileSync(path.join(ROOT, 'apps/doadaf/index.html'), 'utf8');
@@ -117,7 +117,13 @@ test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab
 
   assert.match(home, /<h1 class="v2-page-title">Discover<\/h1>/, 'Homepage H1 should be Discover');
   assert.match(home, /<aside class="v2-sidebar"[\s\S]*?<span>Discover<\/span>/, 'Sidebar nav should have Discover');
-  assert.match(home, /<nav class="v2-mobile-tabbar"[\s\S]*?<span>Discover<\/span>/, 'Mobile tab bar should have Discover');
+  for (const doc of [home, catHtml, appHtml, notFound]) {
+    const mobile = doc.match(/<nav class="v2-mobile-tabbar"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(mobile, 'Mobile tab bar is present');
+    assert.match(mobile, /<a class="v2-tab-item" href="\/"[^>]*>[\s\S]*?<span>Home<\/span><\/a>/, 'Home tab links to the homepage');
+    assert.doesNotMatch(mobile, /<span>Discover<\/span>/);
+    assert.equal((mobile.match(/class="v2-tab-item"/g) ?? []).length, 5);
+  }
 
   for (const doc of [catHtml, appHtml]) {
     assert.match(doc, /<div class="v2-breadcrumbs">[\s\S]*?<a href="\/">Discover<\/a>/, 'Breadcrumbs should root at Discover');
