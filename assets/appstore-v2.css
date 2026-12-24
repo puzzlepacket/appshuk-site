@@ -1961,6 +1961,14 @@ input[type="search"]::-webkit-search-decoration {
 .home-fast-lane .home-search-btn { min-height: 44px; padding-inline: 14px; font-size: 15px; }
 /* Keep the maker action secondary to browsing the directory. */
 .home-submit-btn:not(:hover) { background: transparent; }
+.home-desktop-actions { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 768px) {
+  .home-desktop-actions { display: none; }
+  .home-head-actions:not(:has([data-install-offer]:not([hidden]), #install-status:not([hidden]))) { display: none; }
+  .home-mobile-actions { flex-shrink: 0; gap: 6px; }
+  .home-mobile-actions .v2-action-btn { min-height: 40px; padding-inline: 10px; font-size: 12px; }
+}
+
 .home-category-nav .v2-section-head { margin-bottom: 12px; }
 .home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .home-category-chip {

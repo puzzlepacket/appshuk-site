@@ -360,6 +360,10 @@ REVIEW_NOTICE_HTML = (
 )
 
 
+def render_home_action_links():
+    return '<a class="v2-action-btn" href="/my-shuk/">My Shuk</a> <a class="v2-action-btn home-submit-btn" href="/submit/">Submit an App</a>'
+
+
 def render_shell(
     *,
     title,
@@ -375,7 +379,10 @@ def render_shell(
     def nav_attr(key):
         return ' aria-current="page"' if active_nav == key else ""
 
-    mobile_quick_search = "" if canonical_path == "/" else f'''
+    mobile_header_actions = f'''
+      <nav class="v2-mobile-topbar-right home-mobile-actions" aria-label="Home shortcuts">
+        {render_home_action_links()}
+      </nav>''' if canonical_path == "/" else f'''
       <div class="v2-mobile-topbar-right">
         <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
           {ICONS["search"]}
@@ -475,7 +482,7 @@ def render_shell(
         <img class="v2-brand-mark" src="{icon_url("icons/appshuk-192.png")}" alt="" width="28" height="28">
         <span>{e(mobile_title)}</span>
       </a>
-      {mobile_quick_search}
+      {mobile_header_actions}
     </header>
 
     <main class="v2-canvas" id="main">
@@ -839,10 +846,9 @@ def build_all(icon_theme: str = ICON_THEME):
         <h1 class="v2-page-title">Discover</h1>
         <p class="v2-page-sub">Apps and websites for your Jewish life.</p>
       </div>
-      <div class="v2-head-actions">
+      <div class="v2-head-actions home-head-actions">
         {install_btn}
-        <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
-        <a class="v2-action-btn home-submit-btn" href="/submit/">Submit an App</a>
+        <div class="home-desktop-actions">{render_home_action_links()}</div>
       </div>
     </div>
 

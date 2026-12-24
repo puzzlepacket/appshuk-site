@@ -221,7 +221,12 @@ test('appearance control is a collapsed page-footer setting with Auto selected b
     const footer = html.match(/<footer class="v2-site-footer">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(header && footer, doc);
     assert.doesNotMatch(header, /data-theme-choice/);
-    if (doc === "index.html") assert.doesNotMatch(header, /aria-label="Quick search"/);
+    if (doc === "index.html") {
+      assert.doesNotMatch(header, /aria-label="Quick search"/);
+      assert.match(header, /class="v2-mobile-topbar-right home-mobile-actions"/);
+      assert.match(header, /href="\/my-shuk\/">My Shuk<\/a>/);
+      assert.match(header, /href="\/submit\/">Submit an App<\/a>/);
+    }
     else assert.match(header, /aria-label="Quick search"/);
     assert.doesNotMatch(html.match(/<aside class="v2-sidebar"[\s\S]*?<\/aside>/)[0], /data-theme-choice/);
     assert.match(footer, /<details class="v2-footer-appearance">\s*<summary>Appearance<\/summary>/);
