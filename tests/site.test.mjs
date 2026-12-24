@@ -109,7 +109,7 @@ test('typography uses Inter + Apple system stack with zero Rubik or 800 weight, 
   assert.match(fs.readFileSync(path.join(ROOT, 'icons/appshuk-maskable-source.svg'), 'utf8'), /scale\(1\.18 1\.05\)/, 'Current blue mark stays wide in the Android maskable icon');
 });
 
-test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab bar, breadcrumbs, and 404', () => {
+test('Discover remains the homepage and the first mobile tab is labeled Home', () => {
   const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const catHtml = fs.readFileSync(path.join(ROOT, 'category/learning/index.html'), 'utf8');
   const appHtml = fs.readFileSync(path.join(ROOT, 'apps/doadaf/index.html'), 'utf8');
@@ -117,7 +117,13 @@ test('UI labels use Discover instead of Today across H1, sidebar nav, mobile tab
 
   assert.match(home, /<h1 class="v2-page-title">Discover<\/h1>/, 'Homepage H1 should be Discover');
   assert.match(home, /<aside class="v2-sidebar"[\s\S]*?<span>Discover<\/span>/, 'Sidebar nav should have Discover');
-  assert.match(home, /<nav class="v2-mobile-tabbar"[\s\S]*?<span>Discover<\/span>/, 'Mobile tab bar should have Discover');
+  for (const doc of [home, catHtml, appHtml, notFound]) {
+    const mobile = doc.match(/<nav class="v2-mobile-tabbar"[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(mobile, 'Mobile tab bar is present');
+    assert.match(mobile, /<a class="v2-tab-item" href="\/"[^>]*>[\s\S]*?<span>Home<\/span><\/a>/, 'Home tab links to the homepage');
+    assert.doesNotMatch(mobile, /<span>Discover<\/span>/);
+    assert.equal((mobile.match(/class="v2-tab-item"/g) ?? []).length, 5);
+  }
 
   for (const doc of [catHtml, appHtml]) {
     assert.match(doc, /<div class="v2-breadcrumbs">[\s\S]*?<a href="\/">Discover<\/a>/, 'Breadcrumbs should root at Discover');
@@ -423,5 +429,57 @@ test('shared listing link groups keep actual Windows, Mac and custom link paths'
     const links = [...page.matchAll(/<a class="v2-action-btn detail-destination" href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
     assert.deepEqual(links.map(m => m[2]), labels, slug);
     assert.deepEqual(links.map(m => m[1]), catalog.apps.find(a => a.slug === slug).ctaLinks.map(a => escape(a.url)), slug);
+  }
+});
+
+
+test('Discover offers search and a direct chip to each nonempty directory category', () => {
+  const home = read('index.html');
+  const area = home.match(/<div class="home-fast-lane">([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(area);
+  assert.match(area, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
+  const dirs = [...read('category/index.html').matchAll(/<a class="cat-tile" href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual([...area.matchAll(/<a class="home-category-chip" href="([^"]+)"/g)].map(m => m[1]), dirs);
+  assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));
+  assert.doesNotMatch(read('new/index.html'), /home-fast-lane/);
+});
+
+
+test('multi-image galleries explain the mobile swipe without changing gallery contents', () => {
+  for (const app of catalog.apps) {
+    const page = read(`apps/${app.slug}/index.html`);
+    assert.equal(page.includes('Swipe to see more screenshots'), (app.shots?.length ?? 0) > 1, app.slug);
+    assert.equal((page.match(/data-shot-full=/g) ?? []).length, app.shots?.length ?? 0, app.slug);
+  }
+});
+
+
+test('collection overviews show four picks, with complete lists only for larger sets', () => {
+  const overview = read('collections/index.html');
+  const sitemap = read('sitemap.xml');
+  const knownCategories = new Set([...catalog.doors, ...catalog.subs].map(x => x.url));
+  for (const col of catalog.collections) {
+    const card = overview.split(`<article class="col-card" id="${col.id}">`)[1]?.split('</article>')[0];
+    assert.ok(card, col.id);
+    const appSlugs = html => [...html.matchAll(/data-app-slug="([^"]+)"/g)].map(x => x[1]);
+    assert.deepEqual(appSlugs(card), col.apps.slice(0, 4), col.id);
+    const path = `/collections/${col.id}/`;
+    if (col.apps.length > 4) {
+      assert.ok(card.includes(`class="col-full-link" href="${path}"`), col.id);
+      assert.ok(card.includes(`See all ${col.apps.length} apps`), col.id);
+      const full = read(`${path.slice(1)}index.html`);
+      assert.deepEqual(appSlugs(full), col.apps, col.id);
+      assert.ok(full.includes(`href="/collections/#${col.id}"`), col.id);
+      assert.ok(sitemap.includes(`https://theappshuk.com${path}`), col.id);
+    } else {
+      assert.doesNotMatch(card, /class="col-full-link"/, col.id);
+      assert.ok(!sitemap.includes(`https://theappshuk.com${path}`), col.id);
+    }
+    if (col.categoryUrl) {
+      assert.ok(knownCategories.has(col.categoryUrl), col.id);
+      assert.ok(card.includes(`class="col-category-link" href="${col.categoryUrl}"`), col.id);
+    } else {
+      assert.doesNotMatch(card, /class="col-category-link"/, col.id);
+    }
   }
 });
