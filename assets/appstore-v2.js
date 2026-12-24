@@ -1,6 +1,6 @@
 /* ==========================================================================
    AppShuk v2 — Interactive App Store Chrome, Spotlight (Cmd+K),
-   Theme Switcher (Auto | Light | Dark), GET Popover, Lightbox & Live Filter
+   Theme Switcher (Auto | Light | Dark), Lightbox & Live Filter
    ========================================================================== */
 (() => {
   'use strict';
@@ -310,93 +310,6 @@
     }
   } catch {}
 
-  /* 4. Multi-Platform GET Popover */
-  const popover = document.getElementById('v2-get-popover');
-  let activeGetTrigger = null;
-
-  function closePopover() {
-    if (!popover) return;
-    popover.hidden = true;
-    popover.replaceChildren();
-    activeGetTrigger = null;
-  }
-
-  function linkLabel(url, fallback) {
-    if (/apps\.apple\.com/i.test(url)) return 'View on App Store';
-    if (/play\.google\.com/i.test(url)) return 'Get on Google Play';
-    if (fallback && !/open link/i.test(fallback)) return fallback;
-    return 'Visit Website';
-  }
-
-  function openPopover(btn, title, links, slug) {
-    if (!popover) return;
-    if (activeGetTrigger === btn && !popover.hidden) {
-      closePopover();
-      return;
-    }
-    activeGetTrigger = btn;
-    popover.replaceChildren();
-
-    const head = document.createElement('div');
-    head.className = 'get-popover-title';
-    head.textContent = title || 'Open App';
-    popover.appendChild(head);
-
-    links.forEach(item => {
-      const a = document.createElement('a');
-      a.href = item.url;
-      a.dataset.visitSlug = slug;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.innerHTML = '<span></span><span aria-hidden="true">↗</span>';
-      a.firstElementChild.textContent = linkLabel(item.url, item.label);
-      a.addEventListener('click', () => setTimeout(closePopover, 50));
-      popover.appendChild(a);
-    });
-
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.innerHTML = '<span>Copy AppShuk Link</span><span aria-hidden="true">⎘</span>';
-    copyBtn.addEventListener('click', async () => {
-      const shareUrl = location.origin + '/apps/' + slug + '/';
-      try { await navigator.clipboard.writeText(shareUrl); } catch {}
-      copyBtn.firstElementChild.textContent = 'Copied!';
-      setTimeout(closePopover, 650);
-    });
-    popover.appendChild(copyBtn);
-
-    popover.hidden = false;
-    const rect = btn.getBoundingClientRect();
-    const popRect = popover.getBoundingClientRect();
-    const top = Math.min(window.innerHeight - popRect.height - 12, rect.bottom + 6);
-    const left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, rect.right - popRect.width));
-    popover.style.top = Math.max(12, top) + 'px';
-    popover.style.left = left + 'px';
-  }
-
-  document.addEventListener('click', e => {
-    const getBtn = e.target.closest('[data-get-links]');
-    if (getBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      let links = [];
-      try { links = JSON.parse(getBtn.dataset.getLinks || '[]'); } catch {}
-      const title = getBtn.dataset.getTitle || '';
-      const slug = getBtn.dataset.getSlug || '';
-      if (links.length === 1) {
-        window.open(links[0].url, '_blank', 'noopener');
-      } else if (links.length > 1) {
-        openPopover(getBtn, title, links, slug);
-      } else if (slug) {
-        location.href = '/apps/' + slug + '/';
-      }
-      return;
-    }
-    if (popover && !popover.hidden && !e.target.closest('#v2-get-popover')) {
-      closePopover();
-    }
-  });
-
   /* 5. Full-Screen Screenshot Lightbox */
   const lightbox = document.getElementById('v2-lightbox');
   const lbImg = document.getElementById('v2-lightbox-img');
@@ -585,7 +498,6 @@
       }
     }
     if (e.key === 'Escape') {
-      closePopover();
       closeLightbox();
       closeSpotlight();
       return;
@@ -730,7 +642,7 @@
         const seen = (Number(saved) || 0) + 1;
         if (seen < TIP_AFTER) { localStorage.setItem(TIP_KEY, String(seen)); return; }
         // Wait while another panel is open or the visitor is typing.
-        const busy = [popover, lightbox, spotlight].some(p => p && !p.hidden) ||
+        const busy = [lightbox, spotlight].some(p => p && !p.hidden) ||
           document.activeElement?.matches('input, textarea, select');
         if (busy) return;
         localStorage.setItem(TIP_KEY, 'done');

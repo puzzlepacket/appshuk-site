@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.14"
+BUILD_VER = "2026.12.23-v2.15"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -323,16 +323,7 @@ def app_haystack(app):
     return " ".join(parts)
 
 
-def app_cta_label(app):
-    links = app.get("ctaLinks", [])
-    if len(links) > 1 or (links and any(k in links[0]["url"] for k in ("apps.apple.com", "play.google.com"))):
-        return "GET"
-    return "OPEN"
-
-
 def render_app_row(app, rank=None, show_date=False):
-    cta_json = e(json.dumps(app.get("ctaLinks", []), separators=(",", ":")))
-    cta_label = app_cta_label(app)
     rank_html = f'<span class="v2-row-rank">{rank}</span>' if rank is not None else ""
     if show_date and app.get("dateAdded"):
         meta_extra = (
@@ -346,9 +337,9 @@ def render_app_row(app, rank=None, show_date=False):
     compat_str = "|".join(app.get("compat", []))
     hay_str = app_haystack(app)
 
-    return f'''<div class="v2-app-row" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}" data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}">
+    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}" data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}">
   {rank_html}
-  <a class="v2-row-link" href="/apps/{e(app['slug'])}/">
+  <div class="v2-row-link">
     <img class="v2-squircle" src="{e(app['icon'])}" alt="" width="60" height="60" loading="lazy" data-app-name="{e(app['name'])}">
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
@@ -357,9 +348,9 @@ def render_app_row(app, rank=None, show_date=False):
       </div>
       {meta_extra}
     </div>
-  </a>
-  <button type="button" class="v2-get-btn" data-get-slug="{e(app['slug'])}" data-get-title="{e(app['name'])}" data-get-links="{cta_json}" aria-label="{cta_label} {e(app['name'])}">{cta_label}</button>
-</div>'''
+  </div>
+  <span class="v2-get-btn" aria-hidden="true">VIEW</span>
+</a>'''
 
 
 REVIEW_NOTICE_HTML = (
@@ -526,8 +517,6 @@ def render_shell(
   {THEME_CONTROL}
 </div>
 
-<div id="v2-get-popover" class="get-popover" hidden role="dialog" aria-label="Download or open links"></div>
-
 <div id="v2-spotlight" class="spotlight-backdrop" hidden>
   <div class="spotlight-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
     <div class="spotlight-head">
@@ -647,7 +636,7 @@ def render_feature_app(app):
             <span class="story-caption-name">{e(app.get("developer") or app["name"])}</span>
             <span class="story-caption-sub">{e(facts)}</span>
           </div>
-          <span class="story-caption-cta">{app_cta_label(app)}</span>
+          <span class="story-caption-cta">VIEW</span>
         </div>
       </a>'''
 
@@ -1173,8 +1162,8 @@ def build_all(icon_theme: str = ICON_THEME):
                 lbl = "View on App Store ↗"
             elif "play.google.com" in cl["url"]:
                 lbl = "Get on Google Play ↗"
-            elif not lbl or lbl.lower() == "open link":
-                lbl = "Visit Website ↗"
+            elif not lbl or lbl.lower() in {"open link", "visit in browser"}:
+                lbl = "Visit website ↗"
             elif "↗" not in lbl:
                 lbl = lbl + " ↗"
             cta_buttons.append(f'<a class="{cls}" href="{e(cl["url"])}" data-visit-slug="{e(a["slug"])}" target="_blank" rel="noopener">{e(lbl)}</a>')
