@@ -1956,14 +1956,39 @@ input[type="search"]::-webkit-search-decoration {
   .cat-grid { grid-template-columns: 1fr; }
 }
 
-/* Discover search and direct category access */
+/* Discover search, submit, and direct category access */
 .home-fast-lane { margin-bottom: 24px; }
-.home-fast-lane .home-search-btn { min-height: 44px; margin-bottom: 12px; padding-inline: 14px; font-size: 15px; }
-.home-category-nav p { margin: 0 0 8px; color: var(--ink-secondary); font-size: 13px; font-weight: 700; }
-.home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.home-category-chip { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; padding: 5px 8px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--blue-hover); font-size: 13px; font-weight: 600; line-height: 1.15; }
-.home-category-chip:hover { background: var(--blue-soft); }
-.home-category-chip:focus-visible, .home-search-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.home-fast-lane .home-search-btn { min-height: 44px; padding-inline: 14px; font-size: 15px; }
+.home-submit-btn {
+  min-height: 44px;
+  padding: 0 20px;
+  background: #171a3a;
+  color: #fff;
+  border: 1px solid rgba(128, 139, 183, 0.38);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.home-submit-btn:hover { background: #272e53; }
+.home-category-nav .v2-section-head { margin-bottom: 12px; }
+.home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.home-category-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 67%, var(--surface-secondary));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.2;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.home-category-chip svg { width: 13px; height: 13px; flex: 0 0 13px; color: var(--ink-secondary); }
+.home-category-chip:hover { background: var(--surface-secondary); border-color: var(--hairline-strong); }
 @media (max-width: 960px) {
   .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

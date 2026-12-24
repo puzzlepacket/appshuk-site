@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.20"
+BUILD_VER = "2026.12.24-v2.21"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -375,6 +375,13 @@ def render_shell(
     def nav_attr(key):
         return ' aria-current="page"' if active_nav == key else ""
 
+    mobile_quick_search = "" if canonical_path == "/" else f'''
+      <div class="v2-mobile-topbar-right">
+        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
+          {ICONS["search"]}
+        </button>
+      </div>'''
+
     canonical_url = f"{SITE_ORIGIN}{canonical_path}"
     if canonical_path == "/":
         preview_image = "img/og-appshuk-homepage.jpg"
@@ -468,11 +475,7 @@ def render_shell(
         <img class="v2-brand-mark" src="{icon_url("icons/appshuk-192.png")}" alt="" width="28" height="28">
         <span>{e(mobile_title)}</span>
       </a>
-      <div class="v2-mobile-topbar-right">
-        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
-          {ICONS["search"]}
-        </button>
-      </div>
+      {mobile_quick_search}
     </header>
 
     <main class="v2-canvas" id="main">
@@ -821,11 +824,11 @@ def build_all(icon_theme: str = ICON_THEME):
     feedback_html = static_pages["home_widgets"]["feedback_html"]
 
     home_category_chips = "".join(
-        f'<a class="home-category-chip" href="{e(d["url"])}">{e(d["name"])}</a>'
+        f'<a class="home-category-chip" href="{e(d["url"])}"><span>{e(d["name"])}</span>{ICONS["chevron-right"]}</a>'
         for d in doors if apps_by_door.get(d["slug"])
     )
     home_category_nav = f'''<nav class="home-category-nav" aria-labelledby="home-category-title">
-      <p id="home-category-title">Browse by category</p>
+      <div class="v2-section-head"><h2 id="home-category-title">Browse by category</h2></div>
       <div class="home-category-grid">{home_category_chips}</div>
     </nav>''' if home_category_chips else ""
 
@@ -839,13 +842,12 @@ def build_all(icon_theme: str = ICON_THEME):
       <div class="v2-head-actions">
         {install_btn}
         <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
-        <a class="v2-get-btn v2-get-btn--primary" href="/submit/">Submit an App</a>
+        <a class="v2-get-btn home-submit-btn" href="/submit/">Submit an App</a>
       </div>
     </div>
 
     <div class="home-fast-lane">
       <button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight aria-label="Search all apps">{ICONS["search"]}<span>Search apps…</span></button>
-      {home_category_nav}
     </div>
 
     <section aria-labelledby="featured-heading">
@@ -857,6 +859,8 @@ def build_all(icon_theme: str = ICON_THEME):
         {spotlight_carousel}
       </div>
     </section>
+
+    {home_category_nav}
 
     <section>
       <div class="v2-section-head">

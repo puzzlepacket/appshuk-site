@@ -221,7 +221,8 @@ test('appearance control is a collapsed page-footer setting with Auto selected b
     const footer = html.match(/<footer class="v2-site-footer">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(header && footer, doc);
     assert.doesNotMatch(header, /data-theme-choice/);
-    assert.match(header, /aria-label="Quick search"/);
+    if (doc === "index.html") assert.doesNotMatch(header, /aria-label="Quick search"/);
+    else assert.match(header, /aria-label="Quick search"/);
     assert.doesNotMatch(html.match(/<aside class="v2-sidebar"[\s\S]*?<\/aside>/)[0], /data-theme-choice/);
     assert.match(footer, /<details class="v2-footer-appearance">\s*<summary>Appearance<\/summary>/);
     assert.match(footer, /data-theme-choice="auto" aria-pressed="true"/);
@@ -435,12 +436,15 @@ test('shared listing link groups keep actual Windows, Mac and custom link paths'
 
 test('Discover offers search and a direct chip to each nonempty directory category', () => {
   const home = read('index.html');
-  const area = home.match(/<div class="home-fast-lane">([\s\S]*?)<\/nav>/)?.[1];
+  const area = home.match(/<nav class="home-category-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(area);
-  assert.match(area, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
+  assert.match(home, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
+  assert.match(home, /<a class="v2-get-btn home-submit-btn" href="\/submit\/">Submit an App/);
   const dirs = [...read('category/index.html').matchAll(/<a class="cat-tile" href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual([...area.matchAll(/<a class="home-category-chip" href="([^"]+)"/g)].map(m => m[1]), dirs);
   assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));
+  assert.ok(home.indexOf('id="featured-heading"') < home.indexOf('class="home-category-nav"'));
+  assert.ok(home.indexOf('class="home-category-nav"') < home.indexOf("New on AppShuk"));
   assert.doesNotMatch(read('new/index.html'), /home-fast-lane/);
 });
 
