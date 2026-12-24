@@ -1993,12 +1993,12 @@ input[type="search"]::-webkit-search-decoration {
   .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.home-category-chip { border-color: #364464; }
-.home-category-chip:hover { border-color: #25324f; }
+.home-category-nav { --home-category-outline: #53678d; }
+.home-category-chip, .home-category-chip:hover { border-color: var(--home-category-outline); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .home-category-chip { border-color: #7183b0; }
+  :root:not([data-theme="light"]) .home-category-nav { --home-category-outline: #93a5cd; }
 }
-:root[data-theme="dark"] .home-category-chip { border-color: #7183b0; }
+:root[data-theme="dark"] .home-category-nav { --home-category-outline: #93a5cd; }
 
 /* Curated collection previews and full-list navigation */
 .col-card-links { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 9px; }
