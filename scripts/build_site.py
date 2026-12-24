@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.15"
+BUILD_VER = "2026.12.23-v2.16"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -1155,32 +1155,26 @@ def build_all(icon_theme: str = ICON_THEME):
         sec_name = a.get("primarySectionName") or "Categories"
 
         cta_buttons = []
-        for idx, cl in enumerate(a.get("ctaLinks", [])):
-            cls = "v2-get-btn v2-get-btn--primary" if idx == 0 else "v2-action-btn"
+        destinations = a.get("ctaLinks", [])
+        grouped = len(destinations) > 1
+        for cl in destinations:
+            cls = "v2-action-btn detail-destination"
             lbl = cl["label"]
             if "apps.apple.com" in cl["url"]:
-                lbl = "View on App Store ↗"
+                lbl = "App Store ↗" if grouped else "View on App Store ↗"
             elif "play.google.com" in cl["url"]:
-                lbl = "Get on Google Play ↗"
+                lbl = "Google Play ↗" if grouped else "Get on Google Play ↗"
             elif not lbl or lbl.lower() in {"open link", "visit in browser"}:
-                lbl = "Visit website ↗"
+                lbl = "Website ↗" if grouped else "Visit website ↗"
+            elif grouped and lbl.rstrip(" ↗").lower() in {"visit website", "website"}:
+                lbl = "Website ↗"
             elif "↗" not in lbl:
                 lbl = lbl + " ↗"
             cta_buttons.append(f'<a class="{cls}" href="{e(cl["url"])}" data-visit-slug="{e(a["slug"])}" target="_blank" rel="noopener">{e(lbl)}</a>')
 
-        stats = [
-            ("Category", a.get("primaryCategoryName") or sec_name),
-            ("Platforms", a.get("platformsLabel") or "Web"),
-            ("Price", a.get("pricingLabel") if a.get("pricing") else ""),
-            ("Ages", a.get("ages", "All ages")),
-        ]
-        if a.get("rating"):
-            rc = f" ({a['ratingCount']})" if a.get("ratingCount") else ""
-            stats.append(("App Store", f"{a['rating']:.1f} ★{rc}"))
-        strip_html = "".join(
-            f'<div class="detail-stat"><div class="detail-stat-k">{e(k)}</div><div class="detail-stat-v">{e(v)}</div></div>'
-            for k, v in stats if v
-        )
+        price = a.get("pricingLabel") if a.get("pricing") else ""
+        price_html = f'<p class="detail-price">Price: <strong>{e(price)}</strong></p>' if price else ""
+        destination_html = f'<div class="detail-destinations" role="group" aria-label="App links">{"".join(cta_buttons)}</div>' if cta_buttons else ""
 
         compat_html = ""
         if a.get("compat"):
@@ -1188,6 +1182,7 @@ def build_all(icon_theme: str = ICON_THEME):
                 f'<span class="compat-pill">✓ {e(c)}</span>' for c in a["compat"]
             ) + "</div>"
 
+        preview_html = ""
         if a.get("shots"):
             note_html = f'<p class="shot-gallery-note">{e(a["galleryNote"])}</p>' if a.get("galleryNote") else ""
             cards = []
@@ -1203,19 +1198,6 @@ def build_all(icon_theme: str = ICON_THEME):
             if len(cards) == 3 and all(sh.get("kind") == "desk" for sh in a["shots"]):
                 gallery_class += " shot-gallery--desktop-trio"
             preview_html = f'<section aria-label="Screenshots">{note_html}<div class="{gallery_class}">{"".join(cards)}</div></section>'
-        else:
-            f_cards = [
-                ("Platforms", a.get("platformsLabel") or "Web browser"),
-                ("Languages", a.get("languagesLabel") or "English"),
-                ("Audience", a.get("ages", "All ages")),
-            ]
-            if a.get("nusach"):
-                f_cards[2] = ("Nusach", a["nusach"])
-            preview_html = '<section aria-label="Highlights" class="feature-cards">' + "".join(
-                f'<div class="feature-card"><div class="feature-card-k">{e(k)}</div><div class="feature-card-v">{e(v)}</div></div>'
-                for k, v in f_cards if v
-            ) + "</section>"
-
         desc_paras = "".join(f"<p>{e(p)}</p>" for p in a["description"].split("\n\n") if p.strip())
         tags_html = "".join(
             f'<a class="tag-chip" href="/search/?tag={e(t)}">{e(t)}</a>'
@@ -1229,6 +1211,9 @@ def build_all(icon_theme: str = ICON_THEME):
             ("Languages", e(a.get("languagesLabel", ""))),
             ("Ages", e(a.get("ages", ""))),
         ]
+        if a.get("rating"):
+            rc = f" ({a['ratingCount']})" if a.get("ratingCount") else ""
+            info_rows.append(("App Store rating", e(f"{a['rating']:.1f} ★{rc}")))
         if a.get("nusach"):
             info_rows.append(("Nusach", e(a["nusach"])))
         if a.get("features"):
@@ -1283,11 +1268,12 @@ def build_all(icon_theme: str = ICON_THEME):
             <h1 class="detail-title">{e(a['name'])}</h1>
             <div class="detail-dev">{e(a['developer'])} · <a href="{e(sec_url)}" style="color:var(--blue)">{e(a.get('primaryCategoryName') or sec_name)}</a></div>
             <p class="detail-tagline">{e(a['tagline'])}</p>
+{f"            {price_html}" if price_html else ""}
+            {destination_html}
             <div class="detail-actions">
-              {"".join(cta_buttons)}
               <button type="button" class="v2-action-btn" data-ms-save="{e(a['slug'])}" aria-pressed="false" hidden>Save to My Shuk</button>
               <a class="v2-action-btn" data-ms-open href="/my-shuk/" hidden>Open My Shuk</a>
-              <span data-app-share data-share-url="{e(share_url)}" data-share-title="{e(a['name'])}" style="display:inline-flex;align-items:center;gap:6px">
+              <span data-app-share data-share-url="{e(share_url)}" data-share-title="{e(a['name'])}">
                 <button type="button" class="v2-action-btn" hidden>Share</button>
                 <span role="status" style="font-size:12px;color:var(--ink-secondary)"></span>
                 <input type="text" readonly value="{e(share_url)}" hidden aria-label="Share link" style="width:180px;padding:4px 8px;border-radius:8px;border:1px solid var(--hairline)">
@@ -1297,16 +1283,14 @@ def build_all(icon_theme: str = ICON_THEME):
           </div>
         </section>
 
-        <div class="detail-strip">{strip_html}</div>
-        {compat_html}
-        {preview_html}
-
-        <div class="detail-body-grid">
+        <div class="detail-main-stack">
           <section class="detail-box" aria-labelledby="h-about">
             <h2 id="h-about">What it does</h2>
             {desc_paras}
-            {f'<div class="tag-row">{tags_html}</div>' if tags_html else ''}
+{f'            <div class="detail-topics" role="group" aria-labelledby="h-topics"><h3 id="h-topics">Topics</h3><div class="tag-row">{tags_html}</div></div>' if tags_html else ''}
           </section>
+{f"          {preview_html}" if preview_html else ""}
+{f"          {compat_html}" if compat_html else ""}
           <aside class="detail-box" aria-label="Information">
             <h2>Information</h2>
             <dl class="info-table">{info_dl}</dl>
