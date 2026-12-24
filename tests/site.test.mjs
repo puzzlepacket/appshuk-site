@@ -439,7 +439,7 @@ test('Discover offers search and a direct chip to each nonempty directory catego
   const area = home.match(/<nav class="home-category-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(area);
   assert.match(home, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
-  assert.match(home, /<a class="v2-get-btn home-submit-btn" href="\/submit\/">Submit an App/);
+  assert.match(home, /<a class="v2-action-btn home-submit-btn" href="\/submit\/">Submit an App/);
   const dirs = [...read('category/index.html').matchAll(/<a class="cat-tile" href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual([...area.matchAll(/<a class="home-category-chip" href="([^"]+)"/g)].map(m => m[1]), dirs);
   assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));

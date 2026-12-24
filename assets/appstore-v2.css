@@ -1959,16 +1959,8 @@ input[type="search"]::-webkit-search-decoration {
 /* Discover search, submit, and direct category access */
 .home-fast-lane { margin-bottom: 24px; }
 .home-fast-lane .home-search-btn { min-height: 44px; padding-inline: 14px; font-size: 15px; }
-.home-submit-btn {
-  min-height: 44px;
-  padding: 0 20px;
-  background: #171a3a;
-  color: #fff;
-  border: 1px solid rgba(128, 139, 183, 0.38);
-  font-size: 14px;
-  letter-spacing: 0;
-}
-.home-submit-btn:hover { background: #272e53; }
+/* Keep the maker action secondary to browsing the directory. */
+.home-submit-btn:not(:hover) { background: transparent; }
 .home-category-nav .v2-section-head { margin-bottom: 12px; }
 .home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .home-category-chip {

@@ -842,7 +842,7 @@ def build_all(icon_theme: str = ICON_THEME):
       <div class="v2-head-actions">
         {install_btn}
         <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
-        <a class="v2-get-btn home-submit-btn" href="/submit/">Submit an App</a>
+        <a class="v2-action-btn home-submit-btn" href="/submit/">Submit an App</a>
       </div>
     </div>
 
