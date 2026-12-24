@@ -1945,3 +1945,15 @@ input[type="search"]::-webkit-search-decoration {
 @media (max-width: 340px) {
   .cat-grid { grid-template-columns: 1fr; }
 }
+
+/* Discover search and direct category access */
+.home-fast-lane { margin-bottom: 24px; }
+.home-fast-lane .home-search-btn { min-height: 44px; margin-bottom: 12px; padding-inline: 14px; font-size: 15px; }
+.home-category-nav p { margin: 0 0 8px; color: var(--ink-secondary); font-size: 13px; font-weight: 700; }
+.home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.home-category-chip { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; padding: 5px 8px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--blue-hover); font-size: 13px; font-weight: 600; line-height: 1.15; }
+.home-category-chip:hover { background: var(--blue-soft); }
+.home-category-chip:focus-visible, .home-search-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (max-width: 960px) {
+  .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

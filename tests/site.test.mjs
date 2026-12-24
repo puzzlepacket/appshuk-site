@@ -431,3 +431,15 @@ test('shared listing link groups keep actual Windows, Mac and custom link paths'
     assert.deepEqual(links.map(m => m[1]), catalog.apps.find(a => a.slug === slug).ctaLinks.map(a => escape(a.url)), slug);
   }
 });
+
+
+test('Discover offers search and a direct chip to each nonempty directory category', () => {
+  const home = read('index.html');
+  const area = home.match(/<div class="home-fast-lane">([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(area);
+  assert.match(area, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
+  const dirs = [...read('category/index.html').matchAll(/<a class="cat-tile" href="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual([...area.matchAll(/<a class="home-category-chip" href="([^"]+)"/g)].map(m => m[1]), dirs);
+  assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));
+  assert.doesNotMatch(read('new/index.html'), /home-fast-lane/);
+});

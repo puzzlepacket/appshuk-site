@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.16"
+BUILD_VER = "2026.12.23-v2.19"
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -819,6 +819,15 @@ def build_all(icon_theme: str = ICON_THEME):
     updates_html = static_pages["home_widgets"]["updates_html"]
     feedback_html = static_pages["home_widgets"]["feedback_html"]
 
+    home_category_chips = "".join(
+        f'<a class="home-category-chip" href="{e(d["url"])}">{e(d["name"])}</a>'
+        for d in doors if apps_by_door.get(d["slug"])
+    )
+    home_category_nav = f'''<nav class="home-category-nav" aria-labelledby="home-category-title">
+      <p id="home-category-title">Browse by category</p>
+      <div class="home-category-grid">{home_category_chips}</div>
+    </nav>''' if home_category_chips else ""
+
     home_body = f'''
     <div class="v2-page-head">
       <div>
@@ -831,6 +840,11 @@ def build_all(icon_theme: str = ICON_THEME):
         <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
         <a class="v2-get-btn v2-get-btn--primary" href="/submit/">Submit an App</a>
       </div>
+    </div>
+
+    <div class="home-fast-lane">
+      <button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight aria-label="Search all apps">{ICONS["search"]}<span>Search apps…</span></button>
+      {home_category_nav}
     </div>
 
     <section aria-labelledby="featured-heading">
