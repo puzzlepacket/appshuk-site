@@ -6,7 +6,6 @@
   'use strict';
 
   const THEME_KEY = 'appshuk-theme';
-  const NEW_SINCE_KEY = 'appshuk-new-since-v1';
 
   /* Discover: native touch scrolling with discrete, click-safe autoplay. */
   const ROTATION_DELAY = 3900;
@@ -290,26 +289,6 @@
     }
   }, true);
 
-  /* 3. Unread #007AFF Dots for New Since Last Visit */
-  try {
-    const raw = localStorage.getItem(NEW_SINCE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed?.prior) && Array.isArray(parsed?.current)) {
-        const priorSet = new Set(parsed.prior);
-        const fresh = new Set(parsed.current.filter(s => !priorSet.has(s)));
-        if (fresh.size) {
-          document.querySelectorAll('[data-app-slug]').forEach(row => {
-            if (fresh.has(row.dataset.appSlug)) {
-              const dot = row.querySelector('.v2-unread-dot');
-              if (dot) dot.hidden = false;
-            }
-          });
-        }
-      }
-    }
-  } catch {}
-
   /* 5. Full-Screen Screenshot Lightbox */
   const lightbox = document.getElementById('v2-lightbox');
   const lbImg = document.getElementById('v2-lightbox-img');
@@ -367,7 +346,6 @@
   const spInput = document.getElementById('v2-spotlight-input');
   const spResults = document.getElementById('v2-spotlight-results');
   let spCatalog = null;
-  let spChip = 'all';
   let spSelected = 0;
 
   function foldText(s) {
@@ -393,10 +371,6 @@
     if (!spResults || !spCatalog) return;
     const q = foldText((spInput?.value || '').trim());
     const apps = (spCatalog.apps || []).filter(a => {
-      if (spChip === 'free' && a.pricing && a.pricing !== 'free' && a.pricing !== 'freemium' && a.pricing !== 'free-plus-paid') return false;
-      if (spChip === 'ios' && !(a.pf || []).includes('ios')) return false;
-      if (spChip === 'teacher-tools' && !(a.c || []).includes('teacher-tools')) return false;
-      if (spChip === 'web' && !(a.pf || []).includes('web')) return false;
       if (!q) return true;
       const hay = foldText(a.t + ' ' + a.a + ' ' + a.d + ' ' + (a.tags || []).join(' ') + ' ' + (a.h || ''));
       return q.split(/\s+/).every(tok => hay.includes(tok));
@@ -467,16 +441,6 @@
     if (e.target.closest('[data-open-spotlight]')) {
       e.preventDefault();
       openSpotlight();
-      return;
-    }
-    const chip = e.target.closest('[data-sp-chip]');
-    if (chip) {
-      spChip = chip.dataset.spChip || 'all';
-      document.querySelectorAll('[data-sp-chip]').forEach(c => {
-        c.setAttribute('aria-pressed', String(c === chip));
-      });
-      spSelected = 0;
-      renderSpotlight();
     }
   });
 

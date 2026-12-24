@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MyRabbi.io · AppShuk</title>
 <meta name="description" content="Read Hebrew texts with English under the Hebrew words.">
-<meta name="appshuk-build" content="2026.12.24-v2.21">
+<meta name="appshuk-build" content="2026.12.24-v2.22">
 <link rel="canonical" href="https://theappshuk.com/apps/myrabbi/">
 <meta property="og:title" content="MyRabbi.io · AppShuk">
 <meta property="og:description" content="Read Hebrew texts with English under the Hebrew words.">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=d69fdd9046">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/appshuk-180.png?v=db2b8b4bf1">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.21">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.22">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MyRabbi.io", "description": "Read Hebrew texts with English under the Hebrew words.", "url": "https://theappshuk.com/apps/myrabbi/", "author": {"@type": "Person", "name": "MyRabbi.io"}, "applicationCategory": "Torah & Learning"}</script>
 </head>
@@ -147,8 +147,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Torah Live</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Torah videos, games, and quizzes for families and classrooms.</div>
     </div>
   </div>
@@ -160,8 +160,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Mchon Imnusy · מכון אומנתי</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Printable Torah publications, with siddurim by date and chumashim by weekly parsha.</div>
     </div>
   </div>
@@ -173,8 +173,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">The Kriah Spot</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading.</div>
     </div>
   </div>
@@ -186,8 +186,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Milon Notebook</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Printable Hebrew learning booklets and a workbook builder for teachers.</div>
     </div>
   </div>
@@ -199,8 +199,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Crazy Kriah</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A school kriah challenge program that builds independent Hebrew reading.</div>
     </div>
   </div>
@@ -212,8 +212,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Shav El Hashem (שב אל ה׳)</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A free Hebrew teshuva companion, guided by the Rambam&#x27;s four steps.</div>
     </div>
   </div>
@@ -273,13 +273,6 @@
       <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
       <a class="v2-see-all" href="/search/">Full search</a>
     </div>
-    <div class="spotlight-chips" role="group" aria-label="Quick filters">
-      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
-      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
-      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
-      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
-      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
-    </div>
     <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
   </div>
 </div>
@@ -294,10 +287,10 @@
   </div>
 </div>
 
-<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.21"></script>
+<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.22"></script>
 <script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
-<script defer src="/new-since.js?v=2026.12.20-1735"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.21"></script>
+<script defer src="/new-since.js?v=2026.12.24-v2.22"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.22"></script>
 <script defer src="/listing-share.js?v=2026.12.17-1937"></script>
 <script defer src="/my-shuk.js?v=2026.12.17-save-guide"></script>
 </body>

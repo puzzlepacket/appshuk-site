@@ -492,3 +492,33 @@ test('collection overviews show four picks, with complete lists only for larger 
     }
   }
 });
+
+test('Discover and New Apps use listing date, then release time for same-day listings', () => {
+  const home = read('index.html');
+  const section = home.match(/<section data-new-on-appshuk>([\s\S]*?)<\/section>/)[1];
+  const slugs = html => [...html.matchAll(/data-app-slug="([^"]+)"/g)].map(m => m[1]);
+  const compare = (a, b) => b.dateAdded.localeCompare(a.dateAdded)
+    || ((Date.parse(b.listingReleasedAt) || 0) - (Date.parse(a.listingReleasedAt) || 0))
+    || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : 0)
+    || a.slug.localeCompare(b.slug);
+  const expected = catalog.apps.toSorted(compare).map(a => a.slug);
+  const rendered = slugs(section);
+  assert.deepEqual(rendered, expected.slice(0, 9));
+  assert.deepEqual(slugs(read('new/index.html')), expected);
+  for (const [newer, older] of [['torah-live', 'rebbis-toolbox'], ['rebbis-toolbox', 'chinuch-app-marketplace'], ['chinuch-app-marketplace', 'siyag']]) {
+    assert.ok(expected.indexOf(newer) < expected.indexOf(older));
+  }
+  assert.match(section, /--rows-2:1/);
+  assert.match(section, /class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"><\/span>New since your last visit/);
+  assert.doesNotMatch(read('new-since.js'), /replaceChildren/);
+});
+
+test('quick search has a field, results and Full search link, without chips', () => {
+  const home = read('index.html');
+  const overlay = home.slice(home.indexOf('id="v2-spotlight"'), home.indexOf('id="v2-lightbox"'));
+  assert.match(overlay, /<input id="v2-spotlight-input" type="search"/);
+  assert.match(overlay, /href="\/search\/">Full search<\/a>/);
+  assert.match(overlay, /id="v2-spotlight-results"/);
+  assert.doesNotMatch(overlay, /data-sp-chip|spotlight-chips|Quick filters/);
+  assert.match(read('search/index.html'), /data-v2-price/);
+});
