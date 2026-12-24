@@ -334,7 +334,7 @@ test('Mchon Imnusy listing keeps the approved gallery order and does not imply a
 test('listing price shows only when the catalog has explicit pricing', () => {
   for (const app of catalog.apps) {
     const page = read(`apps/${app.slug}/index.html`);
-    const badge = page.match(/<div class="detail-stat-k">Price<\/div><div class="detail-stat-v">([^<]+)<\/div>/);
+    const badge = page.match(/<p class="detail-price">Price: <strong>([^<]+)<\/strong><\/p>/);
     if (app.pricing) {
       assert.equal(badge?.[1], app.pricingLabel, app.slug);
     } else {
@@ -378,4 +378,50 @@ test('browse rows and their View pills are one same-site link to app details', (
   }
   assert.match(read('index.html'), /<span class="story-caption-cta">VIEW<\/span>/);
   assert.match(read('apps/review-day-games/index.html'), /href="https:\/\/reviewdaygames\.com\/" data-visit-slug="review-day-games"[^>]*>Visit website ↗<\/a>/);
+});
+
+
+test('detail pages split destinations and utilities, with full metadata outside the removed strip', () => {
+  for (const app of catalog.apps) {
+    const page = read(`apps/${app.slug}/index.html`);
+    assert.doesNotMatch(page, /detail-strip|detail-stat/, app.slug);
+    assert.doesNotMatch(page, /feature-card/, app.slug);
+    assert.ok(page.indexOf('id="h-about"') < page.indexOf('aria-label="Information"'), app.slug);
+    if (app.shots?.length) assert.ok(page.indexOf('id="h-about"') < page.indexOf('aria-label="Screenshots"'), app.slug);
+    assert.match(page, /class="detail-dev"[^>]*>[^<]+<a href="\/category\//, app.slug);
+    assert.equal(page.includes('<h3 id="h-topics">Topics</h3>'), Boolean(app.tags?.length), app.slug);
+    const information = page.match(/<aside class="detail-box" aria-label="Information">(.*?)<\/aside>/s)?.[1] ?? '';
+    for (const [label, value] of [['Platforms', app.platformsLabel], ['Languages', app.languagesLabel], ['Ages', app.ages]]) {
+      const tag = `<dt>${label}</dt>`;
+      const expected = value ? 1 : 0;
+      assert.equal(page.split(tag).length - 1, expected, app.slug);
+      assert.equal(information.split(tag).length - 1, expected, app.slug);
+    }
+    assert.doesNotMatch(page, /<dt>Audience<\/dt>/, app.slug);
+    assert.equal(page.includes('<dt>App Store rating</dt>'), Boolean(app.rating), app.slug);
+    const destinations = page.match(/<div class="detail-destinations"[^>]*>(.*?)<\/div>/s)?.[1] ?? '';
+    const links = [...destinations.matchAll(/<a class="([^"]+)" href="([^"]+)"/g)];
+    assert.equal(links.length, app.ctaLinks?.length ?? 0, app.slug);
+    for (const [, cls] of links) assert.equal(cls, 'v2-action-btn detail-destination', app.slug);
+    assert.match(page, /<div class="detail-actions">\s*<button[^>]+data-ms-save/, app.slug);
+    assert.doesNotMatch(destinations, /data-ms-save|data-app-share/, app.slug);
+  }
+});
+
+
+test('shared listing link groups keep actual Windows, Mac and custom link paths', () => {
+  const cases = {
+    filterplus: ['Visit website ↗'],
+    artscroll: ['App Store ↗', 'Google Play ↗'],
+    anydo: ['Website ↗', 'See pricing ↗', 'App Store ↗'],
+    myrabbi: ['Website ↗', 'Try the reader ↗'],
+    'alef-bet-practice': ['Website ↗', 'Open the student view ↗'],
+  };
+  const escape = x => x.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+  for (const [slug, labels] of Object.entries(cases)) {
+    const page = read(`apps/${slug}/index.html`);
+    const links = [...page.matchAll(/<a class="v2-action-btn detail-destination" href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(m => m[2]), labels, slug);
+    assert.deepEqual(links.map(m => m[1]), catalog.apps.find(a => a.slug === slug).ctaLinks.map(a => escape(a.url)), slug);
+  }
 });
