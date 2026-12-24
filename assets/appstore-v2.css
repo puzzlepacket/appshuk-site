@@ -755,6 +755,9 @@ input[type="search"]::-webkit-search-decoration {
   margin-right: -4px;
 }
 
+.v2-app-row:hover > .v2-get-btn { background: var(--surface-tertiary); }
+.v2-app-row:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 12px; }
+
 .v2-row-rank {
   width: 22px;
   text-align: center;
@@ -839,7 +842,7 @@ input[type="search"]::-webkit-search-decoration {
   text-overflow: ellipsis;
 }
 
-/* Tight GET / OPEN Pill Button */
+/* Directory View pill and app-detail action */
 .v2-get-btn {
   display: inline-flex;
   white-space: nowrap;
@@ -1434,48 +1437,7 @@ input[type="search"]::-webkit-search-decoration {
 }
 
 /* Multi-Platform GET Popover */
-.get-popover {
-  position: fixed;
-  z-index: 110;
-  min-width: 228px;
-  max-width: 280px;
-  background: var(--popover-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--hairline-strong);
-  border-radius: 14px;
-  padding: 6px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
-}
-.get-popover[hidden] { display: none; }
-.get-popover-title {
-  padding: 6px 10px 4px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.get-popover a,
-.get-popover button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  text-align: left;
-  padding: 9px 10px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.get-popover a:hover,
-.get-popover button:hover {
-  background: var(--blue-soft);
-  color: var(--blue);
-}
+
 
 /* Full-Screen Screenshot Lightbox */
 .v2-lightbox {

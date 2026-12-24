@@ -227,7 +227,7 @@ test('appearance control is a collapsed page-footer setting with Auto selected b
 test('homepage and related shelves never leave a blank slot in a row', () => {
   for (const f of ['index.html', 'apps/doadaf/index.html', 'apps/jigzi/index.html']) {
     const doc = fs.readFileSync(path.join(ROOT, f), 'utf8');
-    const shelves = [...doc.matchAll(/<div class="(v2-shelf-grid[^"]*)"([^>]*)>([\s\S]*?)<\/button>\s*<\/div>\s*<\/div>/g)];
+    const shelves = [...doc.matchAll(/<div class="(v2-shelf-grid[^"]*)"([^>]*)>\s*((?:<a class="v2-app-row"[\s\S]*?<\/a>\s*)+)<\/div>/g)];
     assert.ok(shelves.length, `${f}: no shelves found`);
     for (const [, cls, attrs, inner] of shelves) {
       const n = inner.split('class="v2-app-row"').length - 1;
@@ -312,7 +312,10 @@ test('maker destination buttons and information links have a matching app marker
  assert.equal((listing.match(/data-visit-slug="living-chitas"/g)||[]).length,4);
  assert.match(listing, /href="https:\/\/livingchitas\.com\/" data-visit-slug="living-chitas"/);
  assert.doesNotMatch(listing, /data-visit-slug[^>]*data-ms-save/);
- assert.match(read('assets/appstore-v2.js'), /a\.dataset\.visitSlug = slug/);
+ for (const f of ['index.html','new/index.html','category/teacher-tools/index.html','collections/index.html','search/index.html']) {
+   assert.doesNotMatch(read(f), /data-get-links|class="v2-app-row"[^>]*data-visit-slug/, f);
+ }
+ assert.match(read('assets/appshuk-analytics.js'), /a\[data-visit-slug\]/);
 });
 
 test('Mchon Imnusy listing keeps the approved gallery order and does not imply an age rating',()=>{
@@ -359,4 +362,20 @@ test('Pricing filter is labeled on Search and category pages without changing st
  const page=read('search/index.html');
  assert.match(page,/data-app-slug="doadaf"[^>]*data-pricing=""/);
  assert.match(page,/data-app-slug="mchon-imnusy"[^>]*data-pricing="free-plus-paid"/);
+});
+
+test('browse rows and their View pills are one same-site link to app details', () => {
+  for (const file of ['index.html','new/index.html','collections/index.html','search/index.html','category/teacher-tools/index.html','category/kids/games-puzzles/index.html','apps/review-day-games/index.html']) {
+    const html = read(file);
+    const rows = [...html.matchAll(/<a class="v2-app-row" href="\/apps\/([a-z0-9-]+)\/"([^>]*)>([\s\S]*?)<\/a>/g)];
+    assert.ok(rows.length, file);
+    assert.equal(rows.length, (html.match(/class="v2-app-row"/g)||[]).length, file);
+    for (const [, slug, metadata, contents] of rows) {
+      assert.ok(metadata.includes(`data-app-slug="${slug}"`), file);
+      assert.match(contents, /<span class="v2-get-btn" aria-hidden="true">VIEW<\/span>/, file);
+      assert.doesNotMatch(contents, /<(?:a|button)\b/, file);
+    }
+  }
+  assert.match(read('index.html'), /<span class="story-caption-cta">VIEW<\/span>/);
+  assert.match(read('apps/review-day-games/index.html'), /href="https:\/\/reviewdaygames\.com\/" data-visit-slug="review-day-games"[^>]*>Visit website ↗<\/a>/);
 });
