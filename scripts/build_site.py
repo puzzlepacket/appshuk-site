@@ -13,7 +13,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.19"
+BUILD_VER = "2026.12.23-v2.20"
+COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -646,7 +647,7 @@ def render_feature_collection(collection, by_slug, *, editorial=False):
     members = [by_slug[slug] for slug in collection["apps"] if slug in by_slug]
     tiles = "".join(
         f'<span class="collection-app"><img class="v2-squircle" src="{e(app["icon"])}" alt="" width="44" height="44" loading="lazy" data-app-name="{e(app["name"])}"><span>{e(app["name"])}</span></span>'
-        for app in members[:4]
+        for app in members[:COLLECTION_PREVIEW_LIMIT]
     )
     daily = " data-daily-collection" if editorial else ""
     return f'''<a class="today-card today-card--{'classroom' if editorial else 'highlight'}" href="/collections/#{e(collection['id'])}" data-carousel-title="{title}"{daily}>
@@ -940,8 +941,35 @@ def build_all(icon_theme: str = ICON_THEME):
 
     # 3. COLLECTIONS (/collections/)
     col_cards = []
+    category_names_by_url = {c["url"]: c["name"] for c in [*doors, *subs]}
     for col in collections:
-        col_rows = "\n".join(render_app_row(by_slug[s]) for s in col["apps"] if s in by_slug)
+        slug = col["id"]
+        members = [by_slug[s] for s in col["apps"]]
+        col_rows = "\n".join(render_app_row(app) for app in members[:COLLECTION_PREVIEW_LIMIT])
+        category_url = col.get("categoryUrl")
+        category_link = ""
+        if category_url:
+            category_name = category_names_by_url[category_url]
+            category_link = f'<a class="col-category-link" href="{e(category_url)}">Browse {e(category_name)} ›</a>'
+        collection_link = ""
+        if len(members) > COLLECTION_PREVIEW_LIMIT:
+            collection_path = f"/collections/{slug}/"
+            collection_link = f'<a class="col-full-link" href="{e(collection_path)}" aria-label="See all {len(members)} apps in {e(col["title"])}">See all {len(members)} apps ›</a>'
+            full_rows = "\n".join(render_app_row(app) for app in members)
+            full_body = f'''<div class="v2-breadcrumbs"><a href="/">Discover</a> <span>›</span> <a href="/collections/#{e(slug)}">Collections</a> <span>›</span> <span>{e(col['title'])}</span></div>
+            <div class="v2-page-head"><div>
+              <div class="v2-eyebrow">Curated collection · {len(members)} apps</div>
+              <h1 class="v2-page-title">{e(col['title'])}</h1>
+              <p class="v2-page-sub">{e(col['subtitle'])}</p>
+            </div></div>
+            <div class="v2-shelf-grid" aria-label="All apps in {e(col['title'])}">{full_rows}</div>
+            {f'<div class="col-card-links">{category_link}</div>' if category_link else ''}'''
+            write_page(f"collections/{slug}/index.html", render_shell(
+                title=f"{col['title']} · AppShuk", description=col["subtitle"], canonical_path=collection_path,
+                active_nav="collections", mobile_title=col["title"], body_html=full_body,
+            ))
+            add_url(collection_path)
+        col_links = f'<div class="col-card-links">{collection_link}{category_link}</div>' if collection_link or category_link else ""
         wa_text = f"{col['title']} on AppShuk: {SITE_ORIGIN}/collections/#{col['id']}"
         wa_href = f"https://wa.me/?text={html.escape(wa_text.replace(' ', '%20'), quote=True)}"
         col_cards.append(f'''
@@ -957,6 +985,7 @@ def build_all(icon_theme: str = ICON_THEME):
             </div>
           </div>
           <div>{col_rows}</div>
+{f'          {col_links}' if col_links else ''}
         </article>''')
 
     col_body = f'''
@@ -967,7 +996,7 @@ def build_all(icon_theme: str = ICON_THEME):
         <p class="v2-page-sub">Hand-picked groups of Jewish apps for classrooms, davening, kids, zmanim, and home.</p>
       </div>
     </div>
-    <div class="col-grid">{"".join(col_cards)}</div>
+    <div class="col-grid col-curated-grid">{"".join(col_cards)}</div>
     '''
     write_page(
         "collections/index.html",
@@ -1211,7 +1240,8 @@ def build_all(icon_theme: str = ICON_THEME):
             gallery_class = "shot-gallery"
             if len(cards) == 3 and all(sh.get("kind") == "desk" for sh in a["shots"]):
                 gallery_class += " shot-gallery--desktop-trio"
-            preview_html = f'<section aria-label="Screenshots">{note_html}<div class="{gallery_class}">{"".join(cards)}</div></section>'
+            swipe_hint = '<p class="shot-gallery-hint">Swipe to see more screenshots</p>' if len(cards) > 1 else ""
+            preview_html = f'<section aria-label="Screenshots">{note_html}{swipe_hint}<div class="{gallery_class}">{"".join(cards)}</div></section>'
         desc_paras = "".join(f"<p>{e(p)}</p>" for p in a["description"].split("\n\n") if p.strip())
         tags_html = "".join(
             f'<a class="tag-chip" href="/search/?tag={e(t)}">{e(t)}</a>'

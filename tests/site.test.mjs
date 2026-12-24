@@ -443,3 +443,43 @@ test('Discover offers search and a direct chip to each nonempty directory catego
   assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));
   assert.doesNotMatch(read('new/index.html'), /home-fast-lane/);
 });
+
+
+test('multi-image galleries explain the mobile swipe without changing gallery contents', () => {
+  for (const app of catalog.apps) {
+    const page = read(`apps/${app.slug}/index.html`);
+    assert.equal(page.includes('Swipe to see more screenshots'), (app.shots?.length ?? 0) > 1, app.slug);
+    assert.equal((page.match(/data-shot-full=/g) ?? []).length, app.shots?.length ?? 0, app.slug);
+  }
+});
+
+
+test('collection overviews show four picks, with complete lists only for larger sets', () => {
+  const overview = read('collections/index.html');
+  const sitemap = read('sitemap.xml');
+  const knownCategories = new Set([...catalog.doors, ...catalog.subs].map(x => x.url));
+  for (const col of catalog.collections) {
+    const card = overview.split(`<article class="col-card" id="${col.id}">`)[1]?.split('</article>')[0];
+    assert.ok(card, col.id);
+    const appSlugs = html => [...html.matchAll(/data-app-slug="([^"]+)"/g)].map(x => x[1]);
+    assert.deepEqual(appSlugs(card), col.apps.slice(0, 4), col.id);
+    const path = `/collections/${col.id}/`;
+    if (col.apps.length > 4) {
+      assert.ok(card.includes(`class="col-full-link" href="${path}"`), col.id);
+      assert.ok(card.includes(`See all ${col.apps.length} apps`), col.id);
+      const full = read(`${path.slice(1)}index.html`);
+      assert.deepEqual(appSlugs(full), col.apps, col.id);
+      assert.ok(full.includes(`href="/collections/#${col.id}"`), col.id);
+      assert.ok(sitemap.includes(`https://theappshuk.com${path}`), col.id);
+    } else {
+      assert.doesNotMatch(card, /class="col-full-link"/, col.id);
+      assert.ok(!sitemap.includes(`https://theappshuk.com${path}`), col.id);
+    }
+    if (col.categoryUrl) {
+      assert.ok(knownCategories.has(col.categoryUrl), col.id);
+      assert.ok(card.includes(`class="col-category-link" href="${col.categoryUrl}"`), col.id);
+    } else {
+      assert.doesNotMatch(card, /class="col-category-link"/, col.id);
+    }
+  }
+});

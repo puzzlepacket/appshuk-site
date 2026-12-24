@@ -19,3 +19,8 @@ The third card rotates through the other catalog collections, independently of a
 ## Adding apps
 
 Add the app to `catalog.json` and run the build. That updates the app count, pages, sitemap and `search-index.json` together. An app can list extra words people might search for in an optional `searchTerms` array.
+
+
+## Collections
+
+Keep the first four `apps` in each collection as the curated preview. A set with more than four also gets a full list with all its apps in catalog order. `categoryUrl` is optional: use a matching directory category's existing URL, or omit it when the collection crosses unrelated categories.
