@@ -513,11 +513,11 @@ test('Discover and New Apps use listing date, then release time for same-day lis
   assert.doesNotMatch(read('new-since.js'), /replaceChildren/);
 });
 
-test('quick search has a field, results and Full search link, without chips', () => {
+test('quick search has a field, results and Filters link, without chips', () => {
   const home = read('index.html');
   const overlay = home.slice(home.indexOf('id="v2-spotlight"'), home.indexOf('id="v2-lightbox"'));
   assert.match(overlay, /<input id="v2-spotlight-input" type="search"/);
-  assert.match(overlay, /href="\/search\/">Full search<\/a>/);
+  assert.match(overlay, /href="\/search\/">Filters<\/a>/);
   assert.match(overlay, /id="v2-spotlight-results"/);
   assert.doesNotMatch(overlay, /data-sp-chip|spotlight-chips|Quick filters/);
   assert.match(read('search/index.html'), /data-v2-price/);

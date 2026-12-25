@@ -535,7 +535,7 @@ def render_shell(
     <div class="spotlight-head">
       {ICONS["search"]}
       <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
-      <a class="v2-see-all" href="/search/">Full search</a>
+      <a class="v2-see-all" href="/search/">Filters</a>
     </div>
     <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
   </div>
