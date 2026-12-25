@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AppShuk · Jewish apps. One shuk.</title>
 <meta name="description" content="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.">
-<meta name="appshuk-build" content="2026.12.23-v2.20">
+<meta name="appshuk-build" content="2026.12.24-v2.22">
 <link rel="canonical" href="https://theappshuk.com/">
 <meta property="og:title" content="AppShuk · Jewish apps. One shuk.">
 <meta property="og:description" content="A clean directory of Jewish apps and websites for Torah learning, tefillah, classrooms, home, and shul.">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=d69fdd9046">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/appshuk-180.png?v=db2b8b4bf1">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.23-v2.20">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.22">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
 </head>
@@ -83,11 +83,10 @@
         <img class="v2-brand-mark" src="/icons/appshuk-192.png?v=ef47028b38" alt="" width="28" height="28">
         <span>AppShuk</span>
       </a>
-      <div class="v2-mobile-topbar-right">
-        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        </button>
-      </div>
+      
+      <nav class="v2-mobile-topbar-right home-mobile-actions" aria-label="Home shortcuts">
+        <a class="v2-action-btn" href="/my-shuk/">My Shuk</a> <a class="v2-action-btn home-submit-btn" href="/submit/">Submit an App</a>
+      </nav>
     </header>
 
     <main class="v2-canvas" id="main">
@@ -98,19 +97,14 @@
         <h1 class="v2-page-title">Discover</h1>
         <p class="v2-page-sub">Apps and websites for your Jewish life.</p>
       </div>
-      <div class="v2-head-actions">
+      <div class="v2-head-actions home-head-actions">
         <a class="install-offer" data-install-offer="" hidden="" href="install/"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="2.25" viewbox="0 0 24 24" width="17"><path d="M12 3v11m-4-4 4 4 4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>Install AppShuk</a>
-        <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
-        <a class="v2-get-btn v2-get-btn--primary" href="/submit/">Submit an App</a>
+        <div class="home-desktop-actions"><a class="v2-action-btn" href="/my-shuk/">My Shuk</a> <a class="v2-action-btn home-submit-btn" href="/submit/">Submit an App</a></div>
       </div>
     </div>
 
     <div class="home-fast-lane">
       <button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight aria-label="Search all apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search apps…</span></button>
-      <nav class="home-category-nav" aria-labelledby="home-category-title">
-      <p id="home-category-title">Browse by category</p>
-      <div class="home-category-grid"><a class="home-category-chip" href="/category/learning/">Torah &amp; Learning</a><a class="home-category-chip" href="/category/teacher-tools/">Teacher Tools</a><a class="home-category-chip" href="/category/daily/">Daily Life</a><a class="home-category-chip" href="/category/tefillah/">Tefillah</a><a class="home-category-chip" href="/category/kids/">Kids &amp; Games</a><a class="home-category-chip" href="/category/home/">Home &amp; Family</a><a class="home-category-chip" href="/category/personal/">Personal</a><a class="home-category-chip" href="/category/shul/">Shul &amp; Community</a><a class="home-category-chip" href="/category/work/">Work &amp; Productivity</a><a class="home-category-chip" href="/category/kashrus-food/">Kashrus &amp; Food</a></div>
-    </nav>
     </div>
 
     <section aria-labelledby="featured-heading">
@@ -1151,21 +1145,26 @@
       </div>
     </section>
 
-    <section>
+    <nav class="home-category-nav" aria-labelledby="home-category-title">
+      <div class="v2-section-head"><h2 id="home-category-title">Browse by category</h2></div>
+      <div class="home-category-grid"><a class="home-category-chip" href="/category/learning/"><span>Torah &amp; Learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/teacher-tools/"><span>Teacher Tools</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/daily/"><span>Daily Life</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/tefillah/"><span>Tefillah</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/kids/"><span>Kids &amp; Games</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/home/"><span>Home &amp; Family</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/personal/"><span>Personal</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/shul/"><span>Shul &amp; Community</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/work/"><span>Work &amp; Productivity</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a><a class="home-category-chip" href="/category/kashrus-food/"><span>Kashrus &amp; Food</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a></div>
+    </nav>
+
+    <section data-new-on-appshuk>
       <div class="v2-section-head">
         <h2>New on AppShuk</h2>
         <a class="v2-see-all" href="/new/">See All 82 ›</a>
       </div>
-      <div class="v2-shelf-grid shelf-swipe-2" style="--rows-2:3"><a class="v2-app-row" href="/apps/chinuch-app-marketplace/" aria-label="View Chinuch App Marketplace details" data-app-slug="chinuch-app-marketplace" data-title="Chinuch App Marketplace" data-dt="2026-12-24" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Chinuch App Marketplace Chinuch App A marketplace for Jewish teaching resources, made by Jewish educators. Browse free and paid teaching materials from Jewish educators, including worksheets, lesson plans, classroom activities, and workbooks. Find resources by grade, subject, or resource type, including Chumash, Hebrew reading, tefillah, and the Jewish calendar. This is the resource marketplace from Chinuch App, separate from its school management software. Teacher Tools teaching resources worksheets lesson plans Jewish education marketplace Teacher Tools">
+      <div class="v2-shelf-grid shelf-swipe-2" style="--rows-2:1"><a class="v2-app-row" href="/apps/torah-live/" aria-label="View Torah Live details" data-app-slug="torah-live" data-title="Torah Live" data-dt="2026-12-24" data-pf="web,ios,android" data-pricing="subscription" data-compat="" data-hay="Torah Live Torah Live Torah videos, games, and quizzes for families and classrooms. Explore Jewish learning through videos, games, quizzes, comics, and hands-on mitzvah challenges. Courses cover halacha, parsha, middos, and tefillah, including topics like brachos and Shabbos. The full library requires a subscription. An educator plan adds lesson materials and a class dashboard. Torah Study &amp; Sefarim Teacher Tools Games &amp; Puzzles Torah videos halacha parsha middos classroom resources Torah &amp; Learning">
   
   <div class="v2-row-link">
-    <img class="v2-squircle" src="/img/apps/chinuch-app.png" alt="" width="60" height="60" loading="lazy" data-app-name="Chinuch App Marketplace">
+    <img class="v2-squircle" src="/img/apps/torah-live.png" alt="" width="60" height="60" loading="lazy" data-app-name="Torah Live">
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
-        <span class="v2-row-title">Chinuch App Marketplace</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+        <span class="v2-row-title">Torah Live</span>
       </div>
-      <div class="v2-row-sub">A marketplace for Jewish teaching resources, made by Jewish educators.</div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
+      <div class="v2-row-sub">Torah videos, games, and quizzes for families and classrooms.</div>
     </div>
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
@@ -1176,9 +1175,22 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Rebbi&#x27;s Toolbox</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A free directory of teaching resources for rebbeim, morahs, and menahalim.</div>
+    </div>
+  </div>
+  <span class="v2-get-btn" aria-hidden="true">VIEW</span>
+</a><a class="v2-app-row" href="/apps/chinuch-app-marketplace/" aria-label="View Chinuch App Marketplace details" data-app-slug="chinuch-app-marketplace" data-title="Chinuch App Marketplace" data-dt="2026-12-24" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Chinuch App Marketplace Chinuch App A marketplace for Jewish teaching resources, made by Jewish educators. Browse free and paid teaching materials from Jewish educators, including worksheets, lesson plans, classroom activities, and workbooks. Find resources by grade, subject, or resource type, including Chumash, Hebrew reading, tefillah, and the Jewish calendar. This is the resource marketplace from Chinuch App, separate from its school management software. Teacher Tools teaching resources worksheets lesson plans Jewish education marketplace Teacher Tools">
+  
+  <div class="v2-row-link">
+    <img class="v2-squircle" src="/img/apps/chinuch-app.png" alt="" width="60" height="60" loading="lazy" data-app-name="Chinuch App Marketplace">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Chinuch App Marketplace</span>
+      </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
+      <div class="v2-row-sub">A marketplace for Jewish teaching resources, made by Jewish educators.</div>
     </div>
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
@@ -1189,35 +1201,9 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Siyag</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A PIN-controlled app blocker for Android phones.</div>
-    </div>
-  </div>
-  <span class="v2-get-btn" aria-hidden="true">VIEW</span>
-</a><a class="v2-app-row" href="/apps/torah-live/" aria-label="View Torah Live details" data-app-slug="torah-live" data-title="Torah Live" data-dt="2026-12-24" data-pf="web,ios,android" data-pricing="subscription" data-compat="" data-hay="Torah Live Torah Live Torah videos, games, and quizzes for families and classrooms. Explore Jewish learning through videos, games, quizzes, comics, and hands-on mitzvah challenges. Courses cover halacha, parsha, middos, and tefillah, including topics like brachos and Shabbos. The full library requires a subscription. An educator plan adds lesson materials and a class dashboard. Torah Study &amp; Sefarim Teacher Tools Games &amp; Puzzles Torah videos halacha parsha middos classroom resources Torah &amp; Learning">
-  
-  <div class="v2-row-link">
-    <img class="v2-squircle" src="/img/apps/torah-live.png" alt="" width="60" height="60" loading="lazy" data-app-name="Torah Live">
-    <div class="v2-row-meta">
-      <div class="v2-row-title-line">
-        <span class="v2-row-title">Torah Live</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
-      </div>
-      <div class="v2-row-sub">Torah videos, games, and quizzes for families and classrooms.</div>
-    </div>
-  </div>
-  <span class="v2-get-btn" aria-hidden="true">VIEW</span>
-</a><a class="v2-app-row" href="/apps/mchon-imnusy/" aria-label="View Mchon Imnusy · מכון אומנתי details" data-app-slug="mchon-imnusy" data-title="Mchon Imnusy · מכון אומנתי" data-dt="2026-12-23" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Mchon Imnusy · מכון אומנתי Mchon Imnusy Printable Torah publications, with siddurim by date and chumashim by weekly parsha. Browse gilyonos, sefarim, siddurim, and chumashim. Choose a date for a siddur or a weekly parsha for a chumash. Read online, or download and print where available. Some items are free and others are paid. Torah Study &amp; Sefarim Gilyonos Sefarim Siddurim Chumash Weekly Parsha Torah &amp; Learning">
-  
-  <div class="v2-row-link">
-    <img class="v2-squircle" src="/img/apps/mchon-imnusy.png" alt="" width="60" height="60" loading="lazy" data-app-name="Mchon Imnusy · מכון אומנתי">
-    <div class="v2-row-meta">
-      <div class="v2-row-title-line">
-        <span class="v2-row-title">Mchon Imnusy · מכון אומנתי</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
-      </div>
-      <div class="v2-row-sub">Printable Torah publications, with siddurim by date and chumashim by weekly parsha.</div>
     </div>
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
@@ -1228,9 +1214,22 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Review Day Games</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Seven free smartboard games that keep score while teachers ask the questions.</div>
+    </div>
+  </div>
+  <span class="v2-get-btn" aria-hidden="true">VIEW</span>
+</a><a class="v2-app-row" href="/apps/mchon-imnusy/" aria-label="View Mchon Imnusy · מכון אומנתי details" data-app-slug="mchon-imnusy" data-title="Mchon Imnusy · מכון אומנתי" data-dt="2026-12-23" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Mchon Imnusy · מכון אומנתי Mchon Imnusy Printable Torah publications, with siddurim by date and chumashim by weekly parsha. Browse gilyonos, sefarim, siddurim, and chumashim. Choose a date for a siddur or a weekly parsha for a chumash. Read online, or download and print where available. Some items are free and others are paid. Torah Study &amp; Sefarim Gilyonos Sefarim Siddurim Chumash Weekly Parsha Torah &amp; Learning">
+  
+  <div class="v2-row-link">
+    <img class="v2-squircle" src="/img/apps/mchon-imnusy.png" alt="" width="60" height="60" loading="lazy" data-app-name="Mchon Imnusy · מכון אומנתי">
+    <div class="v2-row-meta">
+      <div class="v2-row-title-line">
+        <span class="v2-row-title">Mchon Imnusy · מכון אומנתי</span>
+      </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
+      <div class="v2-row-sub">Printable Torah publications, with siddurim by date and chumashim by weekly parsha.</div>
     </div>
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
@@ -1241,8 +1240,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Living Chitas</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Daily Chumash, Tanya and Hayom Yom, with summaries and artwork.</div>
     </div>
   </div>
@@ -1254,22 +1253,24 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">MyRabbi.io</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Read Hebrew texts with English under the Hebrew words.</div>
     </div>
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
-</a><a class="v2-app-row" href="/apps/doadaf/" aria-label="View DoaDaf details" data-app-slug="doadaf" data-title="DoaDaf" data-dt="2026-12-21" data-pf="web" data-pricing="" data-compat="" data-hay="DoaDaf Yitzchok Kohl Review the daf you learned with Quick, Standard, or Deep quizzes. DoaDaf helps you review the daf you learned. Pick Quick, Standard, or Deep to go through key points and answer review questions with explanations. The browser app starts with Berachos and includes a beginner course, Gemara vocabulary practice, and progress tracking. An account is required to use the study tools. Torah Study &amp; Sefarim Daf Yomi Gemara Berachos Torah study review quizzes Torah &amp; Learning">
+</a><a class="v2-app-row" href="/apps/tehillim-guidance/" aria-label="View Tehillim Guidance · פתיחה בתהילים details" data-app-slug="tehillim-guidance" data-title="Tehillim Guidance · פתיחה בתהילים" data-dt="2026-12-21" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Tehillim Guidance · פתיחה בתהילים Daniel Eliyahu Bellelli Read Psalms free. AI-assisted reflection is free to try, with paid readings. Read Tehillim in Hebrew or English, follow daily readings, or find prayers for healing and remembrance. A separate sign-in feature pairs a question with a verse and AI-assisted commentary for reflection. It is not professional advice. Users under 18 need a parent or guardian’s permission.
+
+Read all 150 Psalms for free, without an account. New accounts get a limited number of free personalized guidance readings; additional readings are paid. Tehillim &amp; Special Tefillos Tehillim Psalms prayer daily Tehillim Tefillah">
   
   <div class="v2-row-link">
-    <img class="v2-squircle" src="/img/apps/doadaf.png" alt="" width="60" height="60" loading="lazy" data-app-name="DoaDaf">
+    <img class="v2-squircle" src="/img/apps/tehillim-guidance.png" alt="" width="60" height="60" loading="lazy" data-app-name="Tehillim Guidance · פתיחה בתהילים">
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
-        <span class="v2-row-title">DoaDaf</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
+        <span class="v2-row-title">Tehillim Guidance · פתיחה בתהילים</span>
       </div>
-      <div class="v2-row-sub">Review the daf you learned with Quick, Standard, or Deep quizzes.</div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
+      <div class="v2-row-sub">Read Psalms free. AI-assisted reflection is free to try, with paid readings.</div>
     </div>
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
@@ -1290,8 +1291,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Jigzi</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</div>
     </div>
   </div>
@@ -1303,8 +1304,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Any.do</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">To-do list, calendar and planner in one app, with shared boards for teams.</div>
     </div>
   </div>
@@ -1318,8 +1319,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">PuzzlePacket</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">One word list becomes printable puzzles, online games, and class games.</div>
     </div>
   </div>
@@ -1331,8 +1332,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Click613</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</div>
     </div>
   </div>
@@ -1353,8 +1354,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Torah Live</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Torah videos, games, and quizzes for families and classrooms.</div>
     </div>
   </div>
@@ -1366,8 +1367,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Mchon Imnusy · מכון אומנתי</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Printable Torah publications, with siddurim by date and chumashim by weekly parsha.</div>
     </div>
   </div>
@@ -1379,8 +1380,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">The Kriah Spot</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading.</div>
     </div>
   </div>
@@ -1392,8 +1393,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Milon Notebook</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Printable Hebrew learning booklets and a workbook builder for teachers.</div>
     </div>
   </div>
@@ -1405,8 +1406,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Crazy Kriah</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A school kriah challenge program that builds independent Hebrew reading.</div>
     </div>
   </div>
@@ -1418,8 +1419,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Shav El Hashem (שב אל ה׳)</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A free Hebrew teshuva companion, guided by the Rambam&#x27;s four steps.</div>
     </div>
   </div>
@@ -1438,8 +1439,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Siddur One</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.</div>
     </div>
   </div>
@@ -1451,8 +1452,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Shavua Tov: Siddur &amp; Calendar</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</div>
     </div>
   </div>
@@ -1464,8 +1465,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Amud</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A dynamic siddur with zmanim and Torah for everyone.</div>
     </div>
   </div>
@@ -1477,8 +1478,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">ספירת העומר השלם (Sefiras HaOmer)</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A complete Hebrew Sefiras HaOmer app.</div>
     </div>
   </div>
@@ -1490,8 +1491,8 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Automatic Tefilat Haderech</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Recites the traveler&#x27;s prayer for you at the time you set.</div>
     </div>
   </div>
@@ -1505,8 +1506,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Tehillim Guidance · פתיחה בתהילים</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Read Psalms free. AI-assisted reflection is free to try, with paid readings.</div>
     </div>
   </div>
@@ -1525,8 +1526,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Torah Live</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Torah videos, games, and quizzes for families and classrooms.</div>
     </div>
   </div>
@@ -1538,8 +1539,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Jigzi</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents.</div>
     </div>
   </div>
@@ -1551,8 +1552,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Arye Land</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A kosher games and stories app for Jewish children ages 3 to 11.</div>
     </div>
   </div>
@@ -1564,8 +1565,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Bereshit Play</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play.</div>
     </div>
   </div>
@@ -1577,8 +1578,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Bible Contest – Tanakh Quiz</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Learn and test your Tanakh knowledge for the Chidon HaTanach.</div>
     </div>
   </div>
@@ -1590,8 +1591,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">התשחץ שלי (My Crossword)</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Hebrew word games: crosswords, daily quizzes, logic quizzes and more.</div>
     </div>
   </div>
@@ -1610,8 +1611,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Click613</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory.</div>
     </div>
   </div>
@@ -1623,8 +1624,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Abba Toda (אבא תודה)</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls.</div>
     </div>
   </div>
@@ -1636,8 +1637,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Tzenters</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Find, join and create minyanim anywhere in the world.</div>
     </div>
   </div>
@@ -1649,8 +1650,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Boca Minyanim</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Shul schedules and zmanim for Boca Raton, all in one place.</div>
     </div>
   </div>
@@ -1662,8 +1663,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">NMB Minyanim</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Minyan schedules and zmanim for North Miami Beach in one simple place.</div>
     </div>
   </div>
@@ -1675,8 +1676,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Next Minyan – Queens</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">The next minyan at 130 shuls across Queens, with today&#x27;s zmanim and directions.</div>
     </div>
   </div>
@@ -1746,14 +1747,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="spotlight-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
-      <a class="v2-see-all" href="/search/">Full search</a>
-    </div>
-    <div class="spotlight-chips" role="group" aria-label="Quick filters">
-      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
-      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
-      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
-      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
-      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+      <a class="v2-see-all" href="/search/">Filters</a>
     </div>
     <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
   </div>
@@ -1769,10 +1763,10 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
 </div>
 
-<script defer src="/assets/appshuk-analytics.js?v=2026.12.23-v2.20"></script>
+<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.22"></script>
 <script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
-<script defer src="/new-since.js?v=2026.12.20-1735"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.23-v2.20"></script>
+<script defer src="/new-since.js?v=2026.12.24-v2.22"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.22"></script>
 <script defer src="/assets/discover-mobile-layout.js?v=6336f17167"></script>
 <script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/feedback.js?v=2026.12.17-1937"></script>
 <script defer src="/install-control.js"></script>

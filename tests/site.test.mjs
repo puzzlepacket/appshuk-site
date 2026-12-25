@@ -221,7 +221,13 @@ test('appearance control is a collapsed page-footer setting with Auto selected b
     const footer = html.match(/<footer class="v2-site-footer">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(header && footer, doc);
     assert.doesNotMatch(header, /data-theme-choice/);
-    assert.match(header, /aria-label="Quick search"/);
+    if (doc === "index.html") {
+      assert.doesNotMatch(header, /aria-label="Quick search"/);
+      assert.match(header, /class="v2-mobile-topbar-right home-mobile-actions"/);
+      assert.match(header, /href="\/my-shuk\/">My Shuk<\/a>/);
+      assert.match(header, /href="\/submit\/">Submit an App<\/a>/);
+    }
+    else assert.match(header, /aria-label="Quick search"/);
     assert.doesNotMatch(html.match(/<aside class="v2-sidebar"[\s\S]*?<\/aside>/)[0], /data-theme-choice/);
     assert.match(footer, /<details class="v2-footer-appearance">\s*<summary>Appearance<\/summary>/);
     assert.match(footer, /data-theme-choice="auto" aria-pressed="true"/);
@@ -435,12 +441,15 @@ test('shared listing link groups keep actual Windows, Mac and custom link paths'
 
 test('Discover offers search and a direct chip to each nonempty directory category', () => {
   const home = read('index.html');
-  const area = home.match(/<div class="home-fast-lane">([\s\S]*?)<\/nav>/)?.[1];
+  const area = home.match(/<nav class="home-category-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(area);
-  assert.match(area, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
+  assert.match(home, /<button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight/);
+  assert.match(home, /<a class="v2-action-btn home-submit-btn" href="\/submit\/">Submit an App/);
   const dirs = [...read('category/index.html').matchAll(/<a class="cat-tile" href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual([...area.matchAll(/<a class="home-category-chip" href="([^"]+)"/g)].map(m => m[1]), dirs);
   assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));
+  assert.ok(home.indexOf('id="featured-heading"') < home.indexOf('class="home-category-nav"'));
+  assert.ok(home.indexOf('class="home-category-nav"') < home.indexOf("New on AppShuk"));
   assert.doesNotMatch(read('new/index.html'), /home-fast-lane/);
 });
 
@@ -482,4 +491,34 @@ test('collection overviews show four picks, with complete lists only for larger 
       assert.doesNotMatch(card, /class="col-category-link"/, col.id);
     }
   }
+});
+
+test('Discover and New Apps use listing date, then release time for same-day listings', () => {
+  const home = read('index.html');
+  const section = home.match(/<section data-new-on-appshuk>([\s\S]*?)<\/section>/)[1];
+  const slugs = html => [...html.matchAll(/data-app-slug="([^"]+)"/g)].map(m => m[1]);
+  const compare = (a, b) => b.dateAdded.localeCompare(a.dateAdded)
+    || ((Date.parse(b.listingReleasedAt) || 0) - (Date.parse(a.listingReleasedAt) || 0))
+    || (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : 0)
+    || a.slug.localeCompare(b.slug);
+  const expected = catalog.apps.toSorted(compare).map(a => a.slug);
+  const rendered = slugs(section);
+  assert.deepEqual(rendered, expected.slice(0, 9));
+  assert.deepEqual(slugs(read('new/index.html')), expected);
+  for (const [newer, older] of [['torah-live', 'rebbis-toolbox'], ['rebbis-toolbox', 'chinuch-app-marketplace'], ['chinuch-app-marketplace', 'siyag']]) {
+    assert.ok(expected.indexOf(newer) < expected.indexOf(older));
+  }
+  assert.match(section, /--rows-2:1/);
+  assert.match(section, /class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"><\/span>New since your last visit/);
+  assert.doesNotMatch(read('new-since.js'), /replaceChildren/);
+});
+
+test('quick search has a field, results and Filters link, without chips', () => {
+  const home = read('index.html');
+  const overlay = home.slice(home.indexOf('id="v2-spotlight"'), home.indexOf('id="v2-lightbox"'));
+  assert.match(overlay, /<input id="v2-spotlight-input" type="search"/);
+  assert.match(overlay, /href="\/search\/">Filters<\/a>/);
+  assert.match(overlay, /id="v2-spotlight-results"/);
+  assert.doesNotMatch(overlay, /data-sp-chip|spotlight-chips|Quick filters/);
+  assert.match(read('search/index.html'), /data-v2-price/);
 });

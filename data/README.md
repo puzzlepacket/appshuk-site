@@ -21,6 +21,8 @@ The third card rotates through the other catalog collections, independently of a
 Add the app to `catalog.json` and run the build. That updates the app count, pages, sitemap and `search-index.json` together. An app can list extra words people might search for in an optional `searchTerms` array.
 
 
+Keep `dateAdded` as the public listing date (YYYY-MM-DD). For new listings, record `listingReleasedAt` with the publish time and its UTC offset (for example, `2026-12-24T16:19:37-05:00`). Use the first release-branch merge time if the publish time is unavailable. Its calendar date must match `dateAdded`. Discover's New on AppShuk shelf and the New Apps page use the date and then this time, newest first. Leave the time absent for older listings when you cannot verify it.
+
 ## Collections
 
 Keep the first four `apps` in each collection as the curated preview. A set with more than four also gets a full list with all its apps in catalog order. `categoryUrl` is optional: use a matching directory category's existing URL, or omit it when the collection crosses unrelated categories.

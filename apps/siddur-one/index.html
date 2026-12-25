@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Siddur One · AppShuk</title>
 <meta name="description" content="A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.">
-<meta name="appshuk-build" content="2026.12.23-v2.20">
+<meta name="appshuk-build" content="2026.12.24-v2.22">
 <link rel="canonical" href="https://theappshuk.com/apps/siddur-one/">
 <meta property="og:title" content="Siddur One · AppShuk">
 <meta property="og:description" content="A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=d69fdd9046">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/appshuk-180.png?v=db2b8b4bf1">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.23-v2.20">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.22">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Siddur One", "description": "A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra.", "url": "https://theappshuk.com/apps/siddur-one/", "author": {"@type": "Person", "name": "BeezyWorks Studios"}, "applicationCategory": "Tefillah"}</script>
 </head>
@@ -83,6 +83,7 @@
         <img class="v2-brand-mark" src="/icons/appshuk-192.png?v=ef47028b38" alt="" width="28" height="28">
         <span>Siddur One</span>
       </a>
+      
       <div class="v2-mobile-topbar-right">
         <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -146,8 +147,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Shavua Tov: Siddur &amp; Calendar</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar.</div>
     </div>
   </div>
@@ -159,8 +160,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Amud</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A dynamic siddur with zmanim and Torah for everyone.</div>
     </div>
   </div>
@@ -172,8 +173,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">ספירת העומר השלם (Sefiras HaOmer)</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">A complete Hebrew Sefiras HaOmer app.</div>
     </div>
   </div>
@@ -185,8 +186,8 @@
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Automatic Tefilat Haderech</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Recites the traveler&#x27;s prayer for you at the time you set.</div>
     </div>
   </div>
@@ -200,8 +201,8 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">Tehillim Guidance · פתיחה בתהילים</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       <div class="v2-row-sub">Read Psalms free. AI-assisted reflection is free to try, with paid readings.</div>
     </div>
   </div>
@@ -259,14 +260,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
     <div class="spotlight-head">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
-      <a class="v2-see-all" href="/search/">Full search</a>
-    </div>
-    <div class="spotlight-chips" role="group" aria-label="Quick filters">
-      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
-      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
-      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
-      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
-      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+      <a class="v2-see-all" href="/search/">Filters</a>
     </div>
     <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
   </div>
@@ -282,10 +276,10 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
 </div>
 
-<script defer src="/assets/appshuk-analytics.js?v=2026.12.23-v2.20"></script>
+<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.22"></script>
 <script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
-<script defer src="/new-since.js?v=2026.12.20-1735"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.23-v2.20"></script>
+<script defer src="/new-since.js?v=2026.12.24-v2.22"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.22"></script>
 <script defer src="/listing-share.js?v=2026.12.17-1937"></script>
 <script defer src="/my-shuk.js?v=2026.12.17-save-guide"></script>
 </body>

@@ -10,10 +10,11 @@ import json
 import re
 import shutil
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.23-v2.20"
+BUILD_VER = "2026.12.24-v2.22"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -298,13 +299,14 @@ THEME_CONTROL = """<div class="v2-theme-seg" role="group" aria-label="Color them
 </div>"""
 
 
-def render_shelf(apps):
+def render_shelf(apps, *, chronological=False):
     """A shelf that never leaves a blank slot: where the apps don't fill the
-    2- or 3-column grid evenly, that width gets a sideways-swiping row instead."""
+    2- or 3-column grid evenly, that width gets a sideways-swiping row instead.
+    Chronological shelves keep row-major reading order at every width."""
     n, cls, style = len(apps), "v2-shelf-grid", []
     for cols in (2, 3):
         if n > cols and n % cols:
-            rows = next(r for r in (3, 2, 1) if n % r == 0 and n // r > cols)
+            rows = 1 if chronological else next(r for r in (3, 2, 1) if n % r == 0 and n // r > cols)
             cls += f" shelf-swipe-{cols}"
             style.append(f"--rows-{cols}:{rows}")
     style_attr = f' style="{";".join(style)}"' if style else ""
@@ -345,8 +347,8 @@ def render_app_row(app, rank=None, show_date=False):
     <div class="v2-row-meta">
       <div class="v2-row-title-line">
         <span class="v2-row-title">{e(app['name'])}</span>
-        <span class="v2-unread-dot" hidden aria-label="New since your last visit"></span>
       </div>
+      <span class="v2-new-listing" hidden><span class="v2-unread-dot" aria-hidden="true"></span>New since your last visit</span>
       {meta_extra}
     </div>
   </div>
@@ -358,6 +360,10 @@ REVIEW_NOTICE_HTML = (
     "Every app here is reviewed with a Jewish household in mind, but we're a directory, not the maker. "
     'Please <a href="/about/#contact">tell us</a> if something seems off.'
 )
+
+
+def render_home_action_links():
+    return '<a class="v2-action-btn" href="/my-shuk/">My Shuk</a> <a class="v2-action-btn home-submit-btn" href="/submit/">Submit an App</a>'
 
 
 def render_shell(
@@ -374,6 +380,16 @@ def render_shell(
 ):
     def nav_attr(key):
         return ' aria-current="page"' if active_nav == key else ""
+
+    mobile_header_actions = f'''
+      <nav class="v2-mobile-topbar-right home-mobile-actions" aria-label="Home shortcuts">
+        {render_home_action_links()}
+      </nav>''' if canonical_path == "/" else f'''
+      <div class="v2-mobile-topbar-right">
+        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
+          {ICONS["search"]}
+        </button>
+      </div>'''
 
     canonical_url = f"{SITE_ORIGIN}{canonical_path}"
     if canonical_path == "/":
@@ -468,11 +484,7 @@ def render_shell(
         <img class="v2-brand-mark" src="{icon_url("icons/appshuk-192.png")}" alt="" width="28" height="28">
         <span>{e(mobile_title)}</span>
       </a>
-      <div class="v2-mobile-topbar-right">
-        <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
-          {ICONS["search"]}
-        </button>
-      </div>
+      {mobile_header_actions}
     </header>
 
     <main class="v2-canvas" id="main">
@@ -523,14 +535,7 @@ def render_shell(
     <div class="spotlight-head">
       {ICONS["search"]}
       <input id="v2-spotlight-input" type="search" placeholder="Search apps, makers, Torah, zmanim…" autocomplete="off" aria-label="Search apps">
-      <a class="v2-see-all" href="/search/">Full search</a>
-    </div>
-    <div class="spotlight-chips" role="group" aria-label="Quick filters">
-      <button type="button" class="v2-pill" data-sp-chip="all" aria-pressed="true">All</button>
-      <button type="button" class="v2-pill" data-sp-chip="free" aria-pressed="false">Free</button>
-      <button type="button" class="v2-pill" data-sp-chip="ios" aria-pressed="false">iOS</button>
-      <button type="button" class="v2-pill" data-sp-chip="teacher-tools" aria-pressed="false">Teacher Tools</button>
-      <button type="button" class="v2-pill" data-sp-chip="web" aria-pressed="false">Web</button>
+      <a class="v2-see-all" href="/search/">Filters</a>
     </div>
     <div id="v2-spotlight-results" class="spotlight-results" role="listbox" aria-label="Matching apps"></div>
   </div>
@@ -548,7 +553,7 @@ def render_shell(
 
 <script defer src="/assets/appshuk-analytics.js?v={BUILD_VER}"></script>
 <script defer data-updates-sitekey="{TURNSTILE_SITEKEY}" src="/updates.js?v=2026.12.17-1937"></script>
-<script defer src="/new-since.js?v=2026.12.20-1735"></script>
+<script defer src="/new-since.js?v={BUILD_VER}"></script>
 <script defer src="/assets/appstore-v2.js?v={BUILD_VER}"></script>
 {extra_scripts}
 </body>
@@ -745,6 +750,20 @@ def build_search_index(catalog):
     write_page("search-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
+def listing_order_key(app):
+    day = app.get("dateAdded") or "0000-00-00"
+    release = app.get("listingReleasedAt")
+    # Dates remain the public listing date. Known release times break same-day ties.
+    # Older entries without a source for their release time keep a stable fallback.
+    stamp = float("-inf")
+    if release:
+        released_at = datetime.fromisoformat(release)
+        if released_at.utcoffset() is None or released_at.date().isoformat() != day:
+            raise ValueError(f"{app['slug']}: listingReleasedAt must match dateAdded and include a timezone")
+        stamp = released_at.timestamp()
+    return (-int(day.replace("-", "")), -stamp, app["name"].lower(), app["slug"])
+
+
 def build_all(icon_theme: str = ICON_THEME):
     apply_icon_theme(icon_theme)
     catalog, static_pages = load_data()
@@ -771,10 +790,7 @@ def build_all(icon_theme: str = ICON_THEME):
                 seen_d.add(d)
                 apps_by_door[d].append(a)
 
-    newest_apps = sorted(
-        apps,
-        key=lambda a: (-int((a.get("dateAdded") or "0000-00-00").replace("-", "") or 0), a["name"].lower(), a["slug"]),
-    )
+    newest_apps = sorted(apps, key=listing_order_key)
     featured_apps = [a for a in apps if a.get("featured")]
 
     sitemap_urls = []
@@ -821,11 +837,11 @@ def build_all(icon_theme: str = ICON_THEME):
     feedback_html = static_pages["home_widgets"]["feedback_html"]
 
     home_category_chips = "".join(
-        f'<a class="home-category-chip" href="{e(d["url"])}">{e(d["name"])}</a>'
+        f'<a class="home-category-chip" href="{e(d["url"])}"><span>{e(d["name"])}</span>{ICONS["chevron-right"]}</a>'
         for d in doors if apps_by_door.get(d["slug"])
     )
     home_category_nav = f'''<nav class="home-category-nav" aria-labelledby="home-category-title">
-      <p id="home-category-title">Browse by category</p>
+      <div class="v2-section-head"><h2 id="home-category-title">Browse by category</h2></div>
       <div class="home-category-grid">{home_category_chips}</div>
     </nav>''' if home_category_chips else ""
 
@@ -836,16 +852,14 @@ def build_all(icon_theme: str = ICON_THEME):
         <h1 class="v2-page-title">Discover</h1>
         <p class="v2-page-sub">Apps and websites for your Jewish life.</p>
       </div>
-      <div class="v2-head-actions">
+      <div class="v2-head-actions home-head-actions">
         {install_btn}
-        <a class="v2-action-btn" href="/my-shuk/">My Shuk</a>
-        <a class="v2-get-btn v2-get-btn--primary" href="/submit/">Submit an App</a>
+        <div class="home-desktop-actions">{render_home_action_links()}</div>
       </div>
     </div>
 
     <div class="home-fast-lane">
       <button type="button" class="v2-spotlight-btn home-search-btn" data-open-spotlight aria-label="Search all apps">{ICONS["search"]}<span>Search apps…</span></button>
-      {home_category_nav}
     </div>
 
     <section aria-labelledby="featured-heading">
@@ -858,12 +872,14 @@ def build_all(icon_theme: str = ICON_THEME):
       </div>
     </section>
 
-    <section>
+    {home_category_nav}
+
+    <section data-new-on-appshuk>
       <div class="v2-section-head">
         <h2>New on AppShuk</h2>
         <a class="v2-see-all" href="/new/">See All {len(apps)} ›</a>
       </div>
-      {render_shelf(newest_apps[:9])}
+      {render_shelf(newest_apps[:9], chronological=True)}
     </section>
 
     {mobile_collections}

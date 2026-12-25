@@ -817,13 +817,22 @@ input[type="search"]::-webkit-search-decoration {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.v2-new-listing:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-secondary);
+}
 .v2-unread-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--blue);
   flex-shrink: 0;
-  margin-top: 6px;
 }
 .v2-row-sub {
   margin-top: 2px;
@@ -1375,19 +1384,14 @@ input[type="search"]::-webkit-search-decoration {
   border-bottom: 1px solid var(--hairline);
 }
 .spotlight-head svg { width: 18px; height: 18px; color: var(--blue); flex-shrink: 0; }
+.spotlight-head .v2-see-all { white-space: nowrap; }
 .spotlight-head input {
   flex: 1;
+  min-width: 0;
   border: 0;
   background: transparent;
   font-size: 16px;
   outline: none;
-}
-.spotlight-chips {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--hairline);
 }
 .spotlight-results {
   max-height: 54vh;
@@ -1956,17 +1960,49 @@ input[type="search"]::-webkit-search-decoration {
   .cat-grid { grid-template-columns: 1fr; }
 }
 
-/* Discover search and direct category access */
+/* Discover search, submit, and direct category access */
 .home-fast-lane { margin-bottom: 24px; }
-.home-fast-lane .home-search-btn { min-height: 44px; margin-bottom: 12px; padding-inline: 14px; font-size: 15px; }
-.home-category-nav p { margin: 0 0 8px; color: var(--ink-secondary); font-size: 13px; font-weight: 700; }
-.home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.home-category-chip { display: flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; padding: 5px 8px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--blue-hover); font-size: 13px; font-weight: 600; line-height: 1.15; }
-.home-category-chip:hover { background: var(--blue-soft); }
-.home-category-chip:focus-visible, .home-search-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.home-fast-lane .home-search-btn { min-height: 44px; padding-inline: 14px; font-size: 15px; }
+/* Keep the maker action secondary to browsing the directory. */
+.home-submit-btn:not(:hover) { background: transparent; }
+.home-desktop-actions { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 768px) {
+  .home-desktop-actions { display: none; }
+  .home-head-actions:not(:has([data-install-offer]:not([hidden]), #install-status:not([hidden]))) { display: none; }
+  .home-mobile-actions { flex-shrink: 0; gap: 6px; }
+  .home-mobile-actions .v2-action-btn { min-height: 40px; padding-inline: 10px; font-size: 12px; }
+}
+
+.home-category-nav .v2-section-head { margin-bottom: 12px; }
+.home-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.home-category-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 67%, var(--surface-secondary));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.2;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.home-category-chip svg { width: 13px; height: 13px; flex: 0 0 13px; color: var(--ink-secondary); }
+.home-category-chip:hover { background: var(--surface-secondary); border-color: var(--hairline-strong); }
 @media (max-width: 960px) {
   .home-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.home-category-nav { --home-category-outline: #53678d; }
+.home-category-chip, .home-category-chip:hover { border-color: var(--home-category-outline); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-category-nav { --home-category-outline: #93a5cd; }
+}
+:root[data-theme="dark"] .home-category-nav { --home-category-outline: #93a5cd; }
 
 /* Curated collection previews and full-list navigation */
 .col-card-links { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 9px; }
