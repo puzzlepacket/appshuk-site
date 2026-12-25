@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.24-v2.23"
+BUILD_VER = "2026.12.24-v2.24"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -255,6 +255,7 @@ def load_data():
 
 
 ICONS = {
+    "settings": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-16 10h16"/><circle cx="8" cy="7" r="2.5" fill="var(--surface)"/><circle cx="16" cy="17" r="2.5" fill="var(--surface)"/></svg>',
     "chevron-right": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>',
     "chevron-left": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>',
     "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -292,8 +293,8 @@ DOOR_ICON = {
 }
 
 
-THEME_CONTROL = """<div class="v2-theme-seg" role="group" aria-label="Color theme">
-  <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+THEME_CONTROL = """<div class="v2-theme-seg" role="group" aria-label="Appearance">
+  <button type="button" data-theme-choice="auto" aria-pressed="true">System</button>
   <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
   <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
 </div>"""
@@ -382,11 +383,16 @@ def render_shell(
     def nav_attr(key):
         return ' aria-current="page"' if active_nav == key else ""
 
+    settings_button = f'''<button type="button" class="v2-mobile-settings" data-open-settings aria-haspopup="dialog" aria-controls="v2-settings">{ICONS["settings"]}<span>Settings</span></button>'''
+    home_header = ' v2-mobile-topbar--home' if canonical_path == "/" else ""
+    mobile_home_link = ' aria-label="AppShuk home"' if canonical_path == "/" else ""
     mobile_header_actions = f'''
       <nav class="v2-mobile-topbar-right home-mobile-actions" aria-label="Home shortcuts">
         {render_home_action_links()}
+        {settings_button}
       </nav>''' if canonical_path == "/" else f'''
       <div class="v2-mobile-topbar-right">
+        {settings_button}
         <button type="button" class="v2-mobile-icon-btn" data-open-spotlight aria-label="Quick search">
           {ICONS["search"]}
         </button>
@@ -470,6 +476,7 @@ def render_shell(
     </div>
 
     <div class="v2-sidebar-footer">
+      <button type="button" class="v2-nav-link v2-settings-trigger" data-open-settings aria-haspopup="dialog" aria-controls="v2-settings">{ICONS["settings"]}<span>Settings</span></button>
       <div class="v2-footer-mini">
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
@@ -480,8 +487,8 @@ def render_shell(
   </aside>
 
   <div class="v2-main-wrap">
-    <header class="v2-mobile-topbar">
-      <a class="v2-mobile-topbar-left" href="/">
+    <header class="v2-mobile-topbar{home_header}">
+      <a class="v2-mobile-topbar-left" href="/"{mobile_home_link}>
         <img class="v2-brand-mark" src="{icon_url("icons/appshuk-192.png")}" alt="" width="28" height="28">
         <span>{e(mobile_title)}</span>
       </a>
@@ -505,8 +512,8 @@ def render_shell(
         </nav>
         <details class="v2-footer-appearance">
           <summary>Appearance</summary>
-          <div class="v2-theme-seg" role="group" aria-label="Color theme">
-            <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <div class="v2-theme-seg" role="group" aria-label="Appearance">
+            <button type="button" data-theme-choice="auto" aria-pressed="true">System</button>
             <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
             <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
           </div>
@@ -524,10 +531,20 @@ def render_shell(
   <a class="v2-tab-item" href="/search/"{nav_attr("search")}>{ICONS["search"]}<span>Search</span></a>
 </nav>
 
+<dialog id="v2-settings" class="v2-settings" aria-labelledby="v2-settings-title">
+  <div class="v2-settings-heading">
+    <h2 id="v2-settings-title">Settings</h2>
+    <form method="dialog"><button type="submit" class="v2-settings-done" autofocus>Done</button></form>
+  </div>
+  <h3>Appearance</h3>
+  <p>System follows your device. Your choice is saved in this browser.</p>
+  {THEME_CONTROL}
+</dialog>
+
 <div id="v2-theme-tip" class="theme-tip" role="dialog" aria-labelledby="v2-theme-tip-title" hidden>
   <button type="button" class="theme-tip-close" data-theme-tip-close aria-label="Close">×</button>
   <div class="theme-tip-title" id="v2-theme-tip-title">Prefer light or dark?</div>
-  <p>AppShuk matches your device. You can change this anytime at the bottom of the page.</p>
+  <p>AppShuk matches your device. You can change this anytime in Settings.</p>
   {THEME_CONTROL}
 </div>
 
