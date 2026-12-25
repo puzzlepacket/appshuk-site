@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.24-v2.22"
+BUILD_VER = "2026.12.24-v2.23"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -326,7 +326,7 @@ def app_haystack(app):
     return " ".join(parts)
 
 
-def render_app_row(app, rank=None, show_date=False):
+def render_app_row(app, rank=None, show_date=False, browse_categories=None):
     rank_html = f'<span class="v2-row-rank">{rank}</span>' if rank is not None else ""
     if show_date and app.get("dateAdded"):
         meta_extra = (
@@ -338,9 +338,10 @@ def render_app_row(app, rank=None, show_date=False):
 
     pf_str = ",".join(app.get("platforms", []))
     compat_str = "|".join(app.get("compat", []))
+    category_attr = f' data-browse-categories="{e(",".join(browse_categories))}"' if browse_categories is not None else ""
     hay_str = app_haystack(app)
 
-    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}" data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}">
+    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}">
   {rank_html}
   <div class="v2-row-link">
     <img class="v2-squircle" src="{e(app['icon'])}" alt="" width="60" height="60" loading="lazy" data-app-name="{e(app['name'])}">
@@ -1113,6 +1114,45 @@ def build_all(icon_theme: str = ICON_THEME):
           </div>
         </div>'''
 
+    def render_search_filters(count):
+        platforms = (("ios", "iOS"), ("android", "Android"), ("web", "Web"), ("mac", "Mac"), ("windows", "Windows"))
+        live_platforms = {p for a in apps for p in a.get("platforms", [])}
+        platform_options = "".join(f'<option value="{code}">{label}</option>' for code, label in platforms if code in live_platforms)
+        category_options = "".join(f'<option value="{e(d["slug"])}">{e(d["name"])}</option>' for d in doors if apps_by_door[d["slug"]])
+        return f'''<div class="search-filter-bar" aria-label="Filters" role="group">
+          <div class="search-filter-grid">
+            <label class="v2-filter-select-label">Platform
+              <select class="v2-sort-select" data-v2-platform>
+                <option value="all">All platforms</option>{platform_options}
+              </select>
+            </label>
+            <label class="v2-filter-select-label">Pricing
+              <select class="v2-sort-select" data-v2-price>
+                <option value="all">All prices</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid</option>
+                <option value="free-plus-paid">Free + paid</option>
+                <option value="one-time">One-time purchase</option>
+                <option value="subscription">Subscription</option>
+              </select>
+            </label>
+            <label class="v2-filter-select-label search-category-select">Category
+              <select class="v2-sort-select" data-v2-category>
+                <option value="all">All categories</option>{category_options}
+              </select>
+            </label>
+          </div>
+          <div class="search-filter-meta">
+            <button type="button" class="v2-pill" data-filter-group="compat" data-filter-val="No Login Required" aria-pressed="false">No Login</button>
+            <span class="v2-page-sub" data-v2-count role="status">{count} {"app" if count == 1 else "apps"}</span>
+            <select class="v2-sort-select" data-v2-sort aria-label="Sort apps">
+              <option value="default">Featured order</option>
+              <option value="new">Recently added</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
+        </div>'''
+
     for d in doors:
         d_apps = apps_by_door.get(d["slug"], [])
         d_subs = subs_by_door.get(d["slug"], [])
@@ -1380,7 +1420,10 @@ def build_all(icon_theme: str = ICON_THEME):
         add_url(f"/apps/{a['slug']}/")
 
     # 7. SEARCH (/search/)
-    all_rows_search = "\n".join(render_app_row(a) for a in sorted(apps, key=lambda x: x["name"].lower()))
+    all_rows_search = "\n".join(
+        render_app_row(a, browse_categories=dict.fromkeys(sub_to_door[s] for s in a["categories"] if s in sub_to_door))
+        for a in sorted(apps, key=lambda x: x["name"].lower())
+    )
     search_body = f'''
     <div class="v2-page-head">
       <div>
@@ -1392,10 +1435,10 @@ def build_all(icon_theme: str = ICON_THEME):
     <div data-v2-browse>
       <div class="search-hero-input-wrap">
         {ICONS["search"]}
-        <input type="search" data-v2-search-input placeholder="Search Siddur, Gemara, zmanim, teacher tools…" aria-label="Search apps, makers, topics or categories" autocomplete="off">
+        <input type="search" data-v2-search-input placeholder="Search apps or makers…" aria-label="Search apps, makers, topics or categories" autocomplete="off">
         <button type="button" class="search-clear-btn" data-v2-search-clear hidden aria-label="Clear search">×</button>
       </div>
-      {render_browse_controls(len(apps))}
+      {render_search_filters(len(apps))}
       <div class="v2-shelf-grid" data-v2-list>{all_rows_search}</div>
       <p class="v2-page-sub" data-v2-empty hidden style="padding:24px 0">No matching apps found. Try another keyword or clear filters.</p>
     </div>

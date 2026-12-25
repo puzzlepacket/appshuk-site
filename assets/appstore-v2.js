@@ -500,23 +500,42 @@
     const clearBtn = filterScope.querySelector('[data-v2-search-clear]');
     const sortSel = filterScope.querySelector('[data-v2-sort]');
     const priceSel = filterScope.querySelector('[data-v2-price]');
+    const platformSel = filterScope.querySelector('[data-v2-platform]');
+    const categorySel = filterScope.querySelector('[data-v2-category]');
     const priceGroups = new Map([
       ['free', ['free']],
+      ['paid', ['one-time', 'subscription']],
       ['free-plus-paid', ['free-plus-paid']],
       ['one-time', ['one-time']],
       ['subscription', ['subscription']],
     ]);
     const rows = [...(listEl?.querySelectorAll('[data-app-slug]') || [])];
-    const activeFilters = { pf: 'all', price: 'all', compat: 'all' };
+    const activeFilters = { pf: 'all', price: 'all', category: 'all', compat: 'all' };
 
     // Read URL params on /search/
     const params = new URLSearchParams(location.search);
     if (searchInput && (params.get('q') || params.get('tag'))) {
       searchInput.value = params.get('q') || params.get('tag') || '';
     }
-    if (params.get('on')) activeFilters.pf = params.get('on');
-    if (priceGroups.has(params.get('price'))) activeFilters.price = params.get('price');
-    if (priceSel) priceSel.value = activeFilters.price;
+    function selectFilter(select, key, param) {
+      if (!select) return;
+      const choices = new Set([...select.options].map(option => option.value));
+      const initial = params.get(param);
+      activeFilters[key] = choices.has(initial) ? initial : 'all';
+      select.value = activeFilters[key];
+      select.addEventListener('change', () => {
+        activeFilters[key] = choices.has(select.value) ? select.value : 'all';
+        const url = new URL(location.href);
+        if (activeFilters[key] === 'all') url.searchParams.delete(param);
+        else url.searchParams.set(param, activeFilters[key]);
+        window.history.replaceState(window.history.state, '', url);
+        updateBrowse();
+      });
+    }
+    if (!platformSel && params.get('on')) activeFilters.pf = params.get('on');
+    selectFilter(platformSel, 'pf', 'on');
+    selectFilter(priceSel, 'price', 'price');
+    selectFilter(categorySel, 'category', 'category');
 
     function updateBrowse() {
       const qRaw = (searchInput?.value || '').trim();
@@ -536,11 +555,13 @@
       sorted.forEach(r => {
         const pfs = (r.dataset.pf || '').split(',');
         const pricing = r.dataset.pricing || '';
+        const categories = (r.dataset.browseCategories || '').split(',');
         const compat = (r.dataset.compat || '').split('|');
         const hay = foldText(r.dataset.hay || '');
 
         let ok = true;
         if (activeFilters.pf !== 'all' && !pfs.includes(activeFilters.pf)) ok = false;
+        if (activeFilters.category !== 'all' && !categories.includes(activeFilters.category)) ok = false;
         const prices = priceGroups.get(activeFilters.price);
         if (prices && !prices.includes(pricing)) ok = false;
         if (activeFilters.compat !== 'all' && !compat.includes(activeFilters.compat)) ok = false;
@@ -570,15 +591,6 @@
     searchInput?.addEventListener('input', updateBrowse);
     clearBtn?.addEventListener('click', () => {
       if (searchInput) { searchInput.value = ''; searchInput.focus(); }
-      updateBrowse();
-    });
-    priceSel?.addEventListener('change', () => {
-      const selected = priceSel.value;
-      activeFilters.price = priceGroups.has(selected) ? selected : 'all';
-      const url = new URL(location.href);
-      if (activeFilters.price === 'all') url.searchParams.delete('price');
-      else url.searchParams.set('price', activeFilters.price);
-      window.history.replaceState(window.history.state, '', url);
       updateBrowse();
     });
     sortSel?.addEventListener('change', updateBrowse);
