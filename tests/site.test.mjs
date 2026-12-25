@@ -368,7 +368,9 @@ test('Pricing filter is labeled on Search and category pages without changing st
  for(const path of ['search/index.html','category/learning/index.html','category/learning/torah-study/index.html']){
   const page=read(path);
   const select=page.match(/<label[^>]*>Pricing\s*<select[^>]*data-v2-price[^>]*>(.*?)<\/select>/s)?.[1];
-  assert.ok(select,path); assert.deepEqual([...select.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(x=>[x[1],x[2]]),filterOptions);
+  assert.ok(select,path);
+  const expected = path==='search/index.html' ? [...filterOptions.slice(0,2),['paid','Paid'],...filterOptions.slice(2)] : filterOptions;
+  assert.deepEqual([...select.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(x=>[x[1],x[2]]),expected);
   assert.doesNotMatch(page,/data-filter-group="price"/);
  }
  const page=read('search/index.html');
@@ -521,4 +523,18 @@ test('quick search has a field, results and Filters link, without chips', () => 
   assert.match(overlay, /id="v2-spotlight-results"/);
   assert.doesNotMatch(overlay, /data-sp-chip|spotlight-chips|Quick filters/);
   assert.match(read('search/index.html'), /data-v2-price/);
+});
+
+test('Search exposes all active categories and platforms and each row carries every category', () => {
+  const page = read('search/index.html');
+  const options = attr => [...page.match(new RegExp(`<select[^>]+${attr}[^>]*>([\\s\\S]*?)<\\/select>`))[1].matchAll(/<option value="([^"]+)">/g)].map(m=>m[1]);
+  const parent = new Map(catalog.subs.map(s=>[s.slug,s.doorSlug]));
+  const categoriesByApp = new Map(catalog.apps.map(a=>[a.slug,[...new Set(a.categories.map(c=>parent.get(c)).filter(Boolean))]]));
+  const active = new Set([...categoriesByApp.values()].flat());
+  assert.deepEqual(options('data-v2-category'), ['all',...catalog.doors.filter(d=>active.has(d.slug)).map(d=>d.slug)]);
+  assert.deepEqual(options('data-v2-platform'), ['all','ios','android','web','mac','windows']);
+  const rows = [...page.matchAll(/data-app-slug="([^"]+)"[^>]*data-browse-categories="([^"]*)"/g)];
+  assert.equal(rows.length,catalog.apps.length);
+  for (const [,slug,categories] of rows) assert.deepEqual(categories.split(',').filter(Boolean),categoriesByApp.get(slug),slug);
+  assert.doesNotMatch(read('category/learning/index.html'), /data-v2-category|data-v2-platform/);
 });

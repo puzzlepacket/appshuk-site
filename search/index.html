@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Search · AppShuk</title>
 <meta name="description" content="Search Jewish apps and websites by keyword, pricing, platform, category, or tag.">
-<meta name="appshuk-build" content="2026.12.24-v2.22">
+<meta name="appshuk-build" content="2026.12.24-v2.23">
 <link rel="canonical" href="https://theappshuk.com/search/">
 <meta property="og:title" content="Search · AppShuk">
 <meta property="og:description" content="Search Jewish apps and websites by keyword, pricing, platform, category, or tag.">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=d69fdd9046">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/appshuk-180.png?v=db2b8b4bf1">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.22">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.23">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 
 </head>
@@ -103,29 +103,35 @@
     <div data-v2-browse>
       <div class="search-hero-input-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" data-v2-search-input placeholder="Search Siddur, Gemara, zmanim, teacher tools…" aria-label="Search apps, makers, topics or categories" autocomplete="off">
+        <input type="search" data-v2-search-input placeholder="Search apps or makers…" aria-label="Search apps, makers, topics or categories" autocomplete="off">
         <button type="button" class="search-clear-btn" data-v2-search-clear hidden aria-label="Clear search">×</button>
       </div>
-      
-        <div class="v2-filter-bar">
-          <div class="v2-chip-row" role="group" aria-label="Filter apps">
-            <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="all" aria-pressed="true">All Platforms</button>
-            <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="ios" aria-pressed="false">iOS</button>
-            <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="android" aria-pressed="false">Android</button>
-            <button type="button" class="v2-pill" data-filter-group="pf" data-filter-val="web" aria-pressed="false">Web</button>
-            <button type="button" class="v2-pill" data-filter-group="compat" data-filter-val="No Login Required" aria-pressed="false">No Login</button>
-          </div>
-          <div class="v2-chip-row v2-browse-options">
+      <div class="search-filter-bar" aria-label="Filters" role="group">
+          <div class="search-filter-grid">
+            <label class="v2-filter-select-label">Platform
+              <select class="v2-sort-select" data-v2-platform>
+                <option value="all">All platforms</option><option value="ios">iOS</option><option value="android">Android</option><option value="web">Web</option><option value="mac">Mac</option><option value="windows">Windows</option>
+              </select>
+            </label>
             <label class="v2-filter-select-label">Pricing
               <select class="v2-sort-select" data-v2-price>
                 <option value="all">All prices</option>
                 <option value="free">Free</option>
+                <option value="paid">Paid</option>
                 <option value="free-plus-paid">Free + paid</option>
                 <option value="one-time">One-time purchase</option>
                 <option value="subscription">Subscription</option>
               </select>
             </label>
-            <span class="v2-page-sub" style="margin:0;font-size:13px;font-weight:600" data-v2-count role="status">82 apps</span>
+            <label class="v2-filter-select-label search-category-select">Category
+              <select class="v2-sort-select" data-v2-category>
+                <option value="all">All categories</option><option value="torah-learning">Torah &amp; Learning</option><option value="teacher-tools">Teacher Tools</option><option value="daily">Daily Life</option><option value="tefillah">Tefillah</option><option value="kids">Kids &amp; Games</option><option value="home">Home &amp; Family</option><option value="personal">Personal</option><option value="shul">Shul &amp; Community</option><option value="work">Work &amp; Productivity</option><option value="kashrus-food">Kashrus &amp; Food</option>
+              </select>
+            </label>
+          </div>
+          <div class="search-filter-meta">
+            <button type="button" class="v2-pill" data-filter-group="compat" data-filter-val="No Login Required" aria-pressed="false">No Login</button>
+            <span class="v2-page-sub" data-v2-count role="status">82 apps</span>
             <select class="v2-sort-select" data-v2-sort aria-label="Sort apps">
               <option value="default">Featured order</option>
               <option value="new">Recently added</option>
@@ -133,7 +139,7 @@
             </select>
           </div>
         </div>
-      <div class="v2-shelf-grid" data-v2-list><a class="v2-app-row" href="/apps/a10-education/" aria-label="View A10 Education details" data-app-slug="a10-education" data-title="A10 Education" data-dt="2026-12-09" data-pf="web" data-pricing="subscription" data-compat="Filter-Friendly|No Login Required" data-hay="A10 Education A10 Education School management software for yeshivas and day schools: attendance, marks, parent portal, tuition and admissions. A10 is school management software for any school: yeshivas, day schools, Bais Yaakovs and more. Attendance (including by phone), marks and report cards, a parent portal, tuition paid online, admissions and permission slips, all in one place. It runs in any web browser, with nothing to install, and works in English, Hebrew, Yiddish, French and Spanish. Schools can start with a free trial. School &amp; Mosdos Office school management attendance report cards parent portal tuition Work &amp; Productivity">
+      <div class="v2-shelf-grid" data-v2-list><a class="v2-app-row" href="/apps/a10-education/" aria-label="View A10 Education details" data-app-slug="a10-education" data-title="A10 Education" data-dt="2026-12-09" data-pf="web" data-browse-categories="work" data-pricing="subscription" data-compat="Filter-Friendly|No Login Required" data-hay="A10 Education A10 Education School management software for yeshivas and day schools: attendance, marks, parent portal, tuition and admissions. A10 is school management software for any school: yeshivas, day schools, Bais Yaakovs and more. Attendance (including by phone), marks and report cards, a parent portal, tuition paid online, admissions and permission slips, all in one place. It runs in any web browser, with nothing to install, and works in English, Hebrew, Yiddish, French and Spanish. Schools can start with a free trial. School &amp; Mosdos Office school management attendance report cards parent portal tuition Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/a10-education-official.png" alt="" width="60" height="60" loading="lazy" data-app-name="A10 Education">
@@ -147,7 +153,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/abba-toda/" aria-label="View Abba Toda (אבא תודה) details" data-app-slug="abba-toda" data-title="Abba Toda (אבא תודה)" data-dt="2026-11-15" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Abba Toda (אבא תודה) Abba Toda Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls. Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display. Zmanim &amp; Calendar Luach &amp; Shul Displays zmanim hebrew calendar yahrzeit minyan mikvah shul display Daily Life">
+<a class="v2-app-row" href="/apps/abba-toda/" aria-label="View Abba Toda (אבא תודה) details" data-app-slug="abba-toda" data-title="Abba Toda (אבא תודה)" data-dt="2026-11-15" data-pf="ios,android,web,windows,mac" data-browse-categories="daily,shul" data-pricing="free" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Abba Toda (אבא תודה) Abba Toda Free Hebrew zmanim, siddur and Tehillim app, with a zmanim display for shuls. Abba Toda is a free Hebrew web app for daily Jewish life. It shows zmanim for your location or any city you pick, what to daven right now, Shabbos and Yom Tov times, and a Hebrew calendar. It converts Hebrew and English dates, calculates a yahrzeit from the date of passing, and finds mikvaos, shuls, minyanim and springs near you. Shuls can use it as a free zmanim TV display. Zmanim &amp; Calendar Luach &amp; Shul Displays zmanim hebrew calendar yahrzeit minyan mikvah shul display Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/abba-toda.png" alt="" width="60" height="60" loading="lazy" data-app-name="Abba Toda (אבא תודה)">
@@ -161,7 +167,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/alef-bet-practice/" aria-label="View Alef Bet Practice details" data-app-slug="alef-bet-practice" data-title="Alef Bet Practice" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Alef Bet Practice Goldie Blank Hebrew letter practice, games and printable worksheets for early readers. Choose the letters to practice, then use them in activities, games and printable worksheets. The separate student view uses the same learning activities without the print section. Hebrew Reading alef bet kriah worksheets Hebrew letters Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/alef-bet-practice/" aria-label="View Alef Bet Practice details" data-app-slug="alef-bet-practice" data-title="Alef Bet Practice" data-dt="2026-12-20" data-pf="web" data-browse-categories="torah-learning" data-pricing="" data-compat="Filter-Friendly" data-hay="Alef Bet Practice Goldie Blank Hebrew letter practice, games and printable worksheets for early readers. Choose the letters to practice, then use them in activities, games and printable worksheets. The separate student view uses the same learning activities without the print section. Hebrew Reading alef bet kriah worksheets Hebrew letters Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/alef-bet-practice.png" alt="" width="60" height="60" loading="lazy" data-app-name="Alef Bet Practice">
@@ -175,7 +181,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/aliyahu/" aria-label="View Aliyahu.com details" data-app-slug="aliyahu" data-title="Aliyahu.com" data-dt="2026-12-20" data-pf="web" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Aliyahu.com Yuri Kruman A planning guide for making aliyah, with checklists and calculators. Build a checklist for your stage of aliyah, from considering the move to settling in Israel. Browse guides to paperwork, employment and benefits, or try the site&#x27;s cost and benefit calculators. Aliyahu is an independent guide, not a government service. AI Apps &amp; Assistants aliyah Israel checklists planning Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/aliyahu/" aria-label="View Aliyahu.com details" data-app-slug="aliyahu" data-title="Aliyahu.com" data-dt="2026-12-20" data-pf="web" data-browse-categories="work" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Aliyahu.com Yuri Kruman A planning guide for making aliyah, with checklists and calculators. Build a checklist for your stage of aliyah, from considering the move to settling in Israel. Browse guides to paperwork, employment and benefits, or try the site&#x27;s cost and benefit calculators. Aliyahu is an independent guide, not a government service. AI Apps &amp; Assistants aliyah Israel checklists planning Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/aliyahu.png" alt="" width="60" height="60" loading="lazy" data-app-name="Aliyahu.com">
@@ -189,7 +195,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/amud/" aria-label="View Amud details" data-app-slug="amud" data-title="Amud" data-dt="2026-11-10" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="Filter-Friendly" data-hay="Amud Computer Rabbis A dynamic siddur with zmanim and Torah for everyone. Amud is a dynamic siddur with zmanim and Torah for everyone, in English, Hebrew and Yiddish. Zmanim &amp; Calendar Siddur siddur zmanim torah Daily Life">
+<a class="v2-app-row" href="/apps/amud/" aria-label="View Amud details" data-app-slug="amud" data-title="Amud" data-dt="2026-11-10" data-pf="ios,android,web,windows,mac" data-browse-categories="daily,tefillah" data-pricing="free" data-compat="Filter-Friendly" data-hay="Amud Computer Rabbis A dynamic siddur with zmanim and Torah for everyone. Amud is a dynamic siddur with zmanim and Torah for everyone, in English, Hebrew and Yiddish. Zmanim &amp; Calendar Siddur siddur zmanim torah Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/amud.png" alt="" width="60" height="60" loading="lazy" data-app-name="Amud">
@@ -203,7 +209,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/anydo/" aria-label="View Any.do details" data-app-slug="anydo" data-title="Any.do" data-dt="2026-11-26" data-pf="ios,android,web,windows,mac" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Any.do Any.do To-do list, calendar and planner in one app, with shared boards for teams. Any.do is a to-do list, calendar and planner in one app, on iPhone, Android, web and desktop. Keep personal tasks, reminders and lists in one place and see your day next to your calendar. Any.do Teams gives small businesses and teams shared boards with sections, task cards, assignees, due dates, tags, comments and @mentions. Productivity Small Business to-do list planner calendar team tasks productivity Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/anydo/" aria-label="View Any.do details" data-app-slug="anydo" data-title="Any.do" data-dt="2026-11-26" data-pf="ios,android,web,windows,mac" data-browse-categories="work" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Any.do Any.do To-do list, calendar and planner in one app, with shared boards for teams. Any.do is a to-do list, calendar and planner in one app, on iPhone, Android, web and desktop. Keep personal tasks, reminders and lists in one place and see your day next to your calendar. Any.do Teams gives small businesses and teams shared boards with sections, task cards, assignees, due dates, tags, comments and @mentions. Productivity Small Business to-do list planner calendar team tasks productivity Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/anydo.png" alt="" width="60" height="60" loading="lazy" data-app-name="Any.do">
@@ -217,7 +223,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/artscroll/" aria-label="View ArtScroll Digital Library details" data-app-slug="artscroll" data-title="ArtScroll Digital Library" data-dt="2026-12-09" data-pf="ios,android,mac" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="ArtScroll Digital Library ArtScroll The ArtScroll library in an app: Talmud, Mishnah, Tanach and more, with innovative learning features. The ArtScroll Digital Library App enables you to take your learning with you wherever you go! Transform your learning experience with innovative learning features! Torah Study &amp; Sefarim artscroll torah talmud mishnah daf yomi Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/artscroll/" aria-label="View ArtScroll Digital Library details" data-app-slug="artscroll" data-title="ArtScroll Digital Library" data-dt="2026-12-09" data-pf="ios,android,mac" data-browse-categories="torah-learning" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="ArtScroll Digital Library ArtScroll The ArtScroll library in an app: Talmud, Mishnah, Tanach and more, with innovative learning features. The ArtScroll Digital Library App enables you to take your learning with you wherever you go! Transform your learning experience with innovative learning features! Torah Study &amp; Sefarim artscroll torah talmud mishnah daf yomi Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/artscroll.png" alt="" width="60" height="60" loading="lazy" data-app-name="ArtScroll Digital Library">
@@ -231,7 +237,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/arye-land/" aria-label="View Arye Land details" data-app-slug="arye-land" data-title="Arye Land" data-dt="2026-11-24" data-pf="ios,android" data-pricing="free-plus-paid" data-compat="No Login Required|Offline-Ready|Ad-Free|Printable Materials|Filter-Friendly" data-hay="Arye Land Niki-Touch Group A kosher games and stories app for Jewish children ages 3 to 11. Arye Land has over 50 educational games (alef-beis, brochos, Yomim Tovim, logic, memory, puzzles and more) with more than 20,000 levels, plus illustrated stories read aloud by a storyteller: the weekly parsha with a quiz and a message, the Yomim Tovim, and stories of our Sages. Available in English, Hebrew and French. No ads and no sign-up; a parent gate protects purchases and settings. Free to download with free games and a free story; a subscription unlocks everything. Games &amp; Puzzles kids games alef-beis parsha Jewish stories educational Kids &amp; Games">
+<a class="v2-app-row" href="/apps/arye-land/" aria-label="View Arye Land details" data-app-slug="arye-land" data-title="Arye Land" data-dt="2026-11-24" data-pf="ios,android" data-browse-categories="kids" data-pricing="free-plus-paid" data-compat="No Login Required|Offline-Ready|Ad-Free|Printable Materials|Filter-Friendly" data-hay="Arye Land Niki-Touch Group A kosher games and stories app for Jewish children ages 3 to 11. Arye Land has over 50 educational games (alef-beis, brochos, Yomim Tovim, logic, memory, puzzles and more) with more than 20,000 levels, plus illustrated stories read aloud by a storyteller: the weekly parsha with a quiz and a message, the Yomim Tovim, and stories of our Sages. Available in English, Hebrew and French. No ads and no sign-up; a parent gate protects purchases and settings. Free to download with free games and a free story; a subscription unlocks everything. Games &amp; Puzzles kids games alef-beis parsha Jewish stories educational Kids &amp; Games">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/arye-land.png" alt="" width="60" height="60" loading="lazy" data-app-name="Arye Land">
@@ -245,7 +251,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/tefilat-haderech/" aria-label="View Automatic Tefilat Haderech details" data-app-slug="tefilat-haderech" data-title="Automatic Tefilat Haderech" data-dt="2026-12-02" data-pf="android" data-pricing="free" data-compat="Filter-Friendly" data-hay="Automatic Tefilat Haderech Danielle Honigstein Recites the traveler&#x27;s prayer for you at the time you set. The app recites Tefilat HaDerech (the traveler&#x27;s prayer) at the time you specify, in a man&#x27;s voice or a woman&#x27;s voice, returning today or not returning today. You can also upload your own recording. Default nusach is Ashkenaz, and you can record whatever nusach you want. Made for people driving alone who want to recite the prayer after leaving town limits without stopping. Tehillim &amp; Special Tefillos tefilat haderech travelers prayer travel automatic prayer Tefillah">
+<a class="v2-app-row" href="/apps/tefilat-haderech/" aria-label="View Automatic Tefilat Haderech details" data-app-slug="tefilat-haderech" data-title="Automatic Tefilat Haderech" data-dt="2026-12-02" data-pf="android" data-browse-categories="tefillah" data-pricing="free" data-compat="Filter-Friendly" data-hay="Automatic Tefilat Haderech Danielle Honigstein Recites the traveler&#x27;s prayer for you at the time you set. The app recites Tefilat HaDerech (the traveler&#x27;s prayer) at the time you specify, in a man&#x27;s voice or a woman&#x27;s voice, returning today or not returning today. You can also upload your own recording. Default nusach is Ashkenaz, and you can record whatever nusach you want. Made for people driving alone who want to recite the prayer after leaving town limits without stopping. Tehillim &amp; Special Tefillos tefilat haderech travelers prayer travel automatic prayer Tefillah">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/tefilat-haderech.png" alt="" width="60" height="60" loading="lazy" data-app-name="Automatic Tefilat Haderech">
@@ -259,7 +265,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/avocadoclass/" aria-label="View AvocadoClass details" data-app-slug="avocadoclass" data-title="AvocadoClass" data-dt="2026-11-06" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="Filter-Friendly" data-hay="AvocadoClass Yehuda Segal An all-in-one classroom app made by two yeshiva middle school teachers. AvocadoClass is an all-in-one classroom app for teachers in grades 4 to 12, especially Judaic studies. In one place you can take attendance from a seating chart, track behavior, call on students and record who knew it, give tests, quizzes and quick check-ins, and keep all your grades. Especially helpful for teachers with ADHD and anyone juggling many things at once. Teacher Tools attendance grading classroom management hall pass teacher tools Teacher Tools">
+<a class="v2-app-row" href="/apps/avocadoclass/" aria-label="View AvocadoClass details" data-app-slug="avocadoclass" data-title="AvocadoClass" data-dt="2026-11-06" data-pf="ios,android,web,windows,mac" data-browse-categories="teacher-tools" data-pricing="free" data-compat="Filter-Friendly" data-hay="AvocadoClass Yehuda Segal An all-in-one classroom app made by two yeshiva middle school teachers. AvocadoClass is an all-in-one classroom app for teachers in grades 4 to 12, especially Judaic studies. In one place you can take attendance from a seating chart, track behavior, call on students and record who knew it, give tests, quizzes and quick check-ins, and keep all your grades. Especially helpful for teachers with ADHD and anyone juggling many things at once. Teacher Tools attendance grading classroom management hall pass teacher tools Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/avocadoclass.png" alt="" width="60" height="60" loading="lazy" data-app-name="AvocadoClass">
@@ -273,7 +279,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/baba-hebrew-translator/" aria-label="View baba Hebrew Translator details" data-app-slug="baba-hebrew-translator" data-title="baba Hebrew Translator" data-dt="2026-12-20" data-pf="web" data-pricing="free" data-compat="Filter-Friendly" data-hay="baba Hebrew Translator Isaac Horowitz Hebrew–English translation that accounts for the speaker and listener. Translate between Hebrew and English, choose forms for the speaker and listener, and read a transliteration to help pronounce the Hebrew. This listing links directly to the web translator. Hebrew Typing &amp; Text Hebrew translation transliteration Israeli Hebrew Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/baba-hebrew-translator/" aria-label="View baba Hebrew Translator details" data-app-slug="baba-hebrew-translator" data-title="baba Hebrew Translator" data-dt="2026-12-20" data-pf="web" data-browse-categories="work" data-pricing="free" data-compat="Filter-Friendly" data-hay="baba Hebrew Translator Isaac Horowitz Hebrew–English translation that accounts for the speaker and listener. Translate between Hebrew and English, choose forms for the speaker and listener, and read a transliteration to help pronounce the Hebrew. This listing links directly to the web translator. Hebrew Typing &amp; Text Hebrew translation transliteration Israeli Hebrew Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/baba-hebrew-translator.png" alt="" width="60" height="60" loading="lazy" data-app-name="baba Hebrew Translator">
@@ -287,7 +293,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/bereshit-play/" aria-label="View Bereshit Play details" data-app-slug="bereshit-play" data-title="Bereshit Play" data-dt="2026-11-25" data-pf="web" data-pricing="free" data-compat="Ad-Free|Filter-Friendly" data-hay="Bereshit Play Bereshit Press Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play. Bereshit Play is a free collection of Jewish learning games for kids and families: Mishnah, parsha and holiday games that teach while they play, from Bereshit Press, the Living Torah Library. No ads; kosher-filtered and safe for kids. Games &amp; Puzzles Jewish games kids learning Mishnah parsha Jewish education Kids &amp; Games">
+<a class="v2-app-row" href="/apps/bereshit-play/" aria-label="View Bereshit Play details" data-app-slug="bereshit-play" data-title="Bereshit Play" data-dt="2026-11-25" data-pf="web" data-browse-categories="kids" data-pricing="free" data-compat="Ad-Free|Filter-Friendly" data-hay="Bereshit Play Bereshit Press Free Jewish learning games: Mishnah, parsha and holiday games that teach while they play. Bereshit Play is a free collection of Jewish learning games for kids and families: Mishnah, parsha and holiday games that teach while they play, from Bereshit Press, the Living Torah Library. No ads; kosher-filtered and safe for kids. Games &amp; Puzzles Jewish games kids learning Mishnah parsha Jewish education Kids &amp; Games">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/bereshit-play.png" alt="" width="60" height="60" loading="lazy" data-app-name="Bereshit Play">
@@ -301,7 +307,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/bible-contest/" aria-label="View Bible Contest – Tanakh Quiz details" data-app-slug="bible-contest" data-title="Bible Contest – Tanakh Quiz" data-dt="2026-11-30" data-pf="ios,android,web,windows" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Bible Contest – Tanakh Quiz Elad Finish Learn and test your Tanakh knowledge for the Chidon HaTanach. Bible Contest – Tanakh Quiz offers free quizzes for the Jewish Bible Contest (Chidon HaTanach), with an optional ad-free unlock on iOS. Identify the book, chapter or weekly portion of random verses; complete verses and whole chapters from memory; answer multiple-choice and open questions; play Bible matching and crossword games; and browse the Torah, Prophets and Writings with vowels. For teens and adults preparing for the Bible Contest, families, educators and shuls. Chumash &amp; Navi Quizzes &amp; Trivia tanakh bible contest chidon hatanach bible quiz parsha Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/bible-contest/" aria-label="View Bible Contest – Tanakh Quiz details" data-app-slug="bible-contest" data-title="Bible Contest – Tanakh Quiz" data-dt="2026-11-30" data-pf="ios,android,web,windows" data-browse-categories="torah-learning,kids" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Bible Contest – Tanakh Quiz Elad Finish Learn and test your Tanakh knowledge for the Chidon HaTanach. Bible Contest – Tanakh Quiz offers free quizzes for the Jewish Bible Contest (Chidon HaTanach), with an optional ad-free unlock on iOS. Identify the book, chapter or weekly portion of random verses; complete verses and whole chapters from memory; answer multiple-choice and open questions; play Bible matching and crossword games; and browse the Torah, Prophets and Writings with vowels. For teens and adults preparing for the Bible Contest, families, educators and shuls. Chumash &amp; Navi Quizzes &amp; Trivia tanakh bible contest chidon hatanach bible quiz parsha Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/bible-contest.png" alt="" width="60" height="60" loading="lazy" data-app-name="Bible Contest – Tanakh Quiz">
@@ -315,7 +321,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/boca-minyanim/" aria-label="View Boca Minyanim details" data-app-slug="boca-minyanim" data-title="Boca Minyanim" data-dt="2026-11-08" data-pf="web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Boca Minyanim Baldinger Apps Shul schedules and zmanim for Boca Raton, all in one place. A free website that shows shul schedules and zmanim for Boca Raton in one place. Browse minyan times and locations, and filter by Shacharis, Mincha or Maariv. It runs in a web browser and can be saved to the home screen as a web app, with no sign-up. Times come from the shuls and public sources, so please check with your shul before going. Minyan &amp; Shiurim Regional minyan times zmanim Boca Raton shul schedule davening Shul &amp; Community">
+<a class="v2-app-row" href="/apps/boca-minyanim/" aria-label="View Boca Minyanim details" data-app-slug="boca-minyanim" data-title="Boca Minyanim" data-dt="2026-11-08" data-pf="web" data-browse-categories="shul" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Boca Minyanim Baldinger Apps Shul schedules and zmanim for Boca Raton, all in one place. A free website that shows shul schedules and zmanim for Boca Raton in one place. Browse minyan times and locations, and filter by Shacharis, Mincha or Maariv. It runs in a web browser and can be saved to the home screen as a web app, with no sign-up. Times come from the shuls and public sources, so please check with your shul before going. Minyan &amp; Shiurim Regional minyan times zmanim Boca Raton shul schedule davening Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/boca-minyanim.png" alt="" width="60" height="60" loading="lazy" data-app-name="Boca Minyanim">
@@ -329,7 +335,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/calj/" aria-label="View CalJ details" data-app-slug="calj" data-title="CalJ" data-dt="2026-12-10" data-pf="ios,android" data-pricing="free" data-compat="Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="CalJ Gabriel Zerbib Jewish calendar and zmanim for any date and place: holidays, tefilot, Tehilim, yahrzeit reminders and a compass for the Amida - works offline. CalJ is a Swiss-Army tool for Jewish day-to-day times: a perpetual calendar to check holiday dates ahead when planning trips, business or events; daily zmanim for any date and any place in the world; tefilot, bircat hamazon and Sefer Tehilim; reminders plus yahrzeit dates and a birthday calculator; and a compass to Har HaBayit for the Amida. It works offline, including on a plane. Zmanim &amp; Calendar zmanim tefilot yahrzeit reminders compass Daily Life">
+<a class="v2-app-row" href="/apps/calj/" aria-label="View CalJ details" data-app-slug="calj" data-title="CalJ" data-dt="2026-12-10" data-pf="ios,android" data-browse-categories="daily" data-pricing="free" data-compat="Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="CalJ Gabriel Zerbib Jewish calendar and zmanim for any date and place: holidays, tefilot, Tehilim, yahrzeit reminders and a compass for the Amida - works offline. CalJ is a Swiss-Army tool for Jewish day-to-day times: a perpetual calendar to check holiday dates ahead when planning trips, business or events; daily zmanim for any date and any place in the world; tefilot, bircat hamazon and Sefer Tehilim; reminders plus yahrzeit dates and a birthday calculator; and a compass to Har HaBayit for the Amida. It works offline, including on a plane. Zmanim &amp; Calendar zmanim tefilot yahrzeit reminders compass Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/calj.png" alt="" width="60" height="60" loading="lazy" data-app-name="CalJ">
@@ -343,7 +349,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/cha-ching/" aria-label="View Cha-Ching details" data-app-slug="cha-ching" data-title="Cha-Ching" data-dt="2026-12-09" data-pf="ios,android,web" data-pricing="free" data-compat="Ad-Free|Filter-Friendly" data-hay="Cha-Ching Menachem Bornstein A free, simple app for tracking family expenses and income by month. A free, simple app for tracking family expenses and income by month. Log what was bought, the category, who paid and how, add notes, and see the monthly totals and what is left this month. Each month is saved separately. Manual entry only, no bank connection. Sign in with Google. Productivity expenses budget family monthly income Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/cha-ching/" aria-label="View Cha-Ching details" data-app-slug="cha-ching" data-title="Cha-Ching" data-dt="2026-12-09" data-pf="ios,android,web" data-browse-categories="work" data-pricing="free" data-compat="Ad-Free|Filter-Friendly" data-hay="Cha-Ching Menachem Bornstein A free, simple app for tracking family expenses and income by month. A free, simple app for tracking family expenses and income by month. Log what was bought, the category, who paid and how, add notes, and see the monthly totals and what is left this month. Each month is saved separately. Manual entry only, no bank connection. Sign in with Google. Productivity expenses budget family monthly income Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/cha-ching.png" alt="" width="60" height="60" loading="lazy" data-app-name="Cha-Ching">
@@ -357,7 +363,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/chayenu/" aria-label="View Chayenu Daily Torah Study details" data-app-slug="chayenu" data-title="Chayenu Daily Torah Study" data-dt="2026-12-09" data-pf="ios,android,web" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Chayenu Daily Torah Study Chayenu The daily Torah study cycles in your pocket: Chumash with Rashi, Tanya, Rambam, Hayom Yom and more. Chayenu puts the daily Torah study cycles in your pocket: Chumash with Rashi, Tehillim, Tanya, Rambam, Hayom Yom, Sefer Hamitzvos and Daf Yomi, plus weekly Chassidus, Parsha insights and the Steinsaltz Talmud with progress tracking. Hebrew and English, in clear text built for the phone. Many sections are free; premium sections come with a subscription. Torah Study &amp; Sefarim Chitas Rambam Tanya daily Torah study Chassidus Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/chayenu/" aria-label="View Chayenu Daily Torah Study details" data-app-slug="chayenu" data-title="Chayenu Daily Torah Study" data-dt="2026-12-09" data-pf="ios,android,web" data-browse-categories="torah-learning" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Chayenu Daily Torah Study Chayenu The daily Torah study cycles in your pocket: Chumash with Rashi, Tanya, Rambam, Hayom Yom and more. Chayenu puts the daily Torah study cycles in your pocket: Chumash with Rashi, Tehillim, Tanya, Rambam, Hayom Yom, Sefer Hamitzvos and Daf Yomi, plus weekly Chassidus, Parsha insights and the Steinsaltz Talmud with progress tracking. Hebrew and English, in clear text built for the phone. Many sections are free; premium sections come with a subscription. Torah Study &amp; Sefarim Chitas Rambam Tanya daily Torah study Chassidus Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/chayenu.png" alt="" width="60" height="60" loading="lazy" data-app-name="Chayenu Daily Torah Study">
@@ -371,7 +377,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/chinuch-app/" aria-label="View Chinuch App details" data-app-slug="chinuch-app" data-title="Chinuch App" data-dt="2026-12-13" data-pf="ios,web,mac" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Chinuch App Chinuch App Management software for Jewish schools, camps and shuls. Chinuch App offers software for schools, camps and shuls. Its school management portal helps Jewish day schools and other educational programs manage students, teachers and classes and track academic progress. School &amp; Mosdos Office school management camp shul Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/chinuch-app/" aria-label="View Chinuch App details" data-app-slug="chinuch-app" data-title="Chinuch App" data-dt="2026-12-13" data-pf="ios,web,mac" data-browse-categories="work" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Chinuch App Chinuch App Management software for Jewish schools, camps and shuls. Chinuch App offers software for schools, camps and shuls. Its school management portal helps Jewish day schools and other educational programs manage students, teachers and classes and track academic progress. School &amp; Mosdos Office school management camp shul Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/chinuch-app.png" alt="" width="60" height="60" loading="lazy" data-app-name="Chinuch App">
@@ -385,7 +391,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/chinuch-app-marketplace/" aria-label="View Chinuch App Marketplace details" data-app-slug="chinuch-app-marketplace" data-title="Chinuch App Marketplace" data-dt="2026-12-24" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Chinuch App Marketplace Chinuch App A marketplace for Jewish teaching resources, made by Jewish educators. Browse free and paid teaching materials from Jewish educators, including worksheets, lesson plans, classroom activities, and workbooks. Find resources by grade, subject, or resource type, including Chumash, Hebrew reading, tefillah, and the Jewish calendar. This is the resource marketplace from Chinuch App, separate from its school management software. Teacher Tools teaching resources worksheets lesson plans Jewish education marketplace Teacher Tools">
+<a class="v2-app-row" href="/apps/chinuch-app-marketplace/" aria-label="View Chinuch App Marketplace details" data-app-slug="chinuch-app-marketplace" data-title="Chinuch App Marketplace" data-dt="2026-12-24" data-pf="web" data-browse-categories="teacher-tools" data-pricing="free-plus-paid" data-compat="" data-hay="Chinuch App Marketplace Chinuch App A marketplace for Jewish teaching resources, made by Jewish educators. Browse free and paid teaching materials from Jewish educators, including worksheets, lesson plans, classroom activities, and workbooks. Find resources by grade, subject, or resource type, including Chumash, Hebrew reading, tefillah, and the Jewish calendar. This is the resource marketplace from Chinuch App, separate from its school management software. Teacher Tools teaching resources worksheets lesson plans Jewish education marketplace Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/chinuch-app.png" alt="" width="60" height="60" loading="lazy" data-app-name="Chinuch App Marketplace">
@@ -399,7 +405,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/classroom-arcade/" aria-label="View Classroom Arcade details" data-app-slug="classroom-arcade" data-title="Classroom Arcade" data-dt="2026-12-20" data-pf="web" data-pricing="free" data-compat="Filter-Friendly" data-hay="Classroom Arcade Yosaif Cohen Turn classroom study sets into games, flashcards and printable worksheets. Make your own study sets or start with the examples, including a Hebrew roots set. Use the same material for class games, flashcards, practice checks and printable worksheets. The arcade works in a browser, and classroom records stay on that device unless a teacher exports them. Teacher Tools classroom games flashcards worksheets review Teacher Tools">
+<a class="v2-app-row" href="/apps/classroom-arcade/" aria-label="View Classroom Arcade details" data-app-slug="classroom-arcade" data-title="Classroom Arcade" data-dt="2026-12-20" data-pf="web" data-browse-categories="teacher-tools" data-pricing="free" data-compat="Filter-Friendly" data-hay="Classroom Arcade Yosaif Cohen Turn classroom study sets into games, flashcards and printable worksheets. Make your own study sets or start with the examples, including a Hebrew roots set. Use the same material for class games, flashcards, practice checks and printable worksheets. The arcade works in a browser, and classroom records stay on that device unless a teacher exports them. Teacher Tools classroom games flashcards worksheets review Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/classroom-arcade.png" alt="" width="60" height="60" loading="lazy" data-app-name="Classroom Arcade">
@@ -413,7 +419,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/click613/" aria-label="View Click613 details" data-app-slug="click613" data-title="Click613" data-dt="2026-11-24" data-pf="web,ios" data-pricing="free" data-compat="Filter-Friendly" data-hay="Click613 Click613 A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory. Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app. Zmanim &amp; Calendar Minyan &amp; Shiurim luach zmanim minyan shul finder kosher directory Daily Life">
+<a class="v2-app-row" href="/apps/click613/" aria-label="View Click613 details" data-app-slug="click613" data-title="Click613" data-dt="2026-11-24" data-pf="web,ios" data-browse-categories="daily,shul" data-pricing="free" data-compat="Filter-Friendly" data-hay="Click613 Click613 A weekly clickable luach, zmanim, a minyan and shul finder, and a kosher business directory. Click613 is community information for Jewish life in one place: a weekly clickable luach, zmanim, a minyan and shul finder covering thousands of shuls worldwide, and a local business directory with kashrus badges. Use it on the web, on WhatsApp, by SMS, or in the free iPhone app. Zmanim &amp; Calendar Minyan &amp; Shiurim luach zmanim minyan shul finder kosher directory Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/click613.png" alt="" width="60" height="60" loading="lazy" data-app-name="Click613">
@@ -427,7 +433,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/crazy-kriah/" aria-label="View Crazy Kriah details" data-app-slug="crazy-kriah" data-title="Crazy Kriah" data-dt="2026-10-20" data-pf="ios,android,web,windows,mac" data-pricing="" data-compat="Filter-Friendly" data-hay="Crazy Kriah Phoenix Hebrew Academy A school kriah challenge program that builds independent Hebrew reading. Classes that join Crazy Kriah strengthen their Hebrew reading through challenges, goals and group support that empower independent kriah. For grades 2-8. Hebrew Reading Teacher Tools kriah kriyah hebrew reading Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/crazy-kriah/" aria-label="View Crazy Kriah details" data-app-slug="crazy-kriah" data-title="Crazy Kriah" data-dt="2026-10-20" data-pf="ios,android,web,windows,mac" data-browse-categories="torah-learning,teacher-tools" data-pricing="" data-compat="Filter-Friendly" data-hay="Crazy Kriah Phoenix Hebrew Academy A school kriah challenge program that builds independent Hebrew reading. Classes that join Crazy Kriah strengthen their Hebrew reading through challenges, goals and group support that empower independent kriah. For grades 2-8. Hebrew Reading Teacher Tools kriah kriyah hebrew reading Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/crazy-kriah.png" alt="" width="60" height="60" loading="lazy" data-app-name="Crazy Kriah">
@@ -441,7 +447,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/doadaf/" aria-label="View DoaDaf details" data-app-slug="doadaf" data-title="DoaDaf" data-dt="2026-12-21" data-pf="web" data-pricing="" data-compat="" data-hay="DoaDaf Yitzchok Kohl Review the daf you learned with Quick, Standard, or Deep quizzes. DoaDaf helps you review the daf you learned. Pick Quick, Standard, or Deep to go through key points and answer review questions with explanations. The browser app starts with Berachos and includes a beginner course, Gemara vocabulary practice, and progress tracking. An account is required to use the study tools. Torah Study &amp; Sefarim Daf Yomi Gemara Berachos Torah study review quizzes Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/doadaf/" aria-label="View DoaDaf details" data-app-slug="doadaf" data-title="DoaDaf" data-dt="2026-12-21" data-pf="web" data-browse-categories="torah-learning" data-pricing="" data-compat="" data-hay="DoaDaf Yitzchok Kohl Review the daf you learned with Quick, Standard, or Deep quizzes. DoaDaf helps you review the daf you learned. Pick Quick, Standard, or Deep to go through key points and answer review questions with explanations. The browser app starts with Berachos and includes a beginner course, Gemara vocabulary practice, and progress tracking. An account is required to use the study tools. Torah Study &amp; Sefarim Daf Yomi Gemara Berachos Torah study review quizzes Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/doadaf.png" alt="" width="60" height="60" loading="lazy" data-app-name="DoaDaf">
@@ -455,7 +461,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/easy-call-and-answer/" aria-label="View Easy Call &amp; Answer details" data-app-slug="easy-call-and-answer" data-title="Easy Call &amp; Answer" data-dt="2026-12-14" data-pf="android" data-pricing="" data-compat="Filter-Friendly" data-hay="Easy Call &amp; Answer Apps by Bros An Android calling app designed for seniors, with large controls and voice-activated calling. Easy Call &amp; Answer makes phone calls easier for seniors with large text and buttons, voice-activated calling, spoken caller names and optional automatic answering. It also offers controls over incoming and outgoing calls. Accessibility phone calling seniors Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/easy-call-and-answer/" aria-label="View Easy Call &amp; Answer details" data-app-slug="easy-call-and-answer" data-title="Easy Call &amp; Answer" data-dt="2026-12-14" data-pf="android" data-browse-categories="work" data-pricing="" data-compat="Filter-Friendly" data-hay="Easy Call &amp; Answer Apps by Bros An Android calling app designed for seniors, with large controls and voice-activated calling. Easy Call &amp; Answer makes phone calls easier for seniors with large text and buttons, voice-activated calling, spoken caller names and optional automatic answering. It also offers controls over incoming and outgoing calls. Accessibility phone calling seniors Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/easy-call-and-answer.png" alt="" width="60" height="60" loading="lazy" data-app-name="Easy Call &amp; Answer">
@@ -469,7 +475,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/ez-maaser/" aria-label="View EZ-Maaser details" data-app-slug="ez-maaser" data-title="EZ-Maaser" data-dt="2026-12-01" data-pf="ios,android" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="EZ-Maaser Talicom A free app that tracks income, donations and expenses so your maaser is exact. EZ-Maaser is a free mobile app for Android and iPhone that makes it easy to track your income, donations and relevant expenses, so you can make sure you are consistently giving exactly 10% (or 20%) of your income to tzedakah. In English, Hebrew and Russian. Productivity Personal Finance maaser meiser tzedakah charity Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/ez-maaser/" aria-label="View EZ-Maaser details" data-app-slug="ez-maaser" data-title="EZ-Maaser" data-dt="2026-12-01" data-pf="ios,android" data-browse-categories="work,daily" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="EZ-Maaser Talicom A free app that tracks income, donations and expenses so your maaser is exact. EZ-Maaser is a free mobile app for Android and iPhone that makes it easy to track your income, donations and relevant expenses, so you can make sure you are consistently giving exactly 10% (or 20%) of your income to tzedakah. In English, Hebrew and Russian. Productivity Personal Finance maaser meiser tzedakah charity Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/ez-maaser.png" alt="" width="60" height="60" loading="lazy" data-app-name="EZ-Maaser">
@@ -483,7 +489,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/filterplus/" aria-label="View FilterPlus details" data-app-slug="filterplus" data-title="FilterPlus" data-dt="2026-12-17" data-pf="windows" data-pricing="subscription" data-compat="" data-hay="FilterPlus Nachum Lifsitz A Windows internet filter for families and schools that opens only approved sites and videos. FilterPlus is a Windows internet filter for families and schools. Parents and educators choose which websites, YouTube channels and videos can open. They can set daily screen-time limits and schedules, block or time-limit games and programs, and review requests to allow a new site or video. The maker offers a free seven-day trial, followed by a paid one-year license. Internet Safety Online Safety internet filter parental controls YouTube screen time online safety Home &amp; Family">
+<a class="v2-app-row" href="/apps/filterplus/" aria-label="View FilterPlus details" data-app-slug="filterplus" data-title="FilterPlus" data-dt="2026-12-17" data-pf="windows" data-browse-categories="home,kids" data-pricing="subscription" data-compat="" data-hay="FilterPlus Nachum Lifsitz A Windows internet filter for families and schools that opens only approved sites and videos. FilterPlus is a Windows internet filter for families and schools. Parents and educators choose which websites, YouTube channels and videos can open. They can set daily screen-time limits and schedules, block or time-limit games and programs, and review requests to allow a new site or video. The maker offers a free seven-day trial, followed by a paid one-year license. Internet Safety Online Safety internet filter parental controls YouTube screen time online safety Home &amp; Family">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/filterplus.png" alt="" width="60" height="60" loading="lazy" data-app-name="FilterPlus">
@@ -497,7 +503,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/gedolim-card-club/" aria-label="View Gedolim Card Club details" data-app-slug="gedolim-card-club" data-title="Gedolim Card Club" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Gedolim Card Club Yosaif Cohen Collect, print and play with trading cards about gedolim. Browse illustrated trading cards about gedolim, build a deck and print cards for home or class. Six games include portrait matching, timeline sorting and a stat battle against the computer. Edits to cards stay in the browser on that device. Games &amp; Puzzles gedolim Jewish history card games printables Kids &amp; Games">
+<a class="v2-app-row" href="/apps/gedolim-card-club/" aria-label="View Gedolim Card Club details" data-app-slug="gedolim-card-club" data-title="Gedolim Card Club" data-dt="2026-12-20" data-pf="web" data-browse-categories="kids" data-pricing="" data-compat="Filter-Friendly" data-hay="Gedolim Card Club Yosaif Cohen Collect, print and play with trading cards about gedolim. Browse illustrated trading cards about gedolim, build a deck and print cards for home or class. Six games include portrait matching, timeline sorting and a stat battle against the computer. Edits to cards stay in the browser on that device. Games &amp; Puzzles gedolim Jewish history card games printables Kids &amp; Games">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/gedolim-card-club.png" alt="" width="60" height="60" loading="lazy" data-app-name="Gedolim Card Club">
@@ -511,7 +517,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/halachic-times/" aria-label="View Halachic Times details" data-app-slug="halachic-times" data-title="Halachic Times" data-dt="2026-11-30" data-pf="android" data-pricing="free" data-compat="Filter-Friendly" data-hay="Halachic Times Moshe Waisberg Halachic prayer times for Android, calculated from your location. Halachic Times calculates zmanim based on your location: dawn, earliest tallis and tefillin (misheyakir), sunrise, latest Shema, latest shacharis, midday (chatzos), mincha gedola, afternoon prayers, sunset, nightfall and more, with a compass for davening direction. Zmanim &amp; Calendar zman zmanim time compass Daily Life">
+<a class="v2-app-row" href="/apps/halachic-times/" aria-label="View Halachic Times details" data-app-slug="halachic-times" data-title="Halachic Times" data-dt="2026-11-30" data-pf="android" data-browse-categories="daily" data-pricing="free" data-compat="Filter-Friendly" data-hay="Halachic Times Moshe Waisberg Halachic prayer times for Android, calculated from your location. Halachic Times calculates zmanim based on your location: dawn, earliest tallis and tefillin (misheyakir), sunrise, latest Shema, latest shacharis, midday (chatzos), mincha gedola, afternoon prayers, sunset, nightfall and more, with a compass for davening direction. Zmanim &amp; Calendar zman zmanim time compass Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/halachic-times.png" alt="" width="60" height="60" loading="lazy" data-app-name="Halachic Times">
@@ -525,7 +531,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/hebrew-calendar/" aria-label="View Hebrew Calendar - הלוח העברי details" data-app-slug="hebrew-calendar" data-title="Hebrew Calendar - הלוח העברי" data-dt="2026-12-09" data-pf="ios,android" data-pricing="free-plus-paid" data-compat="No Login Required|Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Hebrew Calendar - הלוח העברי iEnd Software A full Jewish calendar app with over 3 million downloads: zmanim, candle lighting, yahrzeit reminders and an offline siddur. Hebrew Calendar (הלוח העברי) is a full Jewish calendar app for iPhone and Android, with over 3 million downloads. It shows the Hebrew and civil dates together and syncs with the phone&#x27;s calendar. Zmanim &amp; Calendar zmanim luach candle lighting yahrzeit siddur Daily Life">
+<a class="v2-app-row" href="/apps/hebrew-calendar/" aria-label="View Hebrew Calendar - הלוח העברי details" data-app-slug="hebrew-calendar" data-title="Hebrew Calendar - הלוח העברי" data-dt="2026-12-09" data-pf="ios,android" data-browse-categories="daily" data-pricing="free-plus-paid" data-compat="No Login Required|Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Hebrew Calendar - הלוח העברי iEnd Software A full Jewish calendar app with over 3 million downloads: zmanim, candle lighting, yahrzeit reminders and an offline siddur. Hebrew Calendar (הלוח העברי) is a full Jewish calendar app for iPhone and Android, with over 3 million downloads. It shows the Hebrew and civil dates together and syncs with the phone&#x27;s calendar. Zmanim &amp; Calendar zmanim luach candle lighting yahrzeit siddur Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/hebrew-calendar.png" alt="" width="60" height="60" loading="lazy" data-app-name="Hebrew Calendar - הלוח העברי">
@@ -539,7 +545,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/hebrew-calendar-reminders/" aria-label="View Hebrew Calendar Reminders details" data-app-slug="hebrew-calendar-reminders" data-title="Hebrew Calendar Reminders" data-dt="2026-12-09" data-pf="android" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Hebrew Calendar Reminders Havivon Reminders by the Hebrew calendar: yahrzeits, Hebrew birthdays, Rosh Chodesh, Sefiras HaOmer and fast days. Hebrew Calendar Reminders — a simple, powerful app for reminders by the Hebrew (Jewish) calendar, with precise daily times based on your selected location and halacha. ★ Why it&#x27;s special Never miss a yahrzeit (memorial day) again because the Gregorian date &quot;moves&quot; every year. Every reminder is computed by the real Hebrew date, with precise nightfall (tzeit hakochavim) and sunset timing for your selected location — so a reminder for a Hebrew date fires on the correct halachic day, not the Gregorian one. Zmanim &amp; Calendar yahrzeit Hebrew calendar reminders zmanim Rosh Chodesh Daily Life">
+<a class="v2-app-row" href="/apps/hebrew-calendar-reminders/" aria-label="View Hebrew Calendar Reminders details" data-app-slug="hebrew-calendar-reminders" data-title="Hebrew Calendar Reminders" data-dt="2026-12-09" data-pf="android" data-browse-categories="daily" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Hebrew Calendar Reminders Havivon Reminders by the Hebrew calendar: yahrzeits, Hebrew birthdays, Rosh Chodesh, Sefiras HaOmer and fast days. Hebrew Calendar Reminders — a simple, powerful app for reminders by the Hebrew (Jewish) calendar, with precise daily times based on your selected location and halacha. ★ Why it&#x27;s special Never miss a yahrzeit (memorial day) again because the Gregorian date &quot;moves&quot; every year. Every reminder is computed by the real Hebrew date, with precise nightfall (tzeit hakochavim) and sunset timing for your selected location — so a reminder for a Hebrew date fires on the correct halachic day, not the Gregorian one. Zmanim &amp; Calendar yahrzeit Hebrew calendar reminders zmanim Rosh Chodesh Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/hebrew-calendar-reminders.png" alt="" width="60" height="60" loading="lazy" data-app-name="Hebrew Calendar Reminders">
@@ -553,7 +559,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/hebrew-date-reminders/" aria-label="View Hebrew Date Reminders details" data-app-slug="hebrew-date-reminders" data-title="Hebrew Date Reminders" data-dt="2026-11-23" data-pf="web" data-pricing="free" data-compat="Printable Materials|Filter-Friendly" data-hay="Hebrew Date Reminders Chaim Silverstone Yahrzeit, Hebrew birthday and anniversary reminders by email. A free Jewish calendar that keeps your yahrzeits, Hebrew birthdays, wedding anniversaries and bar mitzvahs, with automatic email reminders, Jewish holidays, weekly parsha and printable monthly calendars. Zmanim &amp; Calendar yahrzeit hebrew date jewish calendar reminders bar mitzvah Daily Life">
+<a class="v2-app-row" href="/apps/hebrew-date-reminders/" aria-label="View Hebrew Date Reminders details" data-app-slug="hebrew-date-reminders" data-title="Hebrew Date Reminders" data-dt="2026-11-23" data-pf="web" data-browse-categories="daily" data-pricing="free" data-compat="Printable Materials|Filter-Friendly" data-hay="Hebrew Date Reminders Chaim Silverstone Yahrzeit, Hebrew birthday and anniversary reminders by email. A free Jewish calendar that keeps your yahrzeits, Hebrew birthdays, wedding anniversaries and bar mitzvahs, with automatic email reminders, Jewish holidays, weekly parsha and printable monthly calendars. Zmanim &amp; Calendar yahrzeit hebrew date jewish calendar reminders bar mitzvah Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/hebrew-date-reminders.png" alt="" width="60" height="60" loading="lazy" data-app-name="Hebrew Date Reminders">
@@ -567,7 +573,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/israel-property-hub/" aria-label="View Israel Property Hub details" data-app-slug="israel-property-hub" data-title="Israel Property Hub" data-dt="2026-12-09" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Israel Property Hub Rivka Sharfman Israeli real estate portal in English, for anyone considering aliyah or buying in Israel. Israeli real estate portal in English Regional real estate aliyah community group aliyah Shul &amp; Community">
+<a class="v2-app-row" href="/apps/israel-property-hub/" aria-label="View Israel Property Hub details" data-app-slug="israel-property-hub" data-title="Israel Property Hub" data-dt="2026-12-09" data-pf="web" data-browse-categories="shul" data-pricing="" data-compat="Filter-Friendly" data-hay="Israel Property Hub Rivka Sharfman Israeli real estate portal in English, for anyone considering aliyah or buying in Israel. Israeli real estate portal in English Regional real estate aliyah community group aliyah Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/israel-property-hub.png" alt="" width="60" height="60" loading="lazy" data-app-name="Israel Property Hub">
@@ -581,7 +587,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/jewish-compass/" aria-label="View Jewish Compass details" data-app-slug="jewish-compass" data-title="Jewish Compass" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Jewish Compass Jewish Compass A worldwide directory of kosher food, shuls and mikvaos for Jewish travelers. Find kosher restaurants, shops, bakeries and hotels, plus shuls, mikvaos and other Jewish sites around the world. Browse by city to see addresses, phone numbers and opening hours. Kosher listings show certification where it is documented. The directory works in a browser on desktop or phone. Kashrus &amp; Food kosher travel shuls mikvaos hechsher Kashrus &amp; Food">
+<a class="v2-app-row" href="/apps/jewish-compass/" aria-label="View Jewish Compass details" data-app-slug="jewish-compass" data-title="Jewish Compass" data-dt="2026-12-20" data-pf="web" data-browse-categories="kashrus-food" data-pricing="" data-compat="Filter-Friendly" data-hay="Jewish Compass Jewish Compass A worldwide directory of kosher food, shuls and mikvaos for Jewish travelers. Find kosher restaurants, shops, bakeries and hotels, plus shuls, mikvaos and other Jewish sites around the world. Browse by city to see addresses, phone numbers and opening hours. Kosher listings show certification where it is documented. The directory works in a browser on desktop or phone. Kashrus &amp; Food kosher travel shuls mikvaos hechsher Kashrus &amp; Food">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/jewish-compass.png" alt="" width="60" height="60" loading="lazy" data-app-name="Jewish Compass">
@@ -595,7 +601,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/jigzi/" aria-label="View Jigzi details" data-app-slug="jigzi" data-title="Jigzi" data-dt="2026-12-01" data-pf="web" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Jigzi Jewish Interactive Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents. Jigzi hosts over 17,000 interactive games and lessons covering hundreds of Jewish topics including Hebrew, Tefilla, holidays, Israel and Shabbat. Use it together with your kids or students, or let them learn independently on any device. Includes tools for sharing and assigning content, tracking student progress, and creating your own interactive lessons. Teacher Tools Games &amp; Puzzles Hebrew holidays Israel Shabbat Tefilla games lessons Teacher Tools">
+<a class="v2-app-row" href="/apps/jigzi/" aria-label="View Jigzi details" data-app-slug="jigzi" data-title="Jigzi" data-dt="2026-12-01" data-pf="web" data-browse-categories="teacher-tools,kids" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Jigzi Jewish Interactive Over 17,000 interactive Jewish games and lessons for K-5, with tools for teachers and parents. Jigzi hosts over 17,000 interactive games and lessons covering hundreds of Jewish topics including Hebrew, Tefilla, holidays, Israel and Shabbat. Use it together with your kids or students, or let them learn independently on any device. Includes tools for sharing and assigning content, tracking student progress, and creating your own interactive lessons. Teacher Tools Games &amp; Puzzles Hebrew holidays Israel Shabbat Tefilla games lessons Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/jigzi.png" alt="" width="60" height="60" loading="lazy" data-app-name="Jigzi">
@@ -609,7 +615,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/kehillahone/" aria-label="View KehillahOne details" data-app-slug="kehillahone" data-title="KehillahOne" data-dt="2026-12-10" data-pf="ios,android,web" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="KehillahOne KehillahOne Membership and office software for synagogues: households and directory, dues, donations, events, yahrzeit records and a member portal. KehillahOne is membership and office software for synagogues. It keeps the congregation&#x27;s households and directory, dues and pledges, donations, events and RSVPs, yahrzeit records and reminder letters, memorial plaques, cemetery plots, religious school classes, and committee work in one place. Members get their own portal to pay dues, give, RSVP, update their household, and see their yahrzeits. It takes online payments by card or bank transfer and connects to QuickBooks. Shul &amp; Organization Office synagogue management membership dues yahrzeit events Shul &amp; Community">
+<a class="v2-app-row" href="/apps/kehillahone/" aria-label="View KehillahOne details" data-app-slug="kehillahone" data-title="KehillahOne" data-dt="2026-12-10" data-pf="ios,android,web" data-browse-categories="shul" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="KehillahOne KehillahOne Membership and office software for synagogues: households and directory, dues, donations, events, yahrzeit records and a member portal. KehillahOne is membership and office software for synagogues. It keeps the congregation&#x27;s households and directory, dues and pledges, donations, events and RSVPs, yahrzeit records and reminder letters, memorial plaques, cemetery plots, religious school classes, and committee work in one place. Members get their own portal to pay dues, give, RSVP, update their household, and see their yahrzeits. It takes online payments by card or bank transfer and connects to QuickBooks. Shul &amp; Organization Office synagogue management membership dues yahrzeit events Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/kehillahone.png" alt="" width="60" height="60" loading="lazy" data-app-name="KehillahOne">
@@ -623,7 +629,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/kosher-com/" aria-label="View Kosher.com details" data-app-slug="kosher-com" data-title="Kosher.com" data-dt="2026-12-09" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Kosher.com Kosher.com The largest collection of kosher recipes in the world: 18,000+ recipes, articles and cooking shows, free. The largest collection of kosher recipes in the world, with over 18,000 kosher recipes, plus articles and original video entertainment for the Kosher audience, all completely free with no subscriptions required. You can also upload your own recipes and create your own menus. Kashrus &amp; Food recipes food videos cooking Kashrus &amp; Food">
+<a class="v2-app-row" href="/apps/kosher-com/" aria-label="View Kosher.com details" data-app-slug="kosher-com" data-title="Kosher.com" data-dt="2026-12-09" data-pf="ios,android,web,windows,mac" data-browse-categories="kashrus-food" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Kosher.com Kosher.com The largest collection of kosher recipes in the world: 18,000+ recipes, articles and cooking shows, free. The largest collection of kosher recipes in the world, with over 18,000 kosher recipes, plus articles and original video entertainment for the Kosher audience, all completely free with no subscriptions required. You can also upload your own recipes and create your own menus. Kashrus &amp; Food recipes food videos cooking Kashrus &amp; Food">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/kosher-com.png" alt="" width="60" height="60" loading="lazy" data-app-name="Kosher.com">
@@ -637,7 +643,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/morahraizel/" aria-label="View Learning with Morah Raizel details" data-app-slug="morahraizel" data-title="Learning with Morah Raizel" data-dt="2026-12-09" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="Learning with Morah Raizel Morah Raizel Beautifully illustrated Jewish books, printable activities, sing-alongs and video read-alongs for young children, parents, teachers and therapists. Learning with Morah Raizel makes learning fun, meaningful, and interactive. The site offers beautifully illustrated educational books, Jewish learning materials, printable activities, sing-alongs, and video read-alongs designed for parents, teachers, therapists, and young children. New books and resources are added regularly, along with free book giveaways, educational resources, and special deals on discounted book bundles. Little Ones Teacher Tools preschool Jewish education interactive learning read-along books sing-alongs printable activities special education speech and language Kids &amp; Games">
+<a class="v2-app-row" href="/apps/morahraizel/" aria-label="View Learning with Morah Raizel details" data-app-slug="morahraizel" data-title="Learning with Morah Raizel" data-dt="2026-12-09" data-pf="web" data-browse-categories="kids,teacher-tools" data-pricing="" data-compat="Filter-Friendly" data-hay="Learning with Morah Raizel Morah Raizel Beautifully illustrated Jewish books, printable activities, sing-alongs and video read-alongs for young children, parents, teachers and therapists. Learning with Morah Raizel makes learning fun, meaningful, and interactive. The site offers beautifully illustrated educational books, Jewish learning materials, printable activities, sing-alongs, and video read-alongs designed for parents, teachers, therapists, and young children. New books and resources are added regularly, along with free book giveaways, educational resources, and special deals on discounted book bundles. Little Ones Teacher Tools preschool Jewish education interactive learning read-along books sing-alongs printable activities special education speech and language Kids &amp; Games">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/morahraizel.png" alt="" width="60" height="60" loading="lazy" data-app-name="Learning with Morah Raizel">
@@ -651,7 +657,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/lessondj/" aria-label="View LessonDJ details" data-app-slug="lessondj" data-title="LessonDJ" data-dt="2026-11-08" data-pf="ios,android,web,windows,mac" data-pricing="" data-compat="Filter-Friendly" data-hay="LessonDJ Yehoshua Sherrf School management software with automations and AI-assisted tools for teachers and admins. LessonDJ is a complete school management software for K-12, with many automations and AI-assisted tools inside for admins and teachers: lesson planning, attendance and more. Teacher Tools School &amp; Mosdos Office lesson planning attendance teaching school Teacher Tools">
+<a class="v2-app-row" href="/apps/lessondj/" aria-label="View LessonDJ details" data-app-slug="lessondj" data-title="LessonDJ" data-dt="2026-11-08" data-pf="ios,android,web,windows,mac" data-browse-categories="teacher-tools,work" data-pricing="" data-compat="Filter-Friendly" data-hay="LessonDJ Yehoshua Sherrf School management software with automations and AI-assisted tools for teachers and admins. LessonDJ is a complete school management software for K-12, with many automations and AI-assisted tools inside for admins and teachers: lesson planning, attendance and more. Teacher Tools School &amp; Mosdos Office lesson planning attendance teaching school Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/lessondj.png" alt="" width="60" height="60" loading="lazy" data-app-name="LessonDJ">
@@ -665,7 +671,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/living-chitas/" aria-label="View Living Chitas details" data-app-slug="living-chitas" data-title="Living Chitas" data-dt="2026-12-22" data-pf="ios,android,web" data-pricing="free" data-compat="" data-hay="Living Chitas Unwalled Daily Chumash, Tanya and Hayom Yom, with summaries and artwork. Living Chitas pairs daily Chumash, Tanya and Hayom Yom summaries with artwork, optional lock-screen wallpapers and mobile widgets. It links to the full study texts. Artwork and daily reflections are AI-generated. AppShuk lists it as a Torah study resource for adults. Torah Study &amp; Sefarim Chitas Chumash Tanya Hayom Yom Daily Torah Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/living-chitas/" aria-label="View Living Chitas details" data-app-slug="living-chitas" data-title="Living Chitas" data-dt="2026-12-22" data-pf="ios,android,web" data-browse-categories="torah-learning" data-pricing="free" data-compat="" data-hay="Living Chitas Unwalled Daily Chumash, Tanya and Hayom Yom, with summaries and artwork. Living Chitas pairs daily Chumash, Tanya and Hayom Yom summaries with artwork, optional lock-screen wallpapers and mobile widgets. It links to the full study texts. Artwork and daily reflections are AI-generated. AppShuk lists it as a Torah study resource for adults. Torah Study &amp; Sefarim Chitas Chumash Tanya Hayom Yom Daily Torah Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/living-chitas.png" alt="" width="60" height="60" loading="lazy" data-app-name="Living Chitas">
@@ -679,7 +685,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/mamash/" aria-label="View Mamash details" data-app-slug="mamash" data-title="Mamash" data-dt="2026-11-07" data-pf="ios,android,web,windows,mac" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Mamash Yisroel Pollock A full Hebrew-English word processor in your browser that opens DavkaWriter files. Mamash is a full Hebrew-English word processor that runs right in your browser, made for teachers. It opens your DavkaWriter files and lets you keep working on them: easy Hebrew typing with nekudos, the Hebrew fonts you&#x27;re used to, and saving as Word, PDF or Google Docs files, to your computer or Google Drive. You can also build new worksheets from scratch, including word searches, crosswords and lined pages. Hebrew Typing &amp; Text DavkaWriter word processor Hebrew/English worksheets Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/mamash/" aria-label="View Mamash details" data-app-slug="mamash" data-title="Mamash" data-dt="2026-11-07" data-pf="ios,android,web,windows,mac" data-browse-categories="work" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Mamash Yisroel Pollock A full Hebrew-English word processor in your browser that opens DavkaWriter files. Mamash is a full Hebrew-English word processor that runs right in your browser, made for teachers. It opens your DavkaWriter files and lets you keep working on them: easy Hebrew typing with nekudos, the Hebrew fonts you&#x27;re used to, and saving as Word, PDF or Google Docs files, to your computer or Google Drive. You can also build new worksheets from scratch, including word searches, crosswords and lined pages. Hebrew Typing &amp; Text DavkaWriter word processor Hebrew/English worksheets Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/mamash.png" alt="" width="60" height="60" loading="lazy" data-app-name="Mamash">
@@ -693,7 +699,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/mchon-imnusy/" aria-label="View Mchon Imnusy · מכון אומנתי details" data-app-slug="mchon-imnusy" data-title="Mchon Imnusy · מכון אומנתי" data-dt="2026-12-23" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Mchon Imnusy · מכון אומנתי Mchon Imnusy Printable Torah publications, with siddurim by date and chumashim by weekly parsha. Browse gilyonos, sefarim, siddurim, and chumashim. Choose a date for a siddur or a weekly parsha for a chumash. Read online, or download and print where available. Some items are free and others are paid. Torah Study &amp; Sefarim Gilyonos Sefarim Siddurim Chumash Weekly Parsha Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/mchon-imnusy/" aria-label="View Mchon Imnusy · מכון אומנתי details" data-app-slug="mchon-imnusy" data-title="Mchon Imnusy · מכון אומנתי" data-dt="2026-12-23" data-pf="web" data-browse-categories="torah-learning" data-pricing="free-plus-paid" data-compat="" data-hay="Mchon Imnusy · מכון אומנתי Mchon Imnusy Printable Torah publications, with siddurim by date and chumashim by weekly parsha. Browse gilyonos, sefarim, siddurim, and chumashim. Choose a date for a siddur or a weekly parsha for a chumash. Read online, or download and print where available. Some items are free and others are paid. Torah Study &amp; Sefarim Gilyonos Sefarim Siddurim Chumash Weekly Parsha Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/mchon-imnusy.png" alt="" width="60" height="60" loading="lazy" data-app-name="Mchon Imnusy · מכון אומנתי">
@@ -707,7 +713,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/mikvah-calendar/" aria-label="View Mikvah Calendar details" data-app-slug="mikvah-calendar" data-title="Mikvah Calendar" data-dt="2026-11-26" data-pf="ios,android,web,windows,mac" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Mikvah Calendar MikvahCalendar.com Rabbinically approved mikvah date calculations with discreet reminders. Mikvah Calendar is Rabbinically approved to correctly calculate all important dates and times for Ashkenaz, Sefard, Chabad and Chassidishe customs, with discreet email, phone and SMS reminders and pattern calculation. Recommended by Rabbonim, kallah and chosson teachers worldwide. Mikvah mikvah family women calendar Personal">
+<a class="v2-app-row" href="/apps/mikvah-calendar/" aria-label="View Mikvah Calendar details" data-app-slug="mikvah-calendar" data-title="Mikvah Calendar" data-dt="2026-11-26" data-pf="ios,android,web,windows,mac" data-browse-categories="personal" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Mikvah Calendar MikvahCalendar.com Rabbinically approved mikvah date calculations with discreet reminders. Mikvah Calendar is Rabbinically approved to correctly calculate all important dates and times for Ashkenaz, Sefard, Chabad and Chassidishe customs, with discreet email, phone and SMS reminders and pattern calculation. Recommended by Rabbonim, kallah and chosson teachers worldwide. Mikvah mikvah family women calendar Personal">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/mikvah-calendar.png" alt="" width="60" height="60" loading="lazy" data-app-name="Mikvah Calendar">
@@ -721,7 +727,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/milon-notebook/" aria-label="View Milon Notebook details" data-app-slug="milon-notebook" data-title="Milon Notebook" data-dt="2026-11-04" data-pf="web" data-pricing="free-plus-paid" data-compat="Offline-Ready|Printable Materials|Filter-Friendly" data-hay="Milon Notebook Malka Berlin Printable Hebrew learning booklets and a workbook builder for teachers. Milon Notebook makes printable Hebrew learning booklets: kriah and fluency homework, shape blending, Chumash and Gemara vocabulary, dikduk, and a Workbook Builder that makes a full packet in minutes: matching, fill-ins, puzzles, pictures and an answer key, all in clear Hebrew. Made by a teacher, for morahs, rebbeim, tutors, resource room teachers and parents, from kids just starting aleph-beis up to 8th grade. Hebrew Reading Teacher Tools kriyah milim dikduk packets ivrit Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/milon-notebook/" aria-label="View Milon Notebook details" data-app-slug="milon-notebook" data-title="Milon Notebook" data-dt="2026-11-04" data-pf="web" data-browse-categories="torah-learning,teacher-tools" data-pricing="free-plus-paid" data-compat="Offline-Ready|Printable Materials|Filter-Friendly" data-hay="Milon Notebook Malka Berlin Printable Hebrew learning booklets and a workbook builder for teachers. Milon Notebook makes printable Hebrew learning booklets: kriah and fluency homework, shape blending, Chumash and Gemara vocabulary, dikduk, and a Workbook Builder that makes a full packet in minutes: matching, fill-ins, puzzles, pictures and an answer key, all in clear Hebrew. Made by a teacher, for morahs, rebbeim, tutors, resource room teachers and parents, from kids just starting aleph-beis up to 8th grade. Hebrew Reading Teacher Tools kriyah milim dikduk packets ivrit Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/milon-notebook.png" alt="" width="60" height="60" loading="lazy" data-app-name="Milon Notebook">
@@ -735,7 +741,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/minik-hebrew-adventures/" aria-label="View Minik Hebrew Adventures details" data-app-slug="minik-hebrew-adventures" data-title="Minik Hebrew Adventures" data-dt="2026-12-14" data-pf="android" data-pricing="one-time" data-compat="Filter-Friendly" data-hay="Minik Hebrew Adventures Apps by Bros Hebrew reading games for ages 4 to 7, from the aleph bet to words with nikud. Children practice letters, syllables and reading with nikud through games. Spoken instructions help early readers play on their own. The app also includes math, logic and memory games and a progress screen for parents. The app offers a seven-day free trial, followed by a one-time purchase to keep using it. Hebrew Reading Hebrew aleph bet nikud reading Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/minik-hebrew-adventures/" aria-label="View Minik Hebrew Adventures details" data-app-slug="minik-hebrew-adventures" data-title="Minik Hebrew Adventures" data-dt="2026-12-14" data-pf="android" data-browse-categories="torah-learning" data-pricing="one-time" data-compat="Filter-Friendly" data-hay="Minik Hebrew Adventures Apps by Bros Hebrew reading games for ages 4 to 7, from the aleph bet to words with nikud. Children practice letters, syllables and reading with nikud through games. Spoken instructions help early readers play on their own. The app also includes math, logic and memory games and a progress screen for parents. The app offers a seven-day free trial, followed by a one-time purchase to keep using it. Hebrew Reading Hebrew aleph bet nikud reading Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/minik-hebrew-adventures.png" alt="" width="60" height="60" loading="lazy" data-app-name="Minik Hebrew Adventures">
@@ -749,7 +755,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/minik-learn/" aria-label="View Minik Learn details" data-app-slug="minik-learn" data-title="Minik Learn" data-dt="2026-12-14" data-pf="web" data-pricing="free-plus-paid" data-compat="Printable Materials|Filter-Friendly|No Login Required" data-hay="Minik Learn Apps by Bros Hebrew and English reading games, math activities, and printable worksheets for children ages 4 to 7. Minik Learn offers free letter, word and math games, dictation practice, and printable worksheets for children ages 4 to 7. It runs in a browser on a computer or tablet, with nothing to install. An optional paid Hebrew course for children getting ready for first grade moves from letter sounds through syllables, rhymes and nikud to short stories. Parents can see what their child knows and what still needs practice. Hebrew Reading Hebrew aleph bet math first grade kids games Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/minik-learn/" aria-label="View Minik Learn details" data-app-slug="minik-learn" data-title="Minik Learn" data-dt="2026-12-14" data-pf="web" data-browse-categories="torah-learning" data-pricing="free-plus-paid" data-compat="Printable Materials|Filter-Friendly|No Login Required" data-hay="Minik Learn Apps by Bros Hebrew and English reading games, math activities, and printable worksheets for children ages 4 to 7. Minik Learn offers free letter, word and math games, dictation practice, and printable worksheets for children ages 4 to 7. It runs in a browser on a computer or tablet, with nothing to install. An optional paid Hebrew course for children getting ready for first grade moves from letter sounds through syllables, rhymes and nikud to short stories. Parents can see what their child knows and what still needs practice. Hebrew Reading Hebrew aleph bet math first grade kids games Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/minik-learn.png" alt="" width="60" height="60" loading="lazy" data-app-name="Minik Learn">
@@ -763,7 +769,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/monsey-market/" aria-label="View Monsey Market details" data-app-slug="monsey-market" data-title="Monsey Market" data-dt="2026-11-10" data-pf="android,web" data-pricing="" data-compat="Filter-Friendly" data-hay="Monsey Market Computer Rabbis Grocery and gas prices for shoppers in the Monsey area. Monsey Market provides grocery and gas prices for everyone shopping in the Monsey area. Shopping Regional shopping prices Monsey groceries gas Home &amp; Family">
+<a class="v2-app-row" href="/apps/monsey-market/" aria-label="View Monsey Market details" data-app-slug="monsey-market" data-title="Monsey Market" data-dt="2026-11-10" data-pf="android,web" data-browse-categories="home,shul" data-pricing="" data-compat="Filter-Friendly" data-hay="Monsey Market Computer Rabbis Grocery and gas prices for shoppers in the Monsey area. Monsey Market provides grocery and gas prices for everyone shopping in the Monsey area. Shopping Regional shopping prices Monsey groceries gas Home &amp; Family">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/monsey-market.png" alt="" width="60" height="60" loading="lazy" data-app-name="Monsey Market">
@@ -777,7 +783,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/my-daily-study/" aria-label="View My Daily Study: Chitas &amp; Rambam details" data-app-slug="my-daily-study" data-title="My Daily Study: Chitas &amp; Rambam" data-dt="2026-12-09" data-pf="web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="My Daily Study: Chitas &amp; Rambam Menachem Karp Free daily Chitas and Rambam with clear explanations and a quiz, in Hebrew and English. A free website for the daily Chitas (Chumash and Tanya) and Rambam, with clear explanations and a quiz for each day. Choose your track, one or three perakim of Rambam, and learn the day&#x27;s portion in large, easy-to-read Hebrew and English. New material every morning, with an archive of previous days. Free for everyone. Torah Study &amp; Sefarim chitas rambam tanya chumash daily learning Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/my-daily-study/" aria-label="View My Daily Study: Chitas &amp; Rambam details" data-app-slug="my-daily-study" data-title="My Daily Study: Chitas &amp; Rambam" data-dt="2026-12-09" data-pf="web" data-browse-categories="torah-learning" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="My Daily Study: Chitas &amp; Rambam Menachem Karp Free daily Chitas and Rambam with clear explanations and a quiz, in Hebrew and English. A free website for the daily Chitas (Chumash and Tanya) and Rambam, with clear explanations and a quiz for each day. Choose your track, one or three perakim of Rambam, and learn the day&#x27;s portion in large, easy-to-read Hebrew and English. New material every morning, with an archive of previous days. Free for everyone. Torah Study &amp; Sefarim chitas rambam tanya chumash daily learning Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/my-daily-study.png" alt="" width="60" height="60" loading="lazy" data-app-name="My Daily Study: Chitas &amp; Rambam">
@@ -791,7 +797,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/myrabbi/" aria-label="View MyRabbi.io details" data-app-slug="myrabbi" data-title="MyRabbi.io" data-dt="2026-12-22" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="MyRabbi.io MyRabbi.io Read Hebrew texts with English under the Hebrew words. MyRabbi.io is a browser-based reader for Jewish texts, including the Siddur, Tehillim, and Chumash. It shows English glosses directly beneath the Hebrew and lets you toggle vowel marks and word roots in the public demo. The reader is free. Optional paid tools are separate. Torah Study &amp; Sefarim Hebrew reading Interlinear Siddur Tehillim Chumash Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/myrabbi/" aria-label="View MyRabbi.io details" data-app-slug="myrabbi" data-title="MyRabbi.io" data-dt="2026-12-22" data-pf="web" data-browse-categories="torah-learning" data-pricing="free-plus-paid" data-compat="" data-hay="MyRabbi.io MyRabbi.io Read Hebrew texts with English under the Hebrew words. MyRabbi.io is a browser-based reader for Jewish texts, including the Siddur, Tehillim, and Chumash. It shows English glosses directly beneath the Hebrew and lets you toggle vowel marks and word roots in the public demo. The reader is free. Optional paid tools are separate. Torah Study &amp; Sefarim Hebrew reading Interlinear Siddur Tehillim Chumash Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/myrabbi.png" alt="" width="60" height="60" loading="lazy" data-app-name="MyRabbi.io">
@@ -805,7 +811,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/next-minyan-far-rockaway/" aria-label="View Next Minyan – Far Rockaway details" data-app-slug="next-minyan-far-rockaway" data-title="Next Minyan – Far Rockaway" data-dt="2026-11-05" data-pf="ios,android,web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Far Rockaway Eli Katz The next minyan at 31 shuls in Far Rockaway, with today&#x27;s zmanim and directions. Next minyan in Far Rockaway, NY: Shacharis, Mincha and Maariv times at 31 shuls, with today&#x27;s zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Far Rockaway Shul &amp; Community">
+<a class="v2-app-row" href="/apps/next-minyan-far-rockaway/" aria-label="View Next Minyan – Far Rockaway details" data-app-slug="next-minyan-far-rockaway" data-title="Next Minyan – Far Rockaway" data-dt="2026-11-05" data-pf="ios,android,web" data-browse-categories="shul" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Far Rockaway Eli Katz The next minyan at 31 shuls in Far Rockaway, with today&#x27;s zmanim and directions. Next minyan in Far Rockaway, NY: Shacharis, Mincha and Maariv times at 31 shuls, with today&#x27;s zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Far Rockaway Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/next-minyan-far-rockaway.png" alt="" width="60" height="60" loading="lazy" data-app-name="Next Minyan – Far Rockaway">
@@ -819,7 +825,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/next-minyan-inwood/" aria-label="View Next Minyan – Inwood details" data-app-slug="next-minyan-inwood" data-title="Next Minyan – Inwood" data-dt="2026-11-05" data-pf="ios,android,web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Inwood Eli Katz The next minyan at every Inwood shul, with today&#x27;s zmanim and directions. Next minyan in Inwood, NY: Shacharis, Mincha and Maariv times at every Inwood shul (14 shuls), with today&#x27;s zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Inwood Shul &amp; Community">
+<a class="v2-app-row" href="/apps/next-minyan-inwood/" aria-label="View Next Minyan – Inwood details" data-app-slug="next-minyan-inwood" data-title="Next Minyan – Inwood" data-dt="2026-11-05" data-pf="ios,android,web" data-browse-categories="shul" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Inwood Eli Katz The next minyan at every Inwood shul, with today&#x27;s zmanim and directions. Next minyan in Inwood, NY: Shacharis, Mincha and Maariv times at every Inwood shul (14 shuls), with today&#x27;s zmanim, shkiya-based times, the nearest shul and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Inwood Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/next-minyan-inwood.png" alt="" width="60" height="60" loading="lazy" data-app-name="Next Minyan – Inwood">
@@ -833,7 +839,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/next-minyan-queens/" aria-label="View Next Minyan – Queens details" data-app-slug="next-minyan-queens" data-title="Next Minyan – Queens" data-dt="2026-11-05" data-pf="ios,android,web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Queens Eli Katz The next minyan at 130 shuls across Queens, with today&#x27;s zmanim and directions. Next minyan in Queens, NY: Shacharis, Mincha and Maariv at 130 shuls in Kew Gardens Hills, Forest Hills, Rego Park, Flushing and more, with today&#x27;s zmanim, shkiya-based times and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Queens Shul &amp; Community">
+<a class="v2-app-row" href="/apps/next-minyan-queens/" aria-label="View Next Minyan – Queens details" data-app-slug="next-minyan-queens" data-title="Next Minyan – Queens" data-dt="2026-11-05" data-pf="ios,android,web" data-browse-categories="shul" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Next Minyan – Queens Eli Katz The next minyan at 130 shuls across Queens, with today&#x27;s zmanim and directions. Next minyan in Queens, NY: Shacharis, Mincha and Maariv at 130 shuls in Kew Gardens Hills, Forest Hills, Rego Park, Flushing and more, with today&#x27;s zmanim, shkiya-based times and directions. Free web app, no sign-up; add it to your home screen on iPhone and Android. Minyan &amp; Shiurim Regional minyan zmanim shacharis mincha maariv Queens Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/next-minyan-queens.png" alt="" width="60" height="60" loading="lazy" data-app-name="Next Minyan – Queens">
@@ -847,7 +853,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/nmb-minyanim/" aria-label="View NMB Minyanim details" data-app-slug="nmb-minyanim" data-title="NMB Minyanim" data-dt="2026-11-23" data-pf="web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="NMB Minyanim Baldinger Apps Minyan schedules and zmanim for North Miami Beach in one simple place. NMB Minyanim is a free community app with the minyan schedules and zmanim of North Miami Beach in one simple place. Minyan &amp; Shiurim Regional minyan zmanim North Miami Beach shul schedule Shul &amp; Community">
+<a class="v2-app-row" href="/apps/nmb-minyanim/" aria-label="View NMB Minyanim details" data-app-slug="nmb-minyanim" data-title="NMB Minyanim" data-dt="2026-11-23" data-pf="web" data-browse-categories="shul" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="NMB Minyanim Baldinger Apps Minyan schedules and zmanim for North Miami Beach in one simple place. NMB Minyanim is a free community app with the minyan schedules and zmanim of North Miami Beach in one simple place. Minyan &amp; Shiurim Regional minyan zmanim North Miami Beach shul schedule Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/nmb-minyanim.png" alt="" width="60" height="60" loading="lazy" data-app-name="NMB Minyanim">
@@ -861,7 +867,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/oheli/" aria-label="View Oheli details" data-app-slug="oheli" data-title="Oheli" data-dt="2026-12-09" data-pf="ios,android,web" data-pricing="free" data-compat="Filter-Friendly" data-hay="Oheli Oheli A worldwide directory of 44,000+ Jewish institutions, plus zmanim, the Hebrew calendar and Jewish-life guides. Oheli is a Jewish community app for everyday life, for iPhone, Android and the web. It has a worldwide directory of more than 44,000 Jewish institutions in over 150 countries: synagogues, schools, mikvaot, kosher businesses, cemeteries and heritage sites, searchable by city and category, with &quot;Near you&quot; for travelers. Minyan &amp; Shiurim Kashrus &amp; Food zmanim synagogues kosher directory Jewish travel Shul &amp; Community">
+<a class="v2-app-row" href="/apps/oheli/" aria-label="View Oheli details" data-app-slug="oheli" data-title="Oheli" data-dt="2026-12-09" data-pf="ios,android,web" data-browse-categories="shul,kashrus-food" data-pricing="free" data-compat="Filter-Friendly" data-hay="Oheli Oheli A worldwide directory of 44,000+ Jewish institutions, plus zmanim, the Hebrew calendar and Jewish-life guides. Oheli is a Jewish community app for everyday life, for iPhone, Android and the web. It has a worldwide directory of more than 44,000 Jewish institutions in over 150 countries: synagogues, schools, mikvaot, kosher businesses, cemeteries and heritage sites, searchable by city and category, with &quot;Near you&quot; for travelers. Minyan &amp; Shiurim Kashrus &amp; Food zmanim synagogues kosher directory Jewish travel Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/oheli.png" alt="" width="60" height="60" loading="lazy" data-app-name="Oheli">
@@ -875,7 +881,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/portal-hadaf-hayomi/" aria-label="View Portal HaDaf HaYomi - פורטל הדף היומי details" data-app-slug="portal-hadaf-hayomi" data-title="Portal HaDaf HaYomi - פורטל הדף היומי" data-dt="2026-12-14" data-pf="web,ios,android" data-pricing="free" data-compat="No Login Required" data-hay="Portal HaDaf HaYomi - פורטל הדף היומי Portal HaDaf HaYomi A free Daf Yomi and Gemara hub with Shas text, audio and video shiurim, study aids, and a Daf Yomi calendar. Portal HaDaf HaYomi brings together the full Shas in the classic page layout and as plain text, along with audio and video shiurim, summaries, charts, and a Hebrew-Aramaic dictionary. Learners can track their progress and add notes in the Daf Yomi calendar, ask questions in the forum, find a local shiur, or look for a chavrusa. The portal is free on the web, iPhone and iPad, and Android. Torah Study &amp; Sefarim daf yomi gemara talmud shiurim shas Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/portal-hadaf-hayomi/" aria-label="View Portal HaDaf HaYomi - פורטל הדף היומי details" data-app-slug="portal-hadaf-hayomi" data-title="Portal HaDaf HaYomi - פורטל הדף היומי" data-dt="2026-12-14" data-pf="web,ios,android" data-browse-categories="torah-learning" data-pricing="free" data-compat="No Login Required" data-hay="Portal HaDaf HaYomi - פורטל הדף היומי Portal HaDaf HaYomi A free Daf Yomi and Gemara hub with Shas text, audio and video shiurim, study aids, and a Daf Yomi calendar. Portal HaDaf HaYomi brings together the full Shas in the classic page layout and as plain text, along with audio and video shiurim, summaries, charts, and a Hebrew-Aramaic dictionary. Learners can track their progress and add notes in the Daf Yomi calendar, ask questions in the forum, find a local shiur, or look for a chavrusa. The portal is free on the web, iPhone and iPad, and Android. Torah Study &amp; Sefarim daf yomi gemara talmud shiurim shas Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/portal-hadaf-hayomi.png" alt="" width="60" height="60" loading="lazy" data-app-name="Portal HaDaf HaYomi - פורטל הדף היומי">
@@ -889,7 +895,7 @@
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/puzzlepacket/" aria-label="View PuzzlePacket details" data-app-slug="puzzlepacket" data-title="PuzzlePacket" data-dt="2026-11-23" data-pf="web,ios,android" data-pricing="free-plus-paid" data-compat="Printable Materials|Filter-Friendly" data-hay="PuzzlePacket PuzzlePacket One word list becomes printable puzzles, online games, and class games. PuzzlePacket turns one word list into a full packet: printable puzzles with answer keys, online games students can play, and big-screen class games. Built for teachers, with AI clue help, class rosters and Word export.
+<a class="v2-app-row" href="/apps/puzzlepacket/" aria-label="View PuzzlePacket details" data-app-slug="puzzlepacket" data-title="PuzzlePacket" data-dt="2026-11-23" data-pf="web,ios,android" data-browse-categories="teacher-tools" data-pricing="free-plus-paid" data-compat="Printable Materials|Filter-Friendly" data-hay="PuzzlePacket PuzzlePacket One word list becomes printable puzzles, online games, and class games. PuzzlePacket turns one word list into a full packet: printable puzzles with answer keys, online games students can play, and big-screen class games. Built for teachers, with AI clue help, class rosters and Word export.
 
 You can install it from the PuzzlePacket website on Android or iOS. Teacher Tools puzzles teacher worksheets class games vocabulary Teacher Tools">
   
@@ -905,7 +911,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/zalman-baras-shiurim/" aria-label="View Rabbi Zalman Baras Shiurim details" data-app-slug="zalman-baras-shiurim" data-title="Rabbi Zalman Baras Shiurim" data-dt="2026-12-09" data-pf="web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Rabbi Zalman Baras Shiurim Menachem Karp A free online archive of Rabbi Zalman Baras&#x27;s shiurim: Tanya, maamarim and farbrengens, playable on the site. A free online archive of the shiurim of Rabbi Zalman Baras, with all recordings playable on the site at adjustable speed, topic clips, and a page for each shiur. Chassidus (Tanya), Tetzaveh, Emunah and farbrengens. For anyone who wants to learn from his shiurim. Minyan &amp; Shiurim shiurim chassidus tanya audio Shul &amp; Community">
+<a class="v2-app-row" href="/apps/zalman-baras-shiurim/" aria-label="View Rabbi Zalman Baras Shiurim details" data-app-slug="zalman-baras-shiurim" data-title="Rabbi Zalman Baras Shiurim" data-dt="2026-12-09" data-pf="web" data-browse-categories="shul" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Rabbi Zalman Baras Shiurim Menachem Karp A free online archive of Rabbi Zalman Baras&#x27;s shiurim: Tanya, maamarim and farbrengens, playable on the site. A free online archive of the shiurim of Rabbi Zalman Baras, with all recordings playable on the site at adjustable speed, topic clips, and a page for each shiur. Chassidus (Tanya), Tetzaveh, Emunah and farbrengens. For anyone who wants to learn from his shiurim. Minyan &amp; Shiurim shiurim chassidus tanya audio Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/zalman-baras-shiurim.png" alt="" width="60" height="60" loading="lazy" data-app-name="Rabbi Zalman Baras Shiurim">
@@ -919,7 +925,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/readbase/" aria-label="View ReadBase details" data-app-slug="readbase" data-title="ReadBase" data-dt="2026-12-15" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="ReadBase ReadBase Digital kriah assessments for Jewish day schools and yeshivos, with fluency and accuracy scores, progress reports, and targeted practice. ReadBase helps Jewish day schools and yeshivos assess Hebrew reading. Teachers can run kriah benchmarks, track errors, and review fluency and accuracy scores, progress reports, and targeted practice. Teacher Tools kriah benchmarks progress reports reading practice Teacher Tools">
+<a class="v2-app-row" href="/apps/readbase/" aria-label="View ReadBase details" data-app-slug="readbase" data-title="ReadBase" data-dt="2026-12-15" data-pf="web" data-browse-categories="teacher-tools" data-pricing="" data-compat="Filter-Friendly" data-hay="ReadBase ReadBase Digital kriah assessments for Jewish day schools and yeshivos, with fluency and accuracy scores, progress reports, and targeted practice. ReadBase helps Jewish day schools and yeshivos assess Hebrew reading. Teachers can run kriah benchmarks, track errors, and review fluency and accuracy scores, progress reports, and targeted practice. Teacher Tools kriah benchmarks progress reports reading practice Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/readbase.png" alt="" width="60" height="60" loading="lazy" data-app-name="ReadBase">
@@ -933,7 +939,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/real-clear-daf/" aria-label="View Real Clear Daf details" data-app-slug="real-clear-daf" data-title="Real Clear Daf" data-dt="2026-11-30" data-pf="ios,android,web,mac" data-pricing="free" data-compat="Filter-Friendly" data-hay="Real Clear Daf Real Clear Daf Clear, step-by-step English audio shiurim for Daf Yomi, Yerushalmi and Mishnah. Real Clear Daf makes Torah learning clear, engaging and accessible to everyone, with step-by-step audio shiurim by Rabbi Shmuel Wise. Explore Daf Yomi (Talmud Bavli), Yerushalmi Yomi and daily Mishnah learning through a growing collection of shiurim, whether at home, during your commute, or on the go. Torah Study &amp; Sefarim Daf Yomi Gemara Yerushalmi Mishnayos Torah learning shiurim Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/real-clear-daf/" aria-label="View Real Clear Daf details" data-app-slug="real-clear-daf" data-title="Real Clear Daf" data-dt="2026-11-30" data-pf="ios,android,web,mac" data-browse-categories="torah-learning" data-pricing="free" data-compat="Filter-Friendly" data-hay="Real Clear Daf Real Clear Daf Clear, step-by-step English audio shiurim for Daf Yomi, Yerushalmi and Mishnah. Real Clear Daf makes Torah learning clear, engaging and accessible to everyone, with step-by-step audio shiurim by Rabbi Shmuel Wise. Explore Daf Yomi (Talmud Bavli), Yerushalmi Yomi and daily Mishnah learning through a growing collection of shiurim, whether at home, during your commute, or on the go. Torah Study &amp; Sefarim Daf Yomi Gemara Yerushalmi Mishnayos Torah learning shiurim Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/real-clear-daf.png" alt="" width="60" height="60" loading="lazy" data-app-name="Real Clear Daf">
@@ -947,7 +953,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/rebbis-toolbox/" aria-label="View Rebbi&#x27;s Toolbox details" data-app-slug="rebbis-toolbox" data-title="Rebbi&#x27;s Toolbox" data-dt="2026-12-24" data-pf="web" data-pricing="free" data-compat="" data-hay="Rebbi&#x27;s Toolbox Binyamin Soskil A free directory of teaching resources for rebbeim, morahs, and menahalim. Find worksheets, curricula, seforim libraries, classroom tools, and teacher training in one searchable directory. Browse subjects such as kriah, Chumash, and parsha, or filter by grade, resource type, and cost. The directory is free to use without an account. Some of the resources it links to are paid or require their own account. Teacher Tools teaching resources worksheets curricula kriah classroom tools Teacher Tools">
+<a class="v2-app-row" href="/apps/rebbis-toolbox/" aria-label="View Rebbi&#x27;s Toolbox details" data-app-slug="rebbis-toolbox" data-title="Rebbi&#x27;s Toolbox" data-dt="2026-12-24" data-pf="web" data-browse-categories="teacher-tools" data-pricing="free" data-compat="" data-hay="Rebbi&#x27;s Toolbox Binyamin Soskil A free directory of teaching resources for rebbeim, morahs, and menahalim. Find worksheets, curricula, seforim libraries, classroom tools, and teacher training in one searchable directory. Browse subjects such as kriah, Chumash, and parsha, or filter by grade, resource type, and cost. The directory is free to use without an account. Some of the resources it links to are paid or require their own account. Teacher Tools teaching resources worksheets curricula kriah classroom tools Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/rebbis-toolbox.png" alt="" width="60" height="60" loading="lazy" data-app-name="Rebbi&#x27;s Toolbox">
@@ -961,7 +967,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/review-day-games/" aria-label="View Review Day Games details" data-app-slug="review-day-games" data-title="Review Day Games" data-dt="2026-12-23" data-pf="web" data-pricing="free" data-compat="" data-hay="Review Day Games Berel Steinerman Seven free smartboard games that keep score while teachers ask the questions. Free smartboard games for classroom review. Ask your own questions aloud while the game tracks points and turns. Choose from seven games, including baseball, tug of war, bowling and a ladder race. Batter Up also offers ready-to-play weekly parsha questions. Teacher Tools Games &amp; Puzzles Smartboard Classroom Review Team Games Parsha Teacher Tools">
+<a class="v2-app-row" href="/apps/review-day-games/" aria-label="View Review Day Games details" data-app-slug="review-day-games" data-title="Review Day Games" data-dt="2026-12-23" data-pf="web" data-browse-categories="teacher-tools,kids" data-pricing="free" data-compat="" data-hay="Review Day Games Berel Steinerman Seven free smartboard games that keep score while teachers ask the questions. Free smartboard games for classroom review. Ask your own questions aloud while the game tracks points and turns. Choose from seven games, including baseball, tug of war, bowling and a ladder race. Batter Up also offers ready-to-play weekly parsha questions. Teacher Tools Games &amp; Puzzles Smartboard Classroom Review Team Games Parsha Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/review-day-games.png" alt="" width="60" height="60" loading="lazy" data-app-name="Review Day Games">
@@ -975,7 +981,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/shabbos-alarm/" aria-label="View Shabbos Alarm: Home &amp; Yeshiva details" data-app-slug="shabbos-alarm" data-title="Shabbos Alarm: Home &amp; Yeshiva" data-dt="2026-12-20" data-pf="android" data-pricing="" data-compat="Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Shabbos Alarm: Home &amp; Yeshiva YP SIMONS An Android alarm for Shabbos and Yom Tov with separate settings for home and yeshiva. Set your Shacharis and Mincha alarms before Shabbos or Yom Tov. Keep separate schedules for home and yeshiva, or set a one-week override when you are away. Choose each alarm’s time and sound, then run the setup check and test alarm before Shabbos. The Android app works offline and offers English and Hebrew interfaces. Zmanim &amp; Calendar Shabbos Yom Tov alarm clock yeshiva zmanim Daily Life">
+<a class="v2-app-row" href="/apps/shabbos-alarm/" aria-label="View Shabbos Alarm: Home &amp; Yeshiva details" data-app-slug="shabbos-alarm" data-title="Shabbos Alarm: Home &amp; Yeshiva" data-dt="2026-12-20" data-pf="android" data-browse-categories="daily" data-pricing="" data-compat="Offline-Ready|Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Shabbos Alarm: Home &amp; Yeshiva YP SIMONS An Android alarm for Shabbos and Yom Tov with separate settings for home and yeshiva. Set your Shacharis and Mincha alarms before Shabbos or Yom Tov. Keep separate schedules for home and yeshiva, or set a one-week override when you are away. Choose each alarm’s time and sound, then run the setup check and test alarm before Shabbos. The Android app works offline and offers English and Hebrew interfaces. Zmanim &amp; Calendar Shabbos Yom Tov alarm clock yeshiva zmanim Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/shabbos-alarm.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shabbos Alarm: Home &amp; Yeshiva">
@@ -989,7 +995,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/shalev/" aria-label="View Shalev details" data-app-slug="shalev" data-title="Shalev" data-dt="2026-11-04" data-pf="web" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Shalev Chaim Silverstone Talk things through with Torah-grounded AI guidance, by text or voice. Shalev is an AI web app for talking things through, with Torah-grounded guidance and practical thinking to help find a manageable next step. Text and voice, with sources from Sefaria. A free monthly allowance includes text and standard voice use. The optional paid Plus plan raises these limits. It&#x27;s not therapy and doesn&#x27;t replace professional help. AI Apps &amp; Assistants ai torah guidance support chat Work &amp; Productivity">
+<a class="v2-app-row" href="/apps/shalev/" aria-label="View Shalev details" data-app-slug="shalev" data-title="Shalev" data-dt="2026-11-04" data-pf="web" data-browse-categories="work" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="Shalev Chaim Silverstone Talk things through with Torah-grounded AI guidance, by text or voice. Shalev is an AI web app for talking things through, with Torah-grounded guidance and practical thinking to help find a manageable next step. Text and voice, with sources from Sefaria. A free monthly allowance includes text and standard voice use. The optional paid Plus plan raises these limits. It&#x27;s not therapy and doesn&#x27;t replace professional help. AI Apps &amp; Assistants ai torah guidance support chat Work &amp; Productivity">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/shalev.jpg" alt="" width="60" height="60" loading="lazy" data-app-name="Shalev">
@@ -1003,7 +1009,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/shav-el-hashem/" aria-label="View Shav El Hashem (שב אל ה׳) details" data-app-slug="shav-el-hashem" data-title="Shav El Hashem (שב אל ה׳)" data-dt="2026-11-09" data-pf="ios,android,web,windows,mac" data-pricing="free" data-compat="No Login Required|Ad-Free|Filter-Friendly" data-hay="Shav El Hashem (שב אל ה׳) Tsila Rubin A free Hebrew teshuva companion, guided by the Rambam&#x27;s four steps. A free Hebrew teshuva companion for Jews beginning or strengthening their return to Hashem. It guides users through the Rambam&#x27;s four steps of teshuva: structured self-reflection, vidui, regret and commitment for the future, with practical articles and prayers on the companion website. Works on mobile and desktop, with no ads and no sign-up. Torah Study &amp; Sefarim teshuva Rambam vidui cheshbon hanefesh Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/shav-el-hashem/" aria-label="View Shav El Hashem (שב אל ה׳) details" data-app-slug="shav-el-hashem" data-title="Shav El Hashem (שב אל ה׳)" data-dt="2026-11-09" data-pf="ios,android,web,windows,mac" data-browse-categories="torah-learning" data-pricing="free" data-compat="No Login Required|Ad-Free|Filter-Friendly" data-hay="Shav El Hashem (שב אל ה׳) Tsila Rubin A free Hebrew teshuva companion, guided by the Rambam&#x27;s four steps. A free Hebrew teshuva companion for Jews beginning or strengthening their return to Hashem. It guides users through the Rambam&#x27;s four steps of teshuva: structured self-reflection, vidui, regret and commitment for the future, with practical articles and prayers on the companion website. Works on mobile and desktop, with no ads and no sign-up. Torah Study &amp; Sefarim teshuva Rambam vidui cheshbon hanefesh Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/shav-el-hashem.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shav El Hashem (שב אל ה׳)">
@@ -1017,7 +1023,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/shavua-tov/" aria-label="View Shavua Tov: Siddur &amp; Calendar details" data-app-slug="shavua-tov" data-title="Shavua Tov: Siddur &amp; Calendar" data-dt="2026-12-02" data-pf="ios,android,mac" data-pricing="" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Shavua Tov: Siddur &amp; Calendar Valorem Apps Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar. Shavua Tov brings Jewish prayer, learning and calendar tools together. On iPhone and iPad, open the Hebrew siddur in Ashkenaz, Sefard or Edot HaMizrach, check local candle-lighting and Havdalah times, and use the Hebrew calendar to find the day&#x27;s prayers and readings. On Android, read the weekly Torah portion, Haftarah and Tehillim, and check local Shabbos times. Siddur Zmanim &amp; Calendar siddur zmanim shabbat tehillim parsha Tefillah">
+<a class="v2-app-row" href="/apps/shavua-tov/" aria-label="View Shavua Tov: Siddur &amp; Calendar details" data-app-slug="shavua-tov" data-title="Shavua Tov: Siddur &amp; Calendar" data-dt="2026-12-02" data-pf="ios,android,mac" data-browse-categories="tefillah,daily" data-pricing="" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Shavua Tov: Siddur &amp; Calendar Valorem Apps Hebrew siddur in three nusachs with local zmanim and a Hebrew calendar. Shavua Tov brings Jewish prayer, learning and calendar tools together. On iPhone and iPad, open the Hebrew siddur in Ashkenaz, Sefard or Edot HaMizrach, check local candle-lighting and Havdalah times, and use the Hebrew calendar to find the day&#x27;s prayers and readings. On Android, read the weekly Torah portion, Haftarah and Tehillim, and check local Shabbos times. Siddur Zmanim &amp; Calendar siddur zmanim shabbat tehillim parsha Tefillah">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/shavua-tov.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shavua Tov: Siddur &amp; Calendar">
@@ -1031,7 +1037,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/shop-your-hue/" aria-label="View Shop Your Hue details" data-app-slug="shop-your-hue" data-title="Shop Your Hue" data-dt="2026-12-09" data-pf="ios,android,web,windows,mac" data-pricing="" data-compat="Filter-Friendly" data-hay="Shop Your Hue Shop Your Hue Shop clothing from major retailers with a tznius filter and a color-palette filter. Our website filters out clothing from all the major retailers and has two filters 1 - a Tznius filter which allows you to only shop tznius clothing and 2 - a filter which allows you to shop by your color palette, so you can shop tznius clothing in the colors that best suit you. Shopping tznius shopping clothing color palette Home &amp; Family">
+<a class="v2-app-row" href="/apps/shop-your-hue/" aria-label="View Shop Your Hue details" data-app-slug="shop-your-hue" data-title="Shop Your Hue" data-dt="2026-12-09" data-pf="ios,android,web,windows,mac" data-browse-categories="home" data-pricing="" data-compat="Filter-Friendly" data-hay="Shop Your Hue Shop Your Hue Shop clothing from major retailers with a tznius filter and a color-palette filter. Our website filters out clothing from all the major retailers and has two filters 1 - a Tznius filter which allows you to only shop tznius clothing and 2 - a filter which allows you to shop by your color palette, so you can shop tznius clothing in the colors that best suit you. Shopping tznius shopping clothing color palette Home &amp; Family">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/shop-your-hue.png" alt="" width="60" height="60" loading="lazy" data-app-name="Shop Your Hue">
@@ -1045,7 +1051,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/siddur-one/" aria-label="View Siddur One details" data-app-slug="siddur-one" data-title="Siddur One" data-dt="2026-11-25" data-pf="ios,android,web" data-pricing="" data-compat="Printable Materials|Filter-Friendly" data-hay="Siddur One BeezyWorks Studios A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra. Siddur One is a full weekday siddur for Ashkenaz, Sfard, Ari and Edot HaMizrach, covering every tefilla for every yom chol: kinnos on Tisha B&#x27;Av, selichos for Elul, megila on Purim, al cheits for erev Yom Kippur and more. It is also a fully featured zmanim app with notifications, date and place lookups, printable sheets and custom Hebrew calendar events, plus a built-in shnayim mikra. Siddur siddur zmanim shnayim mikra luach calendar Tefillah">
+<a class="v2-app-row" href="/apps/siddur-one/" aria-label="View Siddur One details" data-app-slug="siddur-one" data-title="Siddur One" data-dt="2026-11-25" data-pf="ios,android,web" data-browse-categories="tefillah" data-pricing="" data-compat="Printable Materials|Filter-Friendly" data-hay="Siddur One BeezyWorks Studios A full weekday siddur in four nusachs, plus zmanim, luach and shnayim mikra. Siddur One is a full weekday siddur for Ashkenaz, Sfard, Ari and Edot HaMizrach, covering every tefilla for every yom chol: kinnos on Tisha B&#x27;Av, selichos for Elul, megila on Purim, al cheits for erev Yom Kippur and more. It is also a fully featured zmanim app with notifications, date and place lookups, printable sheets and custom Hebrew calendar events, plus a built-in shnayim mikra. Siddur siddur zmanim shnayim mikra luach calendar Tefillah">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/siddur-one.png" alt="" width="60" height="60" loading="lazy" data-app-name="Siddur One">
@@ -1059,7 +1065,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/simcha-planner/" aria-label="View Simcha Planner details" data-app-slug="simcha-planner" data-title="Simcha Planner" data-dt="2026-11-22" data-pf="web" data-pricing="" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Simcha Planner Eliezer S. Katz Guests, sleeping arrangements and table seating, sorted. Feed in your guest list and the list of neighborhood homes available, and Simcha Planner helps organize and place everyone appropriately. It arranges table seating for Friday night and Shabbos day, including walking guests, and can be used for the wedding itself: upload the entire guest list and work from there. Simchas &amp; Events guests sleeping arrangements simcha shabbos seating Home &amp; Family">
+<a class="v2-app-row" href="/apps/simcha-planner/" aria-label="View Simcha Planner details" data-app-slug="simcha-planner" data-title="Simcha Planner" data-dt="2026-11-22" data-pf="web" data-browse-categories="home" data-pricing="" data-compat="Shabbos / Tefillah Safe|Filter-Friendly" data-hay="Simcha Planner Eliezer S. Katz Guests, sleeping arrangements and table seating, sorted. Feed in your guest list and the list of neighborhood homes available, and Simcha Planner helps organize and place everyone appropriately. It arranges table seating for Friday night and Shabbos day, including walking guests, and can be used for the wedding itself: upload the entire guest list and work from there. Simchas &amp; Events guests sleeping arrangements simcha shabbos seating Home &amp; Family">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/simcha-planner.png" alt="" width="60" height="60" loading="lazy" data-app-name="Simcha Planner">
@@ -1073,7 +1079,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/siyag/" aria-label="View Siyag details" data-app-slug="siyag" data-title="Siyag" data-dt="2026-12-24" data-pf="android" data-pricing="one-time" data-compat="" data-hay="Siyag Siyag A PIN-controlled app blocker for Android phones. Siyag lets adults choose which apps, browsers, Google Play and supported in-app AI assistants to block on an Android phone. An adult sets up and manages the controls with a PIN. A license costs $39 per device, paid once. Internet Safety app blocker internet filter parental controls Android Home &amp; Family">
+<a class="v2-app-row" href="/apps/siyag/" aria-label="View Siyag details" data-app-slug="siyag" data-title="Siyag" data-dt="2026-12-24" data-pf="android" data-browse-categories="home" data-pricing="one-time" data-compat="" data-hay="Siyag Siyag A PIN-controlled app blocker for Android phones. Siyag lets adults choose which apps, browsers, Google Play and supported in-app AI assistants to block on an Android phone. An adult sets up and manages the controls with a PIN. A license costs $39 per device, paid once. Internet Safety app blocker internet filter parental controls Android Home &amp; Family">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/siyag.png" alt="" width="60" height="60" loading="lazy" data-app-name="Siyag">
@@ -1087,7 +1093,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/sugya/" aria-label="View Sugya details" data-app-slug="sugya" data-title="Sugya" data-dt="2026-12-12" data-pf="ios,web" data-pricing="free" data-compat="No Login Required|Offline-Ready|Filter-Friendly" data-hay="Sugya The Sugya team Learn the Hebrew and Aramaic words of the Gemara one short lesson at a time, with courses for every masechta plus Tanach and Siddur. Sugya teaches the Hebrew and Aramaic words of the Gemara, one short lesson at a time. It covers every masechta, plus Tanach and Siddur courses. Words are shown in real lines from the text, and practice brings them back so they stick. It is for anyone learning to follow a sugya on their own, in yeshiva, in school or as an adult. Free in any browser, and as an iPhone app. Torah Study &amp; Sefarim Gemara Talmud Aramaic vocabulary daf yomi Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/sugya/" aria-label="View Sugya details" data-app-slug="sugya" data-title="Sugya" data-dt="2026-12-12" data-pf="ios,web" data-browse-categories="torah-learning" data-pricing="free" data-compat="No Login Required|Offline-Ready|Filter-Friendly" data-hay="Sugya The Sugya team Learn the Hebrew and Aramaic words of the Gemara one short lesson at a time, with courses for every masechta plus Tanach and Siddur. Sugya teaches the Hebrew and Aramaic words of the Gemara, one short lesson at a time. It covers every masechta, plus Tanach and Siddur courses. Words are shown in real lines from the text, and practice brings them back so they stick. It is for anyone learning to follow a sugya on their own, in yeshiva, in school or as an adult. Free in any browser, and as an iPhone app. Torah Study &amp; Sefarim Gemara Talmud Aramaic vocabulary daf yomi Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/sugya.png" alt="" width="60" height="60" loading="lazy" data-app-name="Sugya">
@@ -1101,7 +1107,7 @@ You can install it from the PuzzlePacket website on Android or iOS. Teacher Tool
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/tehillim-guidance/" aria-label="View Tehillim Guidance · פתיחה בתהילים details" data-app-slug="tehillim-guidance" data-title="Tehillim Guidance · פתיחה בתהילים" data-dt="2026-12-21" data-pf="web" data-pricing="free-plus-paid" data-compat="" data-hay="Tehillim Guidance · פתיחה בתהילים Daniel Eliyahu Bellelli Read Psalms free. AI-assisted reflection is free to try, with paid readings. Read Tehillim in Hebrew or English, follow daily readings, or find prayers for healing and remembrance. A separate sign-in feature pairs a question with a verse and AI-assisted commentary for reflection. It is not professional advice. Users under 18 need a parent or guardian’s permission.
+<a class="v2-app-row" href="/apps/tehillim-guidance/" aria-label="View Tehillim Guidance · פתיחה בתהילים details" data-app-slug="tehillim-guidance" data-title="Tehillim Guidance · פתיחה בתהילים" data-dt="2026-12-21" data-pf="web" data-browse-categories="tefillah" data-pricing="free-plus-paid" data-compat="" data-hay="Tehillim Guidance · פתיחה בתהילים Daniel Eliyahu Bellelli Read Psalms free. AI-assisted reflection is free to try, with paid readings. Read Tehillim in Hebrew or English, follow daily readings, or find prayers for healing and remembrance. A separate sign-in feature pairs a question with a verse and AI-assisted commentary for reflection. It is not professional advice. Users under 18 need a parent or guardian’s permission.
 
 Read all 150 Psalms for free, without an account. New accounts get a limited number of free personalized guidance readings; additional readings are paid. Tehillim &amp; Special Tefillos Tehillim Psalms prayer daily Tehillim Tefillah">
   
@@ -1117,7 +1123,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/kriah-spot/" aria-label="View The Kriah Spot details" data-app-slug="kriah-spot" data-title="The Kriah Spot" data-dt="2026-11-06" data-pf="ios,android,web,windows,mac" data-pricing="one-time" data-compat="Filter-Friendly" data-hay="The Kriah Spot The Kriah Spot Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading. The Kriah Spot helps children and adults build accurate, fluent and confident Hebrew reading. Created for schools, rabbeim, moros, tutors and families, it brings together animated kriah lessons, a 30-minute rules refresher, practical workbooks and Fluency Films for focused reading practice. Free tools include a kriah rules sheet and a reading timer. Hebrew Reading kriah review accuracy fluency aleph beis Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/kriah-spot/" aria-label="View The Kriah Spot details" data-app-slug="kriah-spot" data-title="The Kriah Spot" data-dt="2026-11-06" data-pf="ios,android,web,windows,mac" data-browse-categories="torah-learning" data-pricing="one-time" data-compat="Filter-Friendly" data-hay="The Kriah Spot The Kriah Spot Animated kriah lessons, workbooks and fluency practice for confident Hebrew reading. The Kriah Spot helps children and adults build accurate, fluent and confident Hebrew reading. Created for schools, rabbeim, moros, tutors and families, it brings together animated kriah lessons, a 30-minute rules refresher, practical workbooks and Fluency Films for focused reading practice. Free tools include a kriah rules sheet and a reading timer. Hebrew Reading kriah review accuracy fluency aleph beis Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/kriah-spot.png" alt="" width="60" height="60" loading="lazy" data-app-name="The Kriah Spot">
@@ -1131,7 +1137,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/living-torah-library/" aria-label="View The Living Torah Library details" data-app-slug="living-torah-library" data-title="The Living Torah Library" data-dt="2026-11-25" data-pf="web" data-pricing="free" data-compat="Printable Materials|Filter-Friendly" data-hay="The Living Torah Library Bereshit Press Torah texts explained in Hebrew and English, with a picture for every teaching. The Living Torah Library is an illustrated elucidation app: Torah texts explained in Hebrew and English, with a checked picture for every teaching. Over 3,100 illustrations are live across the Mishnah library; illustrated Chumash and Halacha (Mishnah Berurah) are in preparation. Built for rebbes, teachers and learners; opens as an app in any web browser, no download needed. Torah Study &amp; Sefarim Mishnah Torah learning elucidation Jewish education illustrated Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/living-torah-library/" aria-label="View The Living Torah Library details" data-app-slug="living-torah-library" data-title="The Living Torah Library" data-dt="2026-11-25" data-pf="web" data-browse-categories="torah-learning" data-pricing="free" data-compat="Printable Materials|Filter-Friendly" data-hay="The Living Torah Library Bereshit Press Torah texts explained in Hebrew and English, with a picture for every teaching. The Living Torah Library is an illustrated elucidation app: Torah texts explained in Hebrew and English, with a checked picture for every teaching. Over 3,100 illustrations are live across the Mishnah library; illustrated Chumash and Halacha (Mishnah Berurah) are in preparation. Built for rebbes, teachers and learners; opens as an app in any web browser, no download needed. Torah Study &amp; Sefarim Mishnah Torah learning elucidation Jewish education illustrated Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/living-torah-library.png" alt="" width="60" height="60" loading="lazy" data-app-name="The Living Torah Library">
@@ -1145,7 +1151,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/matmidim-club/" aria-label="View The Matmidim Club details" data-app-slug="matmidim-club" data-title="The Matmidim Club" data-dt="2026-12-20" data-pf="web" data-pricing="" data-compat="Filter-Friendly" data-hay="The Matmidim Club Rabbi Moshe Shimon Zidele A school-run program that rewards independent Torah learning. Schools set up a Torah learning club where students choose what to learn and earn points for their work. Staff set point values and choose prizes. A school can run the club from a shared kiosk, add a student app, or give students individual logins. Teacher Tools Torah learning schools learning incentives student progress Teacher Tools">
+<a class="v2-app-row" href="/apps/matmidim-club/" aria-label="View The Matmidim Club details" data-app-slug="matmidim-club" data-title="The Matmidim Club" data-dt="2026-12-20" data-pf="web" data-browse-categories="teacher-tools" data-pricing="" data-compat="Filter-Friendly" data-hay="The Matmidim Club Rabbi Moshe Shimon Zidele A school-run program that rewards independent Torah learning. Schools set up a Torah learning club where students choose what to learn and earn points for their work. Staff set point values and choose prizes. A school can run the club from a shared kiosk, add a student app, or give students individual logins. Teacher Tools Torah learning schools learning incentives student progress Teacher Tools">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/matmidim-club.png" alt="" width="60" height="60" loading="lazy" data-app-name="The Matmidim Club">
@@ -1159,7 +1165,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/torah-live/" aria-label="View Torah Live details" data-app-slug="torah-live" data-title="Torah Live" data-dt="2026-12-24" data-pf="web,ios,android" data-pricing="subscription" data-compat="" data-hay="Torah Live Torah Live Torah videos, games, and quizzes for families and classrooms. Explore Jewish learning through videos, games, quizzes, comics, and hands-on mitzvah challenges. Courses cover halacha, parsha, middos, and tefillah, including topics like brachos and Shabbos. The full library requires a subscription. An educator plan adds lesson materials and a class dashboard. Torah Study &amp; Sefarim Teacher Tools Games &amp; Puzzles Torah videos halacha parsha middos classroom resources Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/torah-live/" aria-label="View Torah Live details" data-app-slug="torah-live" data-title="Torah Live" data-dt="2026-12-24" data-pf="web,ios,android" data-browse-categories="torah-learning,teacher-tools,kids" data-pricing="subscription" data-compat="" data-hay="Torah Live Torah Live Torah videos, games, and quizzes for families and classrooms. Explore Jewish learning through videos, games, quizzes, comics, and hands-on mitzvah challenges. Courses cover halacha, parsha, middos, and tefillah, including topics like brachos and Shabbos. The full library requires a subscription. An educator plan adds lesson materials and a class dashboard. Torah Study &amp; Sefarim Teacher Tools Games &amp; Puzzles Torah videos halacha parsha middos classroom resources Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/torah-live.png" alt="" width="60" height="60" loading="lazy" data-app-name="Torah Live">
@@ -1173,7 +1179,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/torah-review-center/" aria-label="View Torah Review Center details" data-app-slug="torah-review-center" data-title="Torah Review Center" data-dt="2026-12-13" data-pf="web" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Torah Review Center Torah Review Center Video lessons, interactive questions and games for at-home Torah review. Torah Review Center helps students review Torah at home with video lessons, questions and games. It covers Eilu Mitzios, Hakones and Yedios Klalios. Laining Master lets students practice parsha, haftorah or megillah alongside a tikun lakorim. Free sample courses are available; full access requires a subscription. Torah Study &amp; Sefarim Gemara Torah review Yedios Klalios laining Torah &amp; Learning">
+<a class="v2-app-row" href="/apps/torah-review-center/" aria-label="View Torah Review Center details" data-app-slug="torah-review-center" data-title="Torah Review Center" data-dt="2026-12-13" data-pf="web" data-browse-categories="torah-learning" data-pricing="subscription" data-compat="Filter-Friendly" data-hay="Torah Review Center Torah Review Center Video lessons, interactive questions and games for at-home Torah review. Torah Review Center helps students review Torah at home with video lessons, questions and games. It covers Eilu Mitzios, Hakones and Yedios Klalios. Laining Master lets students practice parsha, haftorah or megillah alongside a tikun lakorim. Free sample courses are available; full access requires a subscription. Torah Study &amp; Sefarim Gemara Torah review Yedios Klalios laining Torah &amp; Learning">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/torah-review-center.png" alt="" width="60" height="60" loading="lazy" data-app-name="Torah Review Center">
@@ -1187,7 +1193,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/tzenters/" aria-label="View Tzenters details" data-app-slug="tzenters" data-title="Tzenters" data-dt="2026-11-12" data-pf="ios,android,web,windows" data-pricing="" data-compat="Filter-Friendly" data-hay="Tzenters Tzenters Find, join and create minyanim anywhere in the world. Tzenters helps Yidden find, join and create minyanim anywhere in the world. Discover nearby Shacharis, Mincha and Maariv minyanim, view zmanim, RSVP, track attendance and create pop-up minyanim when needed, with automated reminders, Kaddish notifications and easy WhatsApp sharing. A live location-sharing feature helps users find each other. Minyan &amp; Shiurim minyan daven shul Shul &amp; Community">
+<a class="v2-app-row" href="/apps/tzenters/" aria-label="View Tzenters details" data-app-slug="tzenters" data-title="Tzenters" data-dt="2026-11-12" data-pf="ios,android,web,windows" data-browse-categories="shul" data-pricing="" data-compat="Filter-Friendly" data-hay="Tzenters Tzenters Find, join and create minyanim anywhere in the world. Tzenters helps Yidden find, join and create minyanim anywhere in the world. Discover nearby Shacharis, Mincha and Maariv minyanim, view zmanim, RSVP, track attendance and create pop-up minyanim when needed, with automated reminders, Kaddish notifications and easy WhatsApp sharing. A live location-sharing feature helps users find each other. Minyan &amp; Shiurim minyan daven shul Shul &amp; Community">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/tzenters.png" alt="" width="60" height="60" loading="lazy" data-app-name="Tzenters">
@@ -1201,7 +1207,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/ucal/" aria-label="View UCal - Jewish Hebrew Calendar details" data-app-slug="ucal" data-title="UCal - Jewish Hebrew Calendar" data-dt="2026-12-09" data-pf="ios,android,web" data-pricing="free" data-compat="Ad-Free|Filter-Friendly" data-hay="UCal - Jewish Hebrew Calendar U-CODE A free Hebrew and Gregorian calendar with parsha, holidays, zmanim and Hebrew-date reminders, no ads. UCal is a free Hebrew and Gregorian calendar for Jewish daily life, with no ads. It shows both dates side by side, with the weekly Parsha, holidays, fast days and daily zmanim (dawn, sunrise, sunset, nightfall and more) for your city. Add your own events and share them with family and friends. Birthdays, yahrzeits and anniversaries can repeat by the Hebrew date, so they fall on the right day every year, and push notifications remind you in time. Zmanim &amp; Calendar Hebrew calendar zmanim Shabbat times parsha Tehilim Daily Life">
+<a class="v2-app-row" href="/apps/ucal/" aria-label="View UCal - Jewish Hebrew Calendar details" data-app-slug="ucal" data-title="UCal - Jewish Hebrew Calendar" data-dt="2026-12-09" data-pf="ios,android,web" data-browse-categories="daily" data-pricing="free" data-compat="Ad-Free|Filter-Friendly" data-hay="UCal - Jewish Hebrew Calendar U-CODE A free Hebrew and Gregorian calendar with parsha, holidays, zmanim and Hebrew-date reminders, no ads. UCal is a free Hebrew and Gregorian calendar for Jewish daily life, with no ads. It shows both dates side by side, with the weekly Parsha, holidays, fast days and daily zmanim (dawn, sunrise, sunset, nightfall and more) for your city. Add your own events and share them with family and friends. Birthdays, yahrzeits and anniversaries can repeat by the Hebrew date, so they fall on the right day every year, and push notifications remind you in time. Zmanim &amp; Calendar Hebrew calendar zmanim Shabbat times parsha Tehilim Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/ucal.png" alt="" width="60" height="60" loading="lazy" data-app-name="UCal - Jewish Hebrew Calendar">
@@ -1215,7 +1221,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/yahrzeit-tracker/" aria-label="View Yahrzeit Tracker details" data-app-slug="yahrzeit-tracker" data-title="Yahrzeit Tracker" data-dt="2026-12-09" data-pf="ios,android,web" data-pricing="" data-compat="No Login Required|Filter-Friendly" data-hay="Yahrzeit Tracker Winograd Apps Keep track of yahrzeit dates for loved ones, converted to the Hebrew date, on iPhone, Android and web. Keep track of Yahrzeit dates for loved ones who have passed. Enter the date of passing and the app converts Available on iOS, Android, and Web (https://yahrzeit-tracker.web.app/) Zmanim &amp; Calendar yahrzeit reminders Hebrew date memorial Daily Life">
+<a class="v2-app-row" href="/apps/yahrzeit-tracker/" aria-label="View Yahrzeit Tracker details" data-app-slug="yahrzeit-tracker" data-title="Yahrzeit Tracker" data-dt="2026-12-09" data-pf="ios,android,web" data-browse-categories="daily" data-pricing="" data-compat="No Login Required|Filter-Friendly" data-hay="Yahrzeit Tracker Winograd Apps Keep track of yahrzeit dates for loved ones, converted to the Hebrew date, on iPhone, Android and web. Keep track of Yahrzeit dates for loved ones who have passed. Enter the date of passing and the app converts Available on iOS, Android, and Web (https://yahrzeit-tracker.web.app/) Zmanim &amp; Calendar yahrzeit reminders Hebrew date memorial Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/yahrzeit-tracker.png" alt="" width="60" height="60" loading="lazy" data-app-name="Yahrzeit Tracker">
@@ -1229,7 +1235,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/zerizut/" aria-label="View Zerizut details" data-app-slug="zerizut" data-title="Zerizut" data-dt="2026-12-02" data-pf="ios,android,web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Zerizut Hankified LLC Build a daily Jewish practice: pick mitzvot and habits, check in at your pace, with zmanim and Shabbat-aware reminders. Zerizut helps you build a steady daily Jewish practice with enthusiasm, not guilt. Choose from a library of hundreds of mitzvot and habits, tefillah, Torah learning, gratitude, chesed, tzedakah, or add your own, then check in at your pace and grow streaks with gentle motivation you control. Local zmanim keep reminders Shabbat-aware. Free, no account, and your practice data stays on your device. On iPhone, iPad, Android, and the web, in English (Hebrew on iOS). Zmanim &amp; Calendar Productivity habits mitzvot streaks zmanim reminders tefillah chesed tzedakah Daily Life">
+<a class="v2-app-row" href="/apps/zerizut/" aria-label="View Zerizut details" data-app-slug="zerizut" data-title="Zerizut" data-dt="2026-12-02" data-pf="ios,android,web" data-browse-categories="daily,work" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Zerizut Hankified LLC Build a daily Jewish practice: pick mitzvot and habits, check in at your pace, with zmanim and Shabbat-aware reminders. Zerizut helps you build a steady daily Jewish practice with enthusiasm, not guilt. Choose from a library of hundreds of mitzvot and habits, tefillah, Torah learning, gratitude, chesed, tzedakah, or add your own, then check in at your pace and grow streaks with gentle motivation you control. Local zmanim keep reminders Shabbat-aware. Free, no account, and your practice data stays on your device. On iPhone, iPad, Android, and the web, in English (Hebrew on iOS). Zmanim &amp; Calendar Productivity habits mitzvot streaks zmanim reminders tefillah chesed tzedakah Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/zerizut.png" alt="" width="60" height="60" loading="lazy" data-app-name="Zerizut">
@@ -1243,7 +1249,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/zman-countdown/" aria-label="View Zman Countdown details" data-app-slug="zman-countdown" data-title="Zman Countdown" data-dt="2026-11-03" data-pf="web" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Zman Countdown Chaim Silverstone A live countdown to the next zman, with today&#x27;s zmanim for your location. Zman Countdown is a free English-language web app: enable your location, see today&#x27;s zmanim and a live countdown to the next zman, so you always know how much time you have left for Mincha and more. No signup needed, and you can add it to your phone&#x27;s home screen. Times are for informational use; for practical halachic guidance, consult your rav. Zmanim &amp; Calendar zmanim countdown mincha shkia luach Daily Life">
+<a class="v2-app-row" href="/apps/zman-countdown/" aria-label="View Zman Countdown details" data-app-slug="zman-countdown" data-title="Zman Countdown" data-dt="2026-11-03" data-pf="web" data-browse-categories="daily" data-pricing="free" data-compat="No Login Required|Filter-Friendly" data-hay="Zman Countdown Chaim Silverstone A live countdown to the next zman, with today&#x27;s zmanim for your location. Zman Countdown is a free English-language web app: enable your location, see today&#x27;s zmanim and a live countdown to the next zman, so you always know how much time you have left for Mincha and more. No signup needed, and you can add it to your phone&#x27;s home screen. Times are for informational use; for practical halachic guidance, consult your rav. Zmanim &amp; Calendar zmanim countdown mincha shkia luach Daily Life">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/zman-countdown.jpg" alt="" width="60" height="60" loading="lazy" data-app-name="Zman Countdown">
@@ -1257,7 +1263,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/hatashatz-sheli/" aria-label="View התשחץ שלי (My Crossword) details" data-app-slug="hatashatz-sheli" data-title="התשחץ שלי (My Crossword)" data-dt="2026-12-01" data-pf="ios,android,web" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="התשחץ שלי (My Crossword) Shai Alkoby Hebrew word games: crosswords, daily quizzes, logic quizzes and more. A Hebrew word games app including crosswords, daily quizzes, logical quizzes and more. Games &amp; Puzzles puzzle game crossword Hebrew Kids &amp; Games">
+<a class="v2-app-row" href="/apps/hatashatz-sheli/" aria-label="View התשחץ שלי (My Crossword) details" data-app-slug="hatashatz-sheli" data-title="התשחץ שלי (My Crossword)" data-dt="2026-12-01" data-pf="ios,android,web" data-browse-categories="kids" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="התשחץ שלי (My Crossword) Shai Alkoby Hebrew word games: crosswords, daily quizzes, logic quizzes and more. A Hebrew word games app including crosswords, daily quizzes, logical quizzes and more. Games &amp; Puzzles puzzle game crossword Hebrew Kids &amp; Games">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/hatashatz-sheli.png" alt="" width="60" height="60" loading="lazy" data-app-name="התשחץ שלי (My Crossword)">
@@ -1271,7 +1277,7 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
   <span class="v2-get-btn" aria-hidden="true">VIEW</span>
 </a>
-<a class="v2-app-row" href="/apps/sefirat-haomer/" aria-label="View ספירת העומר השלם (Sefiras HaOmer) details" data-app-slug="sefirat-haomer" data-title="ספירת העומר השלם (Sefiras HaOmer)" data-dt="2026-12-01" data-pf="ios,android" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="ספירת העומר השלם (Sefiras HaOmer) Shai Alkoby A complete Hebrew Sefiras HaOmer app. A complete Hebrew Sefiras HaOmer app for iPhone, iPad, and Android. Brachos sefirat haomer omer Tefillah">
+<a class="v2-app-row" href="/apps/sefirat-haomer/" aria-label="View ספירת העומר השלם (Sefiras HaOmer) details" data-app-slug="sefirat-haomer" data-title="ספירת העומר השלם (Sefiras HaOmer)" data-dt="2026-12-01" data-pf="ios,android" data-browse-categories="tefillah" data-pricing="free-plus-paid" data-compat="Filter-Friendly" data-hay="ספירת העומר השלם (Sefiras HaOmer) Shai Alkoby A complete Hebrew Sefiras HaOmer app. A complete Hebrew Sefiras HaOmer app for iPhone, iPad, and Android. Brachos sefirat haomer omer Tefillah">
   
   <div class="v2-row-link">
     <img class="v2-squircle" src="/img/apps/sefirat-haomer.png" alt="" width="60" height="60" loading="lazy" data-app-name="ספירת העומר השלם (Sefiras HaOmer)">
@@ -1354,10 +1360,10 @@ Read all 150 Psalms for free, without an account. New accounts get a limited num
   </div>
 </div>
 
-<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.22"></script>
+<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.23"></script>
 <script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
-<script defer src="/new-since.js?v=2026.12.24-v2.22"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.22"></script>
+<script defer src="/new-since.js?v=2026.12.24-v2.23"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.23"></script>
 
 </body>
 </html>
