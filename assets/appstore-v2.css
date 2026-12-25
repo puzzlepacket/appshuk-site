@@ -2053,3 +2053,83 @@ input[type="search"]::-webkit-search-decoration {
   .col-curated-grid .col-card-sub { margin-bottom: 0; }
   .col-curated-grid .col-share-row { flex-wrap: wrap; }
 }
+
+/* Settings lives in the shared shell, not a particular page. */
+.v2-settings-trigger,
+.v2-mobile-settings,
+.v2-settings-done { font: inherit; cursor: pointer; }
+.v2-settings-trigger {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+}
+.v2-mobile-settings {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-secondary);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.v2-mobile-settings svg { width: 17px; height: 17px; color: var(--blue); }
+.v2-settings {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 20px;
+  margin: auto;
+  width: min(390px, calc(100% - 32px));
+  max-height: calc(100% - 28px);
+  box-shadow: var(--story-shadow);
+}
+.v2-settings::backdrop { background: rgba(0, 0, 0, 0.48); }
+.v2-settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.v2-settings-heading h2 { margin: 0; font-size: 23px; }
+.v2-settings-done {
+  border: 0;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 12px;
+  min-width: 52px;
+  min-height: 44px;
+}
+.v2-settings h3 { margin: 0 0 5px; font-size: 16px; }
+.v2-settings p { margin: 0 0 10px; font-size: 13px; color: var(--ink-secondary); }
+.v2-settings .v2-theme-seg { width: 100%; }
+.v2-settings .v2-theme-seg button { min-height: 44px; font-size: 14px; }
+@media (max-width: 768px) {
+  .v2-mobile-topbar { padding-block: 5px; }
+  .v2-mobile-topbar-left { min-width: 0; }
+  .v2-mobile-topbar-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v2-mobile-topbar-right { flex-shrink: 0; gap: 4px; }
+  .v2-mobile-icon-btn { width: 44px; height: 44px; }
+}
+.v2-settings .v2-theme-seg button { transition: none; border: 1px solid transparent; }
+.v2-settings .v2-theme-seg button[aria-pressed="true"] {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+/* On Discover, keep its two approved shortcuts and the Settings label. */
+@media (max-width: 768px) {
+  .v2-mobile-topbar--home { padding-inline: 12px; gap: 5px; }
+  .home-mobile-actions .v2-action-btn { padding-inline: 8px; min-height: 44px; }
+  .home-mobile-actions .v2-mobile-settings svg { display: none; }
+}
+@media (max-width: 365px) {
+  .v2-mobile-topbar--home .v2-mobile-topbar-left span { display: none; }
+}

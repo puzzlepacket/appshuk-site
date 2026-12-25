@@ -214,10 +214,10 @@ test('canonical app URLs remain in every generated detail, sitemap, and search i
   }
 });
 
-test('appearance control is a collapsed page-footer setting with Auto selected by default', () => {
+test('a collapsed footer appearance fallback keeps System selected by default', () => {
   for (const doc of ['index.html', 'apps/jigzi/index.html', 'category/learning/index.html']) {
     const html = read(doc);
-    const header = html.match(/<header class="v2-mobile-topbar">[\s\S]*?<\/header>/)?.[0];
+    const header = html.match(/<header class="v2-mobile-topbar(?: v2-mobile-topbar--home)?">[\s\S]*?<\/header>/)?.[0];
     const footer = html.match(/<footer class="v2-site-footer">[\s\S]*?<\/footer>/)?.[0];
     assert.ok(header && footer, doc);
     assert.doesNotMatch(header, /data-theme-choice/);
@@ -230,7 +230,7 @@ test('appearance control is a collapsed page-footer setting with Auto selected b
     else assert.match(header, /aria-label="Quick search"/);
     assert.doesNotMatch(html.match(/<aside class="v2-sidebar"[\s\S]*?<\/aside>/)[0], /data-theme-choice/);
     assert.match(footer, /<details class="v2-footer-appearance">\s*<summary>Appearance<\/summary>/);
-    assert.match(footer, /data-theme-choice="auto" aria-pressed="true"/);
+    assert.match(footer, /data-theme-choice="auto" aria-pressed="true">System<\/button>/);
     assert.match(footer, /data-theme-choice="light" aria-pressed="false"/);
     assert.match(footer, /data-theme-choice="dark" aria-pressed="false"/);
   }
@@ -537,4 +537,30 @@ test('Search exposes all active categories and platforms and each row carries ev
   assert.equal(rows.length,catalog.apps.length);
   for (const [,slug,categories] of rows) assert.deepEqual(categories.split(',').filter(Boolean),categoriesByApp.get(slug),slug);
   assert.doesNotMatch(read('category/learning/index.html'), /data-v2-category|data-v2-platform/);
+});
+
+test('AppShuk shell provides the same accessible appearance Settings on desktop and phone', () => {
+  for (const file of ['index.html', 'search/index.html', 'apps/review-day-games/index.html', 'submit/index.html']) {
+    const html = read(file);
+    assert.match(html, /class="v2-nav-link v2-settings-trigger" data-open-settings aria-haspopup="dialog" aria-controls="v2-settings"/);
+    assert.match(html, /class="v2-mobile-settings" data-open-settings aria-haspopup="dialog" aria-controls="v2-settings"/);
+    const panel = html.match(/<dialog id="v2-settings"[^>]*>[\s\S]*?<\/dialog>/)?.[0];
+    assert.ok(panel);
+    assert.match(panel, /aria-labelledby="v2-settings-title"/);
+    assert.match(panel, /<form method="dialog">/);
+    assert.deepEqual([...panel.matchAll(/data-theme-choice="(\w+)"[^>]*>(\w+)<\/button>/g)].map(([, value, label]) => [value, label]), [['auto', 'System'], ['light', 'Light'], ['dark', 'Dark']]);
+  }
+});
+
+
+test('Discover keeps both existing phone shortcuts beside Settings and no added quick search', () => {
+  const header = read('index.html').match(/<header class="v2-mobile-topbar v2-mobile-topbar--home">([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header);
+  assert.match(header, /href="\/my-shuk\/">My Shuk/);
+  assert.match(header, /href="\/submit\/">Submit an App/);
+  assert.match(header, /data-open-settings/);
+  assert.doesNotMatch(header, /data-open-spotlight/);
+  const innerHeader=read('search/index.html').match(/<header class="v2-mobile-topbar">([\s\S]*?)<\/header>/)?.[1];
+  assert.match(innerHeader, /data-open-settings[\s\S]*data-open-spotlight/);
+  assert.match(read('search/index.html'), /data-v2-category/);
 });

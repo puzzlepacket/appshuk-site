@@ -255,6 +255,15 @@
     if (btn) applyTheme(btn.dataset.themeChoice);
   });
 
+  /* Settings uses the browser's modal focus, Escape, and return-to-trigger behavior. */
+  const settings = document.getElementById('v2-settings');
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-open-settings]');
+    if (!trigger || !settings || settings.open) return;
+    finishTip();
+    settings.showModal();
+  });
+
   /* 2. Icon Fallback Handler (capturing phase) */
   const FALLBACK_COLORS = ['#007aff', '#5856d6', '#34c759', '#ff9500', '#af52de', '#00838f', '#c62828'];
   function makeFallbackIcon(img) {
@@ -618,7 +627,7 @@
         const seen = (Number(saved) || 0) + 1;
         if (seen < TIP_AFTER) { localStorage.setItem(TIP_KEY, String(seen)); return; }
         // Wait while another panel is open or the visitor is typing.
-        const busy = [lightbox, spotlight].some(p => p && !p.hidden) ||
+        const busy = settings?.open || [lightbox, spotlight].some(p => p && !p.hidden) ||
           document.activeElement?.matches('input, textarea, select');
         if (busy) return;
         localStorage.setItem(TIP_KEY, 'done');
