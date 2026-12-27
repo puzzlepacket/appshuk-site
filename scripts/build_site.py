@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.24-v2.24"
+BUILD_VER = "2026.12.27-v2.25"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -478,6 +478,7 @@ def render_shell(
     <div class="v2-sidebar-footer">
       <button type="button" class="v2-nav-link v2-settings-trigger" data-open-settings aria-haspopup="dialog" aria-controls="v2-settings">{ICONS["settings"]}<span>Settings</span></button>
       <div class="v2-footer-mini">
+        <a href="mailto:info@theappshuk.com">Contact us</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
         <a href="/disclosure/">Disclosure</a>
@@ -501,6 +502,10 @@ def render_shell(
       <footer class="v2-site-footer">
         <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
         <p class="v2-footer-review">{REVIEW_NOTICE_HTML}</p>
+        <div class="v2-footer-contact">
+          <a class="v2-contact-btn" href="mailto:info@theappshuk.com">Contact us</a>
+          <button type="button" class="v2-contact-btn v2-contact-btn--quiet" data-open-settings data-open-feedback aria-haspopup="dialog" aria-controls="v2-settings">Send feedback</button>
+        </div>
         <nav class="v2-site-footer-links" aria-label="Footer">
           <a href="/my-shuk/">My Shuk</a>
           <a href="/submit/">Submit an app</a>
@@ -539,6 +544,21 @@ def render_shell(
   <h3>Appearance</h3>
   <p>System follows your device. Your choice is saved in this browser.</p>
   {THEME_CONTROL}
+  <div class="v2-settings-help">
+    <h3>Contact us</h3>
+    <p>Questions or a problem with an app? Email <span class="v2-contact-address">info@theappshuk.com</span>.</p>
+    <a class="v2-contact-btn" href="mailto:info@theappshuk.com">Contact us</a>
+    <details class="v2-settings-feedback">
+      <summary>Send feedback</summary>
+      <div data-feedback>
+        <form class="feedback-form" method="post" novalidate>
+          <label for="settings-feedback-message">Your idea or feedback</label><textarea id="settings-feedback-message" maxlength="1500" name="message" placeholder="I’d like to see…" required rows="4"></textarea>
+          <small>No email needed. Please don’t include personal information.</small><button disabled type="submit">Send feedback</button><div class="feedback-challenge"></div><p class="feedback-status" role="status"></p><noscript><p>Turn on JavaScript to send feedback.</p></noscript>
+        </form>
+        <p class="feedback-result" hidden role="status" tabindex="-1">Thanks for sharing your feedback.</p>
+      </div>
+    </details>
+  </div>
 </dialog>
 
 <div id="v2-theme-tip" class="theme-tip" role="dialog" aria-labelledby="v2-theme-tip-title" hidden>
@@ -570,7 +590,8 @@ def render_shell(
 </div>
 
 <script defer src="/assets/appshuk-analytics.js?v={BUILD_VER}"></script>
-<script defer data-updates-sitekey="{TURNSTILE_SITEKEY}" src="/updates.js?v=2026.12.17-1937"></script>
+<script defer data-updates-sitekey="{TURNSTILE_SITEKEY}" src="/updates.js?v={BUILD_VER}"></script>
+<script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="{TURNSTILE_SITEKEY}" src="/feedback.js?v={BUILD_VER}"></script>
 <script defer src="/new-since.js?v={BUILD_VER}"></script>
 <script defer src="/assets/appstore-v2.js?v={BUILD_VER}"></script>
 {extra_scripts}
@@ -900,6 +921,8 @@ def build_all(icon_theme: str = ICON_THEME):
       {render_shelf(newest_apps[:9], chronological=True)}
     </section>
 
+    {updates_html}
+
     {mobile_collections}
 
     <section>
@@ -912,14 +935,12 @@ def build_all(icon_theme: str = ICON_THEME):
 
     {"".join(home_shelves)}
 
-    <section class="v2-widgets-grid" aria-label="Updates and feedback">
-      {updates_html}
+    <section class="v2-widgets-grid v2-widgets-grid--single" aria-label="Feedback">
       {feedback_html}
     </section>
     '''
 
     home_scripts = f'''{mobile_layout_script}
-<script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="{TURNSTILE_SITEKEY}" src="/feedback.js?v=2026.12.17-1937"></script>
 <script defer src="/install-control.js"></script>'''
 
     write_page(
@@ -959,6 +980,7 @@ def build_all(icon_theme: str = ICON_THEME):
     <ul class="new-feed">
       {new_rows}
     </ul>
+    {static_pages["home_widgets"]["updates_html"].replace('data-updates="home"', 'data-updates="category"').replace("home-updates-heading", "list-updates-heading").replace(" updates-home updates-home-strip", " updates-end")}
     '''
     write_page(
         "new/index.html",
@@ -1047,6 +1069,8 @@ def build_all(icon_theme: str = ICON_THEME):
 
     # 4. CATEGORIES GRID (/category/) — 3-col / 2-col / 1-col, hide empty News & Media!
     cat_tiles = []
+    end_updates = static_pages["home_widgets"]["updates_html"].replace('data-updates="home"', 'data-updates="category"').replace("home-updates-heading", "list-updates-heading").replace(" updates-home updates-home-strip", " updates-end")
+
     for d in doors:
         d_apps = apps_by_door.get(d["slug"], [])
         if len(d_apps) == 0:
@@ -1201,7 +1225,8 @@ def build_all(icon_theme: str = ICON_THEME):
               {render_browse_controls(len(d_apps))}
               <div class="v2-shelf-grid" data-v2-list>{rows_html}</div>
               <p class="v2-page-sub" data-v2-empty hidden style="padding:20px 0">No apps match those filters.</p>
-            </div>'''
+            </div>
+            {end_updates}'''
 
         write_page(
             f"category/{d['pathSlug']}/index.html",
@@ -1244,7 +1269,8 @@ def build_all(icon_theme: str = ICON_THEME):
               {render_browse_controls(len(s_apps))}
               <div class="v2-shelf-grid" data-v2-list>{rows_sub}</div>
               <p class="v2-page-sub" data-v2-empty hidden style="padding:20px 0">No apps match those filters.</p>
-            </div>'''
+            </div>
+            {end_updates}'''
 
             rel_out = s["url"].lstrip("/") + "index.html"
             write_page(

@@ -1,8 +1,11 @@
 (()=>{'use strict';
- const box=document.getElementById('feedback');if(!box)return;
+ const script=document.currentScript;
+ document.addEventListener('click',e=>{if(!e.target.closest?.('[data-open-feedback]'))return;const d=document.querySelector('.v2-settings-feedback');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'nearest'}),0);}});
+ let pending;
+ function setup(box){
  const form=box.querySelector('form'),input=form.elements.message,note=box.querySelector('.feedback-result'),status=box.querySelector('.feedback-status'),button=form.querySelector('button'),place=form.querySelector('.feedback-challenge');
- const script=document.currentScript,key=script?.dataset.sitekey,endpoint=script?.dataset.endpoint;
- let pending,nonce,previous;
+ const key=script?.dataset.sitekey,endpoint=script?.dataset.endpoint;
+ let nonce,previous;
  if(!key||!endpoint)return;
  function load(){if(window.turnstile?.render)return Promise.resolve(window.turnstile);if(pending)return pending;
    pending=new Promise((resolve,reject)=>{const n=document.createElement('script');const clean=()=>{clearTimeout(timer);delete window.appshukFeedbackTurnstileReady;};
@@ -29,4 +32,6 @@
    finally{input.readOnly=false;button.disabled=false;}
  });
  button.disabled=false;
+ }
+ document.querySelectorAll('#feedback,[data-feedback]').forEach(setup);
 })();
