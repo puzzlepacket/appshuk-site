@@ -33,7 +33,9 @@ test('all app detail HTML pages exist with real canonical links and no mockup sc
 
 test('category grid hides empty News & Media and uses responsive grid', () => {
   const html = fs.readFileSync(path.join(ROOT, 'category/index.html'), 'utf8');
-  assert.ok(!html.includes('News &amp; Media'), 'Empty News & Media should be hidden from /category/ grid');
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog.json'), 'utf8'));
+  const hasNews = catalog.apps.some((app) => app.primarySectionSlug === 'news');
+  assert.equal(html.includes('News &amp; Media'), hasNews, 'News & Media should show on /category/ only when it has apps');
   assert.ok(html.includes('Torah &amp; Learning'), 'Torah & Learning missing');
   assert.ok(html.includes('class="cat-fan"'), 'Fanned squircle icons missing');
 });
