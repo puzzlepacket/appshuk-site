@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EZ-Maaser · AppShuk</title>
 <meta name="description" content="A free app that tracks income, donations and expenses so your maaser is exact.">
-<meta name="appshuk-build" content="2026.12.24-v2.24">
+<meta name="appshuk-build" content="2026.12.27-v2.25">
 <link rel="canonical" href="https://theappshuk.com/apps/ez-maaser/">
 <meta property="og:title" content="EZ-Maaser · AppShuk">
 <meta property="og:description" content="A free app that tracks income, donations and expenses so your maaser is exact.">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=d69fdd9046">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/appshuk-180.png?v=db2b8b4bf1">
 <link rel="stylesheet" href="/fonts/inter.css">
-<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.24-v2.24">
+<link rel="stylesheet" href="/assets/appstore-v2.css?v=2026.12.27-v2.25">
 <script>(function(){try{var t=localStorage.getItem('appshuk-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "EZ-Maaser", "description": "A free app that tracks income, donations and expenses so your maaser is exact.", "url": "https://theappshuk.com/apps/ez-maaser/", "author": {"@type": "Person", "name": "Talicom"}, "applicationCategory": "Work & Productivity"}</script>
 </head>
@@ -70,6 +70,7 @@
     <div class="v2-sidebar-footer">
       <button type="button" class="v2-nav-link v2-settings-trigger" data-open-settings aria-haspopup="dialog" aria-controls="v2-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-16 10h16"/><circle cx="8" cy="7" r="2.5" fill="var(--surface)"/><circle cx="16" cy="17" r="2.5" fill="var(--surface)"/></svg><span>Settings</span></button>
       <div class="v2-footer-mini">
+        <a href="mailto:info@theappshuk.com">Contact us</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy</a>
         <a href="/disclosure/">Disclosure</a>
@@ -227,6 +228,10 @@
       <footer class="v2-site-footer">
         <div>AppShuk · Independent directory of Jewish apps &amp; websites</div>
         <p class="v2-footer-review">Every app here is reviewed with a Jewish household in mind, but we're a directory, not the maker. Please <a href="/about/#contact">tell us</a> if something seems off.</p>
+        <div class="v2-footer-contact">
+          <a class="v2-contact-btn" href="mailto:info@theappshuk.com">Contact us</a>
+          <button type="button" class="v2-contact-btn v2-contact-btn--quiet" data-open-settings data-open-feedback aria-haspopup="dialog" aria-controls="v2-settings">Send feedback</button>
+        </div>
         <nav class="v2-site-footer-links" aria-label="Footer">
           <a href="/my-shuk/">My Shuk</a>
           <a href="/submit/">Submit an app</a>
@@ -269,6 +274,21 @@
   <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
   <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
 </div>
+  <div class="v2-settings-help">
+    <h3>Contact us</h3>
+    <p>Questions or a problem with an app? Email <span class="v2-contact-address">info@theappshuk.com</span>.</p>
+    <a class="v2-contact-btn" href="mailto:info@theappshuk.com">Contact us</a>
+    <details class="v2-settings-feedback">
+      <summary>Send feedback</summary>
+      <div data-feedback>
+        <form class="feedback-form" method="post" novalidate>
+          <label for="settings-feedback-message">Your idea or feedback</label><textarea id="settings-feedback-message" maxlength="1500" name="message" placeholder="I’d like to see…" required rows="4"></textarea>
+          <small>No email needed. Please don’t include personal information.</small><button disabled type="submit">Send feedback</button><div class="feedback-challenge"></div><p class="feedback-status" role="status"></p><noscript><p>Turn on JavaScript to send feedback.</p></noscript>
+        </form>
+        <p class="feedback-result" hidden role="status" tabindex="-1">Thanks for sharing your feedback.</p>
+      </div>
+    </details>
+  </div>
 </dialog>
 
 <div id="v2-theme-tip" class="theme-tip" role="dialog" aria-labelledby="v2-theme-tip-title" hidden>
@@ -303,10 +323,11 @@
   </div>
 </div>
 
-<script defer src="/assets/appshuk-analytics.js?v=2026.12.24-v2.24"></script>
-<script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.17-1937"></script>
-<script defer src="/new-since.js?v=2026.12.24-v2.24"></script>
-<script defer src="/assets/appstore-v2.js?v=2026.12.24-v2.24"></script>
+<script defer src="/assets/appshuk-analytics.js?v=2026.12.27-v2.25"></script>
+<script defer data-updates-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/updates.js?v=2026.12.27-v2.25"></script>
+<script defer data-endpoint="https://appshuk-feedback-production.puzzlepacket.workers.dev/v1/feedback" data-sitekey="0x4AAAAAAG1A4_M0f88zCdTp" src="/feedback.js?v=2026.12.27-v2.25"></script>
+<script defer src="/new-since.js?v=2026.12.27-v2.25"></script>
+<script defer src="/assets/appstore-v2.js?v=2026.12.27-v2.25"></script>
 <script defer src="/listing-share.js?v=2026.12.17-1937"></script>
 <script defer src="/my-shuk.js?v=2026.12.17-save-guide"></script>
 </body>

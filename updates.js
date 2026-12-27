@@ -37,7 +37,7 @@ for(const box of document.querySelectorAll('[data-updates]')){
  all.addEventListener('change',()=>{for(const opt of options)opt.checked=all.checked;sync();});for(const opt of options)opt.addEventListener('change',sync);sync();
  form.addEventListener('submit',async event=>{event.preventDefault();if(button.disabled||signed)return;const picks=chosen();if(!picks.length){details.open=true;status.textContent='Choose at least one category or Select all.';options[0].focus();return;}button.disabled=true;status.textContent='Checking your request…';
  try{const challenge=await pass(box.querySelector('.updates-challenge'));const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,sections:picks.map(x=>x.value),challenge}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
- if(res.status===202){email.value='';rememberSignup(box);}
+ if(res.status===202){email.value='';status.textContent='';rememberSignup(box);}
  else if(res.status===429)status.textContent='Too many tries. Wait a minute and try again.';
  else status.textContent='Couldn’t save your request. Check your address and try again.';
  }catch{status.textContent='Couldn’t finish the spam check or save your request. Try again.';}finally{button.disabled=false;}});

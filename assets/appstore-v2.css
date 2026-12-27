@@ -2133,3 +2133,22 @@ input[type="search"]::-webkit-search-decoration {
 @media (max-width: 365px) {
   .v2-mobile-topbar--home .v2-mobile-topbar-left span { display: none; }
 }
+
+/* Email signup: hide once this browser has signed up, and keep the thank-you on its own row. */
+html[data-appshuk-updates-signed] .updates-box { display: none !important; }
+.updates-done { grid-column: 1 / -1; margin: 22px 0; padding: 12px 16px; border-radius: 12px; background: var(--blue-soft); color: var(--ink); font-weight: 600; }
+.updates-home-strip { margin-block: 26px; }
+.updates-end { margin-top: 30px; }
+.updates-box .updates-status:empty { display: none; }
+.v2-widgets-grid--single { grid-template-columns: 1fr; }
+
+/* Contact us and feedback */
+.v2-contact-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--blue); border-radius: 999px; background: var(--blue); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.v2-contact-btn--quiet { background: transparent; color: var(--ink); }
+.v2-footer-contact { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 10px; }
+.v2-settings-help { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+.v2-settings-help > .v2-contact-btn { width: 100%; }
+.v2-contact-address { font-weight: 600; color: var(--ink); -webkit-user-select: all; user-select: all; }
+.v2-settings-feedback { margin-top: 10px; }
+.v2-settings-feedback summary { min-height: 44px; line-height: 44px; cursor: pointer; font-weight: 700; font-size: 14px; }
+.v2-settings-feedback textarea { font-size: 16px; }
