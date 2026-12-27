@@ -1078,7 +1078,7 @@ def build_all(icon_theme: str = ICON_THEME):
       <div>
         <div class="v2-eyebrow">Browse Directory</div>
         <h1 class="v2-page-title">Categories</h1>
-        <p class="v2-page-sub">Explore {len(apps)} curated apps organized across 10 active sections.</p>
+        <p class="v2-page-sub">Explore {len(apps)} curated apps organized across {len(cat_tiles)} active sections.</p>
       </div>
       <div class="v2-head-actions">
         <a class="v2-action-btn" href="/search/">Filter &amp; Search All</a>
