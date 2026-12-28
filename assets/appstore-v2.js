@@ -368,9 +368,32 @@
       .replace(/o/g, 'a');
   }
 
+  /* Search ranking: name first, then category, then tags, then everything else.
+     Returns null when a typed word matches nowhere; lower numbers sort first. */
+  const CATEGORY_WORDS = { kasher: 'kashrus', kashrut: 'kashrus', davening: 'tefillah' };
+  function searchRank(q, name, cats, tags, hay) {
+    const tokens = q.split(/\s+/).filter(Boolean);
+    if (!tokens.length) return 0;
+    const words = name.split(/[^a-z0-9\u05d0-\u05ea]+/);
+    let worst = 0, total = 0;
+    for (const tok of tokens) {
+      const alias = CATEGORY_WORDS[tok];
+      let tier;
+      if (words.some(w => w.startsWith(tok))) tier = 0;
+      else if (name.includes(tok)) tier = 1;
+      else if (cats.includes(tok) || (alias && cats.includes(foldText(alias)))) tier = 2;
+      else if (tags.includes(tok)) tier = 3;
+      else if (hay.includes(tok)) tier = 4;
+      else return null;
+      worst = Math.max(worst, tier);
+      total += tier;
+    }
+    return worst * 100 + total;
+  }
+
   async function ensureIndex() {
     if (spCatalog) return spCatalog;
-    const res = await fetch('/search-index.json');
+    const res = await fetch('/search-index.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('index');
     spCatalog = await res.json();
     return spCatalog;
@@ -379,11 +402,16 @@
   function renderSpotlight() {
     if (!spResults || !spCatalog) return;
     const q = foldText((spInput?.value || '').trim());
-    const apps = (spCatalog.apps || []).filter(a => {
-      if (!q) return true;
+    const apps = (spCatalog.apps || []).map((a, order) => {
+      const name = foldText(a.t);
       const hay = foldText(a.t + ' ' + a.a + ' ' + a.d + ' ' + (a.tags || []).join(' ') + ' ' + (a.h || ''));
-      return q.split(/\s+/).every(tok => hay.includes(tok));
-    }).slice(0, 14);
+      const rank = searchRank(q, name, foldText(a.hc), foldText(a.hg || (a.tags || []).join(' ')), hay);
+      return { a, order, name, rank };
+    }).filter(m => m.rank !== null)
+      // Name matches go A to Z; the rest keep the directory's own order.
+      .sort((x, y) => x.rank - y.rank || (q && x.rank < 200 ? x.name.localeCompare(y.name, 'en') : x.order - y.order))
+      .slice(0, q ? 40 : 14)
+      .map(m => m.a);
 
     spResults.replaceChildren();
     spSelected = Math.min(spSelected, Math.max(0, apps.length - 1));
@@ -558,6 +586,14 @@
       } else if (sortBy === 'new') {
         sorted.sort((a, b) => (b.dataset.dt || '').localeCompare(a.dataset.dt || '') || (a.dataset.title || '').localeCompare(b.dataset.title || '', 'en'));
       }
+      const ranks = new Map(rows.map(r => [r, searchRank(q, foldText(r.dataset.title), foldText(r.dataset.cats), foldText(r.dataset.tags), foldText(r.dataset.hay))]));
+      // With words typed, the default order is by relevance. A to Z and Recently added still win when chosen.
+      if (q && sortBy === 'default') {
+        sorted.sort((a, b) => {
+          const x = ranks.get(a) ?? Infinity, y = ranks.get(b) ?? Infinity;
+          return x === y ? (x < 200 ? a.dataset.title.localeCompare(b.dataset.title, 'en') : 0) : x - y;
+        });
+      }
       sorted.forEach(r => listEl?.appendChild(r));
 
       let visible = 0;
@@ -566,7 +602,6 @@
         const pricing = r.dataset.pricing || '';
         const categories = (r.dataset.browseCategories || '').split(',');
         const compat = (r.dataset.compat || '').split('|');
-        const hay = foldText(r.dataset.hay || '');
 
         let ok = true;
         if (activeFilters.pf !== 'all' && !pfs.includes(activeFilters.pf)) ok = false;
@@ -574,7 +609,7 @@
         const prices = priceGroups.get(activeFilters.price);
         if (prices && !prices.includes(pricing)) ok = false;
         if (activeFilters.compat !== 'all' && !compat.includes(activeFilters.compat)) ok = false;
-        if (q && !q.split(/\s+/).every(tok => hay.includes(tok))) ok = false;
+        if (ranks.get(r) === null) ok = false;
 
         r.hidden = !ok;
         if (ok) visible++;

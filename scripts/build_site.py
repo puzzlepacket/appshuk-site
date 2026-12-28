@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.27-v2.26"
+BUILD_VER = "2026.12.28-v2.27"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -325,6 +325,7 @@ def app_haystack(app):
         app["description"],
         " ".join(app.get("categoryNames", [])),
         " ".join(app.get("tags", [])),
+        " ".join(app.get("searchTerms", [])),
         app.get("primarySectionName", ""),
     ]
     return " ".join(parts)
@@ -344,8 +345,10 @@ def render_app_row(app, rank=None, show_date=False, browse_categories=None):
     compat_str = "|".join(app.get("compat", []))
     category_attr = f' data-browse-categories="{e(",".join(browse_categories))}"' if browse_categories is not None else ""
     hay_str = app_haystack(app)
+    cats_str = " ".join([*app.get("categoryNames", []), app.get("primarySectionName", "")])
+    tags_str = " ".join([*app.get("tags", []), *app.get("searchTerms", [])])
 
-    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}">
+    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}" data-cats="{e(cats_str)}" data-tags="{e(tags_str)}">
   {rank_html}
   <div class="v2-row-link">
     <img class="v2-squircle" src="{e(app['icon'])}" alt="" width="60" height="60" loading="lazy" data-app-name="{e(app['name'])}">
@@ -779,6 +782,8 @@ def build_search_index(catalog):
             "audience": a.get("audience", audience.get(a["slug"], [])), "pf": a.get("platforms", []), "ln": a.get("languages", []),
             "tags": a.get("tags", []), "dt": a.get("dateAdded", ""),
             "h": fold_search(" ".join(words)), "ht": fold_search(a["name"]),
+            "hc": fold_search(" ".join(c["name"] + " " + c["doorName"] for c in cats)),
+            "hg": fold_search(" ".join([*a.get("tags", []), *a.get("searchTerms", [])])),
         })
         if a.get("nusach"):
             row["ns"] = codes(a["nusach"], SEARCH_NUSACH)
