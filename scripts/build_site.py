@@ -232,6 +232,9 @@ def apply_icon_theme(theme_name: str):
     shutil.copyfile(vdir / "favicon.ico", ROOT / "favicon.ico")
     for fn in ("appshuk-180.png", "appshuk-192.png", "appshuk-512.png", "appshuk-maskable-512.png"):
         shutil.copyfile(vdir / fn, ROOT / "icons" / fn)
+    # Some browsers and link tools ask for these root names without reading the page.
+    for fn in ("apple-touch-icon.png", "apple-touch-icon-precomposed.png"):
+        shutil.copyfile(vdir / "appshuk-180.png", ROOT / fn)
 
     mf_path = ROOT / "manifest.webmanifest"
     if mf_path.exists():
