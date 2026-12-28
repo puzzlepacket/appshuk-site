@@ -2152,3 +2152,22 @@ html[data-appshuk-updates-signed] .updates-box { display: none !important; }
 .v2-settings-feedback { margin-top: 10px; }
 .v2-settings-feedback summary { min-height: 44px; line-height: 44px; cursor: pointer; font-weight: 700; font-size: 14px; }
 .v2-settings-feedback textarea { font-size: 16px; }
+
+/* Category grids stay even with an odd or 11-item set. These rules stop applying as the count changes. */
+@media (max-width: 960px) {
+  .home-category-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 961px) {
+  .home-category-grid:has(> :nth-child(11):last-child) { grid-template-columns: repeat(30, minmax(0, 1fr)); }
+  .home-category-grid:has(> :nth-child(11):last-child) > * { grid-column: span 5; }
+  .home-category-grid:has(> :nth-child(11):last-child) > :nth-child(n+7) { grid-column: span 6; }
+  .home-category-grid:has(> :nth-child(12):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (min-width: 341px) and (max-width: 900px) {
+  .cat-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 901px) {
+  .cat-grid:has(> :nth-child(11):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cat-grid:has(> :nth-child(11):last-child) > * { grid-column: span 2; }
+  .cat-grid:has(> :nth-child(11):last-child) > :nth-child(n+10) { grid-column: span 3; }
+}
