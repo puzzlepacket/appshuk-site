@@ -28,19 +28,23 @@ function loadWidget(){if(window.turnstile?.render)return Promise.resolve(window.
  window.appshukUpdatesTurnstileReady=()=>{clearTimeout(timer);delete window.appshukUpdatesTurnstileReady;resolve(window.turnstile);};
  n.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=appshukUpdatesTurnstileReady';n.async=true;n.onerror=()=>{clearTimeout(timer);delete window.appshukUpdatesTurnstileReady;n.remove();reject(Error('widget'));};document.head.append(n);}).catch(e=>{widgetLoader=null;throw e;});return widgetLoader;
 }
-async function pass(place){const w=await loadWidget();if(!w?.render)throw Error('widget');return new Promise((resolve,reject)=>{let id,done=false;const t=setTimeout(()=>finish(),68000);const finish=token=>{if(done)return;done=true;clearTimeout(t);if(id!==undefined)try{w.remove(id)}catch{};if(token)resolve(token);else reject(Error('challenge'));};try{id=w.render(place,{sitekey:key,action:'appshuk_updates',execution:'execute',appearance:'interaction-only','response-field':false,callback:finish,'error-callback':()=>finish(),'expired-callback':()=>finish()});w.execute(id);}catch{finish();}});}
+async function pass(place,hooks){const w=await loadWidget();if(!w?.render)throw Error('widget');return new Promise((resolve,reject)=>{let id,done=false;const t=setTimeout(()=>finish(),68000);const finish=token=>{if(done)return;done=true;clearTimeout(t);if(id!==undefined)try{w.remove(id)}catch{};if(token)resolve(token);else reject(Error('challenge'));};const slow=setTimeout(()=>{if(!done)hooks.slow();},12000);const end=token=>{clearTimeout(slow);finish(token);};hooks.cancel(()=>end());try{id=w.render(place,{sitekey:key,action:'appshuk_updates',execution:'execute',appearance:'interaction-only','response-field':false,callback:end,'before-interactive-callback':()=>{clearTimeout(slow);hooks.interactive();},'error-callback':()=>end(),'expired-callback':()=>end()});w.execute(id);}catch{end();}});}
 for(const box of document.querySelectorAll('[data-updates]')){
  const form=box.querySelector('form'), button=form.querySelector('button[type=submit]'), email=form.querySelector('input[type=email]'), status=form.querySelector('[role=status]');
  const all=form.querySelector('[data-select-all]'), summary=form.querySelector('[data-choice-summary]'), details=form.querySelector('details'), options=[...form.querySelectorAll('[name=section]')];
  const chosen=()=>options.filter(x=>x.checked);
  const sync=()=>{const v=chosen();all.checked=v.length===options.length;all.indeterminate=v.length>0&&!all.checked;summary.textContent=all.checked?'All categories':v.length===1?v[0].nextElementSibling.textContent:v.length?`${v.length} selected`:'Choose at least one';};
  all.addEventListener('change',()=>{for(const opt of options)opt.checked=all.checked;sync();});for(const opt of options)opt.addEventListener('change',sync);sync();
+ let help,cancel=null,attempt=0;
+ const helper=()=>help||=window.appshukCheckHelp?.(form,{kind:'signup',subject:'AppShuk updates signup',filled:'details',extra:'We will add you by hand.',body:()=>`Please sign me up for AppShuk updates.\nEmail: ${email.value.trim()}\nCategories: ${chosen().map(x=>x.nextElementSibling.textContent).join(', ')}`,retry:()=>{cancel?.();attempt++;button.disabled=false;form.requestSubmit();}});
  form.addEventListener('submit',async event=>{event.preventDefault();if(button.disabled||signed)return;const picks=chosen();if(!picks.length){details.open=true;status.textContent='Choose at least one category or Select all.';options[0].focus();return;}button.disabled=true;status.textContent='Checking your request…';
- try{const challenge=await pass(box.querySelector('.updates-challenge'));const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,sections:picks.map(x=>x.value),challenge}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
- if(res.status===202){email.value='';status.textContent='';rememberSignup(box);}
+ help?.hide();const mine=++attempt;let challenge='';
+ try{challenge=await pass(box.querySelector('.updates-challenge'),{slow:()=>helper()?.show('timeout'),interactive:()=>help?.hide(),cancel:fn=>{cancel=fn;}});if(mine!==attempt)return;help?.hide();const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value,sections:picks.map(x=>x.value),challenge}),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000)});
+ if(mine!==attempt)return;
+ if(res.status===202){help?.hide();email.value='';status.textContent='';rememberSignup(box);}
  else if(res.status===429)status.textContent='Too many tries. Wait a minute and try again.';
  else status.textContent='Couldn’t save your request. Check your address and try again.';
- }catch{status.textContent='Couldn’t finish the spam check or save your request. Try again.';}finally{button.disabled=false;}});
+ }catch(e){if(mine!==attempt)return;const h=helper();if(h){status.textContent='';h.show(challenge?'send':e.message==='challenge'?'error':'blocked');}else status.textContent='Couldn’t finish the spam check or save your request. Try again.';}finally{if(mine===attempt)button.disabled=false;}});
  button.disabled=false;
  if(box.dataset.updates==='search'){
   const host=document.querySelector('.browse[data-scope=search] .none-msg');const input=document.querySelector('.search.big .js-search');
