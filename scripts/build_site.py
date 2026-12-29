@@ -805,6 +805,9 @@ def listing_order_key(app):
     # Dates remain the public listing date. Known release times break same-day ties.
     # Older entries without a source for their release time keep a stable fallback.
     stamp = float("-inf")
+    if not release and day >= "2026-12-29":
+        # Without a release time, same-day listings sort by name and "New on AppShuk" stops changing.
+        raise ValueError(f"{app['slug']}: add listingReleasedAt (ISO time with offset, e.g. {day}T15:00:00-05:00)")
     if release:
         released_at = datetime.fromisoformat(release)
         if released_at.utcoffset() is None or released_at.date().isoformat() != day:

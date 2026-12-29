@@ -24,3 +24,5 @@ The site is generated. `scripts/build_site.py` writes the pages from the files i
 ## Adding an app
 
 Copy the structure of an existing entry in `data/catalog.json` and fill in every field. `searchTerms` is optional: extra words people might search for.
+
+Every new catalog entry needs `dateAdded` and `listingReleasedAt` (publish time with offset, same calendar day). The build fails without it, because "New on AppShuk" orders same-day listings by that time.
