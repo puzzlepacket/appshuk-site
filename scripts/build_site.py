@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.29-v2.30"
+BUILD_VER = "2026.12.29-v2.31"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -1560,7 +1560,7 @@ def build_all(icon_theme: str = ICON_THEME):
     {submit_inner}
     '''
     submit_scripts = '''<script>document.documentElement.className+=' js'</script>
-<script defer src="/maker-intake.js?v=check-fallback-2026.12.29"></script>
+<script defer src="/maker-intake.js?v=even-buttons-2026.12.29"></script>
 <script defer src="/draft-link.js"></script>
 <script>(function(){var s=document.getElementById('f-cat');if(!s||!window.URLSearchParams)return;var c=new URLSearchParams(location.search).get('c');if(!c)return;for(var i=0;i<s.options.length;i++)if(s.options[i].getAttribute('data-c')===c){s.selectedIndex=i;break;}})();</script>'''
     write_page(
