@@ -452,8 +452,8 @@ test('Discover offers search and a direct chip to each nonempty directory catego
   const dirs = [...read('category/index.html').matchAll(/<a class="cat-tile" href="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual([...area.matchAll(/<a class="home-category-chip" href="([^"]+)"/g)].map(m => m[1]), dirs);
   assert.ok(home.indexOf('class="home-fast-lane"') < home.indexOf('id="featured-heading"'));
-  assert.ok(home.indexOf('id="featured-heading"') < home.indexOf('class="home-category-nav"'));
-  assert.ok(home.indexOf('class="home-category-nav"') < home.indexOf("New on AppShuk"));
+  assert.ok(home.indexOf('class="home-category-nav"') < home.indexOf('data-updates="home"'));
+  assert.ok(home.indexOf("New on AppShuk") < home.indexOf('class="home-category-nav"'));
   assert.doesNotMatch(read('new/index.html'), /home-fast-lane/);
 });
 
