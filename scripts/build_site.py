@@ -1560,7 +1560,7 @@ def build_all(icon_theme: str = ICON_THEME):
     {submit_inner}
     '''
     submit_scripts = '''<script>document.documentElement.className+=' js'</script>
-<script defer src="/maker-intake.js?v=icon-upload-2026.12.18-pricing"></script>
+<script defer src="/maker-intake.js?v=check-fallback-2026.12.29"></script>
 <script defer src="/draft-link.js"></script>
 <script>(function(){var s=document.getElementById('f-cat');if(!s||!window.URLSearchParams)return;var c=new URLSearchParams(location.search).get('c');if(!c)return;for(var i=0;i<s.options.length;i++)if(s.options[i].getAttribute('data-c')===c){s.selectedIndex=i;break;}})();</script>'''
     write_page(
