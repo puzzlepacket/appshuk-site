@@ -98,8 +98,8 @@ by('feedback-refresh').addEventListener('click',()=>loadFeedback());by('feedback
 by('feedback-jump').addEventListener('click',()=>by('feedback-title').focus({preventScroll:true}));
 
 const makerEntry=new URLSearchParams(location.search).get('submission');
-let makerReviewRequest=0,makerIconUrl="";
-function clearMakerSubmission(){makerReviewRequest++;if(makerIconUrl){URL.revokeObjectURL(makerIconUrl);makerIconUrl="";}show('maker-submission',false);by('maker-submission-details').replaceChildren();txt('maker-submission-state','');}
+let makerReviewRequest=0,makerIconUrl="",makerShotUrls=[];
+function clearMakerSubmission(){makerReviewRequest++;if(makerIconUrl){URL.revokeObjectURL(makerIconUrl);makerIconUrl="";}makerShotUrls.forEach(u=>URL.revokeObjectURL(u));makerShotUrls=[];show('maker-submission',false);by('maker-submission-details').replaceChildren();txt('maker-submission-state','');}
 async function loadMakerSubmission(){
  if(!session||!makerEntry||!/^([0-9a-f]{8}-)([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(makerEntry))return;
  clearMakerSubmission();const serial=makerReviewRequest;show('maker-submission',true);txt('maker-submission-state','Loading submission…');
@@ -119,13 +119,35 @@ async function loadMakerSubmission(){
   if(Number.isFinite(Date.parse(row.receivedAt)))fact('Received',new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'}).format(new Date(row.receivedAt))+' ET');
   const statuses={pending_review:'Pending review',reviewed:'Reviewed',withheld:'Withheld'};fact('Review status',statuses[row.status]);fact('Category',row.category);fact('Submitted pricing',row.pricing);fact('Description',row.description);
   try{const u=new URL(row.link);if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password){fact('App link',u.href);const dd=dl.lastElementChild,a=document.createElement('a');a.href=u.href;a.textContent=u.href;a.target='_blank';a.rel='noopener noreferrer';dd.replaceChildren(a);}}catch{}
-  if(Number.isSafeInteger(row.photoCount)&&row.photoCount>=0)fact('Screenshots',String(row.photoCount));
+  if(Number.isSafeInteger(row.photoCount)&&row.photoCount>=0){
+   if(row.photoCount===0)fact('Screenshots','None stored');
+   else{fact('Screenshots','Loading private screenshots…');const dd=dl.lastElementChild;loadMakerShots(params,serial,dd,Math.min(row.photoCount,3));}
+  }
   if(row.hasIcon===true){
    fact('App icon','Loading private icon…');const dd=dl.lastElementChild;
    loadMakerIcon(params,serial,dd);
   }else fact('App icon','None uploaded');
   txt('maker-submission-state','');by('maker-submission-heading').focus();
  }catch{if(serial===makerReviewRequest)txt('maker-submission-state','Could not load this submission. Try opening the link again.');}
+}
+async function loadMakerShots(params,serial,dd,count){
+ const list=document.createElement('div');list.className='maker-review-shots';const slots=[];
+ for(let n=1;n<=count;n++){const slot=document.createElement('div');slot.textContent=`Loading screenshot ${n}…`;list.append(slot);slots.push(slot);}
+ dd.replaceChildren(list);
+ await Promise.all(slots.map(async(slot,i)=>{const n=i+1;
+  try{
+   const q=new URLSearchParams(params);q.set('n',String(n));
+   const r=await fetch(`${api}/v1/maker-submission-screenshot?${q}`,{headers:{Authorization:`Bearer ${session}`},credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+   if(serial!==makerReviewRequest||!session)return;
+   if(r.status===401){signedOut('Your dashboard session expired. Sign in again.');return;}
+   if(!r.ok||r.headers.get('Content-Type')!=='image/jpeg')throw Error();
+   const blob=await r.blob();if(serial!==makerReviewRequest||!session)return;
+   const url=URL.createObjectURL(blob);makerShotUrls.push(url);const img=new Image();img.src=url;img.alt=`Screenshot ${n} submitted by the maker`;
+   img.addEventListener('error',()=>{if(serial===makerReviewRequest)slot.textContent=`Screenshot ${n} could not be displayed.`;});
+   const b=document.createElement('button');b.type='button';b.className='maker-review-shot';b.setAttribute('aria-pressed','false');b.title='Enlarge or shrink';
+   b.addEventListener('click',()=>b.setAttribute('aria-pressed',String(slot.classList.toggle('large'))));b.append(img);slot.replaceChildren(b);
+  }catch{if(serial===makerReviewRequest)slot.textContent=`Screenshot ${n} could not be loaded.`;}
+ }));
 }
 async function loadMakerIcon(params,serial,dd){
  try{
