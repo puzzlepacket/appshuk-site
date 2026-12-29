@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.28-v2.27"
+BUILD_VER = "2026.12.29-v2.28"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -554,16 +554,16 @@ def render_shell(
     <h3>Contact us</h3>
     <p>Questions or a problem with an app? Email <span class="v2-contact-address">info@theappshuk.com</span>.</p>
     <a class="v2-contact-btn" href="mailto:info@theappshuk.com">Contact us</a>
-    <details class="v2-settings-feedback">
-      <summary>Send feedback</summary>
+    <div class="v2-settings-feedback">
+      <h3>Send feedback</h3>
       <div data-feedback>
         <form class="feedback-form" method="post" novalidate>
-          <label for="settings-feedback-message">Your idea or feedback</label><textarea id="settings-feedback-message" maxlength="1500" name="message" placeholder="I’d like to see…" required rows="4"></textarea>
+          <label for="settings-feedback-message">Your idea or feedback</label><textarea id="settings-feedback-message" maxlength="1500" name="message" placeholder="I’d like to see…" required rows="3"></textarea>
           <small>No email needed. Please don’t include personal information.</small><button disabled type="submit">Send feedback</button><div class="feedback-challenge"></div><p class="feedback-status" role="status"></p><noscript><p>Turn on JavaScript to send feedback.</p></noscript>
         </form>
         <p class="feedback-result" hidden role="status" tabindex="-1">Thanks for sharing your feedback.</p>
       </div>
-    </details>
+    </div>
   </div>
 </dialog>
 

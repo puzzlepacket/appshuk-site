@@ -1,6 +1,6 @@
 (()=>{'use strict';
  const script=document.currentScript;
- document.addEventListener('click',e=>{if(!e.target.closest?.('[data-open-feedback]'))return;const d=document.querySelector('.v2-settings-feedback');if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'nearest'}),0);}});
+ document.addEventListener('click',e=>{if(!e.target.closest?.('[data-open-feedback]'))return;const d=document.querySelector('.v2-settings-feedback');if(d)setTimeout(()=>d.scrollIntoView({block:'nearest'}),0);});
  let pending;
  function setup(box){
  const form=box.querySelector('form'),input=form.elements.message,note=box.querySelector('.feedback-result'),status=box.querySelector('.feedback-status'),button=form.querySelector('button'),place=form.querySelector('.feedback-challenge');
