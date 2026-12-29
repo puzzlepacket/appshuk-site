@@ -2150,7 +2150,7 @@ html[data-appshuk-updates-signed] .updates-box { display: none !important; }
 .v2-settings-help > .v2-contact-btn { width: 100%; }
 .v2-contact-address { font-weight: 600; color: var(--ink); -webkit-user-select: all; user-select: all; }
 .v2-settings-feedback { margin-top: 10px; }
-.v2-settings-feedback summary { min-height: 44px; line-height: 44px; cursor: pointer; font-weight: 700; font-size: 14px; }
+.v2-settings-feedback h3 { margin: 6px 0 8px; }
 .v2-settings-feedback textarea { font-size: 16px; }
 
 /* Category grids stay even with an odd or 11-item set. These rules stop applying as the count changes. */
