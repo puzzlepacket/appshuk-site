@@ -921,8 +921,6 @@ def build_all(icon_theme: str = ICON_THEME):
       </div>
     </section>
 
-    {home_category_nav}
-
     <section data-new-on-appshuk>
       <div class="v2-section-head">
         <h2>New on AppShuk</h2>
@@ -930,6 +928,8 @@ def build_all(icon_theme: str = ICON_THEME):
       </div>
       {render_shelf(newest_apps[:9], chronological=True)}
     </section>
+
+    {home_category_nav}
 
     {updates_html}
 
