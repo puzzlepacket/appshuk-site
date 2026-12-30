@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.30-v2.33"
+BUILD_VER = "2026.12.30-v2.37"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -351,7 +351,7 @@ def render_app_row(app, rank=None, show_date=False, browse_categories=None):
     cats_str = " ".join([*app.get("categoryNames", []), app.get("primarySectionName", "")])
     tags_str = " ".join([*app.get("tags", []), *app.get("searchTerms", [])])
 
-    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}" data-cats="{e(cats_str)}" data-tags="{e(tags_str)}">
+    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-maker="{e(app.get('developer', ''))}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}" data-cats="{e(cats_str)}" data-tags="{e(tags_str)}">
   {rank_html}
   <div class="v2-row-link">
     <img class="v2-squircle" src="{e(app['icon'])}" alt="" width="60" height="60" loading="lazy" data-app-name="{e(app['name'])}">
@@ -542,6 +542,8 @@ def render_shell(
     </main>
   </div>
 </div>
+
+<button type="button" class="feedback-fab" data-open-settings data-open-feedback aria-haspopup="dialog" aria-controls="v2-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 
 <nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
   <a class="v2-tab-item" href="/"{nav_attr("discover")}>{ICONS["discover"]}<span>Home</span></a>
@@ -1519,6 +1521,7 @@ def build_all(icon_theme: str = ICON_THEME):
               <a class="v2-action-btn" data-share-card href="/apps/{e(a['slug'])}/card/">Share card</a>
             </div>
             <p data-ms-action-status role="status" style="margin:6px 0 0;font-size:12px;color:var(--ink-secondary)"></p>
+            <p class="detail-report"><button type="button" data-open-settings data-open-feedback data-report="{e(a['name'])}" aria-haspopup="dialog" aria-controls="v2-settings">Report this listing</button></p>
           </div>
         </section>
 
