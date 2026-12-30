@@ -600,3 +600,9 @@ test('search puts an exact app name first, then names, makers and descriptions',
   assert.ok(find('picture riddle').some((m) => m.a.s === 'daf-in-pictures'), 'listing text');
   assert.ok(find('chazara schedule').length, 'description words');
 });
+
+test("search finds PuzzlePacket by its maker's surname", () => {
+  const index = JSON.parse(read("search-index.json"));
+  const rows = Array.isArray(index) ? index : index.apps;
+  assert.deepEqual(rows.filter((r) => r.h.includes("platzker") ).map((r) => r.s), ["puzzlepacket"]); // the index folds o to a
+});
