@@ -566,3 +566,17 @@ test('Discover keeps both existing phone shortcuts beside Settings and no added 
   assert.match(innerHeader, /data-open-settings[\s\S]*data-open-spotlight/);
   assert.match(read('search/index.html'), /data-v2-category/);
 });
+
+test('every listing has an unindexed share card linked from its page, and no card outlives its listing', () => {
+  const cat = JSON.parse(read('data/catalog.json'));
+  const sitemap = read('sitemap.xml');
+  for (const app of cat.apps) {
+    const card = read(`apps/${app.slug}/card/index.html`);
+    assert.ok(card.includes('<meta name="robots" content="noindex">'), app.slug);
+    assert.ok(card.includes(`data-url="https://theappshuk.com/apps/${app.slug}/"`), app.slug);
+    assert.ok(read(`apps/${app.slug}/index.html`).includes(`href="/apps/${app.slug}/card/"`), app.slug);
+  }
+  assert.ok(!sitemap.includes('/card/'));
+  const slugs = new Set(cat.apps.map((a) => a.slug));
+  for (const dir of fs.readdirSync(path.join(ROOT, 'apps'))) if (fs.existsSync(path.join(ROOT, 'apps', dir, 'card'))) assert.ok(slugs.has(dir), dir);
+});
