@@ -1978,6 +1978,7 @@ input[type="search"]::-webkit-search-decoration {
   .detail-destinations > a { flex: 1 0 auto; }
   .detail-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .detail-actions [data-ms-open] { order: 1; grid-column: 1 / -1; }
+  .detail-actions [data-share-card] { order: 2; grid-column: 1 / -1; }
   .detail-actions [data-app-share] { display: grid; justify-items: stretch; gap: 0; }
   .detail-actions [data-app-share] [role="status"]:not(:empty) { margin-top: 5px; }
   .detail-actions [data-app-share] input { min-width: 0; }

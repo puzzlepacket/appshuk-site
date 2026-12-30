@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.29-v2.32"
+BUILD_VER = "2026.12.30-v2.33"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -823,6 +823,31 @@ def listing_order_key(app):
     return (-int(day.replace("-", "")), -stamp, app["name"].lower(), app["slug"])
 
 
+def render_share_card(a, share_url):
+    return f'''
+        <div class="v2-breadcrumbs">
+          <a href="/">Discover</a> <span>›</span>
+          <a href="/apps/{e(a['slug'])}/">{e(a['name'])}</a> <span>›</span>
+          <span>Share card</span>
+        </div>
+        <div class="card-page" data-card data-slug="{e(a['slug'])}" data-name="{e(a['name'])}" data-tagline="{e(a['tagline'])}" data-icon="{e(a['icon'])}" data-url="{e(share_url)}" data-mark="{icon_url("icons/appshuk-512.png")}">
+          <h1 class="v2-page-title">Share card</h1>
+          <p class="card-note">Post it on your WhatsApp status or social media.</p>
+          <div class="card-sizes" role="group" aria-label="Card shape">
+            <button type="button" class="v2-action-btn" data-card-size="tall" aria-pressed="true">Status</button>
+            <button type="button" class="v2-action-btn" data-card-size="square" aria-pressed="false">Square</button>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="v2-action-btn" data-card-share hidden>Share image</button>
+            <a class="v2-action-btn" data-card-download hidden>Download image</a>
+          </div>
+          <img alt="Share card for {e(a['name'])} on AppShuk" hidden>
+          <p class="card-note" role="status"></p>
+          <p class="card-note">Add your listing link so people can tap through:<br><a href="/apps/{e(a['slug'])}/">{e(share_url.replace("https://", ""))}</a></p>
+          <noscript><p class="card-note">Turn on JavaScript to make the card.</p></noscript>
+        </div>'''
+
+
 def build_all(icon_theme: str = ICON_THEME):
     apply_icon_theme(icon_theme)
     catalog, static_pages = load_data()
@@ -1441,6 +1466,7 @@ def build_all(icon_theme: str = ICON_THEME):
                 <span role="status" style="font-size:12px;color:var(--ink-secondary)"></span>
                 <input type="text" readonly value="{e(share_url)}" hidden aria-label="Share link" style="width:180px;padding:4px 8px;border-radius:8px;border:1px solid var(--hairline)">
               </span>
+              <a class="v2-action-btn" data-share-card href="/apps/{e(a['slug'])}/card/">Share card</a>
             </div>
             <p data-ms-action-status role="status" style="margin:6px 0 0;font-size:12px;color:var(--ink-secondary)"></p>
           </div>
@@ -1481,6 +1507,29 @@ def build_all(icon_theme: str = ICON_THEME):
             ),
         )
         add_url(f"/apps/{a['slug']}/")
+
+        # Share card: an image a maker can post. Left out of the sitemap and search engines.
+        write_page(
+            f"apps/{a['slug']}/card/index.html",
+            render_shell(
+                title=f"Share card: {a['name']} · AppShuk",
+                description=a["tagline"],
+                canonical_path=f"/apps/{a['slug']}/card/",
+                active_nav="",
+                mobile_title=a["name"],
+                body_html=render_share_card(a, share_url),
+                extra_head=f'''<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/share-card.css?v={BUILD_VER}">''',
+                extra_scripts=f'<script defer src="/share-card.js?v={BUILD_VER}"></script>',
+            ),
+        )
+
+    # A removed listing takes its share card with it.
+    for stale in (ROOT / "apps").glob("*/card/index.html"):
+        if stale.parent.parent.name not in by_slug:
+            stale.unlink()
+            stale.parent.rmdir()
 
     # 7. SEARCH (/search/)
     all_rows_search = "\n".join(
