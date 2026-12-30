@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.30-v2.33"
+BUILD_VER = "2026.12.30-v2.34"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -535,6 +535,8 @@ def render_shell(
     </main>
   </div>
 </div>
+
+<button type="button" class="feedback-fab" data-open-settings data-open-feedback aria-haspopup="dialog" aria-controls="v2-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Feedback</span></button>
 
 <nav class="v2-mobile-tabbar" aria-label="Mobile tabs">
   <a class="v2-tab-item" href="/"{nav_attr("discover")}>{ICONS["discover"]}<span>Home</span></a>
@@ -1469,6 +1471,7 @@ def build_all(icon_theme: str = ICON_THEME):
               <a class="v2-action-btn" data-share-card href="/apps/{e(a['slug'])}/card/">Share card</a>
             </div>
             <p data-ms-action-status role="status" style="margin:6px 0 0;font-size:12px;color:var(--ink-secondary)"></p>
+            <p class="detail-report"><button type="button" data-open-settings data-open-feedback data-report="{e(a['name'])}" aria-haspopup="dialog" aria-controls="v2-settings">Report this listing</button></p>
           </div>
         </section>
 

@@ -580,3 +580,9 @@ test('every listing has an unindexed share card linked from its page, and no car
   const slugs = new Set(cat.apps.map((a) => a.slug));
   for (const dir of fs.readdirSync(path.join(ROOT, 'apps'))) if (fs.existsSync(path.join(ROOT, 'apps', dir, 'card'))) assert.ok(slugs.has(dir), dir);
 });
+
+test('every listing has Report this listing, and feedback stays one tap away', () => {
+  const cat = JSON.parse(read('data/catalog.json'));
+  for (const app of cat.apps) assert.ok(read(`apps/${app.slug}/index.html`).includes('>Report this listing</button>'), app.slug);
+  for (const f of ['index.html', 'new/index.html', 'search/index.html', 'apps/jigzi/index.html']) assert.ok(read(f).includes('class="feedback-fab"'), f);
+});
