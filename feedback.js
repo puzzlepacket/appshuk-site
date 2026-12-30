@@ -21,7 +21,23 @@
 })();
 (()=>{'use strict';
  const script=document.currentScript;
- document.addEventListener('click',e=>{if(!e.target.closest?.('[data-open-feedback]'))return;const d=document.querySelector('.v2-settings-feedback');if(d)setTimeout(()=>d.scrollIntoView({block:'nearest'}),0);});
+ // Feedback and Report open the settings dialog showing only the form. A report starts with the listing's name.
+ let prefill='';
+ document.addEventListener('click',e=>{
+   const trigger=e.target.closest?.('[data-open-settings],[data-open-feedback]'),dialog=document.getElementById('v2-settings');if(!trigger||!dialog)return;
+   const only=trigger.hasAttribute('data-open-feedback'),name=trigger.dataset.report;
+   dialog.classList.toggle('v2-settings--feedback',only);
+   dialog.querySelector('#v2-settings-title').textContent=name?'Report this listing':only?'Send feedback':'Settings';
+   const box=dialog.querySelector('.v2-settings-feedback');if(!only||!box)return;
+   const form=box.querySelector('form'),input=form.elements.message;
+   if(form.hidden){form.hidden=false;box.querySelector('.feedback-result').hidden=true;box.querySelector('.feedback-status').textContent='';}
+   box.querySelector('label').textContent=name?'What’s wrong with this listing?':'Your idea or feedback';
+   input.placeholder=name?'':'I’d like to see…';
+   form.querySelector('button[type=submit]').textContent=name?'Send report':'Send feedback';
+   box.querySelector('.feedback-result').textContent=name?'Thanks. Your report was sent.':'Thanks for sharing your feedback.';
+   if(!input.value.trim()||input.value===prefill){prefill=name?`Listing report, ${name} (${location.pathname}): `:'';input.value=prefill;}
+   setTimeout(()=>{input.focus();input.setSelectionRange(input.value.length,input.value.length);},0);
+ });
  let pending;
  function setup(box){
  const form=box.querySelector('form'),input=form.elements.message,note=box.querySelector('.feedback-result'),status=box.querySelector('.feedback-status'),button=form.querySelector('button'),place=form.querySelector('.feedback-challenge');
@@ -45,7 +61,7 @@
  function fail(txt){status.textContent=txt;}
  form.addEventListener('submit',async event=>{
    event.preventDefault();if(button.disabled)return;
-   const message=input.value.trim();if(!message||message.length>1500){fail('Enter your idea or feedback (up to 1,500 characters).');input.focus();return;}
+   const message=input.value.trim();if(!message||(prefill&&message===prefill.trim())||message.length>1500){fail(prefill?'Add what’s wrong (up to 1,500 characters).':'Enter your idea or feedback (up to 1,500 characters).');input.focus();return;}
    if(message!==previous){nonce=crypto.randomUUID();previous=message;}
    button.disabled=true;input.readOnly=true;fail('Sending…');help?.hide();
    const mine=++attempt;let token='';
