@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.30-v2.35"
+BUILD_VER = "2026.12.30-v2.36"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -350,7 +350,7 @@ def render_app_row(app, rank=None, show_date=False, browse_categories=None):
     cats_str = " ".join([*app.get("categoryNames", []), app.get("primarySectionName", "")])
     tags_str = " ".join([*app.get("tags", []), *app.get("searchTerms", [])])
 
-    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}" data-cats="{e(cats_str)}" data-tags="{e(tags_str)}">
+    return f'''<a class="v2-app-row" href="/apps/{e(app['slug'])}/" aria-label="View {e(app['name'])} details" data-app-slug="{e(app['slug'])}" data-title="{e(app['name'])}" data-maker="{e(app.get('developer', ''))}" data-dt="{e(app.get('dateAdded', ''))}" data-pf="{e(pf_str)}"{category_attr} data-pricing="{e(app.get('pricing', ''))}" data-compat="{e(compat_str)}" data-hay="{e(hay_str)}" data-cats="{e(cats_str)}" data-tags="{e(tags_str)}">
   {rank_html}
   <div class="v2-row-link">
     <img class="v2-squircle" src="{e(app['icon'])}" alt="" width="60" height="60" loading="lazy" data-app-name="{e(app['name'])}">
