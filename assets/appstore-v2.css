@@ -2188,3 +2188,7 @@ body:has(.theme-tip:not([hidden])) .feedback-fab { display: none; }
 .v2-settings--feedback .v2-settings-help > :not(.v2-settings-feedback),
 .v2-settings--feedback .v2-settings-feedback > h3 { display: none; }
 .v2-settings--feedback .v2-settings-help { margin: 0; padding: 0; border: 0; }
+
+/* Homepage search: a shade darker with a firmer edge, so it is easy to spot. */
+.home-fast-lane .home-search-btn { background: var(--surface-tertiary); border-color: var(--hairline-strong); }
+.home-fast-lane .home-search-btn span, .home-fast-lane .home-search-btn svg { color: var(--ink-secondary); }
