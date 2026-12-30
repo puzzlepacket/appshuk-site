@@ -3,6 +3,7 @@
 Edit `featured.json`, then run `python3 scripts/build_site.py` from the repo root and commit the config and rebuilt pages together.
 
 - `"mode": "auto"`: Use all apps with a real screenshot in `catalog.json`. Each visit shuffles makers and offers an app from each maker before taking another from the same maker. The starting card isn't pinned to a maker. The `pinned` list is ignored in this mode.
+- `"lead"` (auto mode only): app slugs that always open the carousel, ahead of the shuffled rest. Each needs a screenshot.
 - `"mode": "pinned"`: Use only the app slugs in `pinned`, in the listed order. A single slug shows one static card. An app without a screenshot uses its icon. Duplicate or unknown slugs stop the build instead of silently changing the selection.
 
 For example, to feature a different app first for an event:

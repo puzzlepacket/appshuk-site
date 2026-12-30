@@ -43,7 +43,11 @@
     let slides = [...track.children];
     const total = slides.length;
     if (total < 2) return;
-    if (carousel.dataset.carouselMode === 'auto') slides = makerRotation(slides);
+    if (carousel.dataset.carouselMode === 'auto') {
+      // Lead slides (data/featured.json "lead") always open the carousel; the rest rotate.
+      const lead = slides.filter(slide => slide.hasAttribute('data-carousel-lead'));
+      slides = lead.concat(makerRotation(slides.filter(slide => !lead.includes(slide))));
+    }
     if (carousel.dataset.carouselMode === 'collections') slides = shuffle(slides);
     track.append(...slides);
     track.scrollTo({ left: 0, behavior: 'instant' });

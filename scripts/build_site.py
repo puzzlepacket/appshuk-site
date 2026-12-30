@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.29-v2.31"
+BUILD_VER = "2026.12.29-v2.32"
 COLLECTION_PREVIEW_LIMIT = 4
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
@@ -634,7 +634,13 @@ def feature_shot(app):
 def select_featured_apps(apps, config):
     mode = config.get("mode", "auto")
     if mode == "auto":
-        return sorted((app for app in apps if feature_shot(app)), key=lambda app: app["slug"])
+        lead = config.get("lead", [])
+        eligible = sorted((app for app in apps if feature_shot(app)), key=lambda app: app["slug"])
+        by_slug = {app["slug"]: app for app in eligible}
+        missing = [slug for slug in lead if slug not in by_slug]
+        if missing:
+            raise ValueError(f'data/featured.json: lead app(s) need a screenshot: {", ".join(missing)}')
+        return [by_slug[slug] for slug in lead] + [app for app in eligible if app["slug"] not in lead]
     if mode != "pinned":
         raise ValueError('data/featured.json: mode must be "auto" or "pinned"')
     pins = config.get("pinned")
@@ -663,7 +669,8 @@ def feature_shots(app, limit=3):
     return sorted(found.items(), key=lambda item: item[1]["kind"] == "desk")[:limit]
 
 
-def render_feature_app(app):
+def render_feature_app(app, lead=False):
+    lead_attr = " data-carousel-lead" if lead else ""
     name = e(app["name"])
     shots = feature_shots(app)
     hidden = ' hidden' if shots else ''
@@ -674,7 +681,7 @@ def render_feature_app(app):
         art += f'<div class="card-shot{wide}" data-feature-shot><img src="{src}" alt="{alt}" loading="lazy" decoding="async"></div>'
     maker = (app.get("developer") or app["slug"]).strip().casefold() or app["slug"]
     facts = " · ".join(x for x in (app.get("primarySectionName"), (app.get("pricingLabel") if app.get("pricing") else "")) if x)
-    return f'''<a class="today-card today-card--feature" href="/apps/{e(app['slug'])}/" data-carousel-title="{name}" data-carousel-maker="{e(maker)}" style="--card-color:{e(app.get('primarySectionColor') or '#1049a8')}">
+    return f'''<a class="today-card today-card--feature" href="/apps/{e(app['slug'])}/" data-carousel-title="{name}" data-carousel-maker="{e(maker)}"{lead_attr} style="--card-color:{e(app.get('primarySectionColor') or '#1049a8')}">
         <div class="today-card-main">
           <div class="today-card-top">
             <div class="today-kicker">{e(app.get("primaryCategoryName") or "Featured App")}</div>
@@ -852,7 +859,7 @@ def build_all(icon_theme: str = ICON_THEME):
 
     # 1. HOME / DISCOVER (/)
     feature_config = json.loads((ROOT / "data" / "featured.json").read_text(encoding="utf-8"))
-    feature_slides = [render_feature_app(app) for app in select_featured_apps(apps, feature_config)]
+    feature_slides = [render_feature_app(app, app["slug"] in feature_config.get("lead", [])) for app in select_featured_apps(apps, feature_config)]
     featured_carousel = render_carousel(feature_slides, name="featured", label="Featured apps", mode=feature_config.get("mode", "auto"))
     editorial_collection = render_feature_collection(collections[0], by_slug, editorial=True) if collections else ""
     spotlight_carousel = render_carousel(
