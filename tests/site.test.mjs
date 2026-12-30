@@ -586,3 +586,17 @@ test('every listing has Report this listing, and feedback stays one tap away', (
   for (const app of cat.apps) assert.ok(read(`apps/${app.slug}/index.html`).includes('>Report this listing</button>'), app.slug);
   for (const f of ['index.html', 'new/index.html', 'search/index.html', 'apps/jigzi/index.html']) assert.ok(read(f).includes('class="feedback-fab"'), f);
 });
+
+test('search puts an exact app name first, then names, makers and descriptions', () => {
+  const js = read('assets/appstore-v2.js');
+  const part = (from, to) => js.slice(js.indexOf(from), js.indexOf(to));
+  const { rank, fold } = new Function(`${part('  function foldText', '  /* Search ranking')}${part('  const CATEGORY_WORDS', '  async function ensureIndex')}return { rank: searchRank, fold: foldText };`)();
+  const apps = JSON.parse(read('search-index.json')).apps;
+  const find = (typed) => apps.map((a) => ({ a, r: rank(fold(typed), fold(a.t), fold(a.hc), fold(a.hg), fold(`${a.t} ${a.a} ${a.d} ${a.h}`), fold(a.a)) }))
+    .filter((m) => m.r !== null).sort((x, y) => x.r - y.r);
+  for (const a of apps) assert.equal(find(a.t)[0].a.t, a.t, `exact name not first: ${a.t}`);
+  assert.equal(find('Amud')[0].a.s, 'amud');
+  assert.ok(find('Michael Behar').some((m) => m.a.s === 'daf-in-pictures' && m.r >= 200 && m.r < 300), 'maker name');
+  assert.ok(find('picture riddle').some((m) => m.a.s === 'daf-in-pictures'), 'listing text');
+  assert.ok(find('chazara schedule').length, 'description words');
+});

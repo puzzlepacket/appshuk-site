@@ -372,12 +372,17 @@
       .replace(/o/g, 'a');
   }
 
-  /* Search ranking: name first, then category, then tags, then everything else.
+  /* Search ranking: exact name, other name matches, maker, category, tags, then descriptions and the rest.
      Returns null when a typed word matches nowhere; lower numbers sort first. */
   const CATEGORY_WORDS = { kasher: 'kashrus', kashrut: 'kashrus', davening: 'tefillah' };
-  function searchRank(q, name, cats, tags, hay) {
+  const plain = s => s.replace(/[^a-z0-9\u05d0-\u05ea]+/g, ' ').trim();
+  function searchRank(q, name, cats, tags, hay, maker = '') {
     const tokens = q.split(/\s+/).filter(Boolean);
     if (!tokens.length) return 0;
+    const whole = plain(q);
+    if (whole && whole === plain(name)) return -2;
+    // "Amud" also counts for "Amud: Zmanim...", and either half of "Hebrew name (English name)".
+    if (whole && name.split(/[:()\u2013\u2014\u00b7|]|\s-\s/).some(part => plain(part) === whole)) return -1;
     const words = name.split(/[^a-z0-9\u05d0-\u05ea]+/);
     let worst = 0, total = 0;
     for (const tok of tokens) {
@@ -385,9 +390,10 @@
       let tier;
       if (words.some(w => w.startsWith(tok))) tier = 0;
       else if (name.includes(tok)) tier = 1;
-      else if (cats.includes(tok) || (alias && cats.includes(foldText(alias)))) tier = 2;
-      else if (tags.includes(tok)) tier = 3;
-      else if (hay.includes(tok)) tier = 4;
+      else if (maker.includes(tok)) tier = 2;
+      else if (cats.includes(tok) || (alias && cats.includes(foldText(alias)))) tier = 3;
+      else if (tags.includes(tok)) tier = 4;
+      else if (hay.includes(tok)) tier = 5;
       else return null;
       worst = Math.max(worst, tier);
       total += tier;
@@ -409,7 +415,7 @@
     const apps = (spCatalog.apps || []).map((a, order) => {
       const name = foldText(a.t);
       const hay = foldText(a.t + ' ' + a.a + ' ' + a.d + ' ' + (a.tags || []).join(' ') + ' ' + (a.h || ''));
-      const rank = searchRank(q, name, foldText(a.hc), foldText(a.hg || (a.tags || []).join(' ')), hay);
+      const rank = searchRank(q, name, foldText(a.hc), foldText(a.hg || (a.tags || []).join(' ')), hay, foldText(a.a));
       return { a, order, name, rank };
     }).filter(m => m.rank !== null)
       // Name matches go A to Z; the rest keep the directory's own order.
@@ -590,7 +596,7 @@
       } else if (sortBy === 'new') {
         sorted.sort((a, b) => (b.dataset.dt || '').localeCompare(a.dataset.dt || '') || (a.dataset.title || '').localeCompare(b.dataset.title || '', 'en'));
       }
-      const ranks = new Map(rows.map(r => [r, searchRank(q, foldText(r.dataset.title), foldText(r.dataset.cats), foldText(r.dataset.tags), foldText(r.dataset.hay))]));
+      const ranks = new Map(rows.map(r => [r, searchRank(q, foldText(r.dataset.title), foldText(r.dataset.cats), foldText(r.dataset.tags), foldText(r.dataset.hay), foldText(r.dataset.maker))]));
       // With words typed, the default order is by relevance. A to Z and Recently added still win when chosen.
       if (q && sortBy === 'default') {
         sorted.sort((a, b) => {
