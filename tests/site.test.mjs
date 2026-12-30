@@ -295,7 +295,7 @@ test('every shared link shows the intended preview image for its route', () => {
     if (!hashes.has(image)) hashes.set(image, createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'img', image))).digest('hex').slice(0, 10));
     return hashes.get(image);
   };
-  for (const f of ['index.html', 'submit/index.html', 'makers/index.html', 'collections/index.html', ...cat.apps.map(a => `apps/${a.slug}/index.html`)]) {
+  for (const f of ['index.html', 'submit/index.html', 'makers/index.html', 'collections/index.html']) { // listing pages: see the share card test below
     const isHome = f === 'index.html';
     const image = isHome ? 'og-appshuk-homepage.jpg' : 'og-appshuk.jpg';
     const alt = isHome ? 'Jewish apps. One shuk. AppShuk storefront with shelves of app icons.' : 'AppShuk: Jewish apps. One shuk.';
@@ -579,4 +579,16 @@ test('every listing has an unindexed share card linked from its page, and no car
   assert.ok(!sitemap.includes('/card/'));
   const slugs = new Set(cat.apps.map((a) => a.slug));
   for (const dir of fs.readdirSync(path.join(ROOT, 'apps'))) if (fs.existsSync(path.join(ROOT, 'apps', dir, 'card'))) assert.ok(slugs.has(dir), dir);
+});
+
+test('every listing link previews with its own share card picture', () => {
+  const cat = JSON.parse(read('data/catalog.json'));
+  const hashes = JSON.parse(read('data/share-images.json'));
+  for (const app of cat.apps) {
+    const image = `img/share/${app.slug}.jpg`;
+    const size = fs.statSync(path.join(ROOT, image)).size;
+    assert.ok(size > 10000 && size < 300000, `${image} ${size}`);
+    assert.ok(read(`apps/${app.slug}/index.html`).includes(`<meta property="og:image" content="https://theappshuk.com/${image}?v=${hashes[app.slug]}">`), app.slug);
+  }
+  assert.equal(fs.readdirSync(path.join(ROOT, 'img/share')).length, cat.apps.length);
 });

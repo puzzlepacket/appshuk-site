@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import html
 import json
+import subprocess
 import re
 import shutil
 import unicodedata
@@ -387,6 +388,7 @@ def render_shell(
     extra_head="",
     extra_scripts="",
     body_attrs="",
+    share_image=None,
 ):
     def nav_attr(key):
         return ' aria-current="page"' if active_nav == key else ""
@@ -414,6 +416,11 @@ def render_shell(
         preview_image = "img/og-appshuk.jpg"
         preview_alt = "AppShuk: Jewish apps. One shuk."
 
+    image_width, image_height = 1200, 630
+    image_url = f"{SITE_ORIGIN}{icon_url(preview_image)}"
+    if share_image:
+        image_url, preview_alt = f"{SITE_ORIGIN}{share_image[0]}", share_image[1]
+
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -428,7 +435,7 @@ def render_shell(
 <meta property="og:type" content="website">
 <meta property="og:url" content="{e(canonical_url)}">
 <meta property="og:site_name" content="AppShuk">
-<meta property="og:image" content="{SITE_ORIGIN}{icon_url(preview_image)}">
+<meta property="og:image" content="{image_url}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -823,6 +830,48 @@ def listing_order_key(app):
     return (-int(day.replace("-", "")), -stamp, app["name"].lower(), app["slug"])
 
 
+def share_data(a):
+    """What a share card shows. Only facts already on the listing."""
+    return {
+        "name": a["name"],
+        "tagline": a["tagline"],
+        "developer": a.get("developer", ""),
+        "category": a.get("primaryCategoryName") or a.get("primarySectionName") or "",
+        "price": a.get("pricingLabel", "") if a.get("pricing") else "",
+        "platforms": [p.strip() for p in a.get("platformsLabel", "").split(",") if p.strip()],
+        "badges": list(a.get("compat", [])),
+        "icon": a["icon"],
+        "mark": "/icons/appshuk-512.png",
+    }
+
+
+def share_image_hash(a):
+    digest = hashlib.sha256()
+    digest.update((ROOT / "share-card.js").read_bytes())
+    digest.update((ROOT / "scripts" / "share_images.mjs").read_bytes())
+    digest.update(json.dumps(share_data(a), ensure_ascii=False, sort_keys=True).encode("utf-8"))
+    digest.update((ROOT / a["icon"].lstrip("/")).read_bytes())
+    return digest.hexdigest()[:12]
+
+
+def build_share_images(apps):
+    """Link-preview pictures (og:image). Only missing or outdated ones are drawn, in headless Chrome."""
+    folder = ROOT / "img" / "share"
+    folder.mkdir(parents=True, exist_ok=True)
+    manifest_path = ROOT / "data" / "share-images.json"
+    old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    new = {a["slug"]: share_image_hash(a) for a in apps}
+    stale = [a for a in apps if old.get(a["slug"]) != new[a["slug"]] or not (folder / f"{a['slug']}.jpg").exists()]
+    if stale:
+        jobs = [{"slug": a["slug"], "data": share_data(a)} for a in stale]
+        subprocess.run(["node", str(ROOT / "scripts" / "share_images.mjs")], input=json.dumps(jobs), text=True, check=True, cwd=ROOT)
+    for image in folder.glob("*.jpg"):
+        if image.stem not in new:
+            image.unlink()
+    manifest_path.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return new
+
+
 def render_share_card(a, share_url):
     return f'''
         <div class="v2-breadcrumbs">
@@ -830,7 +879,7 @@ def render_share_card(a, share_url):
           <a href="/apps/{e(a['slug'])}/">{e(a['name'])}</a> <span>›</span>
           <span>Share card</span>
         </div>
-        <div class="card-page" data-card data-slug="{e(a['slug'])}" data-name="{e(a['name'])}" data-tagline="{e(a['tagline'])}" data-icon="{e(a['icon'])}" data-url="{e(share_url)}" data-mark="{icon_url("icons/appshuk-512.png")}">
+        <div class="card-page" data-card="{e(json.dumps(share_data(a), ensure_ascii=False))}" data-slug="{e(a['slug'])}" data-url="{e(share_url)}">
           <h1 class="v2-page-title">Share card</h1>
           <p class="card-note">Post it on your WhatsApp status or social media.</p>
           <div class="card-sizes" role="group" aria-label="Card shape">
@@ -875,6 +924,7 @@ def build_all(icon_theme: str = ICON_THEME):
                 apps_by_door[d].append(a)
 
     newest_apps = sorted(apps, key=listing_order_key)
+    share_hashes = build_share_images(apps)
     featured_apps = [a for a in apps if a.get("featured")]
 
     sitemap_urls = []
@@ -1504,6 +1554,7 @@ def build_all(icon_theme: str = ICON_THEME):
                 body_html=app_body,
                 extra_head=extra_head,
                 extra_scripts=extra_scripts,
+                share_image=(f"/img/share/{a['slug']}.jpg?v={share_hashes[a['slug']]}", f"{a['name']} on AppShuk"),
             ),
         )
         add_url(f"/apps/{a['slug']}/")
