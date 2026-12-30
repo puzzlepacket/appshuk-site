@@ -26,3 +26,5 @@ The site is generated. `scripts/build_site.py` writes the pages from the files i
 Copy the structure of an existing entry in `data/catalog.json` and fill in every field. `searchTerms` is optional: extra words people might search for.
 
 Every new catalog entry needs `dateAdded` and `listingReleasedAt` (publish time with offset, same calendar day). The build fails without it, because "New on AppShuk" orders same-day listings by that time.
+
+Each listing has its own link-preview picture in `img/share/`. The build draws new or changed ones with Google Chrome and Node; commit them with `data/share-images.json`. Don't edit them by hand.
