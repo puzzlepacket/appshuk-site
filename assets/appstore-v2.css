@@ -2192,3 +2192,8 @@ body:has(.theme-tip:not([hidden])) .feedback-fab { display: none; }
 /* Homepage search: a shade darker with a firmer edge, so it is easy to spot. */
 .home-fast-lane .home-search-btn { background: var(--surface-tertiary); border-color: var(--hairline-strong); }
 .home-fast-lane .home-search-btn span, .home-fast-lane .home-search-btn svg { color: var(--ink-secondary); }
+
+/* Collections with 5 to 8 apps list them all in compact rows */
+.collection-apps.collection-apps--dense { align-content: center; gap: 8px; padding: 0 12px 12px 14px; }
+.collection-apps--dense .collection-app { flex-direction: row; justify-content: flex-start; gap: 8px; font-size: 12.5px; text-align: left; }
+.collection-apps--dense .collection-app .v2-squircle { width: 36px; height: 36px; }
