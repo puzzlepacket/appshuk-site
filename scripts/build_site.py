@@ -15,8 +15,9 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.30-v2.38"
+BUILD_VER = "2026.12.31-v2.39"
 COLLECTION_PREVIEW_LIMIT = 4
+COLLECTION_CARD_LIMIT = 8
 SITE_ORIGIN = "https://theappshuk.com"
 TURNSTILE_SITEKEY = "0x4AAAAAAG1A4_M0f88zCdTp"
 
@@ -715,8 +716,9 @@ def render_feature_collection(collection, by_slug, *, editorial=False):
     members = [by_slug[slug] for slug in collection["apps"] if slug in by_slug]
     tiles = "".join(
         f'<span class="collection-app"><img class="v2-squircle" src="{e(app["icon"])}" alt="" width="44" height="44" loading="lazy" data-app-name="{e(app["name"])}"><span>{e(app["name"])}</span></span>'
-        for app in members[:COLLECTION_PREVIEW_LIMIT]
+        for app in members[:COLLECTION_CARD_LIMIT]
     )
+    dense = " collection-apps--dense" if len(members) > 4 else ""
     daily = " data-daily-collection" if editorial else ""
     return f'''<a class="today-card today-card--{'classroom' if editorial else 'highlight'}" href="/collections/#{e(collection['id'])}" data-carousel-title="{title}"{daily}>
         <div class="today-card-main today-card-main--collection">
@@ -724,7 +726,7 @@ def render_feature_collection(collection, by_slug, *, editorial=False):
             <div class="today-kicker">{'Curated Collection' if editorial else 'Spotlight'}</div>
             <h3 class="today-title">{title}</h3>
           </div>
-          <div class="collection-apps">{tiles}</div>
+          <div class="collection-apps{dense}">{tiles}</div>
         </div>
         <div class="story-caption-bar">
           <div class="story-caption-text">
