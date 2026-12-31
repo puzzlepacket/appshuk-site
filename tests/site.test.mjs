@@ -618,3 +618,27 @@ test("search finds PuzzlePacket by its maker's surname", () => {
   const rows = Array.isArray(index) ? index : index.apps;
   assert.deepEqual(rows.filter((r) => r.h.includes("platzker") ).map((r) => r.s), ["puzzlepacket"]); // the index folds o to a
 });
+
+test('new-since marks clear after the New page or 30 minutes, however often someone visits', async () => {
+  const store = new Map();
+  const visit = async (slugs, minute, pathname = '/') => {
+    const badge = { hidden: true, textContent: '' };
+    const run = new Function('localStorage', 'Date', 'fetch', 'document', 'location', read('new-since.js'));
+    run(
+      { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+      { now: () => 1_000_000 + minute * 60_000 },
+      async () => ({ ok: true, json: async () => ({ apps: slugs.map((s) => ({ s })) }) }),
+      { querySelector: () => null, querySelectorAll: (q) => (q === '[data-new-since]' ? [badge] : []) },
+      { pathname, search: '' },
+    );
+    await new Promise((resolve) => setImmediate(resolve));
+    return badge.hidden ? 0 : Number.parseInt(badge.textContent, 10);
+  };
+  assert.equal(await visit(['a'], 0), 0);
+  assert.equal(await visit(['a', 'b'], 60), 1);
+  assert.equal(await visit(['a', 'b'], 80), 1);
+  assert.equal(await visit(['a', 'b'], 100), 0, 'frequent visits must not keep the mark alive');
+  assert.equal(await visit(['a', 'b', 'c'], 200), 1);
+  assert.equal(await visit(['a', 'b', 'c'], 201, '/new/'), 1);
+  assert.equal(await visit(['a', 'b', 'c'], 202), 0, 'seen on the New page');
+});

@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.31-v2.39"
+BUILD_VER = "2026.12.31-v2.40"
 COLLECTION_PREVIEW_LIMIT = 4
 COLLECTION_CARD_LIMIT = 8
 SITE_ORIGIN = "https://theappshuk.com"
