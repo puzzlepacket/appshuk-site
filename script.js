@@ -162,7 +162,7 @@
     ['yiddish', 'mamaloshen', 'mame loshn'],
     ['sefiras haomer', 'sefirat haomer', 'omer', 'sefira', 'sefirah', 'counting the omer', 'sfirat haomer'],
     ['teshuva', 'teshuvah', 'repentance', 'tshuva'],
-    ['israel', 'eretz yisrael', 'eretz yisroel', 'aliyah', 'aliya'],
+    ['israel', 'eretz yisrael', 'eretz yisroel', 'eretz israel', 'aliyah', 'aliya', 'jerusalem', 'yerushalayim', 'beit shemesh', 'beis shemesh', 'bet shemesh'],
     ['chabad', 'lubavitch', 'chitas', 'rebbe', 'tanya'],
     ['ashkenaz', 'ashkenazi', 'ashkenaz'],
     ['sefard', 'sephardi', 'sfard', 'sefardi', 'sephard', 'edot hamizrach', 'mizrach'],
