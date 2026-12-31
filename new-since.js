@@ -7,9 +7,12 @@
  fetch('/search-index.json'+(meta?'?v='+encodeURIComponent(meta):'')).then(r=>{if(!r.ok)throw Error('index');return r.json();}).then(catalog=>{
   const latest=[...new Set((catalog.apps||[]).map(x=>x.s).filter(x=>typeof x==='string'&&safe.test(x)))];if(!latest.length)return;
   const feed=document.querySelector('.new-feed');
-  const old=state(), now=Date.now(), active=old?.last>0&&old.last<=now&&now-old.last<gap;
+  // The window runs from when a visit starts. Later page loads must not extend it, or regular visitors never reset.
+  const old=state(), now=Date.now(), active=old?.start>0&&old.start<=now&&now-old.start<gap;
   const prior=active?known(old?.prior):known(old?.current);
-  try{localStorage.setItem(key,JSON.stringify({last:now,prior,current:latest}));}catch{}
+  // Opening the New page means the new listings were seen, so they stop being marked from the next page on.
+  const seen=location.pathname.startsWith('/new/');
+  try{localStorage.setItem(key,JSON.stringify({start:active?old.start:now,prior:seen?latest:prior,current:latest}));}catch{}
   const priorSet=new Set(prior||[]), changed=new Set(prior?latest.filter(s=>!priorSet.has(s)):[]);
   document.querySelectorAll('[data-new-since]').forEach(a=>{if(changed.size){a.textContent=changed.size+' new since your last visit';a.hidden=false;}});
   document.querySelectorAll('[data-app-slug]').forEach(row=>{
