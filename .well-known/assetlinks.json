@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.theappshuk.app",
+      "sha256_cert_fingerprints": [
+        "95:C4:45:40:0A:44:AC:66:1F:A6:1B:41:4A:26:56:1E:D8:DA:EE:34:3C:DD:AD:83:1D:16:81:BE:99:0C:D0:A5"
+      ]
+    }
+  }
+]
