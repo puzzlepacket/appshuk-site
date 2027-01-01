@@ -25,7 +25,7 @@ function renderApps(scope){const {c,a}=scope,t=by('listing-rows');t.replaceChild
 function sums(a,key){const out=new Map();for(const x of a)for(const [day,v] of (x[key]||[]))out.set(day,(out.get(day)||0)+v);return out;}
 function renderDaily(scope){const t=by('daily-rows');t.replaceChildren();if(by('daily').hidden||!data)return;const {c,a,list,cats}=scope;const first=Date.parse(data.first+'T00:00:00Z'),last=Date.parse(data.last+'T00:00:00Z');const all=Math.round((last-first)/86400000)+1;
  txt('daily-scope',`${a?.name||c?.name||'All AppShuk'} · ${data.first} to ${data.last} ET. Page visits are always site-wide.`);const site=new Map(data.daily_site),ca=sums(cats,'daily'),ap=sums(list,'daily_views'),cl=sums(list,'daily_clicks');
- for(let i=0;i<Math.min(all,limitDays);i++){const day=new Date(last-i*86400000).toISOString().slice(0,10);const r=document.createElement('tr');cell(r,day);cell(r,fmt(data.stats.visits==null?null:site.get(day)||0));for(const m of [ca,ap,cl])cell(r,fmt(data.pathsComplete?m.get(day)||0:null));t.append(r);}show('more-days',limitDays<all);}
+ for(let i=0;i<Math.min(all,limitDays);i++){const day=new Date(last-i*86400000).toISOString().slice(0,10);const r=document.createElement('tr');cell(r,day);cell(r,fmt(data.stats.visits==null||!data.pathsComplete?null:site.get(day)||0));for(const m of [ca,ap,cl])cell(r,fmt(data.pathsComplete?m.get(day)||0:null));t.append(r);}show('more-days',limitDays<all);}
 let sourceKey='', sourceController=null;
 function clearListingSources(){if(sourceController)sourceController.abort();sourceController=null;sourceKey='';by('listing-sources-rows').replaceChildren();show('listing-sources-table',false);txt('listing-sources-state','');}
 async function listingSources(a){
