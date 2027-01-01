@@ -642,3 +642,10 @@ test('new-since marks clear after the New page or 30 minutes, however often some
   assert.equal(await visit(['a', 'b', 'c'], 201, '/new/'), 1);
   assert.equal(await visit(['a', 'b', 'c'], 202), 0, 'seen on the New page');
 });
+
+test('search filters and analytics know every catalog section and subcategory', () => {
+  const cat = JSON.parse(read('data/catalog.json'));
+  const index = JSON.parse(read('search-index.json'));
+  assert.deepEqual(index.doors.map(d => d.s), cat.doors.map(d => d.slug));
+  assert.deepEqual(index.subs.map(s => `${s.d}/${s.s}`), cat.subs.map(s => `${s.doorSlug}/${s.slug}`));
+});

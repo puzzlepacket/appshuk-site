@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_VER = "2026.12.31-v2.40"
+BUILD_VER = "2026.12.31-v2.41"
 COLLECTION_PREVIEW_LIMIT = 4
 COLLECTION_CARD_LIMIT = 8
 SITE_ORIGIN = "https://theappshuk.com"
@@ -776,14 +776,24 @@ SEARCH_NUSACH = {"Ashkenaz": "ashkenaz", "Sefard": "sefard", "Edot HaMizrach": "
 def build_search_index(catalog):
     """Rebuild the app list in search-index.json from the catalog.
 
-    Section data and each app's hand-set "audience" exist only in the index
-    file, so those are carried over from the current one. An app may list extra
+    Sections and subcategories follow the catalog. Their hand-set search words,
+    and each app's hand-set "audience", exist only in the index file, so those
+    are carried over from the current one. An app may list extra
     search words in the catalog as "searchTerms".
     """
     path = ROOT / "search-index.json"
     index = json.loads(path.read_text(encoding="utf-8"))
     audience = {x["s"]: x.get("audience", []) for x in index["apps"]}
     subs = {s["slug"]: s for s in catalog["subs"]}
+    old_doors = {d["s"]: d for d in index["doors"]}
+    old_subs = {s["s"]: s for s in index["subs"]}
+    index["doors"] = [old_doors.get(d["slug"]) or {
+        "s": d["slug"], "n": d["name"], "c": d["color"], "t": d["tint"], "h": fold_search(d["name"]),
+        **({"path": d["pathSlug"]} if d["pathSlug"] != d["slug"] else {}),
+    } for d in catalog["doors"]]
+    index["subs"] = [old_subs.get(s["slug"]) or {
+        "s": s["slug"], "n": s["name"], "d": s["doorSlug"], "he": s.get("he", ""), "h": fold_search(s["name"]),
+    } for s in catalog["subs"]]
 
     def codes(value, table):
         parts = [v.strip() for v in (value or "").split(",") if v.strip()]
